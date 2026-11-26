@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button'
 
 const ITEMS: { to: LinkProps['to']; label: string; exact?: boolean; section?: string }[] = [
   { to: '/', label: 'Home', exact: true },
-  { to: '/dictionary', label: 'Dictionary', section: 'Essentials' },
+  { to: '/course', label: 'Course', section: 'Essentials' },
+  { to: '/dictionary', label: 'Dictionary' },
   { to: '/kanji', label: 'Kanji' },
   { to: '/verbs', label: 'Verb Vocabulary', section: 'Language' },
   { to: '/vocab', label: 'Non-Verb Vocabulary' },

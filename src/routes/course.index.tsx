@@ -14,7 +14,7 @@ function ChapterCard({ ch }: { ch: ChapterMeta }) {
     <Link
       to="/course/$chapter"
       params={{ chapter: String(ch.chapter) }}
-      className="group flex flex-col gap-1.5 rounded-lg border p-3 transition-colors duration-100 hover:bg-muted/50"
+      className="group flex min-w-0 flex-col gap-1.5 rounded-lg border p-3 transition-colors duration-100 hover:bg-muted/50"
     >
       <div className="flex items-baseline justify-between gap-2">
         <span className="font-semibold">

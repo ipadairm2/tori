@@ -71,12 +71,12 @@ function Dashboard() {
       <div>
         <h1 className="text-2xl font-semibold">
           <span lang="ja" className="text-primary">
-            日本語
+            鳥
           </span>{' '}
-          mono
+          tori
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          A fast and serverless Japanese learning companion.
+          Your Japanese study companion: a textbook course, JLPT exam prep, and a full dictionary.
         </p>
       </div>
 

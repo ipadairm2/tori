@@ -30,6 +30,12 @@ interface Entry {
 
 const ESSENTIALS: Entry[] = [
   {
+    to: '/course',
+    label: 'Course',
+    description: '33 textbook chapters: words, grammar, kanji, reading',
+    glyph: '課',
+  },
+  {
     to: '/dictionary',
     label: 'Dictionary',
     description: 'Every verb and vocabulary word in one searchable table',

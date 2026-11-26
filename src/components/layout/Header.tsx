@@ -15,6 +15,7 @@ import { ThemeToggle } from './ThemeToggle'
 
 const NAV = [
   { to: '/', label: 'Home', exact: true },
+  { to: '/course', label: 'Course' },
   { to: '/dictionary', label: 'Dictionary' },
   { to: '/kanji', label: 'Kanji' },
 ] as const
