@@ -1687,6 +1687,46 @@ feedback on many of these — treat them as requirements, not suggestions.
       No model, dependency, request, or OCR asset changed; the lazy UI and worker
       together grew approximately 0.5 kB gzip.
 
+77. **Tori exam port keeps source scoring and isolates mistake drills,
+    2026-11-26.** Exam content stays in the already packed static shards;
+    no source JSON enters the JavaScript graph. The index requests the 606-byte
+    manifest only. A December 2025 paper requires its 75,950-byte shard plus the
+    shared 53,318-byte furigana map and manifest. Critical revision is one
+    238,991-byte authored shard; category/status/search/pagination actions add no
+    data requests. Intent prefetch is disabled for exam navigation to prevent
+    incidental menu hovers from downloading whole papers or revision content.
+    - The localStorage store retains the source's 50-entry history, wrong-count
+      and consecutive-correct rules, bookmarks, task completion, audit status,
+      critical status, and furigana setting. It validates persisted fields,
+      ignores serialized actions, rejects invalid answer indices/time values,
+      locks submitted answers, and ignores duplicate submission. A reset clears
+      only that section's live attempt. A targeted drill uses separate transient
+      answers: graduation cannot erase a timed score or move the current batch.
+    - The source's proportional pass estimate is explicitly labelled. It is not
+      official IRT scaling and extrapolates incomplete written sections. A
+      timer reaching zero budget warns rather than silently submitting.
+    - Listening retains the source's local illustrations, six SVG diagrams,
+      visual choice selection, TTS rates, turn replay, transcript gating, and
+      external reference-video links. Speech availability/voice quality depends
+      on the browser; an installed Japanese voice is needed for offline audio.
+      Transcript/translation and explanations remain useful without TTS.
+    - Kotodori grammar ids are not mono grammar slugs. They remain visible
+      references rather than fabricated links; available chapter and kanji
+      targets link to mono routes. Old embedded exam URLs are translated to the
+      new routes. Source-only reference/drill URLs use existing mono reference
+      pages (verbs, vocabulary, course, counters); those ancillary Kotodori drill
+      implementations are outside this port. No shared navigation or root README
+      was edited, as required by the migration ownership spec.
+    - Production-preview browser checks cover visible content, persisted flows,
+      EN/VI, search and pagination, and all routes at 390/640/768/900 px with all
+      font sizes at Largest: no document overflow or page/console errors.
+      CDP observed 900 wire bytes for the cold manifest including headers;
+      paper/furigana responses were 76,248/53,616 bytes, with 127-byte HTTP cache
+      validations after a full reload. In-app revision changes fetch no new data.
+      At 4× CPU throttle the full listening-sheet interaction tour included
+      long tasks up to 578 ms and event timing up to 616 ms (zoom/transcript
+      interactions); desktop functional checks do not certify low-end phones.
+
 ## Known limitations / accepted trade-offs
 
 - **Beyond browsing is capped**: only the top 1,000 extended matches render
