@@ -13,7 +13,7 @@ import { pathToFileURL } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 import { toRomaji } from 'wanakana'
 import { writeJsonGz } from './lib/gzip-out'
-import { buildIndex, matchWord, type LexRow } from './lib/tori-match'
+import { alignFurigana, buildIndex, matchWord, type LexRow } from './lib/tori-match'
 
 const SRC = join(import.meta.dirname, '..', 'content', 'kotodori', 'data')
 const OUT = join(import.meta.dirname, '..', 'public', 'data', 'tori')
@@ -85,7 +85,7 @@ for (const v of allVocab) {
   const gloss = [v.meanings.en || v.meanings.vi]
   toriWords[v.jlptLevel as 'N5' | 'N4'].push({
     id, kanji: v.kanji, kana: v.kana, romaji: toRomaji(v.kana),
-    furigana: v.kanji === v.kana ? [{ t: v.kana }] : [{ t: v.kanji, r: v.kana }],
+    furigana: alignFurigana(v.kanji, v.kana),
     gloss, jlpt: v.jlptLevel === 'N5' ? 5 : 4, common: true, examples, senses: [{ gloss, examples }],
     kanjiChars: [...new Set(v.kanji.match(KANJI_CHAR) ?? [])],
     // verbs never go in as 'verb': the conjugation engine needs a dictionary form + class

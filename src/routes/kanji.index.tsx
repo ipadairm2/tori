@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { toHiragana, toKatakana } from 'wanakana'
 import { Button } from '@/components/ui/button'
+import { KanjiMeaning } from '@/components/kanji/KanjiMeaning'
 import { Chip, ChipGroup } from '@/components/ui/chip'
 import { SearchBox } from '@/components/verbs/SearchBox'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
@@ -36,6 +37,11 @@ function parseLevels(levels: string | undefined): WordLevel[] {
   return [...new Set(levels.split(',').map(Number))].sort((a, b) => b - a) as WordLevel[]
 }
 
+/** Vietnamese without tone marks, lower-case: "Thuỷ" → "thuy", "Đại" → "dai". */
+function foldVi(s: string): string {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase()
+}
+
 /** Okurigana dots (た.べる) split stem from ending — drop them for matching. */
 function bare(reading: string): string {
   return reading.replace(/[.-]/g, '')
@@ -57,6 +63,14 @@ function scoreKanji(entry: KanjiEntry, q: string, hira: string, kata: string): n
     if (r.startsWith(kata)) return 2
   }
   const lower = q.toLowerCase()
+  // Hán Việt ("thuỷ", or "thuy" without tones) ranks like an exact reading
+  if (entry.hv) {
+    const hv = foldVi(entry.hv)
+    const fq = foldVi(lower)
+    if (hv === fq) return 1
+    if (hv.split(/[\s,]+/).includes(fq)) return 2
+  }
+  if (entry.vi && foldVi(entry.vi).includes(foldVi(lower))) return 5
   for (const m of entry.meanings) {
     const ml = m.toLowerCase()
     if (ml === lower) return 3
@@ -245,7 +259,7 @@ function KanjiListPage() {
                     </Link>
                   </td>
                   <td className="max-w-0 truncate py-1.5 pr-2 text-muted-foreground" style={{ width: '30%' }}>
-                    {entry.meanings.join(', ')}
+                    <KanjiMeaning entry={entry} />
                   </td>
                   <td lang="ja" className="hidden max-w-0 truncate py-1.5 pr-2 text-muted-foreground md:table-cell" style={{ width: '15%' }}>
                     {entry.on.join('、')}

@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound, useNavigate } from '@tanstack/react-ro
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { BackButton } from '@/components/layout/BackButton'
+import { KanjiMeaning } from '@/components/kanji/KanjiMeaning'
 import { StrokeOrder } from '@/components/kanji/StrokeOrder'
 import { Furigana } from '@/components/verbs/Furigana'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
@@ -141,7 +142,19 @@ function KanjiDetailPage() {
             {entry.char}
           </span>
           <div className="min-w-0">
-            <p className="text-xl">{entry.meanings.join(', ')}</p>
+            <p className="text-xl">
+              <KanjiMeaning entry={entry} />
+            </p>
+            {entry.ch && (
+              <Link
+                to="/course/$chapter"
+                params={{ chapter: String(entry.ch) }}
+                search={{ tab: 'kanji' }}
+                className="mt-1 inline-block text-sm text-muted-foreground underline-offset-2 hover:underline"
+              >
+                Course · Chapter {entry.ch}
+              </Link>
+            )}
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
               <LevelBadge level={(entry.jlpt ?? 0) as WordLevel} />
               <Badge variant="outline" className="px-1.5 font-normal text-muted-foreground">

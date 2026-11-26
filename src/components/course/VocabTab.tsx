@@ -81,15 +81,17 @@ export function VocabTab({ shard }: { shard: ChapterShard }) {
                       onClick={() => hasMore && setOpen(isOpen ? null : v.id)}
                     >
                       <td lang="ja" className="py-1.5 pr-2 text-base whitespace-nowrap">
-                        <Link
-                          to="/dictionary"
-                          search={{ q: v.kanji }}
-                          onClick={(e) => e.stopPropagation()}
-                          className="underline-offset-2 hover:underline"
-                          title="Look up in the dictionary"
-                        >
-                          {v.kanji}
-                        </Link>
+                        {v.ref?.kind === 'verbs' ? (
+                          <Link to="/verbs/$verbId" params={{ verbId: v.ref.id }} onClick={(e) => e.stopPropagation()} className="underline-offset-2 hover:underline">
+                            {v.kanji}
+                          </Link>
+                        ) : v.ref ? (
+                          <Link to="/vocab/$wordId" params={{ wordId: v.ref.id }} onClick={(e) => e.stopPropagation()} className="underline-offset-2 hover:underline">
+                            {v.kanji}
+                          </Link>
+                        ) : (
+                          v.kanji
+                        )}
                       </td>
                       <td lang="ja" className="py-1.5 pr-2 whitespace-nowrap text-muted-foreground">
                         {v.kana !== v.kanji ? v.kana : ''}
