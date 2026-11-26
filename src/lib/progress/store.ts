@@ -149,7 +149,7 @@ export function parseImported(text: string): ProgressData {
     throw new Error('Not a JSON file.')
   }
   if (!raw || typeof raw !== 'object' || (raw as ProgressData).version !== 1) {
-    throw new Error('Not a nihongo mono progress file (missing version: 1).')
+    throw new Error('Not a Tori progress file (missing version: 1).')
   }
   const data = raw as ProgressData
   if (typeof data.verbs !== 'object' || !Array.isArray(data.sessions)) {

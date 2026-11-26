@@ -177,7 +177,7 @@ export function CloudSyncSection() {
           <div className="space-y-2 rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm">
             <p>
               A small progress file (a few KB) is saved to a{' '}
-              <span className="font-medium">“Nihongo Mono” folder</span> in your
+              <span className="font-medium">“Tori” folder</span> in your
               Drive and updated after each quiz session.
             </p>
             <p className="text-muted-foreground">
@@ -220,7 +220,7 @@ export function CloudSyncSection() {
           <DialogHeader>
             <DialogTitle>Progress Found in Drive</DialogTitle>
             <DialogDescription>
-              Your Google Drive already holds nihongo mono progress:{' '}
+              Your Google Drive already holds Tori progress:{' '}
               <span className="font-medium text-foreground">
                 {decision?.verbs ?? 0} practiced words
               </span>{' '}

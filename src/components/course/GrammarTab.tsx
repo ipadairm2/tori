@@ -1,6 +1,146 @@
-import type { ChapterShard } from '@/lib/tori/types'
+import { ChevronDown, TriangleAlert } from 'lucide-react'
+import { RubyHtml } from '@/components/course/RubyHtml'
+import { ParseSentenceLink } from '@/components/verbs/ExampleSentences'
+import { useGloss, useT } from '@/lib/tori/gloss'
+import type { ChapterShard, GrammarPoint } from '@/lib/tori/types'
+import { cn } from '@/lib/utils'
 
-// placeholder: implemented in its own task
-export function GrammarTab(_props: { shard: ChapterShard; item?: string; onItem?: (item: string | undefined) => void }) {
-  return <div className="py-12 text-center text-sm text-muted-foreground">Coming soon.</div>
+function GrammarDetail({ g }: { g: GrammarPoint }) {
+  const t = useT()
+  const gloss = useGloss()
+  const rich = g.richExamples ?? []
+  return (
+    <div className="space-y-4 border-t px-3 pt-3 pb-4">
+      <p className="text-[0.95rem] leading-relaxed">{t(g.explanation)}</p>
+
+      {g.formationRules && g.formationRules.length > 0 && (
+        <section>
+          <h3 className="mb-1.5 text-sm font-semibold">How to Build It</h3>
+          <ul className="space-y-1 text-sm">
+            {g.formationRules.map((r, i) => (
+              <li key={i} className="flex flex-wrap gap-x-3 rounded-md border px-2.5 py-1.5">
+                <span>{(gloss === 'vi' ? r.formVi : r.formEn) ?? r.form}</span>
+                <span lang="ja" className="text-muted-foreground">{r.exampleStr}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {g.pragmatics && (g.pragmatics.intent || g.pragmatics.tones.length > 0) && (
+        <section className="text-sm">
+          <h3 className="mb-1.5 font-semibold">Usage</h3>
+          {g.pragmatics.tones.length > 0 && (
+            <div className="mb-1 flex flex-wrap gap-1">
+              {g.pragmatics.tones.map((tone) => (
+                <span key={tone} className="rounded border px-1.5 py-0.5 text-xs text-muted-foreground capitalize">
+                  {tone}
+                </span>
+              ))}
+            </div>
+          )}
+          {[g.pragmatics.intent, g.pragmatics.emotionalNuance, g.pragmatics.speakerStance]
+            .filter(Boolean)
+            .map((x, i) => (
+              <p key={i} className="text-muted-foreground">{t(x)}</p>
+            ))}
+        </section>
+      )}
+
+      {g.notesAndPitfalls && g.notesAndPitfalls.length > 0 && (
+        <section>
+          <h3 className="mb-1.5 text-sm font-semibold">Watch Out</h3>
+          <ul className="space-y-2">
+            {g.notesAndPitfalls.map((p, i) => (
+              <li key={i} className="flex gap-2.5 rounded-md border p-3 text-sm leading-relaxed">
+                <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-500" />
+                <div className="space-y-1">
+                  <div className="font-medium">{t(p.title)}</div>
+                  <div>{t(p.description)}</div>
+                  {p.examples?.map((ex, j) => (
+                    <div key={j} className="text-xs">
+                      <span lang="ja" className="text-muted-foreground line-through">{ex.incorrect}</span>
+                      <span className="mx-1.5">→</span>
+                      <span lang="ja">{ex.correct}</span>
+                      {ex.explanation && <div className="text-muted-foreground">{t(ex.explanation)}</div>}
+                    </div>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section>
+        <h3 className="mb-1.5 text-sm font-semibold">Examples</h3>
+        <ul className="space-y-2.5">
+          {rich.length > 0
+            ? rich.map((ex, i) => (
+                <li key={i}>
+                  <RubyHtml html={ex.jaRuby} fallback={ex.ja} className="text-base" />
+                  <ParseSentenceLink ja={ex.ja} />
+                  <div className="text-sm text-muted-foreground">{t(ex)}</div>
+                  {ex.contextualExplanation && (
+                    <div className="text-xs text-muted-foreground/80">{t(ex.contextualExplanation)}</div>
+                  )}
+                </li>
+              ))
+            : g.examples.map((ex, i) => (
+                <li key={i}>
+                  <RubyHtml html={ex.jaRuby} fallback={ex.ja} className="text-base" />
+                  <ParseSentenceLink ja={ex.ja} />
+                  <div className="text-sm text-muted-foreground">{t(ex)}</div>
+                </li>
+              ))}
+        </ul>
+      </section>
+    </div>
+  )
+}
+
+export function GrammarTab({
+  shard,
+  item,
+  onItem,
+}: {
+  shard: ChapterShard
+  item?: string
+  onItem: (item: string | undefined) => void
+}) {
+  const t = useT()
+  if (shard.grammar.length === 0) {
+    return (
+      <div className="rounded-lg border border-dashed py-12 text-center text-sm text-muted-foreground">
+        No grammar points in this chapter.
+      </div>
+    )
+  }
+  return (
+    <ul className="space-y-2">
+      {shard.grammar.map((g) => {
+        const open = item === g.id
+        return (
+          <li key={g.id} id={g.id} className="rounded-lg border">
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => onItem(open ? undefined : g.id)}
+              className="flex w-full items-start gap-3 px-3 py-2.5 text-left hover:bg-muted/40"
+            >
+              <span className="w-8 shrink-0 pt-1 text-xs text-muted-foreground tabular-nums">{g.num}</span>
+              <span className="min-w-0 flex-1">
+                <RubyHtml html={g.patternRuby} fallback={g.pattern} className="text-lg leading-relaxed" />
+                <span className="block text-sm text-muted-foreground">{t(g.meaning)}</span>
+              </span>
+              <ChevronDown
+                className={cn('mt-1.5 size-4 shrink-0 text-muted-foreground transition-transform duration-100', open && 'rotate-180')}
+              />
+            </button>
+            {open && <GrammarDetail g={g} />}
+          </li>
+        )
+      })}
+    </ul>
+  )
 }

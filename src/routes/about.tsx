@@ -105,7 +105,7 @@ function AboutPage() {
         sync progress across devices: the app then talks to Google directly
         from your browser using the narrow drive.file permission (it can only
         see the files it created), keeps the data in a visible{' '}
-        <span className="text-foreground">My Drive › Nihongo Mono</span> folder
+        <span className="text-foreground">My Drive › Tori</span> folder
         that shouldn&apos;t be moved or edited by hand, and nothing ever
         passes through a nihongo mono server — there isn&apos;t one. Full
         details, disclaimers, and legal notes:{' '}

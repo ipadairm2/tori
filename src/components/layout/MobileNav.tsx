@@ -42,9 +42,9 @@ export function MobileNav() {
           <div className="mb-3 flex items-center justify-between pl-2">
             <span className="flex items-baseline gap-1.5 font-semibold">
               <span lang="ja" className="text-primary">
-                日本語
+                鳥
               </span>
-              <span className="text-sm text-muted-foreground">mono</span>
+              <span className="text-sm text-muted-foreground">tori</span>
             </span>
             <DialogPrimitive.Close asChild>
               <Button variant="ghost" size="icon" aria-label="Close Menu">

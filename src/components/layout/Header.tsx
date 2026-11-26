@@ -137,9 +137,9 @@ export function Header() {
           className="mr-2 flex items-baseline gap-1.5 font-semibold whitespace-nowrap"
         >
           <span lang="ja" className="text-primary">
-            日本語
+            鳥
           </span>
-          <span className="text-sm text-muted-foreground">mono</span>
+          <span className="text-sm text-muted-foreground">tori</span>
         </Link>
         {/* phones use the burger drawer instead. min-w-0 + overflow-x-auto:
             when the row is tight (mid-size viewports, larger font-size
