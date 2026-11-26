@@ -29,6 +29,17 @@ describe('tori-match', () => {
     expect(alignFurigana('新大阪', 'しんおおさか')).toEqual([{ t: '新大阪', r: 'しんおおさか' }])
     expect(alignFurigana('あのう', 'あのう')).toEqual([{ t: 'あのう' }])
   })
+  it('gives each kanji run its own reading inside a phrase', () => {
+    expect(alignFurigana('信号を右へ', 'しんごうをみぎへ')).toEqual([
+      { t: '信号', r: 'しんごう' }, { t: 'を' }, { t: '右', r: 'みぎ' }, { t: 'へ' },
+    ])
+    expect(alignFurigana('［少々］お待ちください', '［しょうしょう］おまちください')).toEqual([
+      { t: '［' }, { t: '少々', r: 'しょうしょう' }, { t: '］お' }, { t: '待', r: 'ま' }, { t: 'ちください' },
+    ])
+    expect(alignFurigana('早く、速く', 'はやく')).toEqual([
+      { t: '早', r: 'はや' }, { t: 'く' }, { t: '、' }, { t: '速', r: 'はや' }, { t: 'く' },
+    ])
+  })
   it('reaches the Beyond tier and strips 〜 prefixes', () => {
     expect(matchWord(idx, 'インド', 'インド')?.id).toBe('5')
     expect(matchWord(idx, '～人', '～じん')?.id).toBe('6')

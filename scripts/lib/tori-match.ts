@@ -38,13 +38,35 @@ function forms(s: string): string[] {
   return [...out]
 }
 
+// runs that need a reading: kanji and digits (kana, punctuation and latin are written as read)
+const NEEDS_RUBY = /([々〆ヶ㐀-䶿一-鿿0-9０-９]+)/
+const toHira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+
 /**
- * Furigana for a word without a dictionary alignment: kana shared at both ends
- * stays bare, only the middle gets ruby (～から来ました。 → ～から｜来[き]｜ました。).
- * shortcut: one ruby span per word, so 新大阪 gets a single reading — fine for N5/N4 phrases.
+ * Furigana for a word without a dictionary alignment: the plain parts of the
+ * written form anchor the reading, so each kanji run gets only its own ruby
+ * (信号を右へ → 信号[しんごう]を右[みぎ]へ). If the reading doesn't follow the
+ * written form (brackets differ, etc.) only the shared ends stay bare.
+ * shortcut: one span per kanji run, so 新大阪 gets a single reading — fine for N5/N4.
  */
 export function alignFurigana(kanji: string, kana: string): { t: string; r?: string }[] {
   if (kanji === kana) return [{ t: kana }]
+  // two spellings sharing one reading (探します、捜します): align each against it
+  const alts = kanji.split('、')
+  if (alts.length > 1 && !kana.includes('、') && alts.every((s) => s.at(-1) === kana.at(-1)))
+    return alts.flatMap((s, i) => [...(i ? [{ t: '、' }] : []), ...alignFurigana(s, kana)])
+  // split with a capture group: odd indexes are the runs that need ruby
+  const parts = kanji.split(NEEDS_RUBY)
+  const pattern = parts.map((p, i) => (i % 2 ? '(.+?)' : `(${toHira(p).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`))
+  const m = toHira(kana).match(new RegExp(`^${pattern.join('')}$`))
+  if (m) {
+    let at = 0
+    return parts.flatMap((t, i) => {
+      const reading = kana.slice(at, (at += m[i + 1].length))
+      if (!t) return []
+      return [i % 2 && reading !== t ? { t, r: reading } : { t }]
+    })
+  }
   let a = 0
   while (a < kanji.length && a < kana.length && kanji[a] === kana[a]) a++
   let z = 0
