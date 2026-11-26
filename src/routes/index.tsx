@@ -47,7 +47,7 @@ function StatCard({
       to="/progress"
       hash={hash || undefined}
       title="open the progress page"
-      className="block rounded-lg border p-4 transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+      className="fx block rounded-lg border p-4"
     >
       {inner}
     </Link>

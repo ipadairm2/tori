@@ -887,6 +887,12 @@ regardless of host compression config.
 
 ## Typography & theming
 
+- **Visual system** (decision 80): headings use Inter Tight
+  (`@fontsource-variable/inter-tight`), UI labels JetBrains Mono. Give a new
+  tile or action container the `fx` class for the hover fill, and wrap a tile
+  list in `indexed` for `[01]` marks. Radius is always 0; there are no
+  shadow utilities.
+
 - Everything defaults to **sans-serif** (was serif for a while; the owner
   flipped the default back — stored `'serif'` picks keep working), with
   independent serif/sans toggles for Japanese glyphs vs Latin text: CSS vars

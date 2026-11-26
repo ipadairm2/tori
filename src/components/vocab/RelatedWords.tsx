@@ -16,7 +16,7 @@ export function RelatedWords({ title, words }: { title: string; words: VocabEntr
             key={word.id}
             to="/vocab/$wordId"
             params={{ wordId: word.id }}
-            className="flex items-baseline gap-3 rounded-md border p-3 transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+            className="fx flex items-baseline gap-3 rounded-md border p-3"
           >
             <Furigana segments={word.furigana} className="text-xl" />
             <span className="truncate text-sm text-muted-foreground">

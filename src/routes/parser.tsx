@@ -1130,7 +1130,7 @@ function ParserPage() {
                       key={`${word.entry.id}:${word.surface}`}
                       type="button"
                       onClick={() => setSelectedWord(word)}
-                      className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 rounded-md border p-2.5 text-left transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+                      className="fx flex flex-wrap items-baseline gap-x-2.5 gap-y-1 rounded-md border p-2.5 text-left"
                     >
                       <Furigana segments={word.entry.furigana} className="shrink-0 text-base" />
                       {word.formLabel && (

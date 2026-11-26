@@ -1,57 +1,67 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/inter-tight";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* strict monochrome: zero chroma; states differ by fill, border style
-     and icons, never by hue */
-  --background: oklch(0.985 0 0);
-  --foreground: oklch(0.17 0 0);
+  /* binary black/white; grey only for secondary hairlines, hover rows and
+     secondary text. States differ by fill, line style and marks, never hue. */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.17 0 0);
+  --card-foreground: oklch(0 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.17 0 0);
-  --primary: oklch(0.17 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.955 0 0);
-  --secondary-foreground: oklch(0.17 0 0);
-  --muted: oklch(0.955 0 0);
-  --muted-foreground: oklch(0.5 0 0);
-  --accent: oklch(0.955 0 0);
-  --accent-foreground: oklch(0.17 0 0);
-  --destructive: oklch(0.17 0 0);
-  --destructive-foreground: oklch(0.985 0 0);
-  --success: oklch(0.17 0 0);
-  --success-foreground: oklch(0.985 0 0);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.17 0 0);
-  --radius: 0.5rem;
+  --popover-foreground: oklch(0 0 0);
+  --primary: oklch(0 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: oklch(0 0 0);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.42 0 0);
+  --accent: oklch(0.96 0 0);
+  --accent-foreground: oklch(0 0 0);
+  --destructive: oklch(0 0 0);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0 0 0);
+  --success-foreground: oklch(1 0 0);
+  --border: oklch(0 0 0);
+  --input: oklch(0 0 0);
+  --ring: oklch(0 0 0);
+  --hairline: oklch(0.86 0 0);
+  --radius: 0px;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.95 0 0);
-  --card: oklch(0.18 0 0);
-  --card-foreground: oklch(0.95 0 0);
-  --popover: oklch(0.18 0 0);
-  --popover-foreground: oklch(0.95 0 0);
-  --primary: oklch(0.95 0 0);
-  --primary-foreground: oklch(0.145 0 0);
-  --secondary: oklch(0.26 0 0);
-  --secondary-foreground: oklch(0.95 0 0);
-  --muted: oklch(0.26 0 0);
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(1 0 0);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.18 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.18 0 0);
   --muted-foreground: oklch(0.72 0 0);
-  --accent: oklch(0.26 0 0);
-  --accent-foreground: oklch(0.95 0 0);
-  --destructive: oklch(0.95 0 0);
-  --destructive-foreground: oklch(0.145 0 0);
-  --success: oklch(0.95 0 0);
-  --success-foreground: oklch(0.145 0 0);
-  --border: oklch(0.29 0 0);
-  --input: oklch(0.29 0 0);
-  --ring: oklch(0.95 0 0);
+  --accent: oklch(0.18 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(1 0 0);
+  --destructive-foreground: oklch(0 0 0);
+  --success: oklch(1 0 0);
+  --success-foreground: oklch(0 0 0);
+  --border: oklch(0.8 0 0);
+  --input: oklch(0.8 0 0);
+  --ring: oklch(1 0 0);
+  --hairline: oklch(0.3 0 0);
+}
+
+/* no soft shadows or blurs anywhere: drop the theme scales so the utilities emit nothing */
+@theme {
+  --shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
 }
 
 @theme inline {
@@ -100,7 +110,6 @@
 
 @keyframes quiz-enter {
   from {
-    opacity: 0;
     transform: translateY(6px);
   }
 }
@@ -428,41 +437,10 @@ header nav button[class*="bg-secondary"]::after {
 }
 
 /* Active tab indicator (SegmentedTabs & ARIA tablists) */
-[role="tablist"] [role="tab"] {
-  position: relative;
-}
-[role="tablist"] [role="tab"]::after {
-  content: "";
-  position: absolute;
-  left: 0.5rem;
-  right: 0.5rem;
-  bottom: 2px;
-  height: 2px;
-  border-radius: 9999px;
-  background-color: var(--color-primary);
-  transform: scaleX(0);
-  transform-origin: center;
-  opacity: 0;
-  transition: transform 100ms var(--ease-snap), opacity 100ms var(--ease-snap);
-  pointer-events: none;
-}
+/* active tab = inverted block */
 [role="tablist"] [role="tab"][aria-selected="true"] {
-  box-shadow:
-    0 1px 2px color-mix(in oklab, var(--color-foreground) 8%, transparent),
-    inset 0 0 0 1px color-mix(in oklab, var(--color-foreground) 12%, transparent);
-}
-[role="tablist"] [role="tab"][aria-selected="true"]::after {
-  transform: scaleX(1);
-  opacity: 1;
-  transition-duration: 140ms;
-}
-
-/* Interactive card / row hover: 1px lift + crisp border emphasis (hover-capable
-   pointers only so touch taps never leave sticky lifts; excludes dialog). */
-main a[class*="border"][class*="rounded-"],
-main article[class*="border"][class*="rounded-"],
-main li[class*="border"][class*="rounded-"]:has(> button[aria-expanded]) {
-  transition: transform 100ms var(--ease-snap);
+  background: var(--color-foreground);
+  color: var(--color-background);
 }
 
 /* Growing link underline on hover (standalone links in main; multi-line prose
@@ -471,11 +449,11 @@ main p a[class*="hover:underline"] {
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
-main a[class*="hover:underline"]:not(p a) {
+main a[class*="hover:underline"]:not(.text-primary, p a) {
   position: relative;
   text-decoration: none;
 }
-main a[class*="hover:underline"]:not(p a)::after {
+main a[class*="hover:underline"]:not(.text-primary, p a)::after {
   content: "";
   position: absolute;
   left: 0;
@@ -498,27 +476,209 @@ main a[class*="hover:underline"]:not(p a)::after {
     transition-duration: 140ms;
   }
 
-  main a[class*="border"][class*="rounded-"]:hover,
-  main article[class*="border"][class*="rounded-"]:hover,
-  main li[class*="border"][class*="rounded-"]:has(> button[aria-expanded]):hover {
-    transform: translateY(-1px);
-    transition-duration: 140ms;
-  }
-  main a[class*="border"][class*="rounded-"]:not([class*="hover:border-primary"]):hover,
-  main article[class*="border"][class*="rounded-"]:hover,
-  main li[class*="border"][class*="rounded-"]:has(> button[aria-expanded]):hover {
-    border-color: color-mix(in oklab, var(--color-foreground) 32%, transparent);
-  }
-
   /* Table rows: crisp monochrome border emphasis without breaking border-collapse */
   main tbody tr[class*="cursor-pointer"]:hover {
     border-bottom-color: color-mix(in oklab, var(--color-foreground) 28%, transparent);
     box-shadow: inset 2px 0 0 color-mix(in oklab, var(--color-foreground) 45%, transparent);
   }
 
-  main a[class*="hover:underline"]:not(p a):hover::after {
+  main a[class*="hover:underline"]:not(.text-primary, p a):hover::after {
     transform: scaleX(1);
     opacity: 1;
     transition-duration: 140ms;
   }
+}
+
+/* =====================================================================
+ * Technical minimalism (decision 80): instrument-panel frames, zero
+ * radius, grotesque headings + mono UI labels, axis-locked motion and the
+ * position-aware hover fill. Motion is CSS; src/lib/hover-fill.ts only
+ * records pointer coordinates.
+ * ===================================================================== */
+:root {
+  --font-ui: "JetBrainsMono Nerd Font", "JetBrainsMono NF", "JetBrains Mono", ui-monospace;
+}
+
+*,
+::before,
+::after {
+  border-radius: 0 !important;
+}
+
+/* secondary hairlines stay grey; structural frames use --border */
+tbody tr,
+.divide-y > :not(:last-child),
+.border-border\/60,
+.divide-border\/60 > :not(:last-child) {
+  border-color: var(--hairline) !important;
+}
+
+/* ---- type ---- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Inter Tight Variable", "Helvetica Neue", Arial, var(--font-ja);
+  letter-spacing: -0.015em;
+}
+button,
+summary,
+footer,
+header nav > *,
+[data-slot="button"],
+[data-slot="badge"] {
+  font-family: var(--font-ui), var(--font-ja);
+}
+
+/* ---- header: a ruled strip of cells ---- */
+header nav {
+  align-self: stretch;
+  gap: 0;
+  border-left: 1px solid var(--color-border);
+}
+header nav > * {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border-right: 1px solid var(--color-border);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+/* indices sit in the cell's corner so they cost no width */
+header nav {
+  counter-reset: nav;
+}
+header nav > *::before {
+  counter-increment: nav;
+  content: "[" counter(nav, decimal-leading-zero) "]";
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 8px;
+  opacity: 0.55;
+}
+
+/* page frame on wide screens */
+@media (min-width: 1056px) {
+  main {
+    border-inline: 1px solid var(--color-border);
+  }
+}
+
+/* ---- axis-locked reveals ---- */
+@keyframes rise-y {
+  from {
+    transform: translateY(8px);
+  }
+}
+@keyframes wipe-away-x {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+main > * {
+  animation: rise-y 150ms var(--ease-snap) backwards;
+}
+main h1,
+main h2 {
+  position: relative;
+}
+/* page title: a mask that slides off left to right */
+main h1::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-background);
+  transform-origin: right;
+  pointer-events: none;
+  animation: wipe-away-x 150ms var(--ease-snap) both;
+}
+/* section divider that draws itself along x */
+main h2::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -3px 0;
+  height: 1px;
+  background: var(--hairline);
+  transform-origin: left;
+  pointer-events: none;
+  animation: draw-x 150ms var(--ease-snap) backwards;
+}
+.indexed h2::before {
+  content: none;
+}
+
+/* ---- position-aware hover fill ---- */
+@layer components {
+  /* layered so utilities (absolute, bg-primary…) still win */
+  .fx {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--color-background);
+    border-color: var(--color-border);
+  }
+}
+/* a white disc in `difference` inverts whatever it passes over, text included */
+.fx[data-fx-on]::after,
+.fx:focus-visible::after {
+  content: "";
+  position: absolute;
+  left: var(--fx-x, 50%);
+  top: var(--fx-y, 50%);
+  width: var(--fx-d, 0px);
+  aspect-ratio: 1;
+  border-radius: 50% !important;
+  background: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 100ms var(--ease-snap);
+}
+.fx[data-fx-in]::after {
+  transform: translate(-50%, -50%) scale(1);
+  transition-duration: 150ms;
+}
+/* keyboard users get the same flood, from the centre */
+.fx:focus-visible::after {
+  left: 50%;
+  top: 50%;
+  width: 300%;
+  transform: translate(-50%, -50%) scale(1);
+}
+.fx:disabled::after,
+.fx[aria-disabled="true"]::after {
+  content: none;
+}
+a.fx:active {
+  scale: 0.99;
+}
+
+/* ---- telemetry: tile indices, entry coordinates on hover ---- */
+.indexed {
+  counter-reset: tile;
+}
+.indexed .fx::before {
+  counter-increment: tile;
+  content: "[" counter(tile, decimal-leading-zero) "]";
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  font: 10px/1.2 var(--font-ui);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.indexed .fx[data-fx-in]::before {
+  counter-reset: fxx var(--fx-ix, 0) fxy var(--fx-iy, 0);
+  content: "X" counter(fxx) " Y" counter(fxy) " [" counter(tile, decimal-leading-zero) "]";
 }

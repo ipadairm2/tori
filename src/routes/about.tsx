@@ -90,6 +90,13 @@ const SOURCES = [
     licenseHref: '/fonts/OFL.txt',
     what: 'Self-hosted monospace typeface (Regular, Medium, Bold) used as the default Latin UI font when a local JetBrainsMono Nerd Font is not installed.',
   },
+  {
+    name: 'Inter Tight',
+    href: 'https://github.com/googlefonts/inter',
+    license: 'SIL Open Font License 1.1 (OFL)',
+    licenseHref: 'https://openfontlicense.org/',
+    what: 'Self-hosted neo-grotesque typeface used for headings.',
+  },
 ] as const
 
 const FURTHER_REFERENCES = [

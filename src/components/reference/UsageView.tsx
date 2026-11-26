@@ -319,7 +319,7 @@ function WearQuickPick() {
                         type="button"
                         onClick={() => scrollToId(`word-${v}`)}
                         lang="ja"
-                        className="rounded-md border bg-background px-2 py-0.5 text-xs font-medium transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+                        className="fx rounded-md border bg-background px-2 py-0.5 text-xs font-medium"
                       >
                         {v}
                       </button>

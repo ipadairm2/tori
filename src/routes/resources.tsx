@@ -71,14 +71,14 @@ function ResourcesPage() {
         </p>
       </div>
 
-      <ul className="space-y-3">
+      <ul className="indexed space-y-3">
         {RESOURCES.map((r) => (
           <li key={r.href}>
             <a
               href={r.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="block rounded-lg border p-4 transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+              className="fx block rounded-lg border p-4"
             >
               {/* wrap: name + a long hostname overflow narrow phones at the
                   larger font-size settings */}

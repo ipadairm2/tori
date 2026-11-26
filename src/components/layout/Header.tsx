@@ -108,7 +108,7 @@ function NavDropdown({
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"
-        className="grid w-[26rem] grid-cols-2 gap-1 border-border/80 bg-muted p-2 shadow-lg dark:bg-popover dark:brightness-110"
+        className="grid w-[26rem] grid-cols-2 gap-1 bg-popover p-2"
         onMouseEnter={openNow}
         onMouseLeave={scheduleClose}
       >
@@ -133,7 +133,7 @@ function NavDropdown({
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b bg-background">
       <div className="mx-auto flex h-12 max-w-5xl items-center gap-1 px-4">
         <MobileNav />
         <Link

@@ -175,7 +175,7 @@ export function WordSummaryDialog({
                         key={`${alt.isVerb ? 'v' : 'w'}:${alt.entry.id}`}
                         type="button"
                         onClick={() => setShown(alt)}
-                        className="flex items-baseline gap-2 rounded-md border px-2 py-1.5 text-left transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+                        className="fx flex items-baseline gap-2 rounded-md border px-2 py-1.5 text-left"
                       >
                         <span lang="ja" className="text-base leading-none">
                           {alt.entry.kanji}
@@ -208,7 +208,7 @@ export function WordSummaryDialog({
                           key={`${i}:${part.surface}`}
                           type="button"
                           onClick={() => setShown(part.word!)}
-                          className="flex items-baseline gap-2 rounded-md border px-2 py-1.5 text-left transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+                          className="fx flex items-baseline gap-2 rounded-md border px-2 py-1.5 text-left"
                         >
                           <span lang="ja" className="text-base leading-none">
                             {part.surface}
@@ -258,7 +258,7 @@ export function WordSummaryDialog({
                         params={{ char: k.char }}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center gap-2 rounded-md border px-2 py-1.5 transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+                        className="fx flex items-center gap-2 rounded-md border px-2 py-1.5"
                       >
                         <span lang="ja" className="text-xl leading-none">
                           {k.char}

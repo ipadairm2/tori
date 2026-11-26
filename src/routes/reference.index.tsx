@@ -52,14 +52,14 @@ function ReferenceIndexPage() {
         <GlossToggle />
       </div>
 
-      <ul className="space-y-3">
+      <ul className="indexed space-y-3">
         {REFERENCES.map((item) => {
           const Icon = item.icon
           return (
             <li key={item.title}>
               <Link
                 to={item.to}
-                className="flex items-center gap-3 rounded-lg border p-4 transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+                className="fx flex items-center gap-3 rounded-lg border p-4"
               >
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                   <Icon className="size-4.5" />

@@ -1801,6 +1801,21 @@ feedback on many of these — treat them as requirements, not suggestions.
     the private `origin` repo instead (re-enabling it would queue jobs for a
     self-hosted runner that does not exist).
 
+80. **Technical minimalism restyle, 2026-11-26 (owner request).** Binary
+    black/white, 1px frames, zero radius (a global `!important`; only the fill
+    disc is exempt), no shadow or blur scales, Inter Tight headings with
+    JetBrains Mono for nav, buttons, footer and badges, axis-locked reveals.
+    The position-aware hover fill (`.fx`) is a white disc in
+    `mix-blend-mode: difference`, so it inverts text, icons and ruby without
+    recolouring any child; hosts therefore need an opaque background.
+    `src/lib/hover-fill.ts` only records the entry/exit point; the motion is CSS
+    (transform, 150 ms in / 100 ms out) — don't "clean it up" as JS animation.
+    Not on table rows (thousands of them) or inline links; touch is ignored.
+    The dot-grid background stays as the dot-matrix cue. Header indices are
+    corner marks: inline they pushed "Tools" out of the nav.
+    Fixed with it: ruby for the added Minna phrases is now per kanji run
+    (`alignFurigana`); one span used to swallow particles and brackets.
+
 ## Planned / discussed but not built
 
 - **Jreibun example sentences** once their dataset is published.

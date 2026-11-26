@@ -143,7 +143,7 @@ const GroupCard = memo(function GroupCard({
     <button
       type="button"
       onClick={() => onSelect(group.id)}
-      className="flex min-w-0 flex-col gap-3 rounded-lg border bg-card p-3.5 text-left transition-colors duration-100 hover:border-primary/50 hover:bg-muted/30"
+      className="fx flex min-w-0 flex-col gap-3 rounded-lg border bg-card p-3.5 text-left"
     >
       <div className="flex items-center justify-between gap-2">
         <span lang="ja" className="text-xl font-semibold">

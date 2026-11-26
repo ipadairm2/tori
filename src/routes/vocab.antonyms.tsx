@@ -44,7 +44,7 @@ function AntonymCell({ word }: { word: VocabEntry | null }) {
     <Link
       to="/vocab/$wordId"
       params={{ wordId: word.id }}
-      className="flex items-baseline gap-2.5 p-3 transition-colors duration-100 hover:bg-primary/5"
+      className="fx flex items-baseline gap-2.5 p-3"
     >
       <Furigana segments={word.furigana} className="text-lg" />
       <span className="min-w-0 truncate text-xs text-muted-foreground">

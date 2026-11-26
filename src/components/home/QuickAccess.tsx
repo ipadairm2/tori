@@ -82,12 +82,12 @@ function CardGrid({ title, entries }: { title: string; entries: Entry[] }) {
   return (
     <section>
       <h2 className="mb-2.5 text-lg font-semibold">{title}</h2>
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="indexed grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {entries.map(({ to, label, description, icon: Icon, glyph }) => (
           <Link
             key={to}
             to={to}
-            className="flex items-center gap-3 rounded-lg border p-3.5 transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+            className="fx flex items-center gap-3 rounded-lg border p-3.5"
           >
             <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
               {Icon ? (

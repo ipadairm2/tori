@@ -18,12 +18,12 @@ function ExamsPage() {
   const { attempts, mistakes } = useExamStore((s) => s)
   return (
     <ExamShell title="JLPT Exams">
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="indexed grid gap-2 sm:grid-cols-2">
         <Link
           preload={false}
           to="/exams/critical"
           search={{ tab: 'overview', sub: '' }}
-          className="rounded-lg border p-3 hover:bg-muted/50"
+          className="fx rounded-lg border p-3"
         >
           <h2 className="font-medium">Critical Revision · December 2026</h2>
           <p className="text-sm text-muted-foreground">
@@ -33,7 +33,7 @@ function ExamsPage() {
         <Link
           preload={false}
           to="/exams/plan"
-          className="rounded-lg border p-3 hover:bg-muted/50"
+          className="fx rounded-lg border p-3"
         >
           <h2 className="font-medium">Study Plan</h2>
           <p className="text-sm text-muted-foreground">
@@ -44,7 +44,7 @@ function ExamsPage() {
           preload={false}
           to="/exams/audit"
           search={{ section: 'vocab' }}
-          className="rounded-lg border p-3 hover:bg-muted/50"
+          className="fx rounded-lg border p-3"
         >
           <h2 className="font-medium">07/2026 Audit</h2>
           <p className="text-sm text-muted-foreground">
@@ -55,7 +55,7 @@ function ExamsPage() {
           preload={false}
           to="/exams/mistakes"
           search={{ section: '' }}
-          className="rounded-lg border p-3 hover:bg-muted/50"
+          className="fx rounded-lg border p-3"
         >
           <h2 className="font-medium">
             Mistake Notebook · {Object.keys(mistakes).length}

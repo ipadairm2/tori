@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createRouter, RouterProvider } from '@tanstack/react-router'
+import { initHoverFill } from './lib/hover-fill'
 import { routeTree } from './routeTree.gen'
 import './styles/index.css'
 
@@ -15,6 +16,8 @@ declare module '@tanstack/react-router' {
     router: typeof router
   }
 }
+
+initHoverFill()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

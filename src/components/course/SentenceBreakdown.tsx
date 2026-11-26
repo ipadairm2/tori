@@ -29,7 +29,7 @@ export function GrammarIdChip({
       to="/course/$chapter"
       params={{ chapter: String(chapter) }}
       search={{ tab: 'grammar', item: id }}
-      className="inline-flex flex-wrap items-baseline gap-1.5 rounded-md border bg-background px-2 py-1 text-xs transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+      className="fx inline-flex flex-wrap items-baseline gap-1.5 rounded-md border bg-background px-2 py-1 text-xs"
     >
       <span lang="ja" className="font-medium text-foreground">
         {point.pattern}

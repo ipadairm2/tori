@@ -26,7 +26,7 @@ export function RelatedGrammar({
             key={entry.slug}
             to="/grammar/$slug"
             params={{ slug: entry.slug }}
-            className="rounded-md border p-3 transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+            className="fx rounded-md border p-3"
           >
             <span className="flex items-baseline gap-2">
               <span lang="ja" className="text-lg leading-snug">

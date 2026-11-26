@@ -32,7 +32,7 @@ export function KanjiBreakdown({ chars }: { chars: string[] }) {
           key={entry.char}
           to="/kanji/$char"
           params={{ char: entry.char }}
-          className="block rounded-md border p-3 transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+          className="fx block rounded-md border p-3"
         >
           <div className="flex gap-3">
             <span lang="ja" className="text-4xl leading-none">

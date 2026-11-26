@@ -118,7 +118,7 @@ function GrammarDetailPage() {
                 to="/course/$chapter"
                 params={{ chapter: String(ref.ch) }}
                 search={{ tab: 'grammar', item: ref.id }}
-                className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+                className="fx inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium"
               >
                 <BookOpen className="size-3.5 text-muted-foreground" />
                 Chapter {ref.ch}

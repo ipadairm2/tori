@@ -215,7 +215,7 @@ function KanjiDetailPage() {
                   key={char}
                   to="/kanji/$char"
                   params={{ char }}
-                  className="flex items-center gap-2.5 rounded-md border p-2.5 transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+                  className="fx flex items-center gap-2.5 rounded-md border p-2.5"
                 >
                   <span lang="ja" className="text-3xl leading-none">
                     {char}

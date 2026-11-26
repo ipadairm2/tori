@@ -303,7 +303,7 @@ function WordChoices({
           key={choice.id}
           type="button"
           onClick={() => onSelect(choice)}
-          className="flex items-center gap-3 rounded-md border p-3 text-left transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+          className="fx flex items-center gap-3 rounded-md border p-3 text-left"
         >
           <span className="flex size-6 shrink-0 items-center justify-center rounded border text-xs text-muted-foreground">
             {i + 1}
@@ -343,7 +343,7 @@ function MeaningChoices({
           key={choice}
           type="button"
           onClick={() => onSelect(choice)}
-          className="flex items-center gap-3 rounded-md border p-3 text-left transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+          className="fx flex items-center gap-3 rounded-md border p-3 text-left"
         >
           <span className="flex size-6 shrink-0 items-center justify-center rounded border text-xs text-muted-foreground">
             {i + 1}

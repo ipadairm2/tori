@@ -265,11 +265,11 @@ function QuestionCard({
               aria-pressed={picked}
               onClick={() => setChoice(optNum)}
               className={cn(
-                'flex items-baseline gap-2 rounded-md border px-3 py-2 text-left text-sm leading-loose transition-colors duration-100',
+                'fx flex items-baseline gap-2 rounded-md border px-3 py-2 text-left text-sm leading-loose transition-colors duration-100',
                 picked && correctOpt && 'border-2 border-foreground bg-muted font-medium',
                 picked && !correctOpt && 'border-2 border-dashed border-foreground',
                 !picked && showAnswer && correctOpt && 'border-2 border-foreground',
-                !picked && !(showAnswer && correctOpt) && 'bg-background hover:bg-muted/50',
+                !picked && !(showAnswer && correctOpt) && 'bg-background',
               )}
             >
               <span className="shrink-0 font-mono text-xs text-muted-foreground">
