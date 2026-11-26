@@ -1,0 +1,178 @@
+import { useId, useState } from 'react'
+import { Link } from '@tanstack/react-router'
+import { RubyPair } from '@/components/course/ReadingFurigana'
+import { Badge } from '@/components/ui/badge'
+import { useT } from '@/lib/tori/gloss'
+import type { GrammarPoint, SentenceBreakdownData } from '@/lib/tori/types'
+import { cn } from '@/lib/utils'
+
+export function GrammarIdChip({
+  id,
+  chapter,
+  shardGrammar,
+}: {
+  id: string
+  chapter: number
+  shardGrammar: ReadonlyMap<string, GrammarPoint>
+}) {
+  const t = useT()
+  const point = shardGrammar.get(id)
+  if (!point) {
+    return (
+      <span className="inline-flex items-center rounded-md border bg-muted/40 px-2 py-0.5 font-mono text-xs text-muted-foreground">
+        {id}
+      </span>
+    )
+  }
+  return (
+    <Link
+      to="/course/$chapter"
+      params={{ chapter: String(chapter) }}
+      search={{ tab: 'grammar', item: id }}
+      className="inline-flex flex-wrap items-baseline gap-1.5 rounded-md border bg-background px-2 py-1 text-xs transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+    >
+      <span lang="ja" className="font-medium text-foreground">
+        {point.pattern}
+      </span>
+      <span className="text-muted-foreground">{t(point.meaning)}</span>
+    </Link>
+  )
+}
+
+export function SentenceBreakdown({
+  data,
+  chapter,
+  shardGrammar,
+  showSentence = false,
+}: {
+  data: SentenceBreakdownData
+  chapter: number
+  shardGrammar: ReadonlyMap<string, GrammarPoint>
+  showSentence?: boolean
+}) {
+  const t = useT()
+  const [selected, setSelected] = useState<number | null>(null)
+  const detailId = useId()
+  const activeChunk = selected !== null ? data.chunks[selected] : undefined
+
+  return (
+    <div className="mt-3 space-y-3 border-t pt-3">
+      {showSentence && (
+        <div className="space-y-1">
+          <div lang="ja" className="text-base font-medium break-words">
+            {data.sentence}
+          </div>
+          <p className="text-sm text-muted-foreground">{t(data.translation)}</p>
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+        <span className="font-medium text-foreground">Phrase Breakdown</span>
+        <span>Select a phrase for details.</span>
+      </div>
+
+      <div className="flex flex-wrap items-stretch gap-2">
+        {data.chunks.map((chunk, index) => {
+          const isGrammar = Boolean(chunk.grammarIds?.length)
+          const isVocab = Boolean(chunk.words?.length)
+          const isActive = selected === index
+          return (
+            <button
+              key={index}
+              type="button"
+              aria-expanded={isActive}
+              aria-controls={detailId}
+              onClick={() => setSelected(isActive ? null : index)}
+              className={cn(
+                'max-w-full rounded-md border px-2.5 py-2 text-left transition-colors duration-100',
+                isActive
+                  ? 'border-primary/60 bg-primary/5'
+                  : 'bg-background hover:bg-muted/60',
+              )}
+            >
+              <span
+                lang="ja"
+                className={cn(
+                  'block border-b-2 pb-1 text-sm font-medium break-words',
+                  isGrammar
+                    ? 'border-primary'
+                    : isVocab
+                      ? 'border-foreground/50'
+                      : 'border-border',
+                )}
+              >
+                {chunk.text}
+              </span>
+              <span className="mt-1 block text-xs text-muted-foreground break-words">
+                {t(chunk.label)}
+              </span>
+              <span className="mt-0.5 block text-[11px] text-muted-foreground/80">
+                {isGrammar ? 'Grammar' : isVocab ? 'Vocabulary' : 'Structure'}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      <div id={detailId} aria-live="polite">
+        {activeChunk && (
+          <div className="space-y-3 rounded-md border bg-background p-3 text-sm leading-relaxed">
+            <div>
+              <div lang="ja" className="font-medium">
+                {activeChunk.text}
+              </div>
+              <p className="mt-1 text-muted-foreground">{t(activeChunk.detail)}</p>
+            </div>
+
+            {activeChunk.grammarIds && activeChunk.grammarIds.length > 0 && (
+              <div className="space-y-1.5 border-l-2 border-primary/50 pl-3">
+                <div className="text-xs font-medium text-muted-foreground">Grammar in This Phrase</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {activeChunk.grammarIds.map((id) => (
+                    <GrammarIdChip
+                      key={id}
+                      id={id}
+                      chapter={chapter}
+                      shardGrammar={shardGrammar}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeChunk.words && activeChunk.words.length > 0 && (
+              <div className="space-y-1.5 border-l-2 border-border pl-3">
+                <div className="text-xs font-medium text-muted-foreground">Words in Context</div>
+                <ul className="space-y-1.5">
+                  {activeChunk.words.map((word) => (
+                    <li key={`${word.text}-${word.kana}`} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <RubyPair kanji={word.text} kana={word.kana} className="font-medium" />
+                      <span className="text-muted-foreground">{t(word.meaning)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {data.together && (
+        <details className="text-sm">
+          <summary className="py-1 font-medium text-muted-foreground hover:text-foreground">
+            How It Fits Together
+          </summary>
+          <p className="mt-1 leading-relaxed text-muted-foreground">{t(data.together)}</p>
+        </details>
+      )}
+    </div>
+  )
+}
+
+export function BreakdownBadge() {
+  return (
+    <Badge variant="outline" className="rounded-md px-1.5 py-0 text-[10px] font-normal">
+      Breakdown
+    </Badge>
+  )
+}
