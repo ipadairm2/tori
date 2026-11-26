@@ -1,38 +1,11 @@
 import { useSyncExternalStore } from 'react'
 import type { ExamSectionCode, MondaiFormat } from '@/lib/tori/exam-types'
 
-export interface SectionAttemptState {
-  answers: Record<string, number>
-  flagged: Record<string, true>
-  submitted: boolean
-  elapsedSeconds: number
-  lastScore?: {
-    correct: number
-    total: number
-    submittedAt: number
-  }
-}
-
-export interface AttemptHistoryEntry {
-  examId: string
-  section: ExamSectionCode
-  correct: number
-  total: number
-  byFormat: Record<string, { correct: number; total: number }>
-  completedAt: number
-}
-
-export interface MistakeEntry {
-  examId: string
-  section: ExamSectionCode
-  questionId: string
-  format: MondaiFormat
-  wrongCount: number
-  correctStreak: number
-  bookmarked?: boolean
-  updatedAt: number
-}
-
+import { clearExams, emptyExams, examTimestamp, type ExamData, type SectionAttemptState } from './data'
+export { parseSavedState } from './data'
+export type { SectionAttemptState, AttemptHistoryEntry, MistakeEntry } from './data'
+import { loadProgress, saveProgress, PROGRESS_CHANGE_EVENT, STORAGE_KEY } from '@/lib/progress/store'
+import { requestAutoSync } from '@/lib/sync/bootstrap'
 export function attemptKey(examId: string, section: ExamSectionCode): string {
   return `${examId}:${section}`
 }
@@ -52,15 +25,7 @@ const EMPTY_ATTEMPT: SectionAttemptState = {
   elapsedSeconds: 0,
 }
 
-interface ExamStoreState {
-  attempts: Record<string, SectionAttemptState>
-  history: AttemptHistoryEntry[]
-  mistakes: Record<string, MistakeEntry>
-  completedTasks: Record<string, true>
-  auditStatus: Record<string, 'known' | 'review'>
-  criticalStatus: Record<string, 'known' | 'review'>
-  showFurigana: boolean
-
+interface ExamStoreState extends ExamData {
   setAnswer: (
     examId: string,
     section: ExamSectionCode,
@@ -104,26 +69,42 @@ interface ExamStoreState {
   reset: () => void
 }
 
-const KEY = 'nihongo-mono:tori-exams:state'
 const listeners = new Set<() => void>()
-const get = () => state
-function set(patch: Partial<ExamStoreState>) {
-  state = { ...state, ...patch }
-  try {
-    localStorage.setItem(KEY, JSON.stringify(state))
-  } catch {
-    /* Keep progress in memory if storage is unavailable. */
+function storedProgress() {
+  try { return localStorage.getItem(STORAGE_KEY) } catch { return undefined }
+}
+const get = () => {
+  const raw = storedProgress()
+  if (raw !== snapshot) {
+    snapshot = raw
+    data = loadProgress().exams
+    state = { ...defaults, ...data }
   }
+  return state
+}
+function set(patch: Partial<ExamData>) {
+  const progress = loadProgress()
+  get()
+  const previous = data
+  const updates = { ...previous.updates, ...patch.updates }
+  const now = examTimestamp(previous)
+  for (const group of ['attempts', 'mistakes', 'completedTasks', 'auditStatus', 'criticalStatus'] as const) {
+    if (!patch[group]) continue
+    for (const id of new Set([...Object.keys(previous[group]), ...Object.keys(patch[group])])) {
+      if (JSON.stringify(previous[group][id]) !== JSON.stringify(patch[group][id]))
+        updates[group + ':' + id] = now
+    }
+  }
+  if (patch.showFurigana !== undefined) updates.showFurigana = now
+  const exams = { ...previous, ...patch, updates }
+  data = exams
+  state = { ...defaults, ...exams }
+  try { saveProgress({ ...progress, exams }); snapshot = storedProgress() } catch { /* Keep progress in memory if storage is unavailable. */ }
   listeners.forEach((l) => l())
+  requestAutoSync()
 }
 const defaults: ExamStoreState = {
-  attempts: {},
-  history: [],
-  mistakes: {},
-  completedTasks: {},
-  auditStatus: {},
-  criticalStatus: {},
-  showFurigana: true,
+  ...emptyExams(),
 
   setAnswer: (examId, section, questionId, choiceIndex) => {
     if (!Number.isInteger(choiceIndex) || choiceIndex < 0 || choiceIndex > 3)
@@ -169,10 +150,10 @@ const defaults: ExamStoreState = {
   },
 
   submitSection: (examId, section, result) => {
-    const now = Date.now()
     const key = attemptKey(examId, section)
     const prev = get().attempts[key] ?? EMPTY_ATTEMPT
     if (prev.submitted) return
+    const now = examTimestamp(data)
     const nextMistakes = { ...get().mistakes }
 
     for (const w of result.wrongQuestions) {
@@ -221,8 +202,9 @@ const defaults: ExamStoreState = {
         },
       },
       history: [
-        ...get().history.slice(-49),
+        ...get().history,
         {
+          id: crypto.randomUUID(),
           examId,
           section,
           correct: result.correct,
@@ -322,145 +304,26 @@ const defaults: ExamStoreState = {
 
   setShowFurigana: (show) => set({ showFurigana: show }),
 
-  reset: () =>
-    set({
-      attempts: {},
-      history: [],
-      mistakes: {},
-      completedTasks: {},
-      auditStatus: {},
-      criticalStatus: {},
-      showFurigana: true,
-    }),
+  reset: () => {
+    get()
+    set(clearExams(data))
+  },
 }
-type SavedState = Pick<
-  ExamStoreState,
-  | 'attempts'
-  | 'history'
-  | 'mistakes'
-  | 'completedTasks'
-  | 'auditStatus'
-  | 'criticalStatus'
-  | 'showFurigana'
->
-const record = (v: unknown): v is Record<string, unknown> =>
-  !!v && typeof v === 'object' && !Array.isArray(v)
-const count = (v: unknown): v is number =>
-  typeof v === 'number' && Number.isFinite(v) && v >= 0
-const section = (v: unknown) =>
-  ['vocab', 'grammar', 'reading', 'listening'].includes(String(v))
-const score = (v: unknown) =>
-  record(v) && count(v.correct) && count(v.total) && v.correct <= v.total
-const formats = [
-  'kanji_reading',
-  'kanji_writing',
-  'context',
-  'paraphrase',
-  'usage',
-  'grammar_form',
-  'star_order',
-  'cloze',
-  'reading_short',
-  'reading_medium',
-  'info_retrieval',
-  'task_comprehension',
-  'point_comprehension',
-  'utterance_expression',
-  'quick_response',
-]
-/** Treat persisted browser data as untrusted; reject malformed snapshots before rendering. */
-export function parseSavedState(raw: string | null): Partial<SavedState> {
-  try {
-    const v: unknown = JSON.parse(raw ?? 'null')
-    if (!record(v)) return {}
-    const out: Partial<SavedState> = {}
-    if (
-      record(v.attempts) &&
-      Object.values(v.attempts).every(
-        (a) =>
-          record(a) &&
-          record(a.answers) &&
-          Object.values(a.answers).every(
-            (n) => Number.isInteger(n) && Number(n) >= 0 && Number(n) <= 3,
-          ) &&
-          record(a.flagged) &&
-          Object.values(a.flagged).every((n) => n === true) &&
-          typeof a.submitted === 'boolean' &&
-          count(a.elapsedSeconds) &&
-          (!a.lastScore ||
-            (score(a.lastScore) &&
-              record(a.lastScore) &&
-              count(a.lastScore.submittedAt))),
-      )
-    )
-      out.attempts = v.attempts as SavedState['attempts']
-    if (
-      Array.isArray(v.history) &&
-      v.history.every(
-        (h) =>
-          record(h) &&
-          typeof h.examId === 'string' &&
-          section(h.section) &&
-          score(h) &&
-          count(h.completedAt) &&
-          record(h.byFormat) &&
-          Object.values(h.byFormat).every(score),
-      )
-    )
-      out.history = v.history.slice(-50) as SavedState['history']
-    if (
-      record(v.mistakes) &&
-      Object.values(v.mistakes).every(
-        (m) =>
-          record(m) &&
-          typeof m.examId === 'string' &&
-          section(m.section) &&
-          typeof m.questionId === 'string' &&
-          formats.includes(String(m.format)) &&
-          count(m.wrongCount) &&
-          count(m.correctStreak) &&
-          count(m.updatedAt) &&
-          (m.bookmarked === undefined || typeof m.bookmarked === 'boolean'),
-      )
-    )
-      out.mistakes = v.mistakes as SavedState['mistakes']
-    if (
-      record(v.completedTasks) &&
-      Object.values(v.completedTasks).every((x) => x === true)
-    )
-      out.completedTasks = v.completedTasks as SavedState['completedTasks']
-    for (const key of ['auditStatus', 'criticalStatus'] as const) {
-      if (
-        record(v[key]) &&
-        Object.values(v[key]).every((x) => x === 'known' || x === 'review')
-      )
-        out[key] = v[key] as SavedState[typeof key]
-    }
-    if (typeof v.showFurigana === 'boolean') out.showFurigana = v.showFurigana
-    return out
-  } catch {
-    return {}
-  }
-}
-function readSaved() {
-  try {
-    return parseSavedState(localStorage.getItem(KEY))
-  } catch {
-    return {}
-  }
-}
-let state: ExamStoreState = { ...defaults, ...readSaved() }
+let data = loadProgress().exams
+let snapshot = storedProgress()
+let state: ExamStoreState = { ...defaults, ...data }
 function subscribe(listener: () => void) {
   listeners.add(listener)
+  const refresh = () => { get(); listener() }
   const onStorage = (event: StorageEvent) => {
-    if (event.key !== KEY && event.key !== null) return
-    state = { ...defaults, ...readSaved() }
-    listeners.forEach((l) => l())
+    if (event.key === STORAGE_KEY || event.key === null) refresh()
   }
   window.addEventListener('storage', onStorage)
+  window.addEventListener(PROGRESS_CHANGE_EVENT, refresh)
   return () => {
     listeners.delete(listener)
     window.removeEventListener('storage', onStorage)
+    window.removeEventListener(PROGRESS_CHANGE_EVENT, refresh)
   }
 }
 export function useExamStore<T>(selector: (s: ExamStoreState) => T): T {

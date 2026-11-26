@@ -1,3 +1,4 @@
+import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ExternalLink } from 'lucide-react'
@@ -28,6 +29,7 @@ export function WordSummaryDialog({
   word: ParsedWord | null
   onClose: () => void
 }) {
+  const meaning = useWordGloss()
   // a merged compound's Parts swap the dialog to a component word; internal
   // state (not a callback) so the three parents (parser + both quiz
   // feedbacks) stay untouched — reset whenever a new word opens
@@ -151,9 +153,7 @@ export function WordSummaryDialog({
                   Meaning
                 </h3>
                 <ul className="list-disc space-y-0.5 pl-4">
-                  {entry.gloss.slice(0, 5).map((g) => (
-                    <li key={g}>{g}</li>
-                  ))}
+                  <li>{meaning(entry)}</li>
                 </ul>
               </div>
 
@@ -186,7 +186,7 @@ export function WordSummaryDialog({
                           </span>
                         )}
                         <span className="max-w-36 truncate text-xs text-muted-foreground">
-                          {alt.entry.gloss[0]}
+                          {meaning(alt.entry, true)}
                         </span>
                       </button>
                     ))}
@@ -219,7 +219,7 @@ export function WordSummaryDialog({
                             </span>
                           )}
                           <span className="max-w-36 truncate text-xs text-muted-foreground">
-                            {part.word.entry.gloss[0]}
+                            {meaning(part.word.entry, true)}
                           </span>
                         </button>
                       ) : (

@@ -1,3 +1,4 @@
+import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
@@ -10,6 +11,7 @@ import { ClassBadge, LevelBadge, TransBadge } from './VerbBadges'
 const PAGE = 100
 
 export function VerbTable({ verbs }: { verbs: VerbEntry[] }) {
+  const meaning = useWordGloss()
   const navigate = useNavigate()
   const [visible, setVisible] = useState(PAGE)
   // new result set → back to one page, so old Show More clicks don't linger
@@ -62,7 +64,7 @@ export function VerbTable({ verbs }: { verbs: VerbEntry[] }) {
                 {verb.kana}
               </td>
               <td className="max-w-0 truncate py-1.5 pr-2 text-muted-foreground" style={{ width: '45%' }}>
-                {verb.gloss.join('; ')}
+                {meaning(verb)}
               </td>
               <td className="hidden whitespace-nowrap py-1.5 pr-2 md:table-cell">
                 <ClassBadge cls={verb.class} />

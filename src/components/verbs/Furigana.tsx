@@ -9,7 +9,7 @@ export function Furigana({
   className?: string
 }) {
   return (
-    <span lang="ja" className={cn('whitespace-nowrap', className)}>
+    <span lang="ja" className={cn('min-w-0 whitespace-normal', className)}>
       {segments.map((s, i) =>
         s.r ? (
           <ruby key={i}>

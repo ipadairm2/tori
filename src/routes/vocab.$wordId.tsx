@@ -1,3 +1,5 @@
+import { CourseWordLinks } from '@/components/verbs/CourseWordLinks'
+import { useWordGloss } from '@/components/verbs/word-gloss'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { BackButton } from '@/components/layout/BackButton'
 import { WordPractice } from '@/components/progress/WordPractice'
@@ -43,6 +45,7 @@ export const Route = createFileRoute('/vocab/$wordId')({
 })
 
 function VocabDetailPage() {
+  const meaning = useWordGloss()
   const { word, antonyms, synonyms } = Route.useLoaderData()
   return (
     <div className="space-y-8">
@@ -57,16 +60,17 @@ function VocabDetailPage() {
           </span>
           <span className="text-sm text-muted-foreground">{word.romaji}</span>
         </div>
-        <p className="mt-2 text-base">{word.gloss.join('; ')}</p>
+        <p className="mt-2 text-base">{meaning(word)}</p>
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <LevelBadge level={word.jlpt} />
           <PosBadge pos={word.pos} />
           {word.common && <span className="text-xs text-muted-foreground">· common word</span>}
         </div>
+        <CourseWordLinks word={word} />
         <WordPractice id={word.id} />
       </header>
 
-      <MeaningsAccordion senses={word.senses} />
+      <MeaningsAccordion senses={word.senses} vi={word.vi} />
 
       {word.examples.length > 0 && (
         <section>

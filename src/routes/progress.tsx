@@ -1,3 +1,4 @@
+import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link, useLocation, useNavigate } from '@tanstack/react-router'
 import { toHiragana } from 'wanakana'
@@ -87,6 +88,7 @@ function AccuracyBar({ value, className }: { value: number; className?: string }
 }
 
 function ProgressPage() {
+  const meaning = useWordGloss()
   const { progress } = useProgress()
   const navigate = useNavigate()
 
@@ -406,7 +408,7 @@ function ProgressPage() {
                       )}
                     </td>
                     <td className="hidden max-w-0 truncate py-1.5 pr-2 text-muted-foreground sm:table-cell" style={{ width: '35%' }}>
-                      {row.word.gloss.join('; ')}
+                      {meaning(row.word)}
                     </td>
                     <td className="py-1.5 pr-2 text-right text-muted-foreground tabular-nums">
                       {row.stat.seen}×

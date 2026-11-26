@@ -1,3 +1,5 @@
+import { CourseWordLinks } from '@/components/verbs/CourseWordLinks'
+import { useWordGloss } from '@/components/verbs/word-gloss'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { ConjugationTable } from '@/components/verbs/ConjugationTable'
 import { ExampleSentences } from '@/components/verbs/ExampleSentences'
@@ -31,6 +33,7 @@ export const Route = createFileRoute('/verbs/$verbId')({
 })
 
 function VerbDetailPage() {
+  const meaning = useWordGloss()
   const verb = Route.useLoaderData()
   return (
     <div className="space-y-8">
@@ -45,7 +48,7 @@ function VerbDetailPage() {
           </span>
           <span className="text-sm text-muted-foreground">{verb.romaji}</span>
         </div>
-        <p className="mt-2 text-base">{verb.gloss.join('; ')}</p>
+        <p className="mt-2 text-base">{meaning(verb)}</p>
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <LevelBadge level={verb.jlpt} />
           <ClassBadge cls={verb.class} />
@@ -55,10 +58,11 @@ function VerbDetailPage() {
             <span className="text-xs text-muted-foreground">· common verb</span>
           )}
         </div>
+        <CourseWordLinks word={verb} />
         <WordPractice id={verb.id} />
       </header>
 
-      <MeaningsAccordion senses={verb.senses} />
+      <MeaningsAccordion senses={verb.senses} vi={verb.vi} />
 
       {verb.examples.length > 0 && (
         <section>

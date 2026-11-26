@@ -1,3 +1,5 @@
+import { CourseChapters } from '@/components/quiz/CourseChapters'
+import { parseChapters } from '@/components/quiz/chapters'
 import { useState } from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
@@ -25,6 +27,7 @@ import {
 import type { JlptLevel } from '@/lib/data/types'
 
 export const Route = createFileRoute('/quiz/')({
+  validateSearch: (search: Record<string, unknown>): { chapters?: string } => ({ chapters: parseChapters(search.chapters).join(',') || undefined }),
   component: QuizSetupPage,
 })
 
@@ -42,11 +45,13 @@ function toggleItem<T>(list: T[], item: T, min = 1): T[] {
 
 function QuizSetupPage() {
   const navigate = useNavigate()
+  const search = Route.useSearch()
+  const chapters = parseChapters(search.chapters)
   const [config, setConfig] = useState<QuizConfig>(() => loadLastConfig())
 
   const start = () => {
     saveLastConfig(config)
-    navigate({ to: '/quiz/session', search: serializeConfig(config) })
+    navigate({ to: '/quiz/session', search: { ...serializeConfig(config), chapters: chapters.join(',') || undefined } })
   }
 
   const setForms = (forms: ConjugationForm[]) => setConfig({ ...config, forms })
@@ -60,6 +65,8 @@ function QuizSetupPage() {
           A verb appears in dictionary form — type or pick the requested conjugation.
         </p>
       </div>
+
+      <CourseChapters chapters={chapters} onChange={(next) => navigate({ to: '/quiz', search: { chapters: next.join(',') || undefined }, replace: true })} />
 
       <section className="space-y-2">
         <ToggleAllHeading
@@ -239,7 +246,7 @@ function QuizSetupPage() {
         onClick={start}
         disabled={
           config.forms.length === 0 ||
-          config.levels.length === 0 ||
+          (chapters.length === 0 && config.levels.length === 0) ||
           config.groups.length === 0 ||
           config.modes.length === 0
         }

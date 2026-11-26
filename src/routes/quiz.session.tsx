@@ -1,3 +1,5 @@
+import { parseChapters } from '@/components/quiz/chapters'
+import { loadCourseWords } from '@/components/quiz/course-source'
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { LogOut } from 'lucide-react'
@@ -23,7 +25,7 @@ import { parseConfig, sanitizeSearch } from '@/lib/quiz/config'
 import { generateSession, type Question } from '@/lib/quiz/engine'
 
 export const Route = createFileRoute('/quiz/session')({
-  validateSearch: sanitizeSearch,
+  validateSearch: (search: Record<string, unknown>) => ({ ...sanitizeSearch(search), chapters: parseChapters(search.chapters).join(',') || undefined }),
   component: QuizSessionPage,
 })
 
@@ -72,7 +74,7 @@ function checkTyped(question: Question, raw: string): boolean {
 function QuizSessionPage() {
   const search = Route.useSearch()
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const config = useMemo(() => parseConfig(search), [JSON.stringify(search)])
+  const config = useMemo(() => ({ ...parseConfig(search), chapters: parseChapters(search.chapters) }), [JSON.stringify(search)])
   const [verbs, setVerbs] = useState<VerbEntry[] | null>(null)
   const [state, dispatch] = useReducer(reducer, { phase: 'loading' })
   const { progress, recordSession } = useProgress()
@@ -94,7 +96,8 @@ function QuizSessionPage() {
 
   useEffect(() => {
     let alive = true
-    loadVerbLevels(config.levels).then((list) => {
+    const loading = config.chapters.length ? loadCourseWords(config.chapters, 'verbs').then((data) => data.verbs) : loadVerbLevels(config.levels)
+    loading.then((list) => {
       if (!alive) return
       setVerbs(list)
       dispatch({ type: 'init', questions: generateSession(config, list, seenCount) })
@@ -148,7 +151,7 @@ function QuizSessionPage() {
   if (state.phase === 'done') {
     return (
       <div className="mx-auto max-w-xl">
-        <SessionSummary results={state.results} onRetry={retry} />
+        <SessionSummary results={state.results} onRetry={retry} chapters={config.chapters} />
       </div>
     )
   }

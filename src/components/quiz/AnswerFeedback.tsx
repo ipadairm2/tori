@@ -1,3 +1,4 @@
+import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useState } from 'react'
 import { Check, X } from 'lucide-react'
 import { WordSummaryDialog } from '@/components/parser/WordSummary'
@@ -25,6 +26,7 @@ export function AnswerFeedback({
   isLast: boolean
   onNext: () => void
 }) {
+  const meaning = useWordGloss()
   // summary popup (same one the sentence parser uses) — the session stays put
   const [summary, setSummary] = useState<ParsedWord | null>(null)
 
@@ -96,7 +98,7 @@ export function AnswerFeedback({
           className="mt-2 block text-3xl leading-normal"
         />
         <div className="quiz-info mt-1 text-sm text-muted-foreground">
-          {question.verb.gloss.join('; ')}
+          {meaning(question.verb)}
         </div>
         {(question.form === 'te-negative' || question.form === 'te-negative-naide') && (
           <p className="mt-3 border-t border-border/60 pt-2 text-sm text-muted-foreground">

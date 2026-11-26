@@ -107,7 +107,7 @@ describe('import migration', () => {
 
 describe('mergeProgress', () => {
   const base = (verbs: Record<string, VerbStat>, forms: ProgressData['forms']): ProgressData => ({
-    version: 1,
+    ...emptyProgress(),
     verbs,
     sessions: [],
     streak: { current: 0, best: 0, lastActiveDay: null },

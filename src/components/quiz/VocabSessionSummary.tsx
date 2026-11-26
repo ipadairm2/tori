@@ -1,7 +1,8 @@
+import { useWordGloss } from '@/components/verbs/word-gloss'
 import { Link } from '@tanstack/react-router'
 import { SyncStatusInline } from '@/components/sync/SyncStatusInline'
 import { Button } from '@/components/ui/button'
-import { answerGloss, type VocabQuestion } from '@/lib/quiz/vocab-engine'
+import type { VocabQuestion } from '@/lib/quiz/vocab-engine'
 
 export interface VocabQuestionResult {
   question: VocabQuestion
@@ -19,10 +20,13 @@ const KIND_LABELS = {
 export function VocabSessionSummary({
   results,
   onRetry,
+  chapters,
 }: {
   results: VocabQuestionResult[]
   onRetry: () => void
+  chapters: number[]
 }) {
+  const meaning = useWordGloss()
   const correct = results.filter((r) => r.correct).length
   const pct = results.length > 0 ? Math.round((correct / results.length) * 100) : 0
   const missed = results.filter((r) => !r.correct)
@@ -70,7 +74,7 @@ export function VocabSessionSummary({
                   {r.question.word.kana}
                 </span>
                 <span className="text-muted-foreground">
-                  {KIND_LABELS[r.question.kind]} → {answerGloss(r.question.word)}
+                  {KIND_LABELS[r.question.kind]} → {meaning(r.question.word, true)}
                 </span>
               </li>
             ))}
@@ -81,7 +85,7 @@ export function VocabSessionSummary({
       <div className="flex flex-wrap gap-2">
         <Button onClick={onRetry}>Same Settings Again</Button>
         <Button variant="outline" asChild>
-          <Link to="/quiz/vocab">Change Settings</Link>
+          <Link to="/quiz/vocab" search={{ chapters: chapters.join(',') || undefined }}>Change Settings</Link>
         </Button>
         <Button variant="outline" asChild>
           <Link to="/progress">View Progress</Link>

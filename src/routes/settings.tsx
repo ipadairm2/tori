@@ -1,3 +1,4 @@
+import { setGloss, useGloss } from '@/lib/tori/gloss'
 import { useRef, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { OfflineSection } from '@/components/offline/OfflineSection'
@@ -34,6 +35,7 @@ export const Route = createFileRoute('/settings')({
 })
 
 function SettingsPage() {
+  const gloss = useGloss()
   const { progress, replaceProgress, resetProgress } = useProgress()
   const [theme, setThemeState] = useState<Theme>(() => getTheme())
   const fileRef = useRef<HTMLInputElement>(null)
@@ -105,6 +107,14 @@ function SettingsPage() {
         </ChipGroup>
       </section>
 
+      <section className="space-y-2">
+        <h2 className="text-sm font-medium">Meaning Language</h2>
+        <ChipGroup label="">
+          <Chip active={gloss === 'en'} onClick={() => setGloss('en')}>English</Chip>
+          <Chip active={gloss === 'vi'} onClick={() => setGloss('vi')}>Tiếng Việt</Chip>
+        </ChipGroup>
+      </section>
+
       <section className="space-y-3">
         <h2 className="text-sm font-medium">Typography</h2>
         <div className="space-y-2">
@@ -118,7 +128,7 @@ function SettingsPage() {
           <ChipGroup label="Text content">
             {(['serif', 'sans'] as const).map((c) => (
               <Chip key={c} active={fontText === c} onClick={() => pickFont('text', c)}>
-                {c === 'serif' ? 'Serif' : 'Sans-serif'}
+                {c === 'serif' ? 'Serif' : 'Mono'}
               </Chip>
             ))}
           </ChipGroup>
@@ -153,7 +163,7 @@ function SettingsPage() {
       <section className="space-y-2">
         <h2 className="text-sm font-medium">Progress data</h2>
         <p className="text-xs text-muted-foreground">
-          Your streak, accuracy, and per-verb stats are stored in this
+          Your exam history, mistake notebook, streak, accuracy, and per-word stats are stored in this
           browser. Export them as a file to move them by hand, or connect
           Google Drive below to sync across devices.
         </p>
@@ -200,7 +210,7 @@ function SettingsPage() {
           <DialogHeader>
             <DialogTitle>Download Progress File?</DialogTitle>
             <DialogDescription>
-              Saves your streak, accuracy, and per-word stats —{' '}
+              Saves your exams, mistake notebook, streak, accuracy, and per-word stats —{' '}
               {Object.keys(progress.verbs).length} practiced words across{' '}
               {progress.sessions.length} sessions — to your device as{' '}
               <span className="font-medium text-foreground">{progressFileName()}</span>.
@@ -249,7 +259,7 @@ function SettingsPage() {
           <DialogHeader>
             <DialogTitle>Reset All Progress?</DialogTitle>
             <DialogDescription>
-              This deletes your streak, accuracy, and per-verb stats from this browser.
+              This deletes your exams, mistake notebook, streak, accuracy, and per-word stats from this browser.
               It cannot be undone — consider exporting first.
             </DialogDescription>
           </DialogHeader>
