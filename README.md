@@ -1,3 +1,26 @@
+# Tori（鳥）
+
+Tori is a personal Japanese study app: the [nihongo mono](https://github.com/stndaru/nihongo-mono)
+dictionary/trainer (its design, dictionary, kanji, parser, quizzes and sync) merged with the
+Kotodori study content.
+
+**Added on top of nihongo mono**
+
+- **Course** (`/course`) — 33 textbook chapters (N5 1–14, N4 15–33), each with
+  Vocabulary, Grammar (formation, usage, pitfalls, furigana examples), Kanji and
+  Reading tabs. Every gloss is authored in English and Vietnamese; an EN/VI
+  toggle switches them.
+- **Exams** (`/exams`) — JLPT N4 past papers and mocks with scoring and
+  per-question breakdowns, the Dec 2026 critical-revision hub, study plan, and a
+  mistake notebook.
+- **Reference** (`/reference`) — transitivity pairs, usage/synonym groups, homophones.
+
+Kotodori content lives verbatim in `content/kotodori/data` and is packed by
+`bun run data:tori` (see docs/data-pipeline.md). Licences of the original
+project are kept below.
+
+---
+
 # nihongo mono（日本語 mono）
 
 A fast, lightweight Japanese verb dictionary and conjugation trainer.

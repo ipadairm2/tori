@@ -133,6 +133,23 @@ runtime files exist mid-catalogue.
 Review logs land in `scripts/.cache/`: `furigana-misses*.txt`,
 `unmatched-verbish.txt`, `skipped-classes.txt` — check them after a rebuild.
 
+## Tori course content (`content/kotodori/` → `public/data/tori/`)
+
+`content/kotodori/data` is a verbatim copy of the Kotodori app's `src/data`
+(minus `kanjivg.json`; stroke order comes from mono's own strokes shards).
+`bun run data:tori` (`scripts/pack-tori.ts`) packs it into:
+
+- `tori/ch-01…ch-33.json.gz` — one shard per textbook chapter (vocab, grammar,
+  kanji groups, reading passages/contexts/guides/practice/breakdowns), 17–42 KB each
+- `tori/index.json.gz` — chapter list + counts, grammar categories
+- `tori/vocab-extra-n5|n4.json.gz` — words with no textbook chapter (Minna-only)
+- `tori/ref/*.json.gz` — non-chapter reference data (transitivity, usage, homophones, furigana maps, …)
+- `tori/exams/*.json.gz` — one file per exam paper / revision dataset
+
+The packer asserts that every input record lands in some output file. TS
+modules are imported with a computed specifier so `tsc -b` never type-checks
+the Kotodori sources. Shapes: `src/lib/tori/types.ts`.
+
 ## Formats worth memorizing
 
 - Word ids are JMdict sequence numbers (7-digit strings in entries, numbers
