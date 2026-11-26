@@ -83,6 +83,13 @@ const SOURCES = [
     licenseHref: '/ocr/NOTICE.md',
     what: 'The sentence parser’s optional "Scan Image" mode: on-device image-to-text (engine and Japanese/English models download on first use; images never leave the browser).',
   },
+  {
+    name: 'JetBrains Mono',
+    href: 'https://www.jetbrains.com/lp/mono/',
+    license: 'SIL Open Font License 1.1 (OFL)',
+    licenseHref: '/fonts/OFL.txt',
+    what: 'Self-hosted monospace typeface (Regular, Medium, Bold) used as the default Latin UI font when a local JetBrainsMono Nerd Font is not installed.',
+  },
 ] as const
 
 const FURTHER_REFERENCES = [

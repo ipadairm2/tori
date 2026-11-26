@@ -1,17 +1,31 @@
-import { ChevronDown, TriangleAlert } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { BookOpen, ChevronDown, TriangleAlert } from 'lucide-react'
 import { RubyHtml } from '@/components/course/RubyHtml'
 import { ParseSentenceLink } from '@/components/verbs/ExampleSentences'
 import { useGloss, useT } from '@/lib/tori/gloss'
-import type { ChapterShard, GrammarPoint } from '@/lib/tori/types'
+import type { ChapterShard } from '@/lib/tori/types'
 import { cn } from '@/lib/utils'
 
-function GrammarDetail({ g }: { g: GrammarPoint }) {
+function GrammarDetail({ g }: { g: ChapterShard['grammar'][number] }) {
   const t = useT()
   const gloss = useGloss()
   const rich = g.richExamples ?? []
   return (
     <div className="space-y-4 border-t px-3 pt-3 pb-4">
       <p className="text-[0.95rem] leading-relaxed">{t(g.explanation)}</p>
+
+      {g.slug && (
+        <div>
+          <Link
+            to="/grammar/$slug"
+            params={{ slug: g.slug }}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline"
+          >
+            <BookOpen className="size-3.5" />
+            Full Reference
+          </Link>
+        </div>
+      )}
 
       {g.formationRules && g.formationRules.length > 0 && (
         <section>

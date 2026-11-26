@@ -15,6 +15,7 @@ source, including attribution.
 | `public/data/strokes/` | [KanjiVG](https://kanjivg.tagaini.net/) © Ulrich Apel | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `src/data/grammar/`, `public/data/jlpt/grammar-*` | Original content written for this project (explanations, structures, example sentences); the inventory of which grammar points exist per JLPT level was cross-referenced against public JLPT study lists | [MIT](LICENSE), same as the source code |
 | `public/ocr/models/` | Japanese + English recognition models from [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) (Tesseract project), redistributed unmodified apart from gzip | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| `public/fonts/` | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) v2.304 webfont files (`Regular`, `Medium`, `Bold` `.woff2`) by JetBrains s.r.o. | [SIL Open Font License 1.1](public/fonts/OFL.txt) |
 
 Content embedded inside the word-entry files above (attribution-only
 licences, compatible with inclusion in the CC BY-SA files):
