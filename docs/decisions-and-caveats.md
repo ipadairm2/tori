@@ -1846,6 +1846,19 @@ feedback on many of these — treat them as requirements, not suggestions.
     “About & Licences” stays reachable from every page (EDRDG and KanjiVG
     require it).
 
+83. **Closing the Kotodori gaps, 2026-11-26.**
+    - Course example sentences now reach dictionary pages (“Course Examples”,
+      beside mono's own). They are sharded by word id into
+      `public/data/tori/examples/` (32 files, ~8 KB) and fetched only for course
+      words, never folded into the lexicon every page loads. Sentence furigana
+      comes from Kotodori's full reading and is dropped unless every ruby lands
+      on kanji: none beats wrong.
+    - Settings → Import Progress accepts Kotodori's `tori-exams` store (a
+      different origin, so it has to be carried by file) and only merges it.
+    - Corrections are idempotent (a source that already reads `to` is skipped),
+      so `scripts/port-to-kotodori.ts` can push them back without breaking the
+      next re-sync.
+
 ## Planned / discussed but not built
 
 - **Jreibun example sentences** once their dataset is published.

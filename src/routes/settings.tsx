@@ -14,7 +14,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { useProgress } from '@/lib/progress/context'
-import { mergeProgress, parseImported, type ProgressData } from '@/lib/progress/store'
+import { isKotodoriBackup, mergeProgress, parseImported, type ProgressData } from '@/lib/progress/store'
 import { downloadProgress, progressFileName, readFileText } from '@/lib/progress/transfer'
 import {
   FONT_SIZES,
@@ -34,12 +34,18 @@ export const Route = createFileRoute('/settings')({
   component: SettingsPage,
 })
 
+/** Downloads Kotodori's exam store; run in its browser console (each site's storage is private). */
+const KOTODORI_SNIPPET =
+  "const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([localStorage.getItem('tori-exams')]));a.download='kotodori-exams.json';a.click()"
+
 function SettingsPage() {
   const gloss = useGloss()
   const { progress, replaceProgress, resetProgress } = useProgress()
   const [theme, setThemeState] = useState<Theme>(() => getTheme())
   const fileRef = useRef<HTMLInputElement>(null)
   const [pendingImport, setPendingImport] = useState<ProgressData | null>(null)
+  // a Kotodori backup only holds exam progress, so it may be merged but never replace
+  const [fromKotodori, setFromKotodori] = useState(false)
   const [confirmExport, setConfirmExport] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
@@ -76,7 +82,10 @@ function SettingsPage() {
     if (!file) return
     setMessage(null)
     try {
-      setPendingImport(parseImported(await readFileText(file)))
+      const text = await readFileText(file)
+      const data = parseImported(text)
+      setFromKotodori(isKotodoriBackup(JSON.parse(text)))
+      setPendingImport(data)
     } catch (err) {
       setMessage({ kind: 'error', text: err instanceof Error ? err.message : 'Import failed.' })
     }
@@ -182,6 +191,13 @@ function SettingsPage() {
             onChange={(e) => onFile(e.target.files?.[0])}
           />
         </div>
+        <details className="text-xs text-muted-foreground">
+          <summary>Bring exam history over from Kotodori</summary>
+          <p className="mt-1">
+            Open Kotodori, press F12, paste this in the Console, then import the downloaded file here.
+          </p>
+          <code className="mt-1 block border p-2 break-all select-all">{KOTODORI_SNIPPET}</code>
+        </details>
         {message && (
           <p
             className={
@@ -239,16 +255,26 @@ function SettingsPage() {
           <DialogHeader>
             <DialogTitle>Import progress</DialogTitle>
             <DialogDescription>
-              The file contains {Object.keys(pendingImport?.verbs ?? {}).length} practiced
-              verbs and {pendingImport?.sessions.length ?? 0} sessions. Merge adds its
-              counts to this browser&apos;s stats; replace overwrites them.
+              {fromKotodori ? (
+                <>
+                  A Kotodori backup with {Object.keys(pendingImport?.exams.attempts ?? {}).length} exam
+                  sections and {Object.keys(pendingImport?.exams.mistakes ?? {}).length} mistake-notebook
+                  entries. Merge adds them to your exam progress and changes nothing else.
+                </>
+              ) : (
+                <>
+                  The file contains {Object.keys(pendingImport?.verbs ?? {}).length} practiced verbs and{' '}
+                  {pendingImport?.sessions.length ?? 0} sessions. Merge adds its counts to this browser&apos;s
+                  stats; replace overwrites them.
+                </>
+              )}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => applyImport('merge')}>
               Merge
             </Button>
-            <Button onClick={() => applyImport('replace')}>Replace</Button>
+            {!fromKotodori && <Button onClick={() => applyImport('replace')}>Replace</Button>}
           </DialogFooter>
         </DialogContent>
       </Dialog>

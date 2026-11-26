@@ -1,3 +1,4 @@
+import { CourseExamples } from '@/components/verbs/CourseExamples'
 import { CourseWordLinks } from '@/components/verbs/CourseWordLinks'
 import { useWordGloss } from '@/components/verbs/word-gloss'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
@@ -78,6 +79,8 @@ function VocabDetailPage() {
           <ExampleSentences examples={word.examples} />
         </section>
       )}
+
+      <CourseExamples word={word} />
 
       <AdjectiveInflectionTable word={word} />
 

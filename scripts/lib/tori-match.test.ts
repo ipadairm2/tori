@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { alignFurigana, buildIndex, matchWord, surfaceVariants, type LexRow } from './tori-match'
+import { alignFurigana, buildIndex, matchWord, sentenceFurigana, surfaceVariants, type LexRow } from './tori-match'
 
 const rows: LexRow[] = [
   { id: '1', kind: 'verbs', kanji: '動く', kana: 'うごく', level: 4 },
@@ -47,6 +47,10 @@ describe('tori-match', () => {
       { id: 'give', kind: 'verbs', kanji: '上げる', kana: 'あげる', level: 5, gloss: 'to raise;to give' },
     ])
     expect(matchWord(ageru, 'あげる', 'あげる', { en: 'to give' })?.id).toBe('give')
+  })
+  it('marks up a sentence only when every reading lands on kanji', () => {
+    expect(sentenceFurigana('私は学生です。', 'わたしはがくせいです。')).toBe('｜私[わたし]は｜学生[がくせい]です。')
+    expect(sentenceFurigana('私は行きます。', 'かれがいきます。')).toBeUndefined()
   })
   it('aligns furigana to the kanji part only', () => {
     expect(alignFurigana('～から来ました。', '～からきました。')).toEqual([{ t: '～から' }, { t: '来', r: 'き' }, { t: 'ました。' }])

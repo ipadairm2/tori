@@ -5,6 +5,7 @@ n4_0006	meanings.en	(not) easily, quite a while	quite, fairly; (not) easily	both
 n4_0006	meanings.vi	mãi mà （không）～	khá là; mãi mà (không) ～	added-sense	Does not cover the affirmative sense 'khá là' (quite) used in example 1
 n4_0019	meanings.vi	nhanh chóng	nhanh chóng, liên tục, thoải mái	added-sense	Does not cover the 'freely/without hesitation' sense used in example 1
 n4_0027	examples.0.ja	私が出かけているとき、友達が来て、留守でした。	友達が来たとき、私は留守でした。	both	Redundant and unnatural subject shift joined by て (sounds like the friend was away)
+n4_0032	pos	noun	adj-na	claude-ruled	taught as a na-adjective: 真っ暗な
 n4_0033	pos	noun	adj-na	checker-amended	同じ is an irregular na-adjective that directly modifies nouns; pre-noun is not an allowed input POS label.
 n4_0045	pos	verb-group1	verb-group2	both	生まれる (うまれる) is a Group 2 (ichidan) verb, not Group 1
 n4_0045	verbGroup	1	2	both	生まれる (うまれる) is a Group 2 (ichidan) verb, not Group 1
@@ -17,6 +18,10 @@ n4_0097	adjType	i		both	Remove adjType because におい is a noun, not an i-adj
 n4_0097	pos	adj-i	noun	both	におい (smell) is a noun, not an i-adjective
 n4_0103	meanings.vi	vật liệu	vật liệu, nguyên liệu	added-sense	Does not cover the 'ingredient' (nguyên liệu) sense used in the example and English meaning
 n4_0105	pos	noun	adj-na	both	変 (strange, odd) is a na-adjective (変な音), not a noun
+n4_0115	pos	noun	adj-na	claude-ruled	taught as a na-adjective: 面倒な
+n4_0116	pos	noun	adj-na	claude-ruled	used as a na-adjective: ラッキーな
+n4_0124	pos	adverb	conjunction	claude-ruled	ちなみに is taught as a conjunction
+n4_0132	meanings.vi	khớp, đúng	hợp, vừa, khớp	claude-ruled	main sense of に合う is 'suit, fit'
 n4_0135	pos	noun	adj-na	both	伝統的 (traditional) is a na-adjective (伝統的な), not a noun
 n4_0143	kanji	～方	方	both	In this honorific 'person' sense (あの方/こちらの方), 方 is a standalone noun, not a suffix with ～
 n4_0143	meanings.en	(honorific counter for people)	person (honorific for 人)	both	Not a counter here; both examples and Vietnamese meaning use 方 as the honorific noun for person (人)
@@ -25,11 +30,16 @@ n4_0157	examples.0.ja	子どものころ、母がよく物語りを読んでく�
 n4_0157	examples.0.vi	Hồi nhỏ, mẹ thường đọc truyện cổ tích cho tôi nghe.	Hồi nhỏ, mẹ thường đọc truyện cho tôi nghe.	both	Mistranslates 物語 (stories) as specifically fairy tales (truyện cổ tích)
 n4_0157	kanji	物語り	物語	claude-overruled	Standard spelling of the noun ものがたり is 物語 without trailing り
 n4_0157	meanings.vi	truyện cổ tích	câu chuyện, truyện	both	物語 means story/tale (câu chuyện, truyện), not specifically fairy tale (truyện cổ tích); mismatches English meaning
+n4_0167	pos	noun	adj-na	claude-ruled	taught as a na-adjective: 真っ黒な
+n4_0168	meanings.vi	quá đáng, quá quắt	khủng khiếp, dữ dội; quá đáng	claude-ruled	main sense 'terrible' was missing
+n4_0169	meanings.vi	siêu, đỉnh, vĩ đại	đáng khen, giỏi; vĩ đại, có chức vị cao	claude-ruled	plain register, exam senses
 n4_0174	meanings.en	to burn, be sunburnt	to burn, be sunburnt; to be baked, grilled	added-sense	Does not cover 'to be baked' used in example 1 (パンがおいしそうに焼けましたよ)
 n4_0174	meanings.vi	cháy	cháy, cháy nắng; được nướng chín	added-sense	Does not cover 'to be baked/grilled' (được nướng chín) used in example 1
 n4_0182	adjType	i		both	Remove adjType because 二日酔い is a noun, not an i-adjective
 n4_0182	pos	adj-i	noun	both	二日酔い (hangover) is a noun, not an i-adjective
+n4_0195	pos	noun	adj-na	claude-ruled	taught as a na-adjective: 急な
 n4_0201	meanings.vi	lãng phí	lãng phí, vô ích	added-sense	Missing the "futile/useless" sense (vô ích) used in example 1 and listed in meanings.en
+n4_0201	pos	noun	adj-na	claude-ruled	taught as a na-adjective: 無駄な
 n4_0234	adjType	i		both	Remove adjType because つい is an adverb, not an i-adjective
 n4_0234	pos	adj-i	adverb	both	つい is an adverb, not an i-adjective
 n4_0235	examples.0.ja	わからないことがあったら、疑問を聞いてください。	わからないことや疑問があったら、聞いてください。	both	疑問を聞く is unnatural Japanese for asking one's questions (should be 疑問があったら聞く or 質問する)
@@ -39,15 +49,19 @@ n4_0248	pos	verb-group1	adverb	both	少しずつ is an adverb, not a Group 1 ver
 n4_0248	verbGroup	1		both	Remove verbGroup because 少しずつ is an adverb, not a verb
 n4_0254	pos	verb-group1	verb-group3	both	来る is an irregular Group 3 verb, not Group 1
 n4_0254	verbGroup	1	3	both	来る is an irregular Group 3 verb, not Group 1
+n4_0296	pos	noun	adverb	claude-ruled	headword 絶対に is adverbial
 n4_0299	meanings.en	thin, slender	thin, slender, narrow	added-sense	Does not cover the "narrow" sense used in example 1 (細い道)
 n4_0299	meanings.vi	thon, mảnh mai	thon, mảnh mai, nhỏ hẹp	added-sense	Does not cover the "narrow" sense (nhỏ hẹp) used in example 1 (細い道)
+n4_0307	examples.0.kana	すうがくのテストで90てんをとりました。	すうがくのテストできゅうじゅってんをとりました。	claude-ruled	reading line should be kana
 n4_0312	meanings.en	autumn leaves, maple	autumn leaves, autumn colors	both	"maple" (tree) corresponds to the reading もみじ, not こうよう
 n4_0312	meanings.vi	cây thích/ cây phong	lá đỏ mùa thu	both	こうよう means autumn leaves/foliage (as used in the example), not maple tree (which is もみじ)
+n4_0316	kana	はっぱ	は/はっぱ	claude-ruled	headword lists two words
 n4_0321	kanji	（事故などを）起す	（事故などを）起こす	claude-overruled	Missing standard okurigana こ in 起こす (the example itself uses 起こして)
 n4_0323	pos	noun	adverb	both	少なくとも is an adverb, not a noun
 n4_0324	pos	noun	adverb	both	最低でも is an adverbial phrase, not a noun (even noted as Adv. in meanings.vi)
 n4_0342	meanings.vi	nhìn （kính ngữ của 見みる）	nhìn （kính ngữ của 見る）	both	Typo 見みる (stray furigana み) should be 見る
 n4_0344	meanings.vi	nói （kính ngữ của 言いう）	nói （kính ngữ của 言う）	both	Typo 言いう (stray furigana い) should be 言う
+n4_0348	meanings.vi	sau đó	lát nữa, sau đây （cách nói lịch sự）	claude-ruled	のちほど is a polite 'later'
 n4_0354	meanings.vi	khiêm nhường ngữ của 「あります」	có （thể lịch sự của 「あります」）	both	ございます is polite language (丁寧語), not humble language (謙譲語 / khiêm nhường ngữ)
 n4_0356	meanings.vi	nói	nói, tên là （khiêm nhường ngữ）	added-sense	Does not cover "be called" (tên là) used in the example (田中と申します) and omits humble register
 n4_0357	meanings.vi	khiêm nhường ngữ「言いう」	nói （khiêm nhường ngữ của「言う」）	both	Typo 言いう (stray furigana い) should be 言う
@@ -67,6 +81,8 @@ n4_0462	examples.0.ja	この道は交通が便利です。	この町は交通が
 n4_0462	meanings.en	traffic	traffic, transportation	added-sense	Does not cover the "transportation" sense used in the example (交通が便利です).
 n4_0494	examples.0.vi	Có phải đổi tàu ở Shinjuku.	Phải đổi tàu ở Shinjuku.	both	Starting a statement with "Có phải" makes it read like a yes/no question in Vietnamese.
 n4_0500	kanji	知り合	知り合い	claude-overruled	Missing final okurigana い; the correct written form is 知り合い.
+n4_0515	kana	おいっこ	おい/おいっこ	claude-ruled	headword lists two words
+n4_0516	kana	めいっこ	めい/めいっこ	claude-ruled	headword lists two words
 n4_0530	adjType	i		both	お手洗い is a noun, not an adjective; remove adjType.
 n4_0530	pos	adj-i	noun	both	お手洗い (restroom) is a noun, not an i-adjective.
 n4_0553	meanings.vi	ngon	ngon; giỏi, khéo	added-sense	Omits the "skillful / good at" sense (giỏi, hay) given in meanings.en and used in examples.1 (彼は歌がうまいです).
@@ -84,6 +100,7 @@ n4_0617	examples.1.ja	いい仕事が見つかるといいですね。	いい仕
 n4_0621	meanings.en	to remove, take off	to remove, take off; to leave (one's seat)	added-sense	Does not cover the "step away from one's seat" sense used in example 1.
 n4_0621	meanings.vi	tháo ～	tháo ～; rời khỏi (chỗ ngồi)	added-sense	Does not cover the "step away from one's seat" sense used in example 1.
 n4_0631	examples.0.kana	ははわたしのごうかくをとてもよろこびました。	はははわたしのごうかくをとてもよろこびました。	both	Missing topic particle は after 母 (should be ははは, not はは).
+n4_0640	meanings.vi	băng ghi hình, sự ghi hình	ghi hình, sự ghi hình	claude-ruled	録画 is recording, not the tape
 n4_0641	meanings.en	to let flow, wash away	to let flow, wash away; to play (music)	added-sense	Does not cover the "play (music)" sense used in example 1.
 n4_0641	meanings.vi	xả, làm chảy đi	xả, làm chảy đi; phát, bật (nhạc)	added-sense	Does not cover the "play (music)" sense used in example 1.
 n4_0660	meanings.vi	cắn	cắn, nhai	added-sense	Omits "nhai" (chew), which is included in English and used in example 1.
@@ -99,6 +116,8 @@ n4_0723	meanings.vi	sao chép, chép bài	sao chép, chép bài; chụp (ảnh)	
 n4_0727	meanings.vi	tự mãn	khoe khoang, tự hào	both	"tự mãn" means complacent/self-satisfied, not "to boast / be proud of" (khoe khoang, tự hào).
 n4_0738	meanings.vi	đi thăm	đi thăm người ốm, thăm bệnh	added-sense	Too general; お見舞い specifically means visiting someone who is sick or hospitalized.
 n4_0739	meanings.vi	ấn; nhấn; bấm	đẩy; ấn; nhấn; bấm	added-sense	Omits "đẩy" (push), which is included in English and used in example 1.
+n4_0744	examples.0.ja	来月、国へ帰国します。	来月、帰国します。	claude-ruled	国へ帰国 says 'country' twice
+n4_0744	examples.0.kana	らいげつ、くにへきこくします。	らいげつ、きこくします。	claude-ruled	matches the sentence
 n4_0752	meanings.vi	đo đạc （chiều dài, diện tích...）*	đo đạc （chiều dài, diện tích...）	both	Stray footnote asterisk at the end of the Vietnamese meaning.
 n4_0759	meanings.vi	tưới （nước）	cho (động vật, cây cối, người dưới); tưới （nước）	added-sense	Vietnamese meaning only covers watering and omits giving to animals/inferiors, which is in meanings.en and used in examples.1 (犬にえさをやる).
 n4_0769	meanings.en	to move	to move; to work, operate (of a machine)	added-sense	Does not cover the machine-operating sense used in examples.0 (パソコンが動かなくなりました).
@@ -109,6 +128,8 @@ n4_0791	meanings.vi	119 (số điện thoại cứu hỏa bên Nhật)	119 (số
 n4_0817	meanings.en	[boxes] be put in order, tidy up	[boxes] be put in order, be tidied up	both	片づきます is intransitive; 'tidy up' is transitive/active (片づけます) and should be 'be tidied up'.
 n4_0838	pos	suffix	expression	checker-amended	しか is a grammatical particle, not a derivational suffix; particle is unavailable in input/, so use the allowed generic expression tag.
 n4_0839	meanings.vi	khác, ngoài ra	khác	both	ほかの is a pre-noun determiner meaning 'other' (khác); 'ngoài ra' (besides/in addition) is ほかに or そのほかに.
+n4_0882	examples.0.ja	このシャツにはポケットが付きます。	このシャツにはポケットが付いています。	claude-ruled	a resulting state takes ている
+n4_0882	examples.0.kana	このシャツにはポケットがつきます。	このシャツにはポケットがついています。	claude-ruled	matches the sentence
 n4_0905	pos	suffix	expression	both	～の方 is a particle + noun phrase (の + 方), not a suffix.
 n4_0919	meanings.en	leave thing as they are	leave things as they are	both	English grammar typo: singular 'thing' does not agree with 'they are'.
 n4_1042	kana	ーこ	－こ	claude-overruled	Uses katakana prolonged sound mark ー (U+30FC) instead of fullwidth hyphen －.
@@ -119,12 +140,17 @@ n4_1049	examples.0.kana	やさいがにえます。	やさいがにえました�
 n4_1056	examples.0.vi	Máy hỏng đã được sửa xong.	Hỏng hóc được sửa xong.	both	Uses past tense "đã" and adds "Máy" even though 故障が直ります is non-past ("The breakdown gets fixed.").
 n4_1082	examples.0.ja	もう７時を過ぎます。	もう７時を過ぎました。	both	もう with non-past 過ぎます means "will soon pass", contradicting both translations ("already past seven o'clock"); past tense 過ぎました is required.
 n4_1082	examples.0.kana	もう７じをすぎます。	もうしちじをすぎました。	both	Updated to match past tense 過ぎました and spell out ７時 as しちじ.
+n4_1082	kana	すぎます［７じを～］	すぎます［しちじを～］	claude-ruled	reading should be kana
 n4_1099	kana	ーせいき	－せいき	claude-overruled	Uses katakana prolonged sound mark ー (U+30FC) instead of fullwidth hyphen －.
 n4_1099	kanji	ー世紀	－世紀	claude-overruled	Uses katakana prolonged sound mark ー (U+30FC), which resembles kanji 一 ("one"), instead of fullwidth hyphen －.
+n4_1128	meanings.en	Sounds good.	That's good to hear. / Good for you.	claude-ruled	'Sounds good' means agreement
 n4_1134	meanings.en	Saudia Arabia	Saudi Arabia	both	Typo in English country name ("Saudia" instead of "Saudi").
 n4_1163	meanings.en	unpleasant, disgusting	feel sick, nauseous; unpleasant, disgusting	claude-overruled	English meaning omits the "feel sick / nauseous" sense used in the example and included in the Vietnamese meaning.
 n4_1181	examples.0.kana	おとうとはしょうがっこうの５ねんせいです。	おとうとはしょうがっこうのごねんせいです。	both	Full-width numeral ５ is left unconverted in the example kana reading; should be ご.
 n4_1181	kana	５ねんせい	ごねんせい	both	Full-width numeral ５ is left unconverted in the kana reading field; should be written in hiragana as ご.
+n4_1184	examples.0.en	Time passes by when you're having fun.	Time passes quickly when you're having fun.	claude-ruled	matches the sentence
+n4_1184	examples.0.ja	楽しいと、時間がたちます。	楽しいと、時間が早くたちます。	claude-ruled	vi already says 'quickly'; ja was incomplete
+n4_1184	examples.0.kana	たのしいと、じかんがたちます。	たのしいと、じかんがはやくたちます。	claude-ruled	matches the sentence
 n4_1188	examples.0.en	Please teach me how to read kanji.	Please teach me how to study kanji.	claude	adjudicated by hand
 n4_1188	examples.0.ja	漢字の読み方の仕方を教えてください。	漢字の勉強のしかたを教えてください。	claude	adjudicated by hand
 n4_1188	examples.0.kana	かんじのよみかたのしかたをおしえてください。	かんじのべんきょうのしかたをおしえてください。	claude	adjudicated by hand
@@ -136,6 +162,10 @@ n4_1192	examples.0.vi	Hoa không có nước thì sẽ chết.	Cá không có n�
 n4_1205	examples.0.kana	わたしは３０５ごうしつです。	わたしはさんまるごごうしつです。	both	Digits ３０５ are left unconverted in the example kana reading; room number 305 is read さんまるご (or さんびゃくご).
 n4_1224	meanings.en	rally, convention	rally, convention, tournament	added-sense	English meaning does not cover the "tournament" sense used in the example and included in the Vietnamese meaning ("cuộc thi lớn").
 n4_1239	kana	JL	ジェイエル	both	Headword kana uses Latin letters instead of katakana reading ジェイエル (as used in examples.0.kana).
+n4_1241	examples.0.en	How is the taste? Is it good?	How is the taste?	claude-ruled	matches the sentence
+n4_1241	examples.0.ja	お味はいかがですか。おいしいでしょうか。	お味はどうでしょうか。	claude-ruled	example must use the headword
+n4_1241	examples.0.kana	おあじはいかがですか。おいしいでしょうか。	おあじはどうでしょうか。	claude-ruled	matches the sentence
+n4_1241	examples.0.vi	Vị thế nào ạ? Có ngon không ạ?	Vị thế nào ạ?	claude-ruled	matches the sentence
 n4_1250	examples.0.en	I finally get the ticket.	I finally got the ticket.	claude-overruled	Updated English translation to match corrected past-tense examples.0.ja.
 n4_1250	examples.0.ja	やっとチケットを手に入れます。	やっとチケットを手に入れました。	claude-overruled	Unnatural tense: やっと ("finally") clashes with plain non-past 手に入れます; past tense 手に入れました is needed.
 n4_1250	examples.0.kana	やっとチケットをてにいれます。	やっとチケットをてにいれました。	claude-overruled	Updated kana to match corrected examples.0.ja.

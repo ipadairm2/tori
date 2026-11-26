@@ -159,12 +159,22 @@ export function applySession(data: ProgressData, input: SessionResultInput): Pro
 /**
  * Validates an imported file. Throws with a readable message on bad input.
  */
+/** Kotodori's exam store as its localStorage holds it (key `tori-exams`): `{ state, version }`. */
+export function isKotodoriBackup(raw: unknown): raw is { state: object } {
+  return !!raw && typeof raw === 'object' && typeof (raw as { state?: unknown }).state === 'object'
+}
+
 export function parseImported(text: string): ProgressData {
   let raw: unknown
   try {
     raw = JSON.parse(text)
   } catch {
     throw new Error('Not a JSON file.')
+  }
+  if (isKotodoriBackup(raw)) {
+    const exams = parseSavedState(JSON.stringify(raw.state))
+    if (!exams.attempts || !exams.mistakes) throw new Error('Not a Kotodori exam backup.')
+    return { ...emptyProgress(), exams: { ...emptyExams(), ...exams } }
   }
   if (!raw || typeof raw !== 'object' || (raw as ProgressData).version !== 1) {
     throw new Error('Not a Tori progress file (missing version: 1).')

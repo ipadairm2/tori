@@ -127,6 +127,25 @@ export interface LexIndex {
   byKana: Map<string, LexRow[]>
 }
 
+/**
+ * A sentence with its full reading → mono's `｜漢[かん]` markup. Returns undefined
+ * unless every ruby lands on kanji or digits only: no furigana beats wrong furigana.
+ */
+export function sentenceFurigana(ja: string, kana: string): string | undefined {
+  // cheap reject first: the literal parts must appear in order, or the regex backtracks for ages
+  let at = 0
+  const reading = toHira(kana)
+  for (const literal of ja.split(NEEDS_RUBY).filter((p, i) => p && !(i % 2))) {
+    const found = reading.indexOf(toHira(literal), at)
+    if (found < 0) return undefined
+    at = found + literal.length
+  }
+  const segments = alignFurigana(ja, kana)
+  const rubyOnly = new RegExp(`^${NEEDS_RUBY.source}$`)
+  if (!segments.some((s) => s.r) || segments.some((s) => s.r && !rubyOnly.test(s.t))) return undefined
+  return segments.map((s) => (s.r ? `｜${s.t}[${s.r}]` : s.t)).join('')
+}
+
 export function buildIndex(rows: LexRow[]): LexIndex {
   const idx: LexIndex = { byPair: new Map(), byKana: new Map() }
   const push = (m: Map<string, LexRow[]>, key: string, r: LexRow) => {

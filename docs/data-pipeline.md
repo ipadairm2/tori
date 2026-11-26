@@ -184,3 +184,6 @@ three places: the About page, `LICENSE-DATA.md`, and the table above.
 packing. To fix a word, add a row; `from` must equal the current source text.
 After a re-sync a stale row fails the build: re-check it, then update or delete it.
 `content/tori/join-keep.json` pins hand-checked Kotodori → dictionary joins.
+Course sentences are written to `public/data/tori/examples/` (32 shards by
+word id; count in `src/lib/tori/shards.ts`). To copy the fixes into a Kotodori
+checkout: `bun scripts/port-to-kotodori.ts ../kotodori [--write]`.

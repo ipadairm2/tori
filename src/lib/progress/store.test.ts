@@ -172,3 +172,15 @@ describe('analytics', () => {
     expect(formBreakdown(data).map((r) => r.form)).toEqual(['past', 'negative', 'te'])
   })
 })
+
+describe('Kotodori backup', () => {
+  const state = { attempts: {}, history: [], mistakes: {}, completedTasks: { day1: true }, auditStatus: {}, criticalStatus: { x: 'review' } }
+  it('imports the exam store and merges without touching other progress', () => {
+    const data = parseImported(JSON.stringify({ state, version: 0 }))
+    expect(data.exams.completedTasks).toEqual({ day1: true })
+    expect(data.verbs).toEqual({})
+  })
+  it('rejects some other store that merely has a state key', () => {
+    expect(() => parseImported(JSON.stringify({ state: { theme: 'dark' } }))).toThrow(/Kotodori/)
+  })
+})

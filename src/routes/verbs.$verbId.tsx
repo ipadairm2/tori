@@ -1,3 +1,4 @@
+import { CourseExamples } from '@/components/verbs/CourseExamples'
 import { CourseWordLinks } from '@/components/verbs/CourseWordLinks'
 import { useWordGloss } from '@/components/verbs/word-gloss'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
@@ -70,6 +71,8 @@ function VerbDetailPage() {
           <ExampleSentences examples={verb.examples} />
         </section>
       )}
+
+      <CourseExamples word={verb} />
 
       <section>
         <h2 className="mb-2 text-lg font-semibold">Conjugations</h2>

@@ -31,7 +31,10 @@ describe('vocabulary corrections', () => {
   it('refuses a stale row and derives the group from a new part of speech', () => {
     const rows = [{ id: 'x', pos: 'unknown', verbGroup: null, adjType: null, meanings: { vi: 'a' } }]
     expect(() => applyCorrections(rows, [{ id: 'x', field: 'meanings.vi', from: 'b', to: 'c' }])).toThrow(/stale/)
-    applyCorrections(rows, [{ id: 'x', field: 'pos', from: 'unknown', to: 'verb-group1' }])
+    const fix = { id: 'x', field: 'pos', from: 'unknown', to: 'verb-group1' }
+    applyCorrections(rows, [fix])
     expect(rows[0].verbGroup).toBe(1)
+    // a source that already carries the fix (ported back to Kotodori) is not stale
+    expect(() => applyCorrections(rows, [fix])).not.toThrow()
   })
 })

@@ -14,7 +14,8 @@ import { gunzipSync } from 'node:zlib'
 import { toRomaji } from 'wanakana'
 import { writeJsonGz } from './lib/gzip-out'
 import { applyCorrections, parseCorrections } from './lib/tori-corrections'
-import { alignFurigana, buildIndex, matchWord, type LexRow } from './lib/tori-match'
+import { alignFurigana, buildIndex, matchWord, sentenceFurigana, type LexRow } from './lib/tori-match'
+import { EXAMPLE_SHARDS, exampleShard } from '../src/lib/tori/shards'
 
 const SRC = join(import.meta.dirname, '..', 'content', 'kotodori', 'data')
 const OUT = join(import.meta.dirname, '..', 'public', 'data', 'tori')
@@ -103,6 +104,25 @@ for (const v of allVocab) {
   })
   refs.set(v.id, { id, kind: 'vocab' })
 }
+// course sentences for the dictionary word each Kotodori word joined (added words carry their own)
+const examples = new Map<string, Map<string, Row>>()
+for (const v of allVocab) {
+  const ref = refs.get(v.id)
+  if (!ref || ref.id.startsWith('9')) continue
+  const byJa = examples.get(ref.id) ?? new Map<string, Row>()
+  examples.set(ref.id, byJa)
+  for (const x of v.examples as Row[])
+    byJa.set(x.ja, { ja: x.ja, en: x.en, vi: x.vi || undefined, f: x.kana ? sentenceFurigana(x.ja, x.kana) : undefined })
+}
+const exampleShards: Record<string, Row> = {}
+for (const [id, byJa] of examples) if (byJa.size) (exampleShards[exampleShard(id)] ??= {})[id] = [...byJa.values()]
+mkdirSync(join(OUT, 'examples'), { recursive: true })
+// every shard exists, even empty, so a word page never meets a 404
+for (let i = 0; i < EXAMPLE_SHARDS; i++) {
+  const shard = exampleShard(String(i))
+  writeJsonGz(join(OUT, 'examples', `${shard}.json.gz`), exampleShards[shard] ?? {})
+}
+console.log(`pack-tori: course examples on ${examples.size} dictionary words`)
 writeJsonGz(join(OUT, 'words-n5.json.gz'), toriWords.N5)
 writeJsonGz(join(OUT, 'words-n4.json.gz'), toriWords.N4)
 writeFileSync(join(import.meta.dirname, '..', 'content', 'tori', 'extras-audit.tsv'), audit.join('\n') + '\n')

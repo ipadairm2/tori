@@ -1,8 +1,9 @@
 /**
  * Review fixes for the copied Kotodori vocabulary (content/tori/vocab-corrections.tsv).
  * They are applied while packing, so content/kotodori/data stays a verbatim copy
- * and a re-sync cannot wipe them. A row whose `from` no longer matches the source
- * is stale and fails the build: re-check it, then update or delete the row.
+ * and a re-sync cannot wipe them. A source that already reads `to` (ported back
+ * to Kotodori) is left as is; one that reads neither `from` nor `to` is stale and
+ * fails the build: re-check it, then update or delete the row.
  */
 export interface Correction {
   id: string
@@ -42,7 +43,8 @@ export function applyCorrections(rows: Row[], fixes: Correction[]): void {
     if (!row) throw new Error(`correction: unknown word ${fix.id}`)
     const [owner, key] = slot(row, fix.field)
     const current = String(owner[key] ?? '')
-    if (current !== fix.from) throw new Error(`stale correction ${fix.id} ${fix.field}: source is “${current}”, expected “${fix.from}”`)
+    if (current !== fix.from && current !== fix.to)
+      throw new Error(`stale correction ${fix.id} ${fix.field}: source is “${current}”, expected “${fix.from}”`)
     return { row, owner, key, fix }
   })
   for (const { owner, key, fix } of targets) {
