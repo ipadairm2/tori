@@ -1,4 +1,5 @@
 import { fetchJsonGz } from './fetch-gz'
+import { applyKanji, applyWords, isToriWordId, loadLexicon } from './lexicon'
 import type {
   GrammarEntry,
   JlptLevel,
@@ -22,7 +23,9 @@ const vocabCache = new Map<JlptLevel, Promise<VocabEntry[]>>()
 export function loadVerbLevel(level: JlptLevel): Promise<VerbEntry[]> {
   let cached = verbCache.get(level)
   if (!cached) {
-    cached = fetchJsonGz<VerbEntry[]>(`jlpt/verbs-n${level}.json.gz`)
+    cached = Promise.all([fetchJsonGz<VerbEntry[]>(`jlpt/verbs-n${level}.json.gz`), loadLexicon()]).then(
+      ([rows, lex]) => applyWords(rows, lex),
+    )
     cached.catch(() => verbCache.delete(level)) // don't cache a failed fetch
     verbCache.set(level, cached)
   }
@@ -32,7 +35,12 @@ export function loadVerbLevel(level: JlptLevel): Promise<VerbEntry[]> {
 export function loadVocabLevel(level: JlptLevel): Promise<VocabEntry[]> {
   let cached = vocabCache.get(level)
   if (!cached) {
-    cached = fetchJsonGz<VocabEntry[]>(`jlpt/vocab-n${level}.json.gz`)
+    cached = Promise.all([
+      fetchJsonGz<VocabEntry[]>(`jlpt/vocab-n${level}.json.gz`),
+      // Tori-only words (Minna phrases mono lacks) join the N5/N4 lists
+      level === 5 || level === 4 ? fetchJsonGz<VocabEntry[]>(`tori/words-n${level}.json.gz`) : [],
+      loadLexicon(),
+    ]).then(([rows, tori, lex]) => applyWords([...rows, ...tori], lex))
     cached.catch(() => vocabCache.delete(level)) // don't cache a failed fetch
     vocabCache.set(level, cached)
   }
@@ -131,7 +139,10 @@ let kanjiCoreCache: Promise<Record<string, KanjiEntry>> | null = null
 
 export function loadKanjiCore(): Promise<Record<string, KanjiEntry>> {
   if (!kanjiCoreCache) {
-    kanjiCoreCache = fetchJsonGz<Record<string, KanjiEntry>>('jlpt/kanji-core.json.gz')
+    kanjiCoreCache = Promise.all([
+      fetchJsonGz<Record<string, KanjiEntry>>('jlpt/kanji-core.json.gz'),
+      loadLexicon(),
+    ]).then(([map, lex]) => applyKanji(map, lex))
     kanjiCoreCache.catch(() => {
       kanjiCoreCache = null // don't cache a failed fetch
     })
@@ -144,7 +155,10 @@ const kanjiShardCache = new Map<number, Promise<Record<string, KanjiEntry>>>()
 function loadKanjiShard(n: number): Promise<Record<string, KanjiEntry>> {
   let shard = kanjiShardCache.get(n)
   if (!shard) {
-    shard = fetchJsonGz<Record<string, KanjiEntry>>(`kanji-ext/words-${n}.json.gz`)
+    shard = Promise.all([
+      fetchJsonGz<Record<string, KanjiEntry>>(`kanji-ext/words-${n}.json.gz`),
+      loadLexicon(),
+    ]).then(([map, lex]) => applyKanji(map, lex))
     shard.catch(() => kanjiShardCache.delete(n)) // don't cache a failed fetch
     kanjiShardCache.set(n, shard)
   }
@@ -249,7 +263,9 @@ async function findInShard<T>(
     cache.set(n, shard)
   }
   try {
-    return (await shard)[id]
+    const row = (await shard)[id]
+    // Beyond-tier rows get Tori fields too (e.g. インド carries its Vietnamese meaning)
+    return row && Object.assign(row, (await loadLexicon()).words[id])
   } catch {
     cache.delete(n) // don't cache a failed fetch
     return undefined
@@ -303,6 +319,13 @@ export async function findVerb(id: string): Promise<VerbEntry | undefined> {
 }
 
 export async function findVocab(id: string): Promise<VocabEntry | undefined> {
+  if (isToriWordId(id)) {
+    for (const level of [5, 4] as const) {
+      const hit = (await loadVocabLevel(level)).find((v) => v.id === id)
+      if (hit) return hit
+    }
+    return undefined
+  }
   const idx = await loadIdLevels()
   if (idx) {
     const level = idx.vocab.get(id)

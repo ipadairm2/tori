@@ -58,6 +58,12 @@ export interface WordBase {
   senses: WordSense[]
   /** Unique kanji characters used — keys into the kanji dataset. */
   kanjiChars: string[]
+  /** Tori lexicon (Kotodori content), applied by the loader: Vietnamese meaning */
+  vi?: string
+  /** first Tori course chapter that teaches the word */
+  ch?: number
+  /** Minna no Nihongo lesson */
+  minna?: number
 }
 
 export interface VerbEntry extends WordBase {
@@ -158,6 +164,10 @@ export interface KanjiEntry {
   grade: number | null
   /** Newspaper frequency rank (1 = most frequent), null if unranked. */
   freq: number | null
+  /** Tori lexicon: Hán Việt reading, Vietnamese meaning, first course chapter */
+  hv?: string
+  vi?: string
+  ch?: number
 }
 
 export interface DatasetMeta {

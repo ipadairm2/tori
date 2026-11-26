@@ -7,10 +7,13 @@
  *
  * Usage: bun scripts/pack-tori.ts
  */
-import { mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { gunzipSync } from 'node:zlib'
+import { toRomaji } from 'wanakana'
 import { writeJsonGz } from './lib/gzip-out'
+import { buildIndex, matchWord, type LexRow } from './lib/tori-match'
 
 const SRC = join(import.meta.dirname, '..', 'content', 'kotodori', 'data')
 const OUT = join(import.meta.dirname, '..', 'public', 'data', 'tori')
@@ -38,6 +41,89 @@ const { readingContexts } = await mod('reading-contexts.ts')
 const { readingGuides, readingChapterPages } = await mod('reading-guides.ts')
 const { practiceReadings } = await mod('reading-practice.ts')
 
+// ---- unified lexicon: join every Kotodori word onto mono's word ids ----
+const DATA = join(import.meta.dirname, '..', 'src', 'data')
+const PUB = join(import.meta.dirname, '..', 'public', 'data')
+const lex: LexRow[] = []
+for (const kind of ['verbs', 'vocab'] as const) {
+  for (const level of [5, 4, 3, 2, 1]) {
+    for (const w of JSON.parse(readFileSync(join(DATA, kind, `n${level}.json`), 'utf8')) as Row[])
+      lex.push({ id: w.id, kind, kanji: w.kanji, kana: w.kana, level })
+  }
+  const ext = JSON.parse(gunzipSync(readFileSync(join(PUB, `${kind}-ext`, 'index.json.gz'))).toString()) as unknown[][]
+  for (const r of ext) lex.push({ id: String(r[0]), kind, kanji: r[1] as string, kana: r[2] as string, level: 0 })
+}
+const lexIdx = buildIndex(lex)
+const allVocab = [...vocab.N5, ...vocab.N4]
+const chapteredKeys = new Set(allVocab.filter((v) => v.chapter != null).map((v) => `${v.kanji}|${v.kana}`))
+const lexWords: Record<string, { vi?: string; ch?: number; minna?: number }> = {}
+const refs = new Map<string, { id: string; kind: 'verbs' | 'vocab' }>()
+const toriWords: Record<'N5' | 'N4', Row[]> = { N5: [], N4: [] }
+const audit: string[] = ['kotodoriId\tword\treading\tminna\tdecision\tmonoId']
+const KANJI_CHAR = /[㐀-䶿一-鿿]/g
+const POS: Record<string, string> = {
+  noun: 'noun', pronoun: 'pronoun', adverb: 'adverb', 'adj-i': 'adj-i', 'adj-na': 'adj-na',
+  expression: 'expression', suffix: 'suffix', conjunction: 'conjunction', interjection: 'interjection',
+}
+for (const v of allVocab) {
+  const hit = matchWord(lexIdx, v.kanji, v.kana)
+  if (hit) {
+    refs.set(v.id, { id: hit.id, kind: hit.kind })
+    const e = (lexWords[hit.id] ??= {})
+    e.vi ??= v.meanings.vi || undefined
+    if (v.chapter != null) e.ch = Math.min(e.ch ?? 99, v.chapter)
+    if (v.minna != null) e.minna = Math.min(e.minna ?? 99, v.minna)
+  }
+  if (v.chapter != null) continue
+  // chapterless (Minna-list) words: keep only what the merged app doesn't already have
+  const decision = chapteredKeys.has(`${v.kanji}|${v.kana}`) ? 'drop: course word' : hit ? 'drop: in dictionary' : 'add'
+  audit.push([v.id, v.kanji, v.kana, v.minna ?? '', decision, hit?.id ?? ''].join('\t'))
+  if (decision !== 'add') continue
+  const [lv, num] = v.id.split('_') // n5_0001 → 9050001: stable, outside JMdict's id range
+  const id = String(9_000_000 + Number(lv.slice(1)) * 10_000 + Number(num))
+  const examples = v.examples.map((x: Row) => ({ ja: x.ja, en: x.en }))
+  const gloss = [v.meanings.en || v.meanings.vi]
+  toriWords[v.jlptLevel as 'N5' | 'N4'].push({
+    id, kanji: v.kanji, kana: v.kana, romaji: toRomaji(v.kana),
+    furigana: v.kanji === v.kana ? [{ t: v.kana }] : [{ t: v.kanji, r: v.kana }],
+    gloss, jlpt: v.jlptLevel === 'N5' ? 5 : 4, common: true, examples, senses: [{ gloss, examples }],
+    kanjiChars: [...new Set(v.kanji.match(KANJI_CHAR) ?? [])],
+    // verbs never go in as 'verb': the conjugation engine needs a dictionary form + class
+    pos: POS[v.pos] ?? 'other',
+    vi: v.meanings.vi || undefined, minna: v.minna,
+  })
+  refs.set(v.id, { id, kind: 'vocab' })
+}
+writeJsonGz(join(OUT, 'words-n5.json.gz'), toriWords.N5)
+writeJsonGz(join(OUT, 'words-n4.json.gz'), toriWords.N4)
+writeFileSync(join(import.meta.dirname, '..', 'content', 'tori', 'extras-audit.tsv'), audit.join('\n') + '\n')
+
+// kanji: Hán Việt + Vietnamese meaning + first chapter, applied to mono's kanji rows by character
+const hanviet = json('hanviet-dictionary.json') as Record<string, string>
+const kanjiReadings = json('kanji-readings.json') as Record<string, { meanings?: { vi?: string } }>
+const lexKanji: Record<string, { hv?: string; vi?: string; ch?: number }> = {}
+for (const [c, hv] of Object.entries(hanviet)) lexKanji[c] = { hv }
+for (const [c, r] of Object.entries(kanjiReadings)) if (r.meanings?.vi) (lexKanji[c] ??= {}).vi ??= r.meanings.vi
+for (const lv of ['N5', 'N4'] as const)
+  for (const chObj of kanji[lv])
+    for (const g of chObj.groups as Row[]) {
+      if ([...g.anchor].length !== 1) continue
+      const e = (lexKanji[g.anchor] ??= {})
+      if (g.hanviet) e.hv = g.hanviet
+      if (g.meaning?.vi) e.vi = g.meaning.vi
+      e.ch = Math.min(e.ch ?? 99, chObj.chapter)
+    }
+
+// grammar: Kotodori grammar id → mono grammar slug (content/tori/grammar-map.json, curated)
+const grammarMapFile = join(import.meta.dirname, '..', 'content', 'tori', 'grammar-map.json')
+const grammarMap: Record<string, string | null> = existsSync(grammarMapFile) ? JSON.parse(readFileSync(grammarMapFile, 'utf8')) : {}
+const lexGrammar: Record<string, { id: string; ch: number }[]> = {}
+for (const g of [...grammar.N5, ...grammar.N4]) {
+  const slug = grammarMap[g.id]
+  if (slug) (lexGrammar[slug] ??= []).push({ id: g.id, ch: g.chapter })
+}
+writeJsonGz(join(OUT, 'lexicon.json.gz'), { words: lexWords, kanji: lexKanji, grammar: lexGrammar })
+
 const index: Row[] = []
 const seen = { vocab: 0, grammar: 0, kanjiGroups: 0, guides: 0, practice: 0, passages: 0 }
 for (const ch of CHAPTERS) {
@@ -48,8 +134,8 @@ for (const ch of CHAPTERS) {
   const shard = {
     chapter: ch,
     level: lv,
-    vocab: vocab[lv].filter((v) => v.chapter === ch),
-    grammar: grammar[lv].filter((g) => g.chapter === ch),
+    vocab: vocab[lv].filter((v) => v.chapter === ch).map((v): Row => ({ ...v, ref: refs.get(v.id) })),
+    grammar: grammar[lv].filter((g) => g.chapter === ch).map((g): Row => ({ ...g, slug: grammarMap[g.id] ?? undefined })),
     kanji: kanjiCh?.groups ?? [],
     reading: {
       pages: readingChapterPages[ch] ?? null,
@@ -83,15 +169,12 @@ for (const ch of CHAPTERS) {
   })
 }
 
-// Words from the Minna list carry no textbook chapter: kept, bucketed by level.
+// Chapterless (Minna-list) words were resolved into the lexicon above.
 const extra = { N5: vocab.N5.filter((v) => v.chapter == null), N4: vocab.N4.filter((v) => v.chapter == null) }
-writeJsonGz(join(OUT, 'vocab-extra-n5.json.gz'), extra.N5)
-writeJsonGz(join(OUT, 'vocab-extra-n4.json.gz'), extra.N4)
 
 writeJsonGz(join(OUT, 'index.json.gz'), {
   chapters: index,
   grammarCategories: { N5: json('n5/grammar-categories.json'), N4: json('n4/grammar-categories.json') },
-  extraVocabCounts: { N5: extra.N5.length, N4: extra.N4.length },
 })
 
 // ---- reference material (non-chapter) ----
@@ -143,6 +226,11 @@ assert(seen.kanjiGroups === [...kanji.N5, ...kanji.N4].reduce((n, c) => n + c.gr
 assert(seen.guides === readingGuides.length, `guides ${seen.guides}/${readingGuides.length}`)
 assert(seen.practice === practiceReadings.length, `practice ${seen.practice}/${practiceReadings.length}`)
 assert(seen.passages === Object.keys(readingPassages).length, 'passages')
+const added = toriWords.N5.length + toriWords.N4.length
+assert(audit.length - 1 === extra.N5.length + extra.N4.length, 'audit covers every chapterless word')
+console.log(
+  `pack-tori: lexicon joined ${refs.size - added}/${totalVocab} Kotodori words to mono ids · chapterless ${extra.N5.length + extra.N4.length}: ${added} added, ${extra.N5.length + extra.N4.length - added} dropped (see content/tori/extras-audit.tsv) · ${Object.keys(lexKanji).length} kanji · ${Object.keys(lexGrammar).length} grammar links`,
+)
 console.log(
   `pack-tori: 33 chapters · vocab ${totalVocab} (${extra.N5.length + extra.N4.length} unchaptered) · grammar ${seen.grammar} · kanji groups ${seen.kanjiGroups} · passages ${seen.passages} · guides ${seen.guides} · practice ${seen.practice} · ${examFiles} exam files`,
 )

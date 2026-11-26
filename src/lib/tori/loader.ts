@@ -4,7 +4,7 @@
  * a failed fetch is evicted so the next call retries.
  */
 import { fetchJsonGz } from '@/lib/data/fetch-gz'
-import type { ChapterShard, CourseIndex, CourseLevel, ExamManifestItem, ExamPaper, VocabEntry } from './types'
+import type { ChapterShard, CourseIndex, CourseLevel, ExamManifestItem, ExamPaper } from './types'
 
 const cache = new Map<string, Promise<unknown>>()
 
@@ -25,7 +25,6 @@ export const isChapter = (ch: number) => Number.isInteger(ch) && ch >= 1 && ch <
 
 export const loadCourseIndex = () => toriJson<CourseIndex>('index.json.gz')
 export const loadChapter = (ch: number) => toriJson<ChapterShard>(`ch-${String(ch).padStart(2, '0')}.json.gz`)
-export const loadExtraVocab = (lv: CourseLevel) => toriJson<VocabEntry[]>(`vocab-extra-${lv.toLowerCase()}.json.gz`)
 
 export const loadExamManifest = () => toriJson<ExamManifestItem[]>('exams/manifest.json.gz')
 export const loadExamPaper = (id: string) => toriJson<ExamPaper>(`exams/${id}.json.gz`)

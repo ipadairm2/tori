@@ -55,8 +55,10 @@ export interface PracticeReading {
 export interface ChapterShard {
   chapter: number
   level: CourseLevel
-  vocab: VocabEntry[]
-  grammar: GrammarPoint[]
+  /** ref = the same word in the unified lexicon (mono word id) */
+  vocab: (VocabEntry & { ref?: { id: string; kind: 'verbs' | 'vocab' } })[]
+  /** slug = the matching mono grammar point, when one exists */
+  grammar: (GrammarPoint & { slug?: string })[]
   kanji: KanjiGroup[]
   reading: {
     /** textbook page range, N4 chapters only */
@@ -81,7 +83,14 @@ export interface ChapterMeta {
 export interface CourseIndex {
   chapters: ChapterMeta[]
   grammarCategories: Record<CourseLevel, { categories: GrammarCategory[]; tips?: unknown }>
-  extraVocabCounts: Record<CourseLevel, number>
+}
+
+/** public/data/tori/lexicon.json.gz — Kotodori fields applied onto mono rows by the loader */
+export interface ToriLexicon {
+  words: Record<string, { vi?: string; ch?: number; minna?: number }>
+  kanji: Record<string, { hv?: string; vi?: string; ch?: number }>
+  /** mono grammar slug → the course grammar points that teach it */
+  grammar: Record<string, { id: string; ch: number }[]>
 }
 
 /** Reading-text furigana (ref/reading-furigana): sentence → segments; [kanji, reading] or plain text. */
