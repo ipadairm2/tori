@@ -31,6 +31,36 @@ export function parseContentFixes(tsv: string): ContentFix[] {
     })
 }
 
+/** A sentence as a furigana map keys it: plain text plus [kanji, reading] pairs. */
+export type Segment = string | [string, string]
+
+/**
+ * Exam and reading furigana are looked up by the exact sentence, so a corrected
+ * sentence needs its own entry or it silently renders without readings. Every
+ * pair whose kanji is still there keeps its reading; the rest is plain text.
+ */
+export function carryFurigana(map: Record<string, Segment[]>, fixes: ContentFix[]): Record<string, Segment[]> {
+  const plain = (s: string) => s.replace(/<\/?u>/g, '')
+  for (const fix of fixes) {
+    const from = plain(fix.from)
+    const to = plain(fix.to)
+    if (!map[from] || map[to]) continue
+    const out: Segment[] = []
+    let at = 0
+    for (const segment of map[from]) {
+      if (!Array.isArray(segment)) continue
+      const found = to.indexOf(segment[0], at)
+      if (found < 0) continue
+      if (found > at) out.push(to.slice(at, found))
+      out.push(segment)
+      at = found + segment[0].length
+    }
+    if (at < to.length) out.push(to.slice(at))
+    map[to] = out
+  }
+  return map
+}
+
 export function applyContentFixes<T>(file: string, data: T, fixes: ContentFix[]): T {
   for (const fix of fixes) {
     if (fix.file !== file) continue

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { applyContentFixes, parseContentFixes } from './lib/tori-content-fixes'
+import { applyContentFixes, carryFurigana, parseContentFixes } from './lib/tori-content-fixes'
 
 const root = join(import.meta.dirname, '..')
 const source = (file: string) => join(root, 'content', 'kotodori', 'data', file)
@@ -17,6 +17,37 @@ describe('content corrections', () => {
         ? JSON.parse(readFileSync(source(file), 'utf8'))
         : structuredClone({ ...((await import(pathToFileURL(source(file)).href)) as object) })
       expect(() => applyContentFixes(file, data, fixes)).not.toThrow()
+    }
+  })
+
+  it('no corrected sentence loses its furigana', () => {
+    const plain = (s: string) => s.replace(/<\/?u>/g, '')
+    for (const file of ['exams/exam-furigana.json', 'reading-furigana.json']) {
+      const map = carryFurigana(JSON.parse(readFileSync(source(file), 'utf8')), fixes)
+      const lost = fixes.filter((f) => map[plain(f.from)] && !map[plain(f.to)])
+      expect(lost.map((f) => `${f.file} ${f.path}`)).toEqual([])
+      for (const f of fixes) {
+        const segments = map[plain(f.to)]
+        if (segments) expect(segments.map((s) => (Array.isArray(s) ? s[0] : s)).join('')).toBe(plain(f.to))
+      }
+    }
+  })
+
+  it('keeps each grammar example’s ja in step with the ruby that is shown', () => {
+    const strip = (html: string) => html.replace(/<rp>\(<\/rp><rt>.*?<\/rt><rp>\)<\/rp>|<\/?ruby>/g, '')
+    const pairs = (data: unknown, out: string[] = []): string[] => {
+      if (data && typeof data === 'object') {
+        const o = data as Record<string, unknown>
+        if (typeof o.ja === 'string' && typeof o.jaRuby === 'string' && o.jaRuby && strip(o.jaRuby) !== o.ja) out.push(o.ja)
+        for (const v of Object.values(o)) pairs(v, out)
+      }
+      return out
+    }
+    for (const file of ['n5/grammar.json', 'n4/grammar.json']) {
+      const before = pairs(JSON.parse(readFileSync(source(file), 'utf8')))
+      const after = pairs(applyContentFixes(file, JSON.parse(readFileSync(source(file), 'utf8')), fixes))
+      // nothing new may disagree (one pair already does in the Kotodori source)
+      expect(after.filter((ja) => !before.includes(ja))).toEqual([])
     }
   })
 

@@ -13,7 +13,7 @@ import { pathToFileURL } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 import { toRomaji } from 'wanakana'
 import { writeJsonGz } from './lib/gzip-out'
-import { applyContentFixes, parseContentFixes } from './lib/tori-content-fixes'
+import { applyContentFixes, carryFurigana, parseContentFixes } from './lib/tori-content-fixes'
 import { applyCorrections, parseCorrections } from './lib/tori-corrections'
 import { alignFurigana, buildIndex, matchWord, sentenceFurigana, type LexRow } from './lib/tori-match'
 import { EXAMPLE_SHARDS, exampleShard } from '../src/lib/tori/shards'
@@ -24,7 +24,12 @@ const OUT = join(import.meta.dirname, '..', 'public', 'data', 'tori')
 type Row = Record<string, any>
 // review fixes for everything except vocabulary, applied as each file is read
 const contentFixes = parseContentFixes(readFileSync(join(import.meta.dirname, '..', 'content', 'tori', 'content-corrections.tsv'), 'utf8'))
-const json = (p: string): any => applyContentFixes(p, JSON.parse(readFileSync(join(SRC, p), 'utf8')), contentFixes)
+// maps keyed by whole sentences: corrected sentences need their own entries
+const FURIGANA_MAPS = ['exams/exam-furigana.json', 'reading-furigana.json']
+const json = (p: string): any => {
+  const data = applyContentFixes(p, JSON.parse(readFileSync(join(SRC, p), 'utf8')), contentFixes)
+  return FURIGANA_MAPS.includes(p) ? carryFurigana(data, contentFixes) : data
+}
 // A variable specifier keeps tsc -b from type-checking the content modules
 // (they import Kotodori's '@/types' paths, which don't exist here).
 const mod = async (p: string): Promise<Row> =>
