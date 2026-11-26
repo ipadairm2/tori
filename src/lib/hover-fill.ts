@@ -10,8 +10,9 @@ export function fillDiameter(x: number, y: number, width: number, height: number
 }
 
 export function trackFill(e: PointerEvent, entering: boolean): void {
-  // touch has no hover: a tap would leave the fill stuck on
-  if (e.pointerType === 'touch') return
+  // touch has no hover: a tap would leave the fill stuck on. The media query catches
+  // phones that report the follow-up events as 'mouse' (seen in WebKit).
+  if (e.pointerType === 'touch' || globalThis.matchMedia?.('(hover: none)').matches) return
   const el = (e.target as Element).closest<HTMLElement>('.fx')
   // moving between an element's own children is neither entry nor exit
   if (!el || el.contains(e.relatedTarget as Node | null)) return
