@@ -21,7 +21,8 @@ export function setTheme(theme: Theme): void {
   applyTheme(theme)
 }
 
-export type FontChoice = 'serif' | 'sans'
+/** 'sans' is the default (JetBrains Mono for text); 'system' is the original sans stack. */
+export type FontChoice = 'serif' | 'sans' | 'system'
 export type FontKind = 'text' | 'ja'
 
 const FONT_KEYS: Record<FontKind, string> = {
@@ -34,14 +35,15 @@ const FONT_ATTRS: Record<FontKind, 'fontText' | 'fontJa'> = {
 }
 
 export function getFontPref(kind: FontKind): FontChoice {
-  // default is sans — a stored 'serif' is an explicit user pick
-  return localStorage.getItem(FONT_KEYS[kind]) === 'serif' ? 'serif' : 'sans'
+  // a stored 'serif' or 'system' is an explicit user pick
+  const v = localStorage.getItem(FONT_KEYS[kind])
+  return v === 'serif' || v === 'system' ? v : 'sans'
 }
 
 export function setFontPref(kind: FontKind, choice: FontChoice): void {
   localStorage.setItem(FONT_KEYS[kind], choice)
   const el = document.documentElement
-  if (choice === 'serif') el.dataset[FONT_ATTRS[kind]] = 'serif'
+  if (choice !== 'sans') el.dataset[FONT_ATTRS[kind]] = choice
   else delete el.dataset[FONT_ATTRS[kind]]
 }
 

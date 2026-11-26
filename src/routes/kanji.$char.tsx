@@ -143,7 +143,7 @@ function KanjiDetailPage() {
           </span>
           <div className="min-w-0">
             <p className="text-xl">
-              <KanjiMeaning entry={entry} />
+              <KanjiMeaning entry={entry} detail />
             </p>
             {entry.ch && (
               <Link

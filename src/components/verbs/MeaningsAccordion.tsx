@@ -12,20 +12,21 @@ import { ExampleJa, ParseSentenceLink } from './ExampleSentences'
 export function MeaningsAccordion({ senses, vi }: { senses: WordSense[]; vi?: string }) {
   const [open, setOpen] = useState<number | null>(null)
   const language = useGloss()
-  if (language === 'vi' && vi) {
-    return (
-      <section>
-        <h2 className="mb-2 text-lg font-semibold">Meanings</h2>
-        <p className="text-sm">{vi}</p>
-      </section>
-    )
-  }
-  if (senses.length === 0) return null
+  const viMeaning = language === 'vi' ? vi : undefined
+  if (senses.length === 0 && !viMeaning) return null
 
   return (
     <section>
       <h2 className="mb-2 text-lg font-semibold">Meanings</h2>
-      <div className="divide-y divide-border/60 rounded-lg border">
+      {viMeaning && (
+        <p lang="vi" className="text-lg font-medium">
+          {viMeaning}
+        </p>
+      )}
+      {viMeaning && senses.length > 0 && (
+        <h3 className="mt-3 mb-1 text-xs text-muted-foreground">English Senses</h3>
+      )}
+      <div className={cn('divide-y divide-border/60 rounded-lg border', senses.length === 0 && 'hidden')}>
         {senses.map((sense, i) => {
           const isOpen = open === i
           const expandable = sense.examples.length > 0 || sense.gloss.length > 1

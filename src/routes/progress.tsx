@@ -80,7 +80,7 @@ function AccuracyBar({ value, className }: { value: number; className?: string }
   return (
     <div className={cn('h-1.5 overflow-hidden rounded-full bg-muted', className)}>
       <div
-        className={cn('h-full', value < 0.6 ? 'bg-destructive/70' : 'bg-primary')}
+        className={cn('h-full', value < 0.6 ? 'bar-weak' : 'bg-primary')}
         style={{ width: `${Math.round(value * 100)}%` }}
       />
     </div>
@@ -265,7 +265,7 @@ function ProgressPage() {
                   key={i}
                   className={cn(
                     'max-w-4 flex-1 rounded-sm',
-                    acc < 0.6 ? 'bg-destructive/60' : 'bg-primary/70',
+                    acc < 0.6 ? 'bar-weak' : 'bg-primary/70',
                   )}
                   style={{ height: `${Math.max(8, Math.round(acc * 100))}%` }}
                   title={`${s.date} · ${s.kind ?? 'verb'} quiz · ${s.correct}/${s.total}`}

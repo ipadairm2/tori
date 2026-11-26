@@ -124,36 +124,36 @@ export const Route = createFileRoute('/parser')({
 const HAS_KANJI = /[㐀-䶿一-鿿]/u
 
 /**
- * Underline color per POS bucket, carried as a custom property so the same
+ * Underline style and shade per POS bucket, carried as a custom property so the same
  * value drives text-decoration-color normally AND border-bottom-color when
  * the flex-stack ruby is active (non-default furigana size) — decorations
  * can't propagate into that atomic inline box, so `.parser-underline` in
  * index.css redraws the line as a border. Second map: faded not-in-JLPT tint.
  */
 const POS_DECOR: Record<PosKey, string> = {
-  verb: '[--pos-line:var(--color-primary)]',
-  noun: '[--pos-line:color-mix(in_oklab,var(--color-sky-500)_80%,transparent)]',
-  adjective: '[--pos-line:color-mix(in_oklab,var(--color-amber-500)_90%,transparent)]',
-  adverb: '[--pos-line:color-mix(in_oklab,var(--color-violet-500)_80%,transparent)]',
-  particle: '[--pos-line:color-mix(in_oklab,var(--color-muted-foreground)_50%,transparent)]',
-  other: '[--pos-line:color-mix(in_oklab,var(--color-muted-foreground)_50%,transparent)]',
+  verb: '[--pos-line:color-mix(in_oklab,var(--color-foreground)_100%,transparent)] decoration-solid [--pos-style:solid]',
+  noun: '[--pos-line:color-mix(in_oklab,var(--color-foreground)_100%,transparent)] decoration-dotted [--pos-style:dotted]',
+  adjective: '[--pos-line:color-mix(in_oklab,var(--color-foreground)_100%,transparent)] decoration-dashed [--pos-style:dashed]',
+  adverb: '[--pos-line:color-mix(in_oklab,var(--color-foreground)_100%,transparent)] decoration-double [--pos-style:double] [--pos-width:3px]',
+  particle: '[--pos-line:color-mix(in_oklab,var(--color-muted-foreground)_50%,transparent)] decoration-dotted',
+  other: '[--pos-line:color-mix(in_oklab,var(--color-muted-foreground)_50%,transparent)] decoration-dotted',
 }
 const POS_DECOR_FADED: Record<PosKey, string> = {
-  verb: '[--pos-line:color-mix(in_oklab,var(--color-primary)_40%,transparent)]',
-  noun: '[--pos-line:color-mix(in_oklab,var(--color-sky-500)_35%,transparent)]',
-  adjective: '[--pos-line:color-mix(in_oklab,var(--color-amber-500)_40%,transparent)]',
-  adverb: '[--pos-line:color-mix(in_oklab,var(--color-violet-500)_35%,transparent)]',
+  verb: '[--pos-line:color-mix(in_oklab,var(--color-foreground)_35%,transparent)] decoration-solid [--pos-style:solid]',
+  noun: '[--pos-line:color-mix(in_oklab,var(--color-foreground)_35%,transparent)] decoration-dotted [--pos-style:dotted]',
+  adjective: '[--pos-line:color-mix(in_oklab,var(--color-foreground)_35%,transparent)] decoration-dashed [--pos-style:dashed]',
+  adverb: '[--pos-line:color-mix(in_oklab,var(--color-foreground)_35%,transparent)] decoration-double [--pos-style:double] [--pos-width:3px]',
   particle: '',
   other: '',
 }
 
-const UNDERLINE = 'parser-underline underline decoration-dotted decoration-(--pos-line) underline-offset-4'
+const UNDERLINE = 'parser-underline underline decoration-(--pos-line) underline-offset-4'
 
 const LEGEND: { key: PosKey; label: string; swatch: string }[] = [
-  { key: 'verb', label: 'Verb', swatch: 'bg-primary' },
-  { key: 'noun', label: 'Noun', swatch: 'bg-sky-500/80' },
-  { key: 'adjective', label: 'Adjective', swatch: 'bg-amber-500/90' },
-  { key: 'adverb', label: 'Adverb', swatch: 'bg-violet-500/80' },
+  { key: 'verb', label: 'Verb', swatch: 'border-solid' },
+  { key: 'noun', label: 'Noun', swatch: 'border-dotted' },
+  { key: 'adjective', label: 'Adjective', swatch: 'border-dashed' },
+  { key: 'adverb', label: 'Adverb', swatch: 'border-double !border-b-[3px]' },
 ]
 
 function wordPosKey(word: ParsedWord): PosKey {
@@ -792,12 +792,12 @@ function ParserPage() {
           </p>
         </div>
 
-        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 text-sm">
+        <div className="rounded-lg border border-foreground/40 bg-muted/50 text-sm">
           <button
             type="button"
             onClick={() => setNoticeOpen((o) => !o)}
             aria-expanded={noticeOpen}
-            className="flex w-full items-center gap-1.5 px-3.5 py-3 text-left font-medium text-amber-700 dark:text-amber-400"
+            className="flex w-full items-center gap-1.5 px-3.5 py-3 text-left font-medium"
           >
             <TriangleAlert className="size-4 shrink-0" /> Important Notice
             <ChevronDown
@@ -1087,11 +1087,11 @@ function ParserPage() {
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                   {LEGEND.map((l) => (
                     <span key={l.key} className="flex items-center gap-1">
-                      <span className={cn('h-0.5 w-4 rounded-full', l.swatch)} />
+                      <span className={cn('w-5 border-b-2 border-foreground', l.swatch)} />
                       {l.label}
                     </span>
                   ))}
-                  <span>· faded underline = not in the dictionary · gray = particles &amp; endings</span>
+                  <span>· faded underline = not in the dictionary · faint dots = particles &amp; endings</span>
                 </div>
               ) : (
                 !smart && (

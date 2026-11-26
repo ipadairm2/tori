@@ -266,9 +266,9 @@ function QuestionCard({
               onClick={() => setChoice(optNum)}
               className={cn(
                 'flex items-baseline gap-2 rounded-md border px-3 py-2 text-left text-sm leading-loose transition-colors duration-100',
-                picked && correctOpt && 'border-success/60 bg-success/10',
-                picked && !correctOpt && 'border-destructive/60 bg-destructive/10',
-                !picked && showAnswer && correctOpt && 'border-success/60 bg-success/5',
+                picked && correctOpt && 'border-2 border-foreground bg-muted font-medium',
+                picked && !correctOpt && 'border-2 border-dashed border-foreground',
+                !picked && showAnswer && correctOpt && 'border-2 border-foreground',
                 !picked && !(showAnswer && correctOpt) && 'bg-background hover:bg-muted/50',
               )}
             >
@@ -277,7 +277,8 @@ function QuestionCard({
               </span>
               <span lang="ja" className="min-w-0 break-words">
                 <ReadingText text={label} map={furiganaMap} show={showFurigana} />
-              </span>
+              {(picked || showAnswer) && correctOpt ? ' ✓' : picked ? ' ✕' : ''}
+            </span>
             </button>
           )
         })}

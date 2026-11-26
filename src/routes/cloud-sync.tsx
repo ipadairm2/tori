@@ -141,7 +141,7 @@ function CloudSyncPage() {
             href="https://myaccount.google.com/permissions"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary underline-offset-2 hover:underline"
+            className="break-all text-primary underline-offset-2 hover:underline"
           >
             myaccount.google.com/permissions
           </a>

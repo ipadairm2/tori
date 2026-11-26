@@ -9,7 +9,8 @@
       content="Tori — a fast Japanese dictionary and trainer, no account required. 230,000+ words with conjugations, furigana, and example sentences; 740,000+ proper names; verb and vocabulary quizzes. Progress stays in your browser, with optional Google Drive sync."
     />
     <title>Tori — Japanese Study Companion</title>
-    <meta name="theme-color" content="#D97757" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
     <!-- rich link previews (Discord, Slack, X…). og:image is resolved
          against the page URL; replace with an absolute URL if a host
          ever complains. -->
@@ -47,8 +48,9 @@
           if (dark) document.documentElement.classList.add('dark')
           // font preferences (default sans/sans; stored 'serif' is an
           // explicit pick) — set pre-paint to avoid font flash
-          if (localStorage.getItem('nihongo-mono:font-text') === 'serif')
-            document.documentElement.dataset.fontText = 'serif'
+          const fontText = localStorage.getItem('nihongo-mono:font-text')
+          if (fontText === 'serif' || fontText === 'system')
+            document.documentElement.dataset.fontText = fontText
           if (localStorage.getItem('nihongo-mono:font-ja') === 'serif')
             document.documentElement.dataset.fontJa = 'serif'
           // font sizes (default is the smallest; bigger is opt-in):

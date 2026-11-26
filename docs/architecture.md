@@ -870,7 +870,7 @@ regardless of host compression config.
   captions (Essentials / Language / Tools — the drawer groups Dictionary
   and Kanji under Essentials while the desktop header keeps them as
   top-level links, an owner request) that must stay visually distinct
-  from the links. A floating terracotta search button (bottom-right, 24px
+  from the links. A floating search button (bottom-right, 24px
   insets) opens the palette via `OPEN_PALETTE_EVENT`.
 - **Footer**: attribution line, the About & licences link, and a GitHub
   icon link to github.com/stndaru/nihongo-mono (inline SVG in
@@ -938,10 +938,10 @@ regardless of host compression config.
     `column-reverse` keeps the base DOM-first at the bottom;
     `baseline-source: last` hands the container baseline to it (0px
     spread measured vs adjacent plain text).
-- **Primary color is Claude-style terracotta**: light
-  `oklch(0.65 0.14 41)` (~#D97757), dark `oklch(0.72 0.13 44)` — the owner
-  asked for it and then asked for the lighter light-mode shade; don't
-  darken it back. The favicon (open book) and `theme-color` use #D97757.
+- **Strict monochrome** (decision 79): every token has zero chroma, so no
+  state may rely on hue. Use fill vs outline, solid/dashed/dotted lines,
+  hatching (`.bar-weak`) and ✓/✕ marks. `a/button.text-primary` is always
+  underlined. Latin text offers Mono (default), Sans-serif and Serif.
 - Japanese text must carry `lang="ja"` — the `[lang="ja"]` selector applies
   the Japanese font stack, and Latin stacks deliberately have no generic
   fallback so JP glyphs fall through correctly.

@@ -26,7 +26,7 @@ export function Chip({
       className={cn(
         'h-7 rounded-md border px-2 text-xs transition-colors duration-100',
         active
-          ? 'border-primary/50 bg-primary/10 font-medium text-primary'
+          ? 'border-foreground/70 bg-primary/10 font-medium text-foreground'
           : 'text-muted-foreground hover:bg-muted hover:text-foreground',
         // no pointer-events-none: the title tooltip must still explain why
         disabled && 'opacity-50',

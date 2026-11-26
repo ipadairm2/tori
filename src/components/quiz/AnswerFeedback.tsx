@@ -47,9 +47,7 @@ export function AnswerFeedback({
       <div
         className={cn(
           'flex items-center gap-2 rounded-md p-3 text-sm font-medium',
-          correct
-            ? 'bg-success/10 text-success'
-            : 'bg-destructive/10 text-destructive',
+          correct ? 'bg-foreground text-background' : 'border-2 border-dashed border-foreground',
         )}
       >
         {correct ? <Check className="size-4" /> : <X className="size-4" />}
@@ -201,7 +199,7 @@ function OtherConjugationOptions({
               {labels.length > 0 ? labels.join(' / ') : 'another form'} of{' '}
               <span lang="ja">{question.verb.kanji}</span>
             </span>
-            {picked && <span className="text-xs text-destructive">your answer</span>}
+            {picked && <span className="text-xs font-semibold underline">your answer</span>}
             <button
               type="button"
               title="Word summary"

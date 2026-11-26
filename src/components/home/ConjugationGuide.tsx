@@ -76,7 +76,7 @@ function FormRow({ form }: { form: ConjugationForm }) {
                     {rule.explanation}
                   </p>
                   {rule.exceptions && (
-                    <p className="mt-1.5 text-xs leading-relaxed text-amber-700 dark:text-amber-400">
+                    <p className="mt-1.5 border-l-2 border-foreground pl-2 text-xs leading-relaxed">
                       {rule.exceptions}
                     </p>
                   )}

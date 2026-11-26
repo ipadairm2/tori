@@ -23,9 +23,9 @@ function R({ k, r }: { k: string; r: string }) {
 
 /** Per-card accent (kanji badge + label tint) so the three types scan apart. */
 const ACCENTS = {
-  godan: 'bg-primary/10 text-primary',
-  ichidan: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
-  irregular: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
+  godan: 'bg-foreground text-background',
+  ichidan: 'border-2 border-foreground',
+  irregular: 'border-2 border-dashed border-foreground',
 } as const
 
 function Card({
@@ -279,8 +279,8 @@ export function VerbCheatsheet() {
         </Card>
       </div>
 
-      <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3.5 py-3 text-sm">
-        <p className="font-medium text-amber-700 dark:text-amber-400">
+      <div className="rounded-lg border border-foreground/40 bg-muted/50 px-3.5 py-3 text-sm">
+        <p className="font-medium">
           The る trap — ichidan lookalikes that are godan
         </p>
         {/* flex-wrap, not separators-in-nowrap-spans: adjacent nowrap spans

@@ -95,7 +95,7 @@ function GrammarDetailPage() {
           <ul className="space-y-2">
             {entry.pitfalls.map((pitfall, i) => (
               <li key={i} className="flex gap-2.5 rounded-md border p-3 text-sm leading-relaxed">
-                <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-500" />
+                <TriangleAlert className="mt-0.5 size-4 shrink-0" />
                 <span>{pitfall}</span>
               </li>
             ))}

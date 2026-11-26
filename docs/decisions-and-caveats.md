@@ -1788,6 +1788,19 @@ feedback on many of these — treat them as requirements, not suggestions.
     Caveat: Tori content is a snapshot of Kotodori; re-sync by copying its
     `src/data` to `content/kotodori/data` and running `bun run data:tori`.
 
+79. **Strict monochrome, 2026-11-26 (owner request).** The terracotta accent,
+    red/green state colours and category hues are gone. Distinctions moved to
+    shape: quiz right = inverted fill, wrong = dashed frame; reading options add
+    ✓/✕; parser parts of speech use solid/dotted/dashed/double underlines;
+    below-60% bars are hatched; destructive buttons are heavy outlines.
+    Vietnamese mode no longer replaces mono's English on detail pages: the word
+    page leads with Vietnamese and keeps the English senses (and their
+    examples); the kanji page shows both. Mono's system sans stack is a Latin
+    font choice again (`data-font-text="system"`). Nothing of mono's is deleted:
+    its VPS deploy workflow stays in the tree, and GitHub Actions is disabled on
+    the private `origin` repo instead (re-enabling it would queue jobs for a
+    self-hosted runner that does not exist).
+
 ## Planned / discussed but not built
 
 - **Jreibun example sentences** once their dataset is published.

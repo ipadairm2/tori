@@ -370,8 +370,8 @@ function CounterCheatsheetPage() {
         </div>
       </section>
 
-      <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3.5 py-3 text-sm">
-        <p className="font-medium text-amber-700 dark:text-amber-400">
+      <div className="rounded-lg border border-foreground/40 bg-muted/50 px-3.5 py-3 text-sm">
+        <p className="font-medium">
           Sound changes — the same few patterns everywhere
         </p>
         <ul className="mt-1.5 list-disc space-y-1 pl-4 text-muted-foreground">
@@ -393,7 +393,7 @@ function CounterCheatsheetPage() {
             Age 20 is its own word: <span lang="ja">二十歳（はたち）</span>.
           </li>
         </ul>
-        <p className="mt-2 font-medium text-amber-700 dark:text-amber-400">
+        <p className="mt-2 font-medium">
           Dates 1st–10th are all irregular
         </p>
         <p lang="ja" className="mt-1.5 flex flex-wrap gap-x-3.5 gap-y-1 leading-relaxed">

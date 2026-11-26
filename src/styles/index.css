@@ -4,54 +4,54 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.985 0.002 90);
-  --foreground: oklch(0.205 0.005 285);
+  /* strict monochrome: zero chroma; states differ by fill, border style
+     and icons, never by hue */
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.17 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.205 0.005 285);
+  --card-foreground: oklch(0.17 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.205 0.005 285);
-  /* terracotta (Claude-style orange, ~#D97757) */
-  --primary: oklch(0.65 0.14 41);
-  --primary-foreground: oklch(0.985 0.002 90);
-  --secondary: oklch(0.955 0.004 286);
-  --secondary-foreground: oklch(0.21 0.006 285);
-  --muted: oklch(0.955 0.004 286);
-  --muted-foreground: oklch(0.552 0.014 285);
-  --accent: oklch(0.955 0.004 286);
-  --accent-foreground: oklch(0.21 0.006 285);
-  --destructive: oklch(0.577 0.215 27);
-  --destructive-foreground: oklch(0.985 0.002 90);
-  --success: oklch(0.577 0.15 152);
-  --success-foreground: oklch(0.985 0.002 90);
-  --border: oklch(0.92 0.004 286);
-  --input: oklch(0.92 0.004 286);
-  --ring: oklch(0.65 0.14 41);
+  --popover-foreground: oklch(0.17 0 0);
+  --primary: oklch(0.17 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.955 0 0);
+  --secondary-foreground: oklch(0.17 0 0);
+  --muted: oklch(0.955 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.955 0 0);
+  --accent-foreground: oklch(0.17 0 0);
+  --destructive: oklch(0.17 0 0);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.17 0 0);
+  --success-foreground: oklch(0.985 0 0);
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.9 0 0);
+  --ring: oklch(0.17 0 0);
   --radius: 0.5rem;
 }
 
 .dark {
-  --background: oklch(0.175 0.005 285);
-  --foreground: oklch(0.94 0.003 286);
-  --card: oklch(0.21 0.006 285);
-  --card-foreground: oklch(0.94 0.003 286);
-  --popover: oklch(0.21 0.006 285);
-  --popover-foreground: oklch(0.94 0.003 286);
-  /* lighter warm terracotta for dark surfaces */
-  --primary: oklch(0.72 0.13 44);
-  --primary-foreground: oklch(0.175 0.005 285);
-  --secondary: oklch(0.274 0.006 286);
-  --secondary-foreground: oklch(0.94 0.003 286);
-  --muted: oklch(0.274 0.006 286);
-  --muted-foreground: oklch(0.705 0.015 286);
-  --accent: oklch(0.274 0.006 286);
-  --accent-foreground: oklch(0.94 0.003 286);
-  --destructive: oklch(0.66 0.19 25);
-  --destructive-foreground: oklch(0.175 0.005 285);
-  --success: oklch(0.68 0.14 152);
-  --success-foreground: oklch(0.175 0.005 285);
-  --border: oklch(0.29 0.008 286);
-  --input: oklch(0.29 0.008 286);
-  --ring: oklch(0.72 0.13 44);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.18 0 0);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.18 0 0);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.95 0 0);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.26 0 0);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.26 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.26 0 0);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.95 0 0);
+  --destructive-foreground: oklch(0.145 0 0);
+  --success: oklch(0.95 0 0);
+  --success-foreground: oklch(0.145 0 0);
+  --border: oklch(0.29 0 0);
+  --input: oklch(0.29 0 0);
+  --ring: oklch(0.95 0 0);
 }
 
 @theme inline {
@@ -87,6 +87,17 @@
 
 /* Quiz feedback/summary entrance — pure CSS so it runs off the main
    thread (replaced the per-answer anime.js call; see decision log). */
+/* links lost their colour cue in monochrome, so they stay underlined */
+:is(a, button).text-primary {
+  text-decoration-line: underline;
+  text-underline-offset: 2px;
+}
+/* hatched bar = below 60% accuracy (was red) */
+.bar-weak {
+  background-image: repeating-linear-gradient(
+    135deg, var(--color-foreground) 0 2px, transparent 2px 4px);
+}
+
 @keyframes quiz-enter {
   from {
     opacity: 0;
@@ -149,6 +160,9 @@
 .dark {
   --bg-dot: color-mix(in oklab, var(--color-foreground) 7%, transparent);
 }
+:root[data-font-text="system"] {
+  --font-latin: ui-sans-serif, system-ui, "Segoe UI", Arial;
+}
 :root[data-font-text="serif"] {
   --font-latin: Georgia, "Times New Roman", ui-serif;
 }
@@ -208,7 +222,7 @@
    on purpose: it must override the `underline` utility (layered). */
 :root[data-font-furigana-size] .parser-underline {
   text-decoration: none;
-  border-bottom: 2px dotted var(--pos-line, currentColor);
+  border-bottom: var(--pos-width, 2px) var(--pos-style, dotted) var(--pos-line, currentColor);
   padding-bottom: 1px;
   /* hug the glyphs: with the paragraph's /loose line-height the inline
      box (and so the border) would sit ~12px below the baseline */

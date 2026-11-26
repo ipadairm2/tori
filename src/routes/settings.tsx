@@ -126,9 +126,9 @@ function SettingsPage() {
             ))}
           </ChipGroup>
           <ChipGroup label="Text content">
-            {(['serif', 'sans'] as const).map((c) => (
+            {(['sans', 'system', 'serif'] as const).map((c) => (
               <Chip key={c} active={fontText === c} onClick={() => pickFont('text', c)}>
-                {c === 'serif' ? 'Serif' : 'Mono'}
+                {{ sans: 'Mono', system: 'Sans-serif', serif: 'Serif' }[c]}
               </Chip>
             ))}
           </ChipGroup>
