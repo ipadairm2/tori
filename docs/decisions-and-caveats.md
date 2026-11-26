@@ -1855,9 +1855,8 @@ feedback on many of these — treat them as requirements, not suggestions.
       on kanji: none beats wrong.
     - Settings → Import Progress accepts Kotodori's `tori-exams` store (a
       different origin, so it has to be carried by file) and only merges it.
-    - Corrections are idempotent (a source that already reads `to` is skipped),
-      so `scripts/port-to-kotodori.ts` can push them back without breaking the
-      next re-sync.
+    - Corrections are idempotent (a source that already reads `to` is skipped).
+      Kotodori is source material only: nothing is written back to it.
 
 84. **Self-hosting and content review, 2026-11-26.** A static release on a
     home-LAN VM behind Caddy, built by GitHub CI and applied by a runner that
@@ -1867,6 +1866,14 @@ feedback on many of these — treat them as requirements, not suggestions.
     file is read. First batch: the 12 past-paper/mock review batches (no wrong
     answer key found; Hán-Việt tones, two grammar rules, a particle left in a
     cloze passage). Unverified review findings are not applied.
+
+85. **Public hostname behind Cloudflare, 2026-11-27.** The owner points a
+    domain at the VM through their own reverse proxy, so the app is reachable
+    from the internet. Cloudflare caches `.gz` by extension and replaced the
+    origin's `no-cache` with 4 h, which would pair a new release's code with old
+    data: everything outside `/assets` and `/fonts` now sends
+    `CDN-Cache-Control: no-store`. `X-Robots-Tag: noindex` keeps it out of
+    search (mono's robots.txt is untouched). There is still no login.
 
 ## Planned / discussed but not built
 

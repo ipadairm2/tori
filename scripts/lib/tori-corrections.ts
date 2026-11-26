@@ -1,8 +1,7 @@
 /**
  * Review fixes for the copied Kotodori vocabulary (content/tori/vocab-corrections.tsv).
  * They are applied while packing, so content/kotodori/data stays a verbatim copy
- * and a re-sync cannot wipe them. A source that already reads `to` (ported back
- * to Kotodori) is left as is; one that reads neither `from` nor `to` is stale and
+ * and a re-sync cannot wipe them. A source that already reads `to` is left as is; one that reads neither `from` nor `to` is stale and
  * fails the build: re-check it, then update or delete the row.
  */
 export interface Correction {

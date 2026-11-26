@@ -34,7 +34,7 @@ describe('vocabulary corrections', () => {
     const fix = { id: 'x', field: 'pos', from: 'unknown', to: 'verb-group1' }
     applyCorrections(rows, [fix])
     expect(rows[0].verbGroup).toBe(1)
-    // a source that already carries the fix (ported back to Kotodori) is not stale
+    // a source that already carries the fix is not stale
     expect(() => applyCorrections(rows, [fix])).not.toThrow()
   })
 })
