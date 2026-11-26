@@ -976,6 +976,49 @@ regardless of host compression config.
   root-relative; swap to an absolute URL if a scraper demands it once the
   site has a domain.
 
+## JLPT Exams
+
+The six `src/routes/exams*.tsx` file routes are independent siblings. The index
+loads only the manifest; a paper validates its id against that manifest before
+loading its own compressed paper plus `exam-furigana`. Critical revision, study
+plan, and audit load their own `tori/exams/*.json.gz` shards through the shared
+Tori loader. Notebook solutions load a paper only when opened. Exam links disable
+intent prefetch; section/tab switches reuse the loader's cached promise. Section,
+critical tab/subcategory, and notebook section are normalized search parameters.
+
+`src/components/exams/` supplies mono controls for study and timed modes,
+multi-select Mondai filters, flags, answer navigation, section submission/reset,
+per-format scores, passages and evidence, star ordering, choice explanations,
+and listening diagrams/images with an accessible zoom dialog. Listening retains
+Kotodori's Japanese browser TTS with 0.8/0.9/1.0 rates, line replay, gated bilingual
+transcripts, and external reference-video links. No iframe, audio download, new
+runtime origin, or animation library is introduced. ExamText renders underline
+markers as text nodes and suppresses ruby on the tested span until revealed.
+
+Critical revision covers every packed grammar/kanji/vocabulary category,
+showdowns, star/cloze skeletons, look-alikes, rotation radar, sprint days, and the
+exam-morning checklist. Recall controls, accent-insensitive NFKC search (shared
+250 ms debounce plus transition), status filters, and 36-item pagination limit
+rendering. Study plan includes the daily roadmap, task checkboxes, pacing guide,
+attempt history, per-format weakness radar, and proportional score estimates.
+
+`src/lib/exams/store.ts` replaces Zustand with `useSyncExternalStore` and one
+validated snapshot at `nihongo-mono:tori-exams:state`. It stores section answers,
+flags, elapsed time and submitted scores; the latest 50 attempts; mistakes and
+bookmarks; task completion; audit/critical statuses; and the furigana preference.
+Cross-tab storage events refresh subscribers. Failed writes retain in-memory
+progress. This exam snapshot is independent of the existing word-progress sync.
+Submissions count unanswered questions as wrong. Two consecutive correct retries
+retire an unbookmarked mistake; bookmarks survive mastery. Drills use separate
+answers, keep a stable batch, and never overwrite a paper score or history.
+
+Scores preserve Kotodori's proportional 120/60 model with thresholds 38, 19, and
+90/180. They are study estimates, not official IRT scores; incomplete written
+sections extrapolate the available section averages. Submitted answers are
+immutable until Reset Section. Timers count active timed-mode wall time, can be
+paused, persist elapsed seconds, and warn at the recommended time without
+auto-submission. See decision 77 for migration limitations and measurements.
+
 ## localStorage keys (all `nihongo-mono:` prefixed)
 
 `progress:v1` (per-word stats incl. kind/run, per-form tallies, sessions,

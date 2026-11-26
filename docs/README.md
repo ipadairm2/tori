@@ -1,5 +1,12 @@
 # nihongo mono — developer handover docs
 
+The Tori exam port adds `/exams`, `/exams/$paperId`, `/exams/critical`,
+`/exams/plan`, `/exams/audit`, and `/exams/mistakes`: bilingual papers and
+solutions, timed attempts, listening illustrations/TTS, critical revision,
+study tasks, the July 2026 audit, and a persistent mistake notebook. See
+[architecture.md](architecture.md#jlpt-exams) and decision 77 for the data,
+persistence, scoring, and migration boundaries.
+
 This folder is the onboarding path for a new developer (human or AI) taking
 over the project. The condensed per-feature operating checklist (gates,
 verification, doc updates, performance rules) is [`AGENTS.md`](../AGENTS.md)

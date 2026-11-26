@@ -1,0 +1,211 @@
+import type { StudyPlanData } from '@/lib/tori/exam-types'
+import { useT } from '@/lib/tori/gloss'
+import { useExamStore, attemptKey } from '@/lib/exams/store'
+import {
+  aggregateFormatStats,
+  estimateJlptN4Result,
+  FORMAT_LABELS,
+} from '@/lib/exams/scoring'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Badge } from '@/components/ui/badge'
+import { RevisionList } from './critical/RevisionList'
+import { TaskLink } from './TaskLink'
+
+export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
+  const t = useT(),
+    {
+      completedTasks,
+      toggleTask,
+      history,
+      mistakes,
+      attempts,
+      criticalStatus,
+      setCriticalStatus,
+    } = useExamStore((s) => s)
+  const tasks = plan.days.flatMap((d) => d.tasks)
+  const stats = aggregateFormatStats(history)
+  const paperIds = [...new Set(history.map((h) => h.examId))]
+  const { scoringGuide: guide } = plan
+  return (
+    <div className="space-y-6">
+      <div className="space-y-2">
+        <h2 className="text-xl font-semibold">
+          {t({ en: 'JLPT N4 Review Sprint', vi: 'Tổng Ôn JLPT N4' })} ·{' '}
+          {plan.examDate}
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          {tasks.filter((x) => completedTasks[x.id]).length}/{tasks.length}{' '}
+          Tasks · {Object.keys(mistakes).length} Active Mistakes
+        </p>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {plan.scientificPrinciples.map((p) => (
+          <article key={p.id} className="space-y-2 rounded-lg border p-3">
+            <h3 className="font-medium">{t(p.title)}</h3>
+            <p className="text-sm text-muted-foreground">{t(p.summary)}</p>
+          </article>
+        ))}
+      </div>
+      <section className="space-y-3 rounded-lg border p-4">
+        <h3 className="font-semibold">N4 Pass Criteria & Pacing</h3>
+        <p className="text-sm">
+          Total ≥ {guide.passTotal}/{guide.totalMax} · Language + Reading ≥{' '}
+          {guide.passKnowledgeReading}/{guide.knowledgeReadingMax} · Listening ≥{' '}
+          {guide.passListening}/{guide.listeningMax}
+        </p>
+        {guide.sections.map((sec) => (
+          <div key={sec.code} className="border-t pt-2 text-sm">
+            <p className="font-medium">
+              {t(sec.title)} · {sec.officialMinutes}m · {sec.questionCount}{' '}
+              Questions
+            </p>
+            <p className="mt-1 text-muted-foreground">{t(sec.pacingAdvice)}</p>
+          </div>
+        ))}
+      </section>
+      <section className="space-y-3">
+        <h3 className="font-semibold">Weakness Radar</h3>
+        {stats.length ? (
+          stats.map((stat) => (
+            <div
+              key={stat.format}
+              className="flex flex-wrap justify-between gap-2 border-b pb-2 text-sm"
+            >
+              <span>{t(FORMAT_LABELS[stat.format])}</span>
+              <span className="font-mono">
+                {stat.correct}/{stat.total} · {stat.accuracy}%
+              </span>
+            </div>
+          ))
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            Complete A Section To Build Your Radar.
+          </p>
+        )}
+      </section>
+      {paperIds.length > 0 && (
+        <section className="space-y-2">
+          <h3 className="font-semibold">Latest Paper Estimates</h3>
+          {paperIds.map((id) => {
+            const scores = Object.fromEntries(
+              (['vocab', 'grammar', 'reading', 'listening'] as const).flatMap(
+                (section) => {
+                  const a = attempts[attemptKey(id, section)]
+                  return a?.submitted && a.lastScore
+                    ? [[section, a.lastScore]]
+                    : []
+                },
+              ),
+            )
+            const estimate = estimateJlptN4Result(scores)
+            return (
+              <p key={id} className="text-sm">
+                {id} · {estimate.totalScore ?? '—'}/180 ·{' '}
+                {estimate.passed === null
+                  ? 'Incomplete'
+                  : estimate.passed
+                    ? 'Estimated Pass'
+                    : 'Below Pass Marks'}
+              </p>
+            )
+          })}
+          <p className="text-xs text-muted-foreground">
+            Proportional study estimates; official JLPT uses IRT scaling.
+          </p>
+        </section>
+      )}
+      <section className="space-y-3">
+        <h3 className="font-semibold">Daily Roadmap</h3>
+        {plan.days.map((day) => (
+          <details
+            key={day.day}
+            className="rounded-lg border p-3"
+            open={
+              day ===
+              plan.days.find((d) =>
+                d.tasks.some((task) => !completedTasks[task.id]),
+              )
+            }
+          >
+            <summary className="cursor-pointer font-medium">
+              Day {day.day} · {day.date} · {t(day.title)} ·{' '}
+              {day.tasks.filter((task) => completedTasks[task.id]).length}/
+              {day.tasks.length}
+            </summary>
+            <p className="my-2 text-sm text-muted-foreground">{t(day.phase)}</p>
+            <div className="mb-3 flex flex-wrap gap-1">
+              {day.focusTags.map((tag) => (
+                <Badge key={tag} variant="outline">
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+            <div className="space-y-3">
+              {day.tasks.map((task) => (
+                <article key={task.id} className="space-y-2 border-t pt-3">
+                  <label className="flex items-start gap-2">
+                    <Checkbox
+                      checked={!!completedTasks[task.id]}
+                      onCheckedChange={() => toggleTask(task.id)}
+                    />
+                    <span className="text-sm font-medium">
+                      {t(task.title)} · {task.minutes}m
+                    </span>
+                  </label>
+                  <p className="text-sm text-muted-foreground">
+                    {t(task.detail)}
+                  </p>
+                  {task.href && (
+                    <TaskLink href={task.href}>
+                      {t(task.hrefLabel) || 'Open Task'}
+                    </TaskLink>
+                  )}
+                </article>
+              ))}
+            </div>
+          </details>
+        ))}
+      </section>
+      <section className="space-y-3">
+        <h3 className="font-semibold">High-Frequency Patterns</h3>
+        <RevisionList
+          items={plan.highFrequencyPatterns.map((x) => ({
+            ...x,
+            id: `plan:${x.grammarId}`,
+          }))}
+          statuses={criticalStatus}
+          onStatus={setCriticalStatus}
+          title={(x) => (
+            <span>
+              {x.grammarId} <Badge variant="outline">{x.priority}</Badge>
+            </span>
+          )}
+        >
+          {(x) => (
+            <>
+              <p>{t(x.examTip)}</p>
+              <p className="text-xs text-muted-foreground">
+                {x.appearedIn.join(' · ')}
+              </p>
+            </>
+          )}
+        </RevisionList>
+      </section>
+      {history.length > 0 && (
+        <details className="rounded-lg border p-3">
+          <summary className="cursor-pointer">
+            Attempt History · {history.length}/50
+          </summary>
+          <div className="mt-3 space-y-2">
+            {[...history].reverse().map((h, i) => (
+              <p key={i} className="text-sm">
+                {new Date(h.completedAt).toLocaleString()} · {h.examId} ·{' '}
+                {h.section} · {h.correct}/{h.total}
+              </p>
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
+  )
+}
