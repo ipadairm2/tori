@@ -1865,7 +1865,7 @@ feedback on many of these — treat them as requirements, not suggestions.
     (file, path, from, to; 漢字《かんじ》 for furigana), applied as each source
     file is read. First batch: the 12 past-paper/mock review batches (no wrong
     answer key found; Hán-Việt tones, two grammar rules, a particle left in a
-    cloze passage). Unverified review findings are not applied.
+    cloze passage). Later rows were not all cross-checked: see decision 86.
 
 85. **Public hostname behind Cloudflare, 2026-11-27.** The owner points a
     domain at the VM through their own reverse proxy, so the app is reachable
@@ -1874,6 +1874,22 @@ feedback on many of these — treat them as requirements, not suggestions.
     data: everything outside `/assets` and `/fonts` now sends
     `CDN-Cache-Control: no-store`. `X-Robots-Tag: noindex` keeps it out of
     search (mono's robots.txt is untouched). There is still no login.
+
+86. **Content review, second batch, 2026-11-27.** 93 of 102 review batches ran
+    before both tools hit their limits; **grammar_16 to grammar_24 were never
+    reviewed**. `content-corrections.tsv` now has 838 rows. Its `source` column
+    says how far to trust a row: two models (`antigravity+codex`,
+    `codex+antigravity`), one model checked by Claude (`antigravity+claude`,
+    `codex+claude`; no second opinion), or Claude alone (`claude-checked`).
+    Rejected findings, with the reason, are in `content-review-open.tsv`.
+    - Breakdown files were read past the overlay, so their rows did nothing;
+      pack-tori now reads them through it.
+    - Two reading questions had more than one defensible answer (17-1) or a
+      keyed answer the passage contradicts (25-2): one choice reworded in each.
+    - Known and left alone: a wrong remark about Chinese pronunciation in
+      reading 27-2 and an unclosed quote mark in 22-3 (the Japanese sentence is
+      also the furigana and breakdown key, so all three would need hand edits).
+    - Replaced example sentences may show some kanji without furigana.
 
 ## Planned / discussed but not built
 

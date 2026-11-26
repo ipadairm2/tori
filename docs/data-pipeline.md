@@ -187,3 +187,9 @@ After a re-sync a stale row fails the build: re-check it, then update or delete 
 Course sentences are written to `public/data/tori/examples/` (32 shards by
 word id; count in `src/lib/tori/shards.ts`). Kotodori is source material only:
 fixes are never written back to it (owner decision).
+
+Everything else (grammar, kanji, exams, readings, breakdowns, reference
+modules) is corrected through `content/tori/content-corrections.tsv`
+(`file, path, from, to, source, reason`), applied as pack-tori reads each file,
+with the same stale-row rule. `content-review-open.tsv` lists review findings
+that were not applied. Decision 86 explains the `source` values.

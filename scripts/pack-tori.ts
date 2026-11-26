@@ -167,7 +167,6 @@ const seen = { vocab: 0, grammar: 0, kanjiGroups: 0, guides: 0, practice: 0, pas
 for (const ch of CHAPTERS) {
   const lv = levelOf(ch)
   const kanjiCh = kanji[lv].find((k) => k.chapter === ch)
-  const breakdownFile = join(SRC, 'breakdowns', `${ch}.json`)
   const passageKeys = Object.keys(readingPassages).filter((k) => k.startsWith(`${ch}-`))
   const shard = {
     chapter: ch,
@@ -182,7 +181,7 @@ for (const ch of CHAPTERS) {
       guides: (readingGuides as Row[]).filter((g) => g.chapter === ch),
       practice: (practiceReadings as Row[]).filter((r) => r.chapter === ch),
       breakdowns: readdirSync(join(SRC, 'breakdowns')).includes(`${ch}.json`)
-        ? JSON.parse(readFileSync(breakdownFile, 'utf8'))
+        ? json(`breakdowns/${ch}.json`)
         : [],
     },
   }

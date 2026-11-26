@@ -12,10 +12,15 @@ describe('content corrections', () => {
 
   it('every row names a value that still reads `from` (or already `to`)', async () => {
     expect(new Set(fixes.map((f) => `${f.file}#${f.path}`)).size).toBe(fixes.length)
+    // modules also export helpers, which cannot be cloned and are never corrected
+    const exportedData = async (file: string) =>
+      structuredClone(
+        Object.fromEntries(
+          Object.entries((await import(pathToFileURL(source(file)).href)) as object).filter(([, v]) => typeof v !== 'function'),
+        ),
+      )
     for (const file of new Set(fixes.map((f) => f.file))) {
-      const data = file.endsWith('.json')
-        ? JSON.parse(readFileSync(source(file), 'utf8'))
-        : structuredClone({ ...((await import(pathToFileURL(source(file)).href)) as object) })
+      const data = file.endsWith('.json') ? JSON.parse(readFileSync(source(file), 'utf8')) : await exportedData(file)
       expect(() => applyContentFixes(file, data, fixes)).not.toThrow()
     }
   })
