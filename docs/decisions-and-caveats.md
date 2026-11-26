@@ -1769,6 +1769,25 @@ feedback on many of these — treat them as requirements, not suggestions.
   long-task observer per page/action); re-run that methodology after big
   data or route changes rather than trusting dev-server numbers.
 
+78. **Tori unifies Kotodori into mono's lexicon instead of running beside it,
+    2026-11-26.** Mono word ids are canonical. `scripts/pack-tori.ts` joins every
+    Kotodori word to a mono row (JLPT + Beyond tier) only when written form AND
+    reading agree (`scripts/lib/tori-match.ts`; kanji-only joins mis-pair
+    homographs like 方 かた/ほう) and writes a 51 KB id→fields lexicon that
+    `loader.ts` applies to every word/kanji row (`vi`, `ch`, `minna`, `hv`), so
+    dictionary, detail pages, quiz, palette and parser read one row shape. Of the
+    1,065 chapterless Minna words, 826 already existed and were dropped (their
+    fields enrich the existing row); 239 were added as N5/N4 vocab with ids
+    9xxxxxx (outside JMdict's range; `findVocab` routes them) and never as
+    verbs, since the conjugation engine needs a dictionary form and class.
+    Audit: `content/tori/extras-audit.tsv`. Grammar is linked, not merged
+    (`content/tori/grammar-map.json`, integrity-tested) because mono grammar
+    prose must stay original. Exam state moved into the progress document so
+    export/import and Drive sync cover it; the legacy key migrates once and is
+    removed only after the unified document is written.
+    Caveat: Tori content is a snapshot of Kotodori; re-sync by copying its
+    `src/data` to `content/kotodori/data` and running `bun run data:tori`.
+
 ## Planned / discussed but not built
 
 - **Jreibun example sentences** once their dataset is published.

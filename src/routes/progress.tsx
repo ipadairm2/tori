@@ -205,7 +205,7 @@ function ProgressPage() {
           tracked here: how often you met it, how often you got it right, and
           where you're weakest.
         </p>
-        <div className="mt-5 flex justify-center gap-2">
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Button asChild>
             <Link to="/quiz">Conjugation Quiz</Link>
           </Button>
