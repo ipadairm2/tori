@@ -1,3 +1,5 @@
+import { useWordGloss } from '@/components/verbs/word-gloss'
+import { searchPages, type PageHit } from './pages'
 import { startTransition, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { BookOpen, ScanText, Search } from 'lucide-react'
@@ -28,6 +30,7 @@ import type {
 import { cn } from '@/lib/utils'
 
 type Hit =
+  | PageHit
   | { kind: 'verb'; word: VerbEntry; score: number }
   | { kind: 'vocab'; word: VocabEntry; score: number }
   | { kind: 'grammar'; entry: GrammarEntry; score: number }
@@ -50,6 +53,7 @@ export const OPEN_PALETTE_EVENT = 'nihongo-mono:open-palette'
  * stays instant and light.
  */
 export function CommandPalette() {
+  const meaning = useWordGloss()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -127,9 +131,10 @@ export function CommandPalette() {
   }, [query])
 
   const hits = useMemo((): Hit[] | null => {
-    if (!words) return null
     const q = debounced.trim()
     if (!q) return []
+    const pages = searchPages(q)
+    if (!words) return pages.length ? pages : null
     const merged: Hit[] = [
       ...searchWordsScored(words.verbs, q).map(
         (s): Hit => ({ kind: 'verb', word: s.word, score: s.score }),
@@ -142,7 +147,7 @@ export function CommandPalette() {
       ),
     ]
     // grammar shares the words' 0–3 score scale; on ties, common words first
-    const common = (h: Hit) => (h.kind === 'grammar' ? 0 : Number(h.word.common))
+    const common = (h: Hit) => (h.kind === 'grammar' || h.kind === 'page' ? 0 : Number(h.word.common))
     merged.sort((a, b) => a.score - b.score || common(b) - common(a))
     let top = merged.slice(0, LIMIT)
     if (ext) {
@@ -156,7 +161,7 @@ export function CommandPalette() {
         ),
       ]
     }
-    return top
+    return [...pages, ...top]
   }, [words, ext, debounced])
 
   useEffect(() => setActive(0), [hits?.length, debounced])
@@ -164,7 +169,10 @@ export function CommandPalette() {
   const openHit = (hit: Hit) => {
     setOpen(false)
     setQuery('')
-    if (hit.kind === 'grammar') {
+    if (hit.kind === 'page') {
+      if (hit.chapter) navigate({ to: '/course/$chapter', params: { chapter: String(hit.chapter) } })
+      else navigate({ href: hit.to })
+    } else if (hit.kind === 'grammar') {
       navigate({ to: '/grammar/$slug', params: { slug: hit.entry.slug } })
     } else if (hit.kind === 'verb') {
       navigate({ to: '/verbs/$verbId', params: { verbId: hit.word.id } })
@@ -285,7 +293,7 @@ export function CommandPalette() {
             ) : (
               hits.map((hit, i) => (
                 <button
-                  key={hit.kind === 'grammar' ? `grammar:${hit.entry.slug}` : `${hit.kind}:${hit.word.id}`}
+                  key={hit.kind === 'page' ? hit.title : hit.kind === 'grammar' ? `grammar:${hit.entry.slug}` : `${hit.kind}:${hit.word.id}`}
                   type="button"
                   onClick={() => openHit(hit)}
                   onMouseMove={() => setActive(i)}
@@ -294,7 +302,14 @@ export function CommandPalette() {
                     i === active && 'bg-muted',
                   )}
                 >
-                  {hit.kind === 'grammar' ? (
+                  {hit.kind === 'page' ? (
+                    <>
+                      <span lang={hit.chapter ? 'ja' : undefined} className="min-w-0 flex-1 text-sm">
+                        {hit.title}
+                      </span>
+                      <span className="text-xs text-muted-foreground">Open</span>
+                    </>
+                  ) : hit.kind === 'grammar' ? (
                     <>
                       <span lang="ja" className="shrink-0 text-base">
                         {hit.entry.title}
@@ -311,7 +326,7 @@ export function CommandPalette() {
                     <>
                       <Furigana segments={hit.word.furigana} className="shrink-0 text-base" />
                       <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-                        {hit.word.gloss[0]}
+                        {meaning(hit.word, true)}
                       </span>
                       <span className="shrink-0 text-[10px] tracking-wide text-muted-foreground uppercase">
                         {hit.kind === 'verb' ? 'Verb' : POS_LABELS[hit.word.pos]}

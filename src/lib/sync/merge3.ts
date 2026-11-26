@@ -1,3 +1,4 @@
+import { mergeExams } from '@/lib/exams/merge'
 /**
  * Three-way reconciliation for continuous sync. `mergeProgress` (the
  * import merge) is ADDITIVE — union-ing two independent histories once.
@@ -121,6 +122,7 @@ export function merge3(
       : remote.streak
   return {
     version: 1,
+    exams: mergeExams(local.exams, remote.exams),
     verbs,
     sessions,
     streak: { ...streak, best: Math.max(local.streak.best, remote.streak.best) },

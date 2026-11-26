@@ -1,3 +1,4 @@
+import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
@@ -11,6 +12,7 @@ import { PosBadge } from './PosBadge'
 const PAGE = 100
 
 export function VocabTable({ words }: { words: VocabEntry[] }) {
+  const meaning = useWordGloss()
   const navigate = useNavigate()
   const [visible, setVisible] = useState(PAGE)
   // new result set → back to one page, so old Show More clicks don't linger
@@ -63,7 +65,7 @@ export function VocabTable({ words }: { words: VocabEntry[] }) {
                 {word.kana}
               </td>
               <td className="max-w-0 truncate py-1.5 pr-2 text-muted-foreground" style={{ width: '45%' }}>
-                {word.gloss.join('; ')}
+                {meaning(word)}
               </td>
               <td className="hidden whitespace-nowrap py-1.5 pr-2 md:table-cell">
                 <PosBadge pos={word.pos} />

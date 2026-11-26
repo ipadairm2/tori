@@ -42,7 +42,7 @@ describe('exam scoring and persistence', () => {
     expect(result.wrongQuestions.map((q) => q.questionId)).toEqual(['q1', 'q2'])
     expect(scoreSection([], {})).toMatchObject({ total: 0, percent: 0 })
   })
-  it('preserves section scores, rejects edits and duplicate submissions, and caps history at 50', () => {
+  it('preserves section scores, rejects edits and duplicate submissions, and preserves every completed attempt', () => {
     get().setAnswer('paper', 'vocab', 'q0', 0)
     get().submitSection('paper', 'vocab', scoreSection(mondais, { q0: 0 }))
     get().setAnswer('paper', 'vocab', 'q0', 2)
@@ -54,7 +54,7 @@ describe('exam scoring and persistence', () => {
       get().resetSectionAttempt('paper', 'vocab')
       get().submitSection('paper', 'vocab', scoreSection(mondais, {}))
     }
-    expect(get().history).toHaveLength(50)
+    expect(get().history).toHaveLength(56)
     get().resetSectionAttempt('paper', 'vocab')
     expect(get().mistakes[key].wrongCount).toBe(56)
   })
@@ -142,6 +142,7 @@ describe('exam scoring and persistence', () => {
       completedTasks: { 'day-1': true },
       auditStatus: {},
       showFurigana: true,
+      updates: get().updates,
     })
     get().setAnswer('bad', 'vocab', 'q0', NaN)
     get().setElapsedSeconds('bad', 'vocab', -1)

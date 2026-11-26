@@ -1,3 +1,5 @@
+import { emptyExams, parseSavedState, type ExamData } from '@/lib/exams/data'
+import { mergeExams } from '@/lib/exams/merge'
 import type { ConjugationForm } from '@/lib/conjugation'
 import { bumpStreak, todayLocal, type StreakData } from './streak'
 
@@ -37,6 +39,7 @@ export interface SessionRecord {
 
 export interface ProgressData {
   version: 1
+  exams: ExamData
   verbs: Record<string, VerbStat>
   sessions: SessionRecord[]
   streak: StreakData
@@ -44,12 +47,14 @@ export interface ProgressData {
   forms: Partial<Record<ConjugationForm, FormStat>>
 }
 
-const STORAGE_KEY = 'nihongo-mono:progress:v1'
+export const PROGRESS_CHANGE_EVENT = 'nihongo-mono:progress-external-change'
+export const STORAGE_KEY = 'nihongo-mono:progress:v1'
 export const SESSION_CAP = 100
 
 export function emptyProgress(): ProgressData {
   return {
     version: 1,
+    exams: emptyExams(),
     verbs: {},
     sessions: [],
     streak: { current: 0, best: 0, lastActiveDay: null },
@@ -63,6 +68,7 @@ function migrate(raw: unknown): ProgressData {
   if (!data || typeof data !== 'object' || data.version !== 1) return emptyProgress()
   return {
     version: 1,
+    exams: { ...emptyExams(), ...parseSavedState(JSON.stringify(data.exams)) },
     verbs: data.verbs ?? {},
     sessions: Array.isArray(data.sessions) ? data.sessions : [],
     streak: data.streak ?? { current: 0, best: 0, lastActiveDay: null },
@@ -72,16 +78,27 @@ function migrate(raw: unknown): ProgressData {
 }
 
 export function loadProgress(): ProgressData {
+  let data = emptyProgress()
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? migrate(JSON.parse(raw)) : emptyProgress()
-  } catch {
-    return emptyProgress()
-  }
+    if (raw) data = migrate(JSON.parse(raw))
+  } catch { /* The legacy exam data can still be recovered below. */ }
+  try {
+    const oldKey = 'nihongo-mono:tori-exams:state'
+    const old = localStorage.getItem(oldKey)
+    if (old !== null) {
+      data.exams = mergeExams(data.exams, { ...emptyExams(), ...parseSavedState(old) })
+      // Remove the legacy key only after the unified document is durable.
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+      localStorage.removeItem(oldKey)
+    }
+  } catch { /* Retry migration on next load if storage is unavailable. */ }
+  return data
 }
 
 export function saveProgress(data: ProgressData): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(PROGRESS_CHANGE_EVENT))
 }
 
 export interface SessionResultInput {
@@ -131,6 +148,7 @@ export function applySession(data: ProgressData, input: SessionResultInput): Pro
   }
   return {
     version: 1,
+    exams: data.exams,
     verbs,
     sessions: [...data.sessions, record].slice(-SESSION_CAP),
     streak: bumpStreak(data.streak, today),
@@ -152,8 +170,16 @@ export function parseImported(text: string): ProgressData {
     throw new Error('Not a Tori progress file (missing version: 1).')
   }
   const data = raw as ProgressData
-  if (typeof data.verbs !== 'object' || !Array.isArray(data.sessions)) {
+  if (!data.verbs || typeof data.verbs !== 'object' || Array.isArray(data.verbs) || !Array.isArray(data.sessions)) {
     throw new Error('Progress file is malformed.')
+  }
+  if (data.exams !== undefined) {
+    if (!data.exams || typeof data.exams !== 'object' || Array.isArray(data.exams))
+      throw new Error('Exam progress is malformed.')
+    const parsed = parseSavedState(JSON.stringify(data.exams))
+    for (const key of Object.keys(emptyExams()) as (keyof ExamData)[]) {
+      if (key in data.exams && !(key in parsed)) throw new Error('Exam progress is malformed.')
+    }
   }
   return migrate(data)
 }
@@ -190,6 +216,7 @@ export function mergeProgress(a: ProgressData, b: ProgressData): ProgressData {
     (b.streak.lastActiveDay ?? '') > (a.streak.lastActiveDay ?? '') ? b.streak : a.streak
   return {
     version: 1,
+    exams: mergeExams(a.exams, b.exams),
     verbs,
     sessions,
     streak: { ...streak, best: Math.max(a.streak.best, b.streak.best) },

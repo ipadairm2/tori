@@ -5,7 +5,7 @@ import { Chip } from '@/components/ui/chip'
 /**
  * Mid-quiz display preferences, shared by both quiz types and persisted:
  * - ruby: furigana on the question and the answer explanation
- * - info: word-type badges and English glosses in question/feedback
+ * - info: word-type badges and meanings in question/feedback
  * They work via data attributes on the session wrapper (see index.css), so
  * toggling never re-renders or reshuffles the running session.
  */
@@ -71,8 +71,8 @@ export function QuizDisplayToggles({
         onClick={() => onChange({ info: !display.info })}
         title={
           display.info
-            ? 'Hide word types and English glosses'
-            : 'Show word types and English glosses'
+            ? 'Hide word types and meanings'
+            : 'Show word types and meanings'
         }
       >
         <span className="flex items-center gap-1">

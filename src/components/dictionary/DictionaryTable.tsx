@@ -1,3 +1,4 @@
+import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { Badge } from '@/components/ui/badge'
@@ -19,6 +20,7 @@ export interface DictRow {
 const PAGE = 100
 
 export function DictionaryTable({ rows }: { rows: DictRow[] }) {
+  const meaning = useWordGloss()
   const navigate = useNavigate()
   const [visible, setVisible] = useState(PAGE)
   // new result set → back to one page, so old Show More clicks don't linger
@@ -82,7 +84,7 @@ export function DictionaryTable({ rows }: { rows: DictRow[] }) {
                 {word.kana}
               </td>
               <td className="max-w-0 truncate py-1.5 pr-2 text-muted-foreground" style={{ width: '40%' }}>
-                {word.gloss.join('; ')}
+                {meaning(word)}
               </td>
               <td className="hidden whitespace-nowrap py-1.5 pr-2 md:table-cell">
                 {isVerb ? (

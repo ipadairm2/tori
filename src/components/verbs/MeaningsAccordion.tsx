@@ -1,3 +1,4 @@
+import { useGloss } from '@/lib/tori/gloss'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import type { WordSense } from '@/lib/data/types'
@@ -8,8 +9,17 @@ import { ExampleJa, ParseSentenceLink } from './ExampleSentences'
  * Numbered dictionary senses; a row expands to show the full gloss list and
  * that sense's own example sentences.
  */
-export function MeaningsAccordion({ senses }: { senses: WordSense[] }) {
+export function MeaningsAccordion({ senses, vi }: { senses: WordSense[]; vi?: string }) {
   const [open, setOpen] = useState<number | null>(null)
+  const language = useGloss()
+  if (language === 'vi' && vi) {
+    return (
+      <section>
+        <h2 className="mb-2 text-lg font-semibold">Meanings</h2>
+        <p className="text-sm">{vi}</p>
+      </section>
+    )
+  }
   if (senses.length === 0) return null
 
   return (

@@ -1,8 +1,10 @@
+import { useWordGloss } from '@/components/verbs/word-gloss'
 import { Link } from '@tanstack/react-router'
 import { Furigana } from '@/components/verbs/Furigana'
 import type { VocabEntry } from '@/lib/data/types'
 
 export function RelatedWords({ title, words }: { title: string; words: VocabEntry[] }) {
+  const meaning = useWordGloss()
   if (words.length === 0) return null
   return (
     <section>
@@ -18,7 +20,7 @@ export function RelatedWords({ title, words }: { title: string; words: VocabEntr
           >
             <Furigana segments={word.furigana} className="text-xl" />
             <span className="truncate text-sm text-muted-foreground">
-              {word.gloss.join('; ')}
+              {meaning(word)}
             </span>
           </Link>
         ))}

@@ -13,9 +13,11 @@ export interface QuestionResult {
 export function SessionSummary({
   results,
   onRetry,
+  chapters,
 }: {
   results: QuestionResult[]
   onRetry: () => void
+  chapters: number[]
 }) {
   const correct = results.filter((r) => r.correct).length
   const pct = results.length > 0 ? Math.round((correct / results.length) * 100) : 0
@@ -81,7 +83,7 @@ export function SessionSummary({
       <div className="flex flex-wrap gap-2">
         <Button onClick={onRetry}>Same Settings Again</Button>
         <Button variant="outline" asChild>
-          <Link to="/quiz">Change Settings</Link>
+          <Link to="/quiz" search={{ chapters: chapters.join(',') || undefined }}>Change Settings</Link>
         </Button>
         <Button variant="outline" asChild>
           <Link to="/progress">View Progress</Link>

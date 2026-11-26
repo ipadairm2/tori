@@ -1,3 +1,6 @@
+import { useWordGloss } from '@/components/verbs/word-gloss'
+import { generateLocalizedVocabSession } from '@/components/quiz/vocab-session'
+import { loadCourseWords, courseVerbQuizWords } from '@/components/quiz/course-source'
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { LogOut } from 'lucide-react'
@@ -20,13 +23,8 @@ import { PosBadge } from '@/components/vocab/PosBadge'
 import { loadVerbLevels, loadVocabLevels } from '@/lib/data/loader'
 import type { VocabEntry } from '@/lib/data/types'
 import { useProgress } from '@/lib/progress/context'
-import {
-  answerGloss,
-  generateVocabSession,
-  verbQuizWords,
-  type VocabQuestion,
-} from '@/lib/quiz/vocab-engine'
-import { parseVocabConfig, sanitizeVocabSearch } from '@/lib/quiz/vocab-config'
+import type { VocabQuestion } from '@/lib/quiz/vocab-engine'
+import { parseVocabConfig, sanitizeVocabSearch } from '@/components/quiz/vocab-config'
 import { requestAutoSync } from '@/lib/sync/bootstrap'
 
 export const Route = createFileRoute('/quiz/vocab/session')({
@@ -84,6 +82,7 @@ const PROMPTS = {
 } as const
 
 function VocabQuizSessionPage() {
+  const meaning = useWordGloss()
   const search = Route.useSearch()
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const config = useMemo(() => parseVocabConfig(search), [JSON.stringify(search)])
@@ -107,16 +106,16 @@ function VocabQuizSessionPage() {
 
   useEffect(() => {
     let alive = true
-    Promise.all([
-      loadVocabLevels(config.levels),
-      config.verbs ? loadVerbLevels(config.levels) : Promise.resolve([]),
-    ]).then(([vocab, verbs]) => {
+    const loading = config.chapters.length
+      ? loadCourseWords(config.chapters, config.verbs ? undefined : 'vocab')
+      : Promise.all([loadVocabLevels(config.levels), config.verbs ? loadVerbLevels(config.levels) : Promise.resolve([])]).then(([vocab, verbs]) => ({ vocab, verbs }))
+    loading.then(({ vocab, verbs }) => {
       if (!alive) return
-      const loaded = { vocab, verbs: verbQuizWords(verbs) }
+      const loaded = { vocab, verbs: courseVerbQuizWords(verbs) }
       setWords(loaded)
       dispatch({
         type: 'init',
-        questions: generateVocabSession(config, loaded.vocab, loaded.verbs, seenCount),
+        questions: generateLocalizedVocabSession(config, loaded.vocab, loaded.verbs, seenCount),
       })
     })
     return () => {
@@ -128,7 +127,7 @@ function VocabQuizSessionPage() {
     if (words)
       dispatch({
         type: 'init',
-        questions: generateVocabSession(config, words.vocab, words.verbs, seenCount),
+        questions: generateLocalizedVocabSession(config, words.vocab, words.verbs, seenCount),
       })
   }, [words, config, seenCount])
 
@@ -174,7 +173,7 @@ function VocabQuizSessionPage() {
   if (state.phase === 'done') {
     return (
       <div className="mx-auto max-w-xl">
-        <VocabSessionSummary results={state.results} onRetry={retry} />
+        <VocabSessionSummary results={state.results} onRetry={retry} chapters={config.chapters} />
       </div>
     )
   }
@@ -217,7 +216,7 @@ function VocabQuizSessionPage() {
       {/* the question */}
       <div className="rounded-lg border p-5 text-center">
         {question.kind === 'recall' || question.kind === 'word' ? (
-          <div className="text-2xl leading-snug">{answerGloss(question.word)}</div>
+          <div className="text-2xl leading-snug">{meaning(question.word, true)}</div>
         ) : question.kind === 'reading' ? (
           // plain text — furigana would give the answer away
           <div lang="ja" className="text-4xl leading-tight">
@@ -244,10 +243,10 @@ function VocabQuizSessionPage() {
         question.kind === 'meaning' ? (
           <MeaningChoices
             key={state.index}
-            choices={question.choices!}
-            answer={answerGloss(question.word)}
+            choices={question.choiceWords!.map((word) => word.id)}
+            labels={question.choiceWords?.map((word) => meaning(word, true))}
             onSelect={(choice) =>
-              dispatch({ type: 'answer', given: choice, correct: choice === answerGloss(question.word) })
+              dispatch({ type: 'answer', given: choice, correct: choice === question.word.id })
             }
           />
         ) : question.kind === 'word' ? (
@@ -320,10 +319,11 @@ function WordChoices({
 
 function MeaningChoices({
   choices,
+  labels,
   onSelect,
 }: {
   choices: string[]
-  answer: string
+  labels?: string[]
   onSelect: (choice: string) => void
 }) {
   // number keys 1–4 select an option
@@ -348,7 +348,7 @@ function MeaningChoices({
           <span className="flex size-6 shrink-0 items-center justify-center rounded border text-xs text-muted-foreground">
             {i + 1}
           </span>
-          <span className="text-base">{choice}</span>
+          <span className="text-base">{labels?.[i] ?? choice}</span>
         </button>
       ))}
     </div>

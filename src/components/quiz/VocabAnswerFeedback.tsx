@@ -1,3 +1,4 @@
+import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useState } from 'react'
 import { Check, X } from 'lucide-react'
 import { WordSummaryDialog } from '@/components/parser/WordSummary'
@@ -9,7 +10,7 @@ import { ExampleJa, ParseSentenceLink } from '@/components/verbs/ExampleSentence
 import { Furigana } from '@/components/verbs/Furigana'
 import { PosBadge } from '@/components/vocab/PosBadge'
 import type { ParsedWord } from '@/lib/data/parse-sentence'
-import { answerGloss, type VocabQuestion } from '@/lib/quiz/vocab-engine'
+import type { VocabQuestion } from '@/lib/quiz/vocab-engine'
 import { cn } from '@/lib/utils'
 
 export function VocabAnswerFeedback({
@@ -25,6 +26,7 @@ export function VocabAnswerFeedback({
   isLast: boolean
   onNext: () => void
 }) {
+  const meaning = useWordGloss()
   // summary popup (same one the sentence parser uses) — the session stays put
   const [summary, setSummary] = useState<ParsedWord | null>(null)
   const summaryOpen = summary !== null
@@ -41,6 +43,10 @@ export function VocabAnswerFeedback({
   }, [onNext, summaryOpen])
 
   const { word } = question
+  const givenWord = question.kind === 'meaning'
+    ? question.choiceWords?.find((w) => w.id === given)
+    : undefined
+  const givenText = givenWord ? meaning(givenWord, true) : given
   return (
     <div className="quiz-enter space-y-3">
       <div
@@ -54,7 +60,7 @@ export function VocabAnswerFeedback({
           <span>
             Not quite — you answered{' '}
             <span className="font-semibold">
-              {given ? <JaText text={given} /> : '(nothing)'}
+              {givenText ? <JaText text={givenText} /> : '(nothing)'}
             </span>
           </span>
         )}
@@ -96,7 +102,7 @@ export function VocabAnswerFeedback({
           )}
         </div>
         <div className="quiz-info mt-1 text-sm text-muted-foreground">
-          {word.gloss.join('; ')}
+          {meaning(word)}
         </div>
         {word.examples[0] && (
           <div className="mt-2 border-t border-border/60 pt-3 text-sm">
@@ -140,11 +146,11 @@ function OtherVocabOptions({
   given: string
   onShowWord: (word: ParsedWord) => void
 }) {
+  const meaning = useWordGloss()
   const rows =
     question.kind === 'meaning'
-      ? (question.choices ?? [])
-          .map((gloss, i) => ({ word: question.choiceWords?.[i], picked: given === gloss }))
-          .filter((r): r is { word: NonNullable<typeof r.word>; picked: boolean } => !!r.word)
+      ? (question.choiceWords ?? [])
+          .map((word) => ({ word, picked: given === word.id }))
           .filter((r) => r.word.id !== question.word.id)
       : (question.wordChoices ?? [])
           .filter((w) => w.id !== question.word.id)
@@ -164,7 +170,7 @@ function OtherVocabOptions({
               {word.kana}
             </span>
           )}
-          <span className="text-muted-foreground">{answerGloss(word)}</span>
+          <span className="text-muted-foreground">{meaning(word, true)}</span>
           {picked && <span className="text-xs text-destructive">your answer</span>}
           <button
             type="button"

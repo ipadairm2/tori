@@ -1,3 +1,4 @@
+import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
@@ -35,6 +36,7 @@ function parseLevels(levels: string | undefined): JlptLevel[] {
 }
 
 function AntonymCell({ word }: { word: VocabEntry | null }) {
+  const meaning = useWordGloss()
   if (!word) {
     return <div className="p-3 text-center text-muted-foreground/50">—</div>
   }
@@ -46,7 +48,7 @@ function AntonymCell({ word }: { word: VocabEntry | null }) {
     >
       <Furigana segments={word.furigana} className="text-lg" />
       <span className="min-w-0 truncate text-xs text-muted-foreground">
-        {word.gloss[0]}
+        {meaning(word, true)}
       </span>
       <LevelBadge level={word.jlpt} className="ml-auto shrink-0" />
     </Link>

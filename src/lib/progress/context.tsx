@@ -1,3 +1,4 @@
+import { clearExams } from '@/lib/exams/data'
 import {
   createContext,
   useCallback,
@@ -13,6 +14,7 @@ import {
   emptyProgress,
   loadProgress,
   saveProgress,
+  STORAGE_KEY,
   type ProgressData,
   type SessionResultInput,
 } from './store'
@@ -43,8 +45,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   // (it can't reach this state) — refresh from storage when it says so
   useEffect(() => {
     const refresh = () => setProgress(loadProgress())
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY || event.key === null) refresh()
+    }
     window.addEventListener(EXTERNAL_CHANGE_EVENT, refresh)
-    return () => window.removeEventListener(EXTERNAL_CHANGE_EVENT, refresh)
+    window.addEventListener('storage', onStorage)
+    return () => {
+      window.removeEventListener(EXTERNAL_CHANGE_EVENT, refresh)
+      window.removeEventListener('storage', onStorage)
+    }
   }, [])
 
   const api = useMemo<ProgressApi>(
@@ -57,7 +66,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         requestAutoSync()
       },
       replaceProgress: update,
-      resetProgress: () => update(emptyProgress()),
+      resetProgress: () => update({ ...emptyProgress(), exams: clearExams(loadProgress().exams) }),
     }),
     [progress, update],
   )
