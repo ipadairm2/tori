@@ -1,10 +1,11 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { TriangleAlert } from 'lucide-react'
+import { BookOpen, TriangleAlert } from 'lucide-react'
 import { GrammarStructure } from '@/components/grammar/GrammarStructure'
 import { RelatedGrammar, type ResolvedRelation } from '@/components/grammar/RelatedGrammar'
 import { BackButton } from '@/components/layout/BackButton'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
 import { ExampleSentences } from '@/components/verbs/ExampleSentences'
+import { loadLexicon } from '@/lib/data/lexicon'
 import { findGrammar, loadGrammarLevels } from '@/lib/data/loader'
 import type { GrammarEntry, GrammarRelation } from '@/lib/data/types'
 
@@ -25,11 +26,12 @@ function resolveRelations(
 
 export const Route = createFileRoute('/grammar/$slug')({
   loader: async ({ params }) => {
-    const entry = await findGrammar(params.slug)
+    const [entry, lexicon] = await Promise.all([findGrammar(params.slug), loadLexicon()])
     if (!entry) throw notFound()
     const all = await loadGrammarLevels([5, 4, 3, 2, 1]) // already cached by findGrammar
     return {
       entry,
+      courseRefs: lexicon.grammar[entry.slug] ?? [],
       synonyms: resolveRelations(entry.synonyms, all),
       antonyms: resolveRelations(entry.antonyms, all),
       related: resolveRelations(entry.related, all),
@@ -50,7 +52,7 @@ export const Route = createFileRoute('/grammar/$slug')({
 })
 
 function GrammarDetailPage() {
-  const { entry, synonyms, antonyms, related } = Route.useLoaderData()
+  const { entry, courseRefs, synonyms, antonyms, related } = Route.useLoaderData()
   return (
     <div className="space-y-8">
       <header>
@@ -105,6 +107,26 @@ function GrammarDetailPage() {
         <h2 className="mb-2 text-lg font-semibold">Example Sentences</h2>
         <ExampleSentences examples={entry.examples} />
       </section>
+
+      {courseRefs.length > 0 && (
+        <section>
+          <h2 className="mb-2 text-lg font-semibold">Taught in the Course</h2>
+          <div className="flex flex-wrap gap-2">
+            {courseRefs.map((ref) => (
+              <Link
+                key={ref.id}
+                to="/course/$chapter"
+                params={{ chapter: String(ref.ch) }}
+                search={{ tab: 'grammar', item: ref.id }}
+                className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors duration-100 hover:border-primary/50 hover:bg-primary/5"
+              >
+                <BookOpen className="size-3.5 text-muted-foreground" />
+                Chapter {ref.ch}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <RelatedGrammar title="Similar Grammar" relations={synonyms} />
       <RelatedGrammar title="Opposite Grammar" relations={antonyms} />
