@@ -80,7 +80,7 @@ function AccuracyBar({ value, className }: { value: number; className?: string }
   return (
     <div className={cn('h-1.5 overflow-hidden rounded-full bg-muted', className)}>
       <div
-        className={cn('h-full', value < 0.6 ? 'bar-weak' : 'bg-primary')}
+        className={cn('meter h-full', value < 0.6 ? 'bar-weak' : 'bg-primary')}
         style={{ width: `${Math.round(value * 100)}%` }}
       />
     </div>

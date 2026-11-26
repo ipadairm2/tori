@@ -872,10 +872,9 @@ regardless of host compression config.
   top-level links, an owner request) that must stay visually distinct
   from the links. A floating search button (bottom-right, 24px
   insets) opens the palette via `OPEN_PALETTE_EVENT`.
-- **Footer**: attribution line, the About & licences link, and a GitHub
-  icon link to github.com/stndaru/nihongo-mono (inline SVG in
-  `__root.tsx` — lucide-react removed its brand icons, `Github` no
-  longer exists there).
+- **Footer** (`StatusBar.tsx`): name, current path, exam countdown, clock,
+  meaning language and the About & Licences link (keep it: the data
+  licences require reachable attribution).
 - **Mobile screen margins are 24px** (`px-6` on header/main/footer below
   `sm`; drawer text also lands at 24px) — a direct owner requirement after
   12px felt cramped.

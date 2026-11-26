@@ -1834,6 +1834,18 @@ feedback on many of these — treat them as requirements, not suggestions.
     Caveats: the review covers vocabulary only (not grammar, kanji cards,
     readings or exams), and models can miss errors.
 
+82. **Eased contrast and instrument details, 2026-11-26 (owner request).**
+    Pure #000/#fff glared (white on black worst, with white 1px frames
+    everywhere), so the ends are now off-black/off-white and frames mid-grey,
+    still zero chroma; text stays above 14:1 and hover-filled muted text above
+    4.5:1 (the `difference` fill inverts whatever the tokens are). One
+    signature element — the dot-matrix exam countdown on Home — plus a status
+    bar footer, registration marks, a block cursor and segmented meters. The
+    footer's upstream attribution and GitHub mark are gone at the owner's
+    request; the MIT credit stays on About with the data licences, and
+    “About & Licences” stays reachable from every page (EDRDG and KanjiVG
+    require it).
+
 ## Planned / discussed but not built
 
 - **Jreibun example sentences** once their dataset is published.

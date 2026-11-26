@@ -111,7 +111,7 @@ function CloudSyncPage() {
         <p className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" />
           <span>
-            Everything happens between your browser and Google. nihongo mono
+            Everything happens between your browser and Google. Tori
             has no server and no database — it cannot see, collect, store,
             sell, or process your data, your identity, or your Google
             account. There is nothing on our side to breach.
@@ -154,7 +154,7 @@ function CloudSyncPage() {
 
       <Section title="Disclaimers & legal notes">
         <p>
-          This feature — like the rest of nihongo mono — is free, open-source
+          This feature — like the rest of Tori — is free
           software provided{' '}
           <span className="font-medium text-foreground">
             “as is” and “as available”, without warranty of any kind
@@ -187,7 +187,7 @@ function CloudSyncPage() {
           >
             Privacy Policy
           </a>
-          . nihongo mono is an independent project and is not affiliated
+          . Tori is an independent project and is not affiliated
           with, sponsored, or endorsed by Google. You are responsible for
           your own Google account, its security, and your Drive storage
           quota; Google may change or limit its services independently of

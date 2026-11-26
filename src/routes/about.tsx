@@ -112,8 +112,8 @@ function AboutPage() {
     <div className="max-w-2xl">
       <h1 className="text-2xl font-semibold">About</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        nihongo mono is a lightweight Japanese verb dictionary and conjugation
-        trainer. There is no account requirement and no server database — your
+        Tori is a Japanese study app: a textbook course, JLPT exam practice and a
+        dictionary with a conjugation trainer. There is no account requirement and no server database — your
         study progress is stored in this browser and can be exported from
         Settings. Optionally, Settings can connect your own Google Drive to
         sync progress across devices: the app then talks to Google directly
@@ -121,7 +121,7 @@ function AboutPage() {
         see the files it created), keeps the data in a visible{' '}
         <span className="text-foreground">My Drive › Tori</span> folder
         that shouldn&apos;t be moved or edited by hand, and nothing ever
-        passes through a nihongo mono server — there isn&apos;t one. Full
+        passes through a Tori server — there isn&apos;t one. Full
         details, disclaimers, and legal notes:{' '}
         <Link
           to="/cloud-sync"
@@ -188,7 +188,8 @@ function AboutPage() {
 
       <h2 className="mt-8 text-lg font-semibold">This app&apos;s licence</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        nihongo mono&apos;s source code is MIT-licensed. The generated
+        Tori&apos;s source code is MIT-licensed and derives from nihongo mono,
+        © 2026 Stefanus Ndaru Wedhatama. The generated
         dictionary data it serves remains under the licences of its sources:
         CC BY-SA 4.0 (EDRDG licence) for everything derived from JMdict,
         JMnedict, KANJIDIC2, and KRADFILE, and CC BY-SA 3.0 for the KanjiVG

@@ -5,56 +5,57 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* binary black/white; grey only for secondary hairlines, hover rows and
-     secondary text. States differ by fill, line style and marks, never hue. */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0 0 0);
-  --primary: oklch(0 0 0);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0 0);
-  --secondary-foreground: oklch(0 0 0);
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.42 0 0);
-  --accent: oklch(0.96 0 0);
-  --accent-foreground: oklch(0 0 0);
-  --destructive: oklch(0 0 0);
-  --destructive-foreground: oklch(1 0 0);
-  --success: oklch(0 0 0);
-  --success-foreground: oklch(1 0 0);
-  --border: oklch(0 0 0);
-  --input: oklch(0 0 0);
-  --ring: oklch(0 0 0);
-  --hairline: oklch(0.86 0 0);
+  /* monochrome with eased ends: off-white and off-black instead of #fff/#000,
+     which glared. Greys carry hairlines, hover rows and secondary text.
+     States differ by fill, line style and marks, never hue. */
+  --background: oklch(0.975 0 0);
+  --foreground: oklch(0.2 0 0);
+  --card: oklch(0.99 0 0);
+  --card-foreground: oklch(0.2 0 0);
+  --popover: oklch(0.99 0 0);
+  --popover-foreground: oklch(0.2 0 0);
+  --primary: oklch(0.2 0 0);
+  --primary-foreground: oklch(0.975 0 0);
+  --secondary: oklch(0.94 0 0);
+  --secondary-foreground: oklch(0.2 0 0);
+  --muted: oklch(0.94 0 0);
+  --muted-foreground: oklch(0.46 0 0);
+  --accent: oklch(0.94 0 0);
+  --accent-foreground: oklch(0.2 0 0);
+  --destructive: oklch(0.2 0 0);
+  --destructive-foreground: oklch(0.975 0 0);
+  --success: oklch(0.2 0 0);
+  --success-foreground: oklch(0.975 0 0);
+  --border: oklch(0.72 0 0);
+  --input: oklch(0.72 0 0);
+  --ring: oklch(0.2 0 0);
+  --hairline: oklch(0.88 0 0);
   --radius: 0px;
 }
 
 .dark {
-  --background: oklch(0 0 0);
-  --foreground: oklch(1 0 0);
-  --card: oklch(0 0 0);
-  --card-foreground: oklch(1 0 0);
-  --popover: oklch(0 0 0);
-  --popover-foreground: oklch(1 0 0);
-  --primary: oklch(1 0 0);
-  --primary-foreground: oklch(0 0 0);
-  --secondary: oklch(0.18 0 0);
-  --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.18 0 0);
-  --muted-foreground: oklch(0.72 0 0);
-  --accent: oklch(0.18 0 0);
-  --accent-foreground: oklch(1 0 0);
-  --destructive: oklch(1 0 0);
-  --destructive-foreground: oklch(0 0 0);
-  --success: oklch(1 0 0);
-  --success-foreground: oklch(0 0 0);
-  --border: oklch(0.8 0 0);
-  --input: oklch(0.8 0 0);
-  --ring: oklch(1 0 0);
-  --hairline: oklch(0.3 0 0);
+  --background: oklch(0.17 0 0);
+  --foreground: oklch(0.91 0 0);
+  --card: oklch(0.19 0 0);
+  --card-foreground: oklch(0.91 0 0);
+  --popover: oklch(0.2 0 0);
+  --popover-foreground: oklch(0.91 0 0);
+  --primary: oklch(0.91 0 0);
+  --primary-foreground: oklch(0.17 0 0);
+  --secondary: oklch(0.235 0 0);
+  --secondary-foreground: oklch(0.91 0 0);
+  --muted: oklch(0.235 0 0);
+  --muted-foreground: oklch(0.68 0 0);
+  --accent: oklch(0.235 0 0);
+  --accent-foreground: oklch(0.91 0 0);
+  --destructive: oklch(0.91 0 0);
+  --destructive-foreground: oklch(0.17 0 0);
+  --success: oklch(0.91 0 0);
+  --success-foreground: oklch(0.17 0 0);
+  --border: oklch(0.38 0 0);
+  --input: oklch(0.38 0 0);
+  --ring: oklch(0.91 0 0);
+  --hairline: oklch(0.29 0 0);
 }
 
 /* no soft shadows or blurs anywhere: drop the theme scales so the utilities emit nothing */
@@ -682,3 +683,55 @@ a.fx:active {
   counter-reset: fxx var(--fx-ix, 0) fxy var(--fx-iy, 0);
   content: "X" counter(fxx) " Y" counter(fxy) " [" counter(tile, decimal-leading-zero) "]";
 }
+
+/* ---- instrument details ---- */
+/* registration marks on the page frame */
+@media (min-width: 1056px) {
+  main {
+    position: relative;
+  }
+  main::before,
+  main::after {
+    content: "+";
+    position: absolute;
+    font: 13px/1 var(--font-ui);
+    color: var(--color-muted-foreground);
+    pointer-events: none;
+  }
+  main::before {
+    top: 4px;
+    left: 4px;
+  }
+  main::after {
+    right: 4px;
+    bottom: 4px;
+  }
+}
+/* blinking block cursor after the home title (still under reduced motion) */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.cursor-block {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.95em;
+  margin-left: 0.2em;
+  vertical-align: -0.1em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+/* segmented meter, like a level indicator */
+.meter {
+  mask-image: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
+}
+/* tablets and small windows: tighten the ruled nav so every item stays visible */
+@media (min-width: 640px) and (max-width: 959px) {
+  header nav > * {
+    padding-inline: 0.3rem;
+    font-size: 0.66rem;
+    letter-spacing: 0;
+  }
+}
+

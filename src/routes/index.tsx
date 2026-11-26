@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { BookOpen, Flame, ListChecks, Target } from 'lucide-react'
+import { ExamCountdown } from '@/components/home/ExamCountdown'
 import { QuickAccess } from '@/components/home/QuickAccess'
 import { SyncNowButton } from '@/components/sync/SyncNowButton'
 import { Button } from '@/components/ui/button'
@@ -74,11 +75,14 @@ function Dashboard() {
             鳥
           </span>{' '}
           tori
+          <span className="cursor-block" aria-hidden />
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Your Japanese study companion: a textbook course, JLPT exam prep, and a full dictionary.
+          A textbook course, JLPT exam prep, and a full dictionary.
         </p>
       </div>
+
+      <ExamCountdown />
 
       <div className="space-y-3">
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
