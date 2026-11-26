@@ -1,0 +1,44 @@
+#!/bin/sh
+# usage: tori-release <build-dir> <headers.caddy> <release-id>
+# Atomic: the new release is copied beside the old one, then a symlink flips.
+# If the web server rejects it or it does not answer, the old one comes back.
+set -eu
+src=$1
+headers=$2
+id=$3
+root=/srv/tori
+case $id in '' | *[!A-Za-z0-9._-]*) echo "bad release id: $id" >&2; exit 2 ;; esac
+[ -f "$src/index.html" ] || { echo "no index.html in $src" >&2; exit 2; }
+
+dest=$root/releases/$id
+rm -rf "$dest"
+mkdir -p "$dest"
+cp -a "$src/." "$dest/"
+echo "$id" > "$dest/version.txt"
+cp "$headers" "$root/releases/$id.caddy"
+
+previous=$(basename "$(readlink "$root/current" 2>/dev/null || echo none)")
+point() { # point <id>
+	ln -sfn "releases/$1" "$root/current.next" && mv -T "$root/current.next" "$root/current"
+	ln -sfn "releases/$1.caddy" "$root/caddy.next" && mv -T "$root/caddy.next" "$root/current.caddy"
+}
+healthy() {
+	sudo systemctl reload caddy && [ "$(curl -fsS --max-time 10 http://127.0.0.1/version.txt)" = "$1" ]
+}
+
+point "$id"
+if ! healthy "$id"; then
+	echo "release $id failed its health check" >&2
+	if [ "$previous" != none ]; then
+		point "$previous"
+		sudo systemctl reload caddy
+		echo "restored $previous" >&2
+	fi
+	exit 1
+fi
+echo "released $id (previous: $previous)"
+
+# keep the five newest releases
+ls -1dt "$root"/releases/*/ | tail -n +6 | while read -r old; do
+	rm -rf "$old" "${old%/}.caddy"
+done

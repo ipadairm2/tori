@@ -13,6 +13,7 @@ import { pathToFileURL } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 import { toRomaji } from 'wanakana'
 import { writeJsonGz } from './lib/gzip-out'
+import { applyContentFixes, parseContentFixes } from './lib/tori-content-fixes'
 import { applyCorrections, parseCorrections } from './lib/tori-corrections'
 import { alignFurigana, buildIndex, matchWord, sentenceFurigana, type LexRow } from './lib/tori-match'
 import { EXAMPLE_SHARDS, exampleShard } from '../src/lib/tori/shards'
@@ -21,10 +22,13 @@ const SRC = join(import.meta.dirname, '..', 'content', 'kotodori', 'data')
 const OUT = join(import.meta.dirname, '..', 'public', 'data', 'tori')
 
 type Row = Record<string, any>
-const json = (p: string): any => JSON.parse(readFileSync(join(SRC, p), 'utf8'))
+// review fixes for everything except vocabulary, applied as each file is read
+const contentFixes = parseContentFixes(readFileSync(join(import.meta.dirname, '..', 'content', 'tori', 'content-corrections.tsv'), 'utf8'))
+const json = (p: string): any => applyContentFixes(p, JSON.parse(readFileSync(join(SRC, p), 'utf8')), contentFixes)
 // A variable specifier keeps tsc -b from type-checking the content modules
 // (they import Kotodori's '@/types' paths, which don't exist here).
-const mod = (p: string): Promise<Row> => import(pathToFileURL(join(SRC, p)).href as string)
+const mod = async (p: string): Promise<Row> =>
+  applyContentFixes(p, { ...((await import(pathToFileURL(join(SRC, p)).href as string)) as Row) }, contentFixes)
 
 const CHAPTERS = Array.from({ length: 33 }, (_, i) => i + 1)
 const levelOf = (ch: number) => (ch <= 14 ? 'N5' : 'N4') as 'N5' | 'N4'

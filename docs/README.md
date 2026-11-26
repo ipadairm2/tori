@@ -128,3 +128,4 @@ in their own per-codepoint shards fetched one-per-displayed-kanji. Conjugations 
 adjective inflections are never stored — they're computed from the entry's
 class by `src/lib/conjugation/` at render time, and search deconjugates
 queries ("tabeta" finds 食べる) instead of indexing conjugated forms.
+- [self-hosting.md](self-hosting.md): the home-server design, pipeline and runbook

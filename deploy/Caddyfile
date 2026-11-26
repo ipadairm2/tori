@@ -1,0 +1,57 @@
+# Tori on a home LAN. deploy/setup-vm.sh installs this as /etc/caddy/Caddyfile,
+# replacing __IP__ with the VM's address. Static files only: no backend.
+{
+	# serve plain HTTP too, so the app works before a device trusts the local CA
+	auto_https disable_redirects
+	# browsers send no SNI for a bare IP address
+	default_sni __IP__
+}
+
+(tori) {
+	root * /srv/tori/current
+	encode zstd gzip
+	# the Content-Security-Policy of the release being served (build output)
+	import /srv/tori/current.caddy
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	# hashed bundle files never change; everything else is revalidated (ETag),
+	# which index.html and the service worker need to pick up a release
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@fonts path /fonts/*
+	header @fonts Cache-Control "public, max-age=604800"
+	@rest not path /assets/* /fonts/*
+	header @rest Cache-Control "no-cache"
+
+	# a missing data or script file must be a 404, not index.html with a 200
+	@files path /assets/* /data/* /kuromoji/* /ocr/* /fonts/*
+	handle @files {
+		file_server
+	}
+	# everything else is a page of the single-page app
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+http://:80 {
+	# the local CA certificate, to install on phones and laptops (public by nature)
+	handle /tori-root-ca.crt {
+		root * /srv/tori-ca
+		header Content-Type application/x-x509-ca-cert
+		file_server
+	}
+	handle {
+		import tori
+	}
+}
+
+https://__IP__, https://tori.local, https://tori.minhkhang.home {
+	tls internal
+	import tori
+}

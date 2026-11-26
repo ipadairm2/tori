@@ -39,3 +39,4 @@ scripts/.cache
 
 # wrangler (Cloudflare deploys)
 .wrangler/
+dist-server/

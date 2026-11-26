@@ -1,0 +1,53 @@
+name: CI and deploy
+
+# build and test on GitHub's machines; only the finished site reaches the VM.
+# The runner there has the single label `tori-vm` (no default labels), so no
+# other workflow can land on it.
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tori-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run test
+      - run: bun run build
+        env:
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: |
+            dist
+            dist-server
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: [tori-vm]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - run: tori-release site/dist site/dist-server/headers.caddy "${GITHUB_SHA::12}"
+      - if: always()
+        run: rm -rf site

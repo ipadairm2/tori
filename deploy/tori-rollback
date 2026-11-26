@@ -1,0 +1,12 @@
+#!/bin/sh
+# usage: tori-rollback [release-id]    (no id = the newest release that is not live)
+# Run on the VM as the deploy user.
+set -eu
+root=/srv/tori
+live=$(basename "$(readlink "$root/current")")
+id=${1:-$(ls -1dt "$root"/releases/*/ | xargs -n1 basename | grep -vx "$live" | head -n1)}
+[ -n "$id" ] && [ -d "$root/releases/$id" ] || { echo "no release to roll back to" >&2; exit 1; }
+ln -sfn "releases/$id" "$root/current.next" && mv -T "$root/current.next" "$root/current"
+ln -sfn "releases/$id.caddy" "$root/caddy.next" && mv -T "$root/caddy.next" "$root/current.caddy"
+sudo systemctl reload caddy
+echo "live: $id (was $live)"

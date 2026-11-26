@@ -23,7 +23,7 @@
  *   are the vectors that matter for token safety.
  */
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 const dist = 'dist/index.html'
 if (!existsSync(dist)) {
@@ -49,6 +49,9 @@ const csp = [
 ].join('; ')
 
 writeFileSync('dist/_headers', `/*\n  Content-Security-Policy: ${csp}\n`)
+// self-hosting: deploy/Caddyfile imports this; outside dist/ so it is never served
+mkdirSync('dist-server', { recursive: true })
+writeFileSync('dist-server/headers.caddy', `header Content-Security-Policy "${csp}"\n`)
 
 // vercel.json can't be generated into dist — rewrite it in-repo so a
 // FOUC-script edit shows up as a reviewable diff instead of a stale hash

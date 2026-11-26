@@ -1859,6 +1859,15 @@ feedback on many of these — treat them as requirements, not suggestions.
       so `scripts/port-to-kotodori.ts` can push them back without breaking the
       next re-sync.
 
+84. **Self-hosting and content review, 2026-11-26.** A static release on a
+    home-LAN VM behind Caddy, built by GitHub CI and applied by a runner that
+    has only the label `tori-vm` (design and runbook: `docs/self-hosting.md`).
+    Fixes outside vocabulary live in `content/tori/content-corrections.tsv`
+    (file, path, from, to; 漢字《かんじ》 for furigana), applied as each source
+    file is read. First batch: the 12 past-paper/mock review batches (no wrong
+    answer key found; Hán-Việt tones, two grammar rules, a particle left in a
+    cloze passage). Unverified review findings are not applied.
+
 ## Planned / discussed but not built
 
 - **Jreibun example sentences** once their dataset is published.
