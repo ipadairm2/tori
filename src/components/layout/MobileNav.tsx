@@ -14,6 +14,7 @@ const ITEMS: { to: LinkProps['to']; label: string; exact?: boolean; section?: st
   { to: '/vocab/antonyms', label: 'Antonyms' },
   { to: '/grammar', label: 'Grammar Points' },
   { to: '/names', label: 'Proper Names' },
+  { to: '/reference', label: 'Reference' },
   { to: '/cheatsheet', label: 'Cheatsheet' },
   { to: '/resources', label: 'Resources' },
   { to: '/parser', label: 'Sentence Parser', section: 'Tools' },

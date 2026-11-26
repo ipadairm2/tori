@@ -61,6 +61,7 @@ const LANGUAGE: Entry[] = [
   { to: '/vocab/antonyms', label: 'Antonyms', description: 'Adjectives learned in opposite pairs', icon: ArrowLeftRight },
   { to: '/grammar', label: 'Grammar Points', description: 'Every JLPT grammar pattern explained', icon: Blocks },
   { to: '/names', label: 'Proper Names', description: 'Search 743k names and places', icon: Users },
+  { to: '/reference', label: 'Reference', description: 'Transitivity pairs, usage, homophones', icon: ArrowLeftRight },
   { to: '/cheatsheet', label: 'Cheatsheet', description: 'Skimmable summaries for quick recall', icon: NotebookText },
   { to: '/resources', label: 'Resources', description: 'Hand-picked sites for learning Japanese', icon: Globe },
 ]
