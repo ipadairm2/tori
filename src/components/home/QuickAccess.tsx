@@ -36,6 +36,12 @@ const ESSENTIALS: Entry[] = [
     glyph: '課',
   },
   {
+    to: '/exams',
+    label: 'Exams',
+    description: 'JLPT N4 papers, Dec 2026 critical revision, mistakes',
+    glyph: '試',
+  },
+  {
     to: '/dictionary',
     label: 'Dictionary',
     description: 'Every verb and vocabulary word in one searchable table',
