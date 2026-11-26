@@ -105,7 +105,7 @@ const KanjiGroupCard = memo(function KanjiGroupCard({ group }: { group: KanjiGro
           to="/kanji/$char"
           params={{ char: group.anchor }}
           title={`View details and stroke order for ${group.anchor}`}
-          className="fx flex size-12 shrink-0 items-center justify-center rounded-md border bg-muted/40 text-3xl font-medium"
+          className="fx flex size-12 shrink-0 items-center justify-center rounded-md border bg-muted text-3xl font-medium"
         >
           <span lang="ja">{group.anchor}</span>
         </Link>

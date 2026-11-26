@@ -18,9 +18,9 @@ n5_1131	名刺	めいし	2	drop: in dictionary	1531550
 n5_1132	シャープペンシル	シャープペンシル	2	drop: in dictionary	1061300
 n5_1133	ラジオ	ラジオ	2	drop: in dictionary	1138860
 n5_1134	コンピューター	コンピューター	2	add	
-n5_1135	そう	そう	2	drop: in dictionary	1006610
+n5_1135	そう	そう	2	add	
 n5_1136	あのう	あのう	2	add	
-n5_1137	［どうも］ありがとう［ございます］。	［どうも］ありがとう［ございます］。	2	drop: in dictionary	1586820
+n5_1137	［どうも］ありがとう［ございます］。	［どうも］ありがとう［ございます］。	2	drop: in dictionary	2194990
 n5_1138	これからお世話になります。	これからおせわになります。	2	add	
 n5_1139	こちらこそ［どうぞ］よろしく［お願いします］。	こちらこそ［どうぞ］よろしく［おねがいします］。	2	add	
 n5_1140	受付	うけつけ	3	drop: in dictionary	1588060
@@ -48,7 +48,7 @@ n5_1161	大変ですね。	たいへんですね。	4	add
 n5_1162	番号	ばんごう	4	drop: in dictionary	1482290
 n5_1163	何番	なんばん	4	drop: in dictionary	1189260
 n5_1164	ニューヨーク	ニューヨーク	4	drop: in dictionary	1091940
-n5_1165	ペキン	ペキン	4	add	
+n5_1165	ペキン	ペキン	4	drop: in dictionary	1520860
 n5_1166	ロサンゼルス	ロサンゼルス	4	drop: in dictionary	1147310
 n5_1167	ロンドン	ロンドン	4	drop: in dictionary	1148230
 n5_1168	歩いて	あるいて	5	drop: in dictionary	1514320
@@ -63,7 +63,7 @@ n5_1176	次の	つぎの	5	add
 n5_1177	普通	ふつう	5	drop: in dictionary	1497190
 n5_1178	急行	きゅうこう	5	drop: in dictionary	1228690
 n5_1179	特急	とっきゅう	5	drop: in dictionary	1454750
-n5_1180	甲子園	こうしえん	5	drop: in dictionary	2092720
+n5_1180	甲子園	こうしえん	5	add	
 n5_1181	大阪城	おおさかじょう	5	add	
 n5_1182	吸います［たばこを～］	すいます［たばこを～］	6	drop: in dictionary	1228260
 n5_1183	お茶	おちゃ	6	drop: in dictionary	1002430
@@ -100,7 +100,7 @@ n5_1213	［いいえ、］けっこうです。	［いいえ、］けっこう�
 n5_1214	もう～です［ね］。	もう～です［ね］。	8	add	
 n5_1215	そろそろ失礼します。	そろそろしつれいします。	8	add	
 n5_1216	またいらっしゃってください。	またいらっしゃってください。	8	add	
-n5_1217	シャンハイ	シャンハイ	8	add	
+n5_1217	シャンハイ	シャンハイ	8	drop: in dictionary	1352780
 n5_1218	金閣寺	きんかくじ	8	drop: in dictionary	5229259
 n5_1219	奈良公園	ならこうえん	8	add	
 n5_1220	「七人の侍」	「しちにんのさむらい」	8	add	
@@ -135,14 +135,14 @@ n5_1248	コーナー	コーナー	10	drop: in dictionary	1049110
 n5_1249	いちばん下	いちばんした	10	add	
 n5_1250	東京ディズニーランド	とうきょうディズニーランド	10	add	
 n5_1251	１つ	ひとつ	11	add	
-n5_1252	２つ	ふたつ	11	add	
-n5_1253	３つ	みっつ	11	add	
-n5_1254	４つ	よっつ	11	add	
-n5_1255	５つ	いつつ	11	add	
-n5_1256	６つ	むっつ	11	add	
-n5_1257	７つ	ななつ	11	add	
-n5_1258	８つ	やっつ	11	add	
-n5_1259	９つ	ここのつ	11	add	
+n5_1252	２つ	ふたつ	11	drop: in dictionary	1461160
+n5_1253	３つ	みっつ	11	drop: in dictionary	1299740
+n5_1254	４つ	よっつ	11	drop: in dictionary	1307040
+n5_1255	５つ	いつつ	11	drop: in dictionary	1268070
+n5_1256	６つ	むっつ	11	drop: in dictionary	1585315
+n5_1257	７つ	ななつ	11	drop: in dictionary	1319220
+n5_1258	８つ	やっつ	11	drop: in dictionary	1583095
+n5_1259	９つ	ここのつ	11	drop: in dictionary	1243600
 n5_1260	１０	とお	11	add	
 n5_1261	いくつ	いくつ	11	drop: in dictionary	1219960
 n5_1262	１人	ひとり	11	add	
@@ -161,7 +161,7 @@ n5_1274	オーストラリア	オーストラリア	11	drop: in dictionary	10316
 n5_1275	少ない［人が～］	すくない［ひとが～］	12	drop: in dictionary	1348910
 n5_1276	涼しい	すずしい	12	drop: in dictionary	1554370
 n5_1277	すき焼き	すきやき	12	drop: in dictionary	1474440
-n5_1278	てんぷら	てんぷら	12	add	
+n5_1278	てんぷら	てんぷら	12	drop: in dictionary	1440590
 n5_1279	とり肉	とりにく	12	add	
 n5_1280	牛肉	ぎゅうにく	12	drop: in dictionary	1231580
 n5_1281	レモン	レモン	12	drop: in dictionary	1146020
@@ -180,14 +180,14 @@ n5_1293	釣り	つり	13	drop: in dictionary	1434040
 n5_1294	～ごろ	～ごろ	13	add	
 n5_1295	何か	なにか	13	drop: in dictionary	1188270
 n5_1296	どこか	どこか	13	drop: in dictionary	1189000
-n5_1297	のどがかわきます	のどがかわきます	13	add	
+n5_1297	のどがかわきます	のどがかわきます	13	drop: in dictionary	1277350
 n5_1298	そうしましょう。	そうしましょう。	13	drop: in dictionary	2084700
 n5_1299	ご注文は？	ごちゅうもんは？	13	add	
 n5_1300	牛どん	ぎゅうどん	13	add	
 n5_1301	［少々］お待ちください。	［しょうしょう］おまちください。	13	add	
 n5_1302	～でございます。	～でございます。	13	drop: in dictionary	2253080
 n5_1303	別々に	べつべつに	13	drop: in dictionary	1603300
-n5_1304	つけます	つけます	14	drop: in dictionary	1495770
+n5_1304	つけます	つけます	14	drop: in dictionary	1610400
 n5_1305	消します	けします	14	drop: in dictionary	1350110
 n5_1306	開けます	あけます	14	drop: in dictionary	1202450
 n5_1307	閉めます	しめます	14	drop: in dictionary	1508590
@@ -208,7 +208,7 @@ n5_1321	問題	もんだい	14	drop: in dictionary	1536010
 n5_1322	読み方	よみかた	14	drop: in dictionary	1456330
 n5_1323	すぐ	すぐ	14	drop: in dictionary	1430610
 n5_1324	また	また	14	drop: in dictionary	1524930
-n5_1325	あとで	あとで	14	add	
+n5_1325	あとで	あとで	14	drop: in dictionary	1269350
 n5_1326	信号を右へ曲がってください。	しんごうをみぎへまがってください。	14	add	
 n5_1327	これでお願いします。	これでおねがいします。	14	add	
 n5_1328	売ります	うります	15	drop: in dictionary	1473950
@@ -243,7 +243,7 @@ n5_1356	お引き出しですか。	おひきだしですか。	16	add
 n5_1357	次に	つぎに	16	drop: in dictionary	2600340
 n5_1358	キャッシュカード	キャッシュカード	16	drop: in dictionary	1041430
 n5_1359	確認	かくにん	16	drop: in dictionary	1205900
-n5_1360	JR	JR	16	add	
+n5_1360	JR	ジェイアール	16	add	
 n5_1361	雪祭り	ゆきまつり	16	add	
 n5_1362	バンドン	バンドン	16	add	
 n5_1363	フランケン	フランケン	16	add	
@@ -263,8 +263,8 @@ n5_1376	出張します	しゅっちょうします	17	drop: in dictionary	13396
 n5_1377	入ります［おふろに～］	はいります［おふろに～］	17	drop: in dictionary	1465590
 n5_1378	大丈夫［な］	だいじょうぶ［な］	17	drop: in dictionary	1414150
 n5_1379	下着	したぎ	17	drop: in dictionary	1185930
-n5_1380	２、３日	２、３にち	17	add	
-n5_1381	２、３～	２、３～	17	add	
+n5_1380	２、３日	にさんにち	17	add	
+n5_1381	２、３～	にさん～	17	add	
 n5_1382	～までに	～までに	17	drop: in dictionary	1012170
 n5_1383	ですから	ですから	17	drop: in dictionary	1008430
 n5_1384	どうしましたか。	どうしましたか。	17	add	
@@ -298,7 +298,7 @@ n5_1411	調べます	しらべます	20	drop: in dictionary	1429060
 n5_1412	修理します	しゅうりします	20	drop: in dictionary	1332400
 n5_1413	君	きみ	20	drop: in dictionary	1247250
 n5_1414	～君	～くん	20	drop: in dictionary	1247260
-n5_1415	ことば	ことば	20	add	
+n5_1415	ことば	ことば	20	drop: in dictionary	1264540
 n5_1416	ビザ	ビザ	20	drop: in dictionary	1104720
 n5_1417	初め	はじめ	20	add	
 n5_1418	終わり	おわり	20	drop: in dictionary	1589590
@@ -325,11 +325,11 @@ n5_1438	かぐや姫	かぐやひめ	21	add
 n5_1439	天神祭	てんじんまつり	21	drop: in dictionary	5540367
 n5_1440	吉野山	よしのやま	21	add	
 n5_1441	カンガルー	カンガルー	21	drop: in dictionary	1039330
-n5_1442	はきます	はきます	22	drop: in dictionary	1010080
+n5_1442	はきます	はきます	22	drop: in dictionary	1607260
 n5_1443	かぶります	かぶります	22	drop: in dictionary	1484330
 n5_1444	かけます［眼鏡を～］	かけます［めがねを～］	22	drop: in dictionary	1207610
 n5_1445	生まれます	うまれます	22	drop: in dictionary	1378690
-n5_1446	わたしたち	わたしたち	22	add	
+n5_1446	わたしたち	わたしたち	22	drop: in dictionary	1311300
 n5_1447	ロボット	ロボット	22	drop: in dictionary	1147870
 n5_1448	ユーモア	ユーモア	22	drop: in dictionary	1136850
 n5_1449	えーと	えーと	22	add	
@@ -338,7 +338,7 @@ n5_1451	お探しですか。	おさがしですか。	22	add
 n5_1452	では	では	22	drop: in dictionary	1008450
 n5_1453	ダイニングキッチン	ダイニングキッチン	22	drop: in dictionary	1918450
 n5_1454	和室	わしつ	22	drop: in dictionary	1562110
-n5_1455	押し入れ	おしいれ	22	drop: in dictionary	1180340
+n5_1455	押し入れ	おしいれ	22	add	
 n5_1456	布団	ふとん	22	drop: in dictionary	1496890
 n5_1457	パリ	パリ	22	drop: in dictionary	1102740
 n5_1458	万里の長城	ばんりのちょうじょう	22	drop: in dictionary	1526590
@@ -427,12 +427,12 @@ n4_0841	子どもたち	こどもたち	27	add
 n4_0842	主人公	しゅじんこう	27	drop: in dictionary	1325680
 n4_0843	ポケット	ポケット	27	drop: in dictionary	1124970
 n4_0844	例えば	たとえば	27	drop: in dictionary	1556370
-n4_0845	付けます	つけます	27	drop: in dictionary	1495740
+n4_0845	付けます	つけます	27	add	
 n4_0846	自由に	じゆうに	27	drop: in dictionary	1318740
 n4_0847	飛びます	とびます	27	drop: in dictionary	1429700
 n4_0848	売れます［パンが～］	うれます［パンが～］	28	drop: in dictionary	1473960
 n4_0849	踊ります	おどります	28	drop: in dictionary	1538440
-n4_0850	かみます	かみます	28	drop: in dictionary	1632670
+n4_0850	かみます	かみます	28	drop: in dictionary	1209240
 n4_0851	選びます	えらびます	28	drop: in dictionary	1588730
 n4_0852	通います［大学に～］	かよいます［だいがくに～］	28	drop: in dictionary	1432850
 n4_0853	メモします	メモします	28	drop: in dictionary	1133830
@@ -467,11 +467,11 @@ n4_0881	汚れます［服が～］	よごれます［ふくが～］	29	drop: i
 n4_0882	付きます［ポケットが～］	つきます［ポケットが～］	29	drop: in dictionary	1495740
 n4_0883	外れます［ボタンが～］	はずれます［ボタンが～］	29	drop: in dictionary	1203310
 n4_0884	止まります［車が～］	とまります［くるまが～］	29	drop: in dictionary	1310620
-n4_0885	まちがえます	まちがえます	29	add	
+n4_0885	まちがえます	まちがえます	29	drop: in dictionary	1215330
 n4_0886	落とします	おとします	29	drop: in dictionary	1589260
-n4_0887	ふきます	ふきます	29	drop: in dictionary	2119010
+n4_0887	ふきます	ふきます	29	drop: in dictionary	1357240
 n4_0888	取り替えます	とりかえます	29	drop: in dictionary	1326830
-n4_0889	［お］ちゃわん	［お］ちゃわん	29	add	
+n4_0889	［お］ちゃわん	［お］ちゃわん	29	drop: in dictionary	1597530
 n4_0890	枝	えだ	29	drop: in dictionary	1310530
 n4_0891	駅員	えきいん	29	drop: in dictionary	1175150
 n4_0892	返事	へんじ	29	drop: in dictionary	1512220
@@ -479,7 +479,7 @@ n4_0893	お先にどうぞ。	おさきにどうぞ。	29	drop: in dictionary	28
 n4_0894	源氏物語	げんじものがたり	29	drop: in dictionary	1263370
 n4_0895	今の電車	いまのでんしゃ	29	add	
 n4_0896	このくらい	このくらい	29	drop: in dictionary	2148580
-n4_0897	覚えていません。	おぼえていません。	29	drop: in dictionary	1206050
+n4_0897	覚えていません。	おぼえていません。	29	add	
 n4_0898	網棚	あみだな	29	drop: in dictionary	1534430
 n4_0899	［ああ、］よかった。	［ああ、］よかった。	29	add	
 n4_0900	新宿	しんじゅく	29	add	
@@ -490,7 +490,7 @@ n4_0904	西	にし	29	drop: in dictionary	1380840
 n4_0905	～の方	～のほう	29	add	
 n4_0906	燃えます	もえます	29	drop: in dictionary	1469570
 n4_0907	レポーター	レポーター	29	add	
-n4_0908	はります	はります	30	drop: in dictionary	2113630
+n4_0908	はります	はります	30	drop: in dictionary	1427900
 n4_0909	掛けます	かけます	30	add	
 n4_0910	飾ります	かざります	30	drop: in dictionary	1357210
 n4_0911	並べます	ならべます	30	drop: in dictionary	1508390
@@ -534,7 +534,7 @@ n4_0948	支店	してん	31	drop: in dictionary	1310230
 n4_0949	教会	きょうかい	31	drop: in dictionary	1237030
 n4_0950	帰り	かえり	31	drop: in dictionary	1221250
 n4_0951	－号	－ごう	31	add	
-n4_0952	バリ	バリ	31	drop: in dictionary	2099810
+n4_0952	バリ	バリ	31	add	
 n4_0953	ピカソ	ピカソ	31	drop: in dictionary	1106430
 n4_0954	のぞみ	のぞみ	31	drop: in dictionary	1009940
 n4_0955	新神戸	しんこうべ	31	add	
@@ -578,7 +578,7 @@ n4_0992	恋愛	れんあい	32	drop: in dictionary	1558800
 n4_0993	ラッキーアイテム	ラッキーアイテム	32	drop: in dictionary	2844505
 n4_0994	逃げます	にげます	33	drop: in dictionary	1450330
 n4_0995	騒ぎます	さわぎます	33	drop: in dictionary	1403040
-n4_0996	あきらめます	あきらめます	33	add	
+n4_0996	あきらめます	あきらめます	33	drop: in dictionary	1436730
 n4_0997	投げます	なげます	33	drop: in dictionary	1447000
 n4_0998	守ります	まもります	33	drop: in dictionary	1327120
 n4_0999	始まります［式が～］	はじまります［しきが～］	33	drop: in dictionary	1307500
@@ -617,26 +617,26 @@ n4_1031	スポーツクラブ	スポーツクラブ	34	drop: in dictionary	10732
 n4_1032	矢印	やじるし	34	drop: in dictionary	1537770
 n4_1033	紺	こん	34	drop: in dictionary	1290590
 n4_1034	お客［さん］	おきゃく［さん］	34	drop: in dictionary	1001760
-n4_1035	ゆうべ	ゆうべ	34	add	
+n4_1035	ゆうべ	ゆうべ	34	drop: in dictionary	1542640
 n4_1036	お茶をたてます	おちゃをたてます	34	add	
 n4_1037	先に	さきに	34	drop: in dictionary	1387280
-n4_1038	載せます	のせます	34	drop: in dictionary	2649690
+n4_1038	載せます	のせます	34	add	
 n4_1039	これでいいですか。	これでいいですか。	34	add	
 n4_1040	親子どんぶり	おやこどんぶり	34	add	
 n4_1041	－グラム	－グラム	34	add	
-n4_1042	ー個	ーこ	34	add	
+n4_1042	－個	－こ	34	add	
 n4_1043	４分の１（１／４）	よんぶんのいち（１／４）	34	add	
 n4_1044	適当な大きさに	てきとうなおおきさに	34	add	
-n4_1045	なべ	なべ	34	add	
+n4_1045	なべ	なべ	34	drop: in dictionary	1459720
 n4_1046	火	ひ	34	drop: in dictionary	1193610
 n4_1047	火にかけます	ひにかけます	34	drop: in dictionary	2862474
 n4_1048	煮ます	にます	34	drop: in dictionary	1322540
 n4_1049	煮えます	にえます	34	drop: in dictionary	1322490
-n4_1050	どんぶり	どんぶり	34	add	
-n4_1051	たちます	たちます	34	add	
+n4_1050	どんぶり	どんぶり	34	drop: in dictionary	1562970
+n4_1051	たちます	たちます	34	drop: in dictionary	1251100
 n4_1052	咲きます［花が～］	さきます［はなが～］	35	drop: in dictionary	1297210
 n4_1053	変わります［色が～］	かわります［いろが～］	35	drop: in dictionary	1510790
-n4_1054	付けます［丸を～］	つけます［まるを～］	35	drop: in dictionary	1495740
+n4_1054	付けます［丸を～］	つけます［まるを～］	35	add	
 n4_1055	治ります［病気が～］	なおります［びょうきが～］	35	drop: in dictionary	1599400
 n4_1056	直ります［故障が～］	なおります［こしょうが～］	35	drop: in dictionary	2846390
 n4_1057	クリックします	クリックします	35	drop: in dictionary	1044910
@@ -646,7 +646,7 @@ n4_1060	港	みなと	35	drop: in dictionary	1279990
 n4_1061	許可	きょか	35	drop: in dictionary	1232880
 n4_1062	ふりがな	ふりがな	35	drop: in dictionary	1361150
 n4_1063	設備	せつび	35	drop: in dictionary	1386070
-n4_1064	レバー	レバー	35	drop: in dictionary	1145720
+n4_1064	レバー	レバー	35	drop: in dictionary	2855138
 n4_1065	キー	キー	35	drop: in dictionary	1040680
 n4_1066	炊飯器	すいはんき	35	drop: in dictionary	1372360
 n4_1067	これで終わりましょう。	これでおわりましょう。	35	add	
@@ -670,7 +670,7 @@ n4_1084	腐ります［食べ物が～］	くさります［たべものが～�
 n4_1085	剣道	けんどう	36	drop: in dictionary	1256910
 n4_1086	柔道	じゅうどう	36	drop: in dictionary	1335440
 n4_1087	ラッシュ	ラッシュ	36	drop: in dictionary	1139180
-n4_1088	このごろ	このごろ	36	add	
+n4_1088	このごろ	このごろ	36	drop: in dictionary	1004710
 n4_1089	やっと	やっと	36	drop: in dictionary	1012800
 n4_1090	かなり	かなり	36	drop: in dictionary	1590560
 n4_1091	上手に	じょうずに	36	add	
@@ -681,7 +681,7 @@ n4_1095	していらっしゃいます	していらっしゃいます	36	add
 n4_1096	使っていらっしゃるんですね。	つかっていらっしゃるんですね。	36	add	
 n4_1097	チャレンジします	チャレンジします	36	drop: in dictionary	1078020
 n4_1098	乗り物	のりもの	36	drop: in dictionary	1600530
-n4_1099	ー世紀	ーせいき	36	add	
+n4_1099	－世紀	－せいき	36	add	
 n4_1100	遠く	とおく	36	drop: in dictionary	1177820
 n4_1101	珍しい	めずらしい	36	drop: in dictionary	1431850
 n4_1102	汽車	きしゃ	36	drop: in dictionary	1222700
@@ -733,7 +733,7 @@ n4_1147	眠ります	ねむります	37	drop: in dictionary	1529390
 n4_1148	彫ります	ほります	37	drop: in dictionary	1427950
 n4_1149	仲間	なかま	37	drop: in dictionary	1425790
 n4_1150	しかし	しかし	37	drop: in dictionary	1505990
-n4_1151	そのあと	そのあと	37	add	
+n4_1151	そのあと	そのあと	37	drop: in dictionary	1006860
 n4_1152	ねずみ	ねずみ	37	drop: in dictionary	1397840
 n4_1153	一匹もいません。	いっぴきもいません。	37	add	
 n4_1154	東照宮	とうしょうぐう	37	drop: in dictionary	1896930
@@ -744,14 +744,14 @@ n4_1158	退院します	たいいんします	38	drop: in dictionary	1411300
 n4_1159	入れます［電源を～］	いれます［でんげんを～］	38	drop: in dictionary	1465610
 n4_1160	切ります［電源を～］	きります［でんげんを～］	38	drop: in dictionary	1384830
 n4_1161	掛けます［かぎを～］	かけます［かぎを～］	38	add	
-n4_1162	つきます［うそを～］	つきます［うそを～］	38	drop: in dictionary	1441400
+n4_1162	つきます［うそを～］	つきます［うそを～］	38	drop: in dictionary	1444150
 n4_1163	気持ちが悪い	きもちがわるい	38	drop: in dictionary	2833073
 n4_1164	小さな～	ちいさな～	38	add	
 n4_1165	海岸	かいがん	38	drop: in dictionary	1201280
 n4_1166	電源	でんげん	38	drop: in dictionary	1443220
 n4_1167	～製	～せい	38	drop: in dictionary	1380580
 n4_1168	［あ、］いけない。	［あ、］いけない。	38	add	
-n4_1169	お先に［失礼します］。	おさきに［しつれいします］。	38	drop: in dictionary	1002280
+n4_1169	お先に［失礼します］。	おさきに［しつれいします］。	38	drop: in dictionary	2196920
 n4_1170	原爆ドーム	げんばくドーム	38	add	
 n4_1171	出雲大社	いずもたいしゃ	38	add	
 n4_1172	チェンマイ	チェンマイ	38	add	
@@ -763,14 +763,14 @@ n4_1177	～という	～という	38	drop: in dictionary	1922760
 n4_1178	押します［はんこを～］	おします［はんこを～］	38	drop: in dictionary	1180470
 n4_1179	双子	ふたご	38	drop: in dictionary	1398750
 n4_1180	姉妹	しまい	38	drop: in dictionary	1579490
-n4_1181	５年生	５ねんせい	38	add	
+n4_1181	５年生	ごねんせい	38	add	
 n4_1182	似ています	にています	38	drop: in dictionary	1314600
 n4_1183	世話をします	せわをします	38	drop: in dictionary	2253800
 n4_1184	時間がたちます	じかんがたちます	38	add	
 n4_1185	気が強い	きがつよい	38	drop: in dictionary	1639460
-n4_1186	けんかします	けんかします	38	add	
+n4_1186	けんかします	けんかします	38	drop: in dictionary	1257040
 n4_1187	年齢	ねんれい	38	drop: in dictionary	1600240
-n4_1188	しかた	しかた	38	drop: in dictionary	1319580
+n4_1188	しかた	しかた	38	drop: in dictionary	1594110
 n4_1189	答えます［質問に～］	こたえます［しつもんに～］	39	drop: in dictionary	1449540
 n4_1190	倒れます［ビルが～］	たおれます［ビルが～］	39	drop: in dictionary	1445790
 n4_1191	通ります［道を～］	とおります［みちを～］	39	drop: in dictionary	1433030
@@ -780,7 +780,7 @@ n4_1194	がっかりします	がっかりします	39	drop: in dictionary	10031
 n4_1195	安心します	あんしんします	39	drop: in dictionary	1153890
 n4_1196	離婚します	りこんします	39	drop: in dictionary	1550880
 n4_1197	太ります	ふとります	39	drop: in dictionary	1408220
-n4_1198	やせます	やせます	39	drop: in dictionary	1012980
+n4_1198	やせます	やせます	39	drop: in dictionary	1605510
 n4_1199	邪魔［な］	じゃま［な］	39	drop: in dictionary	1323500
 n4_1200	硬い	かたい	39	drop: in dictionary	1257110
 n4_1201	首相	しゅしょう	39	drop: in dictionary	1329300
@@ -811,7 +811,7 @@ n4_1225	マラソン	マラソン	40	drop: in dictionary	1129290
 n4_1226	コンテスト	コンテスト	40	drop: in dictionary	1052590
 n4_1227	表	おもて	40	drop: in dictionary	1489340
 n4_1228	裏	うら	40	drop: in dictionary	1550190
-n4_1229	まちがい	まちがい	40	add	
+n4_1229	まちがい	まちがい	40	drop: in dictionary	1215320
 n4_1230	傷	きず	40	drop: in dictionary	1580260
 n4_1231	長さ	ながさ	40	drop: in dictionary	1429770
 n4_1232	重さ	おもさ	40	drop: in dictionary	1335760
@@ -821,44 +821,44 @@ n4_1235	［－］便	［－］びん	40	drop: in dictionary	1512360
 n4_1236	－ミリ	－ミリ	40	add	
 n4_1237	長崎	ながさき	40	drop: in dictionary	2770680
 n4_1238	仙台	せんだい	40	drop: in dictionary	2164680
-n4_1239	JL	JL	40	add	
+n4_1239	JL	ジェイエル	40	add	
 n4_1240	七夕祭り	たなばたまつり	40	drop: in dictionary	2847338
 n4_1241	どうでしょうか。	どうでしょうか。	40	add	
 n4_1242	事件	じけん	40	drop: in dictionary	1313830
 n4_1243	爆弾	ばくだん	40	drop: in dictionary	1475870
 n4_1244	積みます	つみます	40	drop: in dictionary	1382970
-n4_1245	離れた	はなれた	40	drop: in dictionary	1550840
+n4_1245	離れた	はなれた	40	add	
 n4_1246	急に	きゅうに	40	drop: in dictionary	2269050
 n4_1247	動かします	うごかします	40	drop: in dictionary	1451170
 n4_1248	犯人	はんにん	40	drop: in dictionary	1481630
 n4_1249	男	おとこ	40	drop: in dictionary	1419990
 n4_1250	手に入れます	てにいれます	40	drop: in dictionary	1327230
 n4_1251	今でも	いまでも	40	drop: in dictionary	1288920
-n4_1252	くださいます	くださいます	41	add	
+n4_1252	くださいます	くださいます	41	drop: in dictionary	1184280
 n4_1253	上げます	あげます	41	drop: in dictionary	1352320
 n4_1254	下げます	さげます	41	drop: in dictionary	1184170
 n4_1255	親切にします	しんせつにします	41	add	
 n4_1256	情報	じょうほう	41	drop: in dictionary	1356370
 n4_1257	文法	ぶんぽう	41	drop: in dictionary	1505600
 n4_1258	猿	さる	41	add	
-n4_1259	えさ	えさ	41	add	
+n4_1259	えさ	えさ	41	drop: in dictionary	1173340
 n4_1260	絵はがき	えはがき	41	add	
 n4_1261	ドライバー	ドライバー	41	drop: in dictionary	1088560
 n4_1262	幼稚園	ようちえん	41	drop: in dictionary	1545260
 n4_1263	孫	まご	41	drop: in dictionary	1406230
 n4_1264	お孫さん	おまごさん	41	drop: in dictionary	1002350
-n4_1265	おじ	おじ	41	drop: in dictionary	2140540
+n4_1265	おじ	おじ	41	drop: in dictionary	1607070
 n4_1266	おじさん	おじさん	41	drop: in dictionary	2261490
-n4_1267	おば	おば	41	drop: in dictionary	2140630
+n4_1267	おば	おば	41	drop: in dictionary	1607100
 n4_1268	おばさん	おばさん	41	drop: in dictionary	2261500
 n4_1269	管理人	かんりにん	41	drop: in dictionary	1214260
 n4_1270	この間	このあいだ	41	drop: in dictionary	1004690
-n4_1271	ひとこと	ひとこと	41	add	
+n4_1271	ひとこと	ひとこと	41	drop: in dictionary	1575990
 n4_1272	二人	ふたり	41	drop: in dictionary	1582670
 n4_1273	どうぞお幸せに。	どうぞおしあわせに。	41	add	
 n4_1274	昔話	むかしばなし	41	drop: in dictionary	1382430
 n4_1275	いじめます	いじめます	41	drop: in dictionary	1195140
-n4_1276	かめ	かめ	41	drop: in dictionary	1632670
+n4_1276	かめ	かめ	41	drop: in dictionary	1224260
 n4_1277	助けます	たすけます	41	drop: in dictionary	1344410
 n4_1278	お姫様	おひめさま	41	drop: in dictionary	2434670
 n4_1279	暮らします	くらします	41	drop: in dictionary	1514940
@@ -881,10 +881,10 @@ n4_1295	目的	もくてき	42	drop: in dictionary	1535560
 n4_1296	ミキサー	ミキサー	42	drop: in dictionary	1130460
 n4_1297	やかん	やかん	42	drop: in dictionary	1605370
 n4_1298	栓抜き	せんぬき	42	drop: in dictionary	1390770
-n4_1299	缶切	かんきり	42	add	
+n4_1299	缶切り	かんきり	42	drop: in dictionary	1214570
 n4_1300	缶詰	かんづめ	42	drop: in dictionary	1214560
 n4_1301	のし袋	のしぶくろ	42	drop: in dictionary	1569110
-n4_1302	ふろしき	ふろしき	42	add	
+n4_1302	ふろしき	ふろしき	42	drop: in dictionary	1500150
 n4_1303	そろばん	そろばん	42	drop: in dictionary	1596700
 n4_1304	体温計	たいおんけい	42	drop: in dictionary	1409270
 n4_1305	なぜ	なぜ	42	drop: in dictionary	1577120
@@ -893,10 +893,10 @@ n4_1307	エリーゼのために	エリーゼのために	42	drop: in dictionary
 n4_1308	ベートーベン	ベートーベン	42	add	
 n4_1309	出ます［ボーナスが～］	でます［ボーナスが～］	42	drop: in dictionary	1338240
 n4_1310	ローン	ローン	42	drop: in dictionary	1147020
-n4_1311	カップめん	カップめん	42	add	
+n4_1311	カップめん	カップめん	42	drop: in dictionary	2083350
 n4_1312	世界初	せかいはつ	42	drop: in dictionary	2106550
 n4_1313	～によって	～によって	42	drop: in dictionary	1009640
-n4_1314	めん	めん	42	add	
+n4_1314	めん	めん	42	drop: in dictionary	1533610
 n4_1315	広めます	ひろめます	42	drop: in dictionary	1278460
 n4_1316	市場調査	しじょうちょうさ	42	drop: in dictionary	1308440
 n4_1317	割ります	わります	42	drop: in dictionary	1208000
@@ -906,7 +906,7 @@ n4_1320	減ります［輸出が～］	へります［ゆしゅつが～］	43	d
 n4_1321	上がります［値段が～］	あがります［ねだんが～］	43	drop: in dictionary	1352290
 n4_1322	下がります［値段が～］	さがります［ねだんが～］	43	drop: in dictionary	1184160
 n4_1323	切れます［ひもが～］	きれます［ひもが～］	43	drop: in dictionary	1384860
-n4_1324	とれます［ボタンが～］	とれます［ボタンが～］	43	drop: in dictionary	2021030
+n4_1324	とれます［ボタンが～］	とれます［ボタンが～］	43	drop: in dictionary	1326990
 n4_1325	落ちます［荷物が～］	おちます［にもつが～］	43	drop: in dictionary	1548550
 n4_1326	なくなります［ガソリンが～］	なくなります［ガソリンが～］	43	drop: in dictionary	1529550
 n4_1327	まずい	まずい	43	drop: in dictionary	1495000
@@ -919,14 +919,14 @@ n4_1333	知り合います	しりあいます	43	drop: in dictionary	1420450
 n4_1334	泣きます	なきます	44	drop: in dictionary	1229840
 n4_1335	笑います	わらいます	44	drop: in dictionary	1351360
 n4_1336	乾きます［シャツが～］	かわきます［シャツが～］	44	drop: in dictionary	1209650
-n4_1337	ぬれます［シャツが～］	ぬれます［シャツが～］	44	add	
+n4_1337	ぬれます［シャツが～］	ぬれます［シャツが～］	44	drop: in dictionary	1467620
 n4_1338	滑ります	すべります	44	drop: in dictionary	1208640
 n4_1339	調節します	ちょうせつします	44	drop: in dictionary	1429240
 n4_1340	濃い	こい	44	drop: in dictionary	1469890
 n4_1341	太い	ふとい	44	drop: in dictionary	1408180
 n4_1342	涙	なみだ	44	drop: in dictionary	1555930
 n4_1343	洋食	ようしょく	44	drop: in dictionary	1546000
-n4_1344	御数	おかず	44	add	
+n4_1344	おかず	おかず	44	drop: in dictionary	1588930
 n4_1345	－倍	－ばい	44	add	
 n4_1346	シングル	シングル	44	drop: in dictionary	1063530
 n4_1347	ツイン	ツイン	44	drop: in dictionary	1078440
@@ -957,7 +957,7 @@ n4_1371	スタート	スタート	45	drop: in dictionary	1069370
 n4_1372	－位	－い	45	add	
 n4_1373	優勝します	ゆうしょうします	45	drop: in dictionary	1539280
 n4_1374	悩み	なやみ	45	drop: in dictionary	1469850
-n4_1375	目覚まし［時計］	めざまし［どけい］	45	drop: in dictionary	1535340
+n4_1375	目覚まし［時計］	めざまし［どけい］	45	drop: in dictionary	1604940
 n4_1376	大学生	だいがくせい	45	drop: in dictionary	1413260
 n4_1377	回答	かいとう	45	drop: in dictionary	1199680
 n4_1378	鳴ります	なります	45	drop: in dictionary	1532910
@@ -982,7 +982,7 @@ n4_1396	申し訳ありません。	もうしわけありません。	46	drop: i
 n4_1397	どちら様でしょうか。	どちらさまでしょうか。	46	add	
 n4_1398	お待たせしました。	おまたせしました。	46	drop: in dictionary	2149640
 n4_1399	向かいます	むかいます	46	drop: in dictionary	1604800
-n4_1400	ついています	ついています	46	drop: in dictionary	1854750
+n4_1400	ついています	ついています	46	drop: in dictionary	1894260
 n4_1401	転びます	ころびます	46	drop: in dictionary	1582130
 n4_1402	ベル	ベル	46	drop: in dictionary	1120010
 n4_1403	慌てて	あわてて	46	drop: in dictionary	1278830
@@ -1001,7 +1001,7 @@ n4_1415	パトカー	パトカー	47	drop: in dictionary	1101950
 n4_1416	反対	はんたい	47	drop: in dictionary	1480670
 n4_1417	～によると	～によると	47	drop: in dictionary	1009670
 n4_1418	婚約します	こんやくします	47	drop: in dictionary	1289710
-n4_1419	どうも	どうも	47	drop: in dictionary	1009000
+n4_1419	どうも	どうも	47	add	
 n4_1420	化粧	けしょう	47	drop: in dictionary	1577040
 n4_1421	降ろします、下ろします	おろします	48	add	
 n4_1422	届けます	とどけます	48	drop: in dictionary	1457210
@@ -1020,7 +1020,7 @@ n4_1434	勤めます［会社に～］	つとめます［かいしゃに～］	4
 n4_1435	掛けます［いすに～］	かけます［いすに～］	49	add	
 n4_1436	過ごします	すごします	49	drop: in dictionary	1196000
 n4_1437	召し上がります	めしあがります	49	drop: in dictionary	1346370
-n4_1438	おっしゃいます	おっしゃいます	49	add	
+n4_1438	おっしゃいます	おっしゃいます	49	drop: in dictionary	1238840
 n4_1439	なさいます	なさいます	49	drop: in dictionary	2724470
 n4_1440	ご覧になります	ごらんになります	49	drop: in dictionary	2217040
 n4_1441	ご存じです	ごぞんじです	49	add	
@@ -1039,14 +1039,14 @@ n4_1453	iPS細胞	iPSさいぼう	49	add
 n4_1454	開発します	かいはつします	49	drop: in dictionary	1202880
 n4_1455	マウス	マウス	49	drop: in dictionary	1127140
 n4_1456	ヒト	ヒト	49	add	
-n4_1457	授賞します	じゅしょうします	49	drop: in dictionary	1330340
+n4_1457	受賞します	じゅしょうします	49	drop: in dictionary	1329790
 n4_1458	講演会	こうえんかい	49	drop: in dictionary	1282250
 n4_1459	ノーベル賞	ノーベルしょう	49	drop: in dictionary	1093590
 n4_1460	おります	おります	50	drop: in dictionary	1577985
 n4_1461	拝見します	はいけんします	50	drop: in dictionary	1472270
 n4_1462	伺います	うかがいます	50	drop: in dictionary	1305700
 n4_1463	お目にかかります	おめにかかります	50	drop: in dictionary	1535140
-n4_1464	いれます［コーヒーを～］	いれます［コーヒーを～］	50	drop: in dictionary	1577980
+n4_1464	いれます［コーヒーを～］	いれます［コーヒーを～］	50	drop: in dictionary	2035700
 n4_1465	用意します	よういします	50	drop: in dictionary	1546220
 n4_1466	ガイド	ガイド	50	drop: in dictionary	1039900
 n4_1467	メールアドレス	メールアドレス	50	drop: in dictionary	2017400

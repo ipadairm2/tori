@@ -4,6 +4,7 @@ import { ChevronDown } from 'lucide-react'
 import type { WordSense } from '@/lib/data/types'
 import { cn } from '@/lib/utils'
 import { ExampleJa, ParseSentenceLink } from './ExampleSentences'
+import { useExampleGloss } from './word-gloss'
 
 /**
  * Numbered dictionary senses; a row expands to show the full gloss list and
@@ -12,6 +13,7 @@ import { ExampleJa, ParseSentenceLink } from './ExampleSentences'
 export function MeaningsAccordion({ senses, vi }: { senses: WordSense[]; vi?: string }) {
   const [open, setOpen] = useState<number | null>(null)
   const language = useGloss()
+  const translate = useExampleGloss()
   const viMeaning = language === 'vi' ? vi : undefined
   if (senses.length === 0 && !viMeaning) return null
 
@@ -69,7 +71,7 @@ export function MeaningsAccordion({ senses, vi }: { senses: WordSense[]; vi?: st
                         <ExampleJa example={ex} />
                         <ParseSentenceLink ja={ex.ja} />
                       </p>
-                      <p className="mt-0.5 leading-relaxed text-muted-foreground">{ex.en}</p>
+                      <p className="mt-0.5 leading-relaxed text-muted-foreground">{translate(ex)}</p>
                     </div>
                   ))}
                 </div>

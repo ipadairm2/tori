@@ -21,6 +21,8 @@ export interface ExampleSentence {
    * A string instead of segment objects: measured 5–10× smaller on the wire.
    */
   f?: string
+  /** Vietnamese translation, for the words that came from Kotodori */
+  vi?: string
 }
 
 /** One dictionary sense: its glosses plus example sentences for that sense. */

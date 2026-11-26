@@ -116,7 +116,7 @@ function NavDropdown({
           <DropdownMenuItem
             key={item.to}
             asChild
-            className="cursor-pointer items-start focus:bg-background/80 dark:focus:bg-accent"
+            className="cursor-pointer items-start focus:bg-accent"
           >
             <Link to={item.to} className="flex h-full flex-col gap-0.5 rounded-md p-2.5">
               <span className="text-sm font-medium">{item.label}</span>

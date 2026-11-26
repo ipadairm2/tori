@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { ScanText } from 'lucide-react'
 import { parseFurigana } from '@/lib/data/furigana'
 import type { ExampleSentence } from '@/lib/data/types'
+import { useExampleGloss } from './word-gloss'
 import { cn } from '@/lib/utils'
 import { Furigana } from './Furigana'
 
@@ -50,6 +51,7 @@ export function ExampleJa({
 }
 
 export function ExampleSentences({ examples }: { examples: ExampleSentence[] }) {
+  const translate = useExampleGloss()
   if (examples.length === 0) return null
   return (
     <ul className="space-y-2.5">
@@ -59,7 +61,7 @@ export function ExampleSentences({ examples }: { examples: ExampleSentence[] }) 
             <ExampleJa example={ex} />
             <ParseSentenceLink ja={ex.ja} />
           </p>
-          <p className="mt-1 text-[0.95rem] leading-relaxed text-muted-foreground">{ex.en}</p>
+          <p className="mt-1 text-[0.95rem] leading-relaxed text-muted-foreground">{translate(ex)}</p>
         </li>
       ))}
     </ul>

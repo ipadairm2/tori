@@ -1,4 +1,4 @@
-import { useWordGloss } from '@/components/verbs/word-gloss'
+import { useExampleGloss, useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useState } from 'react'
 import { Check, X } from 'lucide-react'
 import { WordSummaryDialog } from '@/components/parser/WordSummary'
@@ -26,6 +26,7 @@ export function VocabAnswerFeedback({
   isLast: boolean
   onNext: () => void
 }) {
+  const translate = useExampleGloss()
   const meaning = useWordGloss()
   // summary popup (same one the sentence parser uses) — the session stays put
   const [summary, setSummary] = useState<ParsedWord | null>(null)
@@ -111,7 +112,7 @@ export function VocabAnswerFeedback({
               {/* new tab, per the mid-quiz convention — the session must stay put */}
               <ParseSentenceLink ja={word.examples[0].ja} />
             </p>
-            <p className="mt-0.5 text-muted-foreground">{word.examples[0].en}</p>
+            <p className="mt-0.5 text-muted-foreground">{translate(word.examples[0])}</p>
           </div>
         )}
       </div>

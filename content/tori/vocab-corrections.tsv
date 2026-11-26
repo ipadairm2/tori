@@ -1,0 +1,367 @@
+id	field	from	to	source	reason
+n4_0001	examples.1.kana	かれはきっときるとおもいます。	かれはきっとくるとおもいます。	both	来る is read くる, not きる
+n4_0004	pos	adverb	conjunction	both	しかも is a conjunction (接続詞), not an adverb
+n4_0006	meanings.en	(not) easily, quite a while	quite, fairly; (not) easily	both	'quite a while' is inaccurate and it misses the affirmative sense 'quite/fairly' used in example 1
+n4_0006	meanings.vi	mãi mà （không）～	khá là; mãi mà (không) ～	added-sense	Does not cover the affirmative sense 'khá là' (quite) used in example 1
+n4_0019	meanings.vi	nhanh chóng	nhanh chóng, liên tục, thoải mái	added-sense	Does not cover the 'freely/without hesitation' sense used in example 1
+n4_0027	examples.0.ja	私が出かけているとき、友達が来て、留守でした。	友達が来たとき、私は留守でした。	both	Redundant and unnatural subject shift joined by て (sounds like the friend was away)
+n4_0033	pos	noun	adj-na	checker-amended	同じ is an irregular na-adjective that directly modifies nouns; pre-noun is not an allowed input POS label.
+n4_0045	pos	verb-group1	verb-group2	both	生まれる (うまれる) is a Group 2 (ichidan) verb, not Group 1
+n4_0045	verbGroup	1	2	both	生まれる (うまれる) is a Group 2 (ichidan) verb, not Group 1
+n4_0054	pos	noun	determiner	checker-amended	大きな is a prenominal determiner; use the existing determiner label rather than unsupported pre-noun.
+n4_0069	examples.0.ja	もう少しで電車に乗れませんでした。	もう少しで電車に乗れないところでした。	both	With もう少しで, plain past negative 乗れませんでした implies missing the train; 'almost couldn't catch' requires 乗れないところでした
+n4_0069	meanings.vi	thêm một chút	suýt nữa, sắp, gần như	both	もう少しで means almost/nearly (suýt nữa), not thêm một chút (もう少し); contradicts English meaning and example
+n4_0069	pos	noun	adverb	both	もう少しで is an adverbial expression, not a noun
+n4_0095	examples.0.kana	ははあたらしいピアスをかいました。	はははあたらしいピアスをかいました。	both	Missing topic particle は after はは (母は -> ははは)
+n4_0097	adjType	i		both	Remove adjType because におい is a noun, not an i-adjective
+n4_0097	pos	adj-i	noun	both	におい (smell) is a noun, not an i-adjective
+n4_0103	meanings.vi	vật liệu	vật liệu, nguyên liệu	added-sense	Does not cover the 'ingredient' (nguyên liệu) sense used in the example and English meaning
+n4_0105	pos	noun	adj-na	both	変 (strange, odd) is a na-adjective (変な音), not a noun
+n4_0135	pos	noun	adj-na	both	伝統的 (traditional) is a na-adjective (伝統的な), not a noun
+n4_0143	kanji	～方	方	both	In this honorific 'person' sense (あの方/こちらの方), 方 is a standalone noun, not a suffix with ～
+n4_0143	meanings.en	(honorific counter for people)	person (honorific for 人)	both	Not a counter here; both examples and Vietnamese meaning use 方 as the honorific noun for person (人)
+n4_0143	pos	suffix	noun	both	In this honorific 'person' sense (used in both examples), 方 is a noun, not a suffix
+n4_0157	examples.0.ja	子どものころ、母がよく物語りを読んでくれました。	子どものころ、母がよく物語を読んでくれました。	claude-overruled	Non-standard okurigana 物語り should be 物語
+n4_0157	examples.0.vi	Hồi nhỏ, mẹ thường đọc truyện cổ tích cho tôi nghe.	Hồi nhỏ, mẹ thường đọc truyện cho tôi nghe.	both	Mistranslates 物語 (stories) as specifically fairy tales (truyện cổ tích)
+n4_0157	kanji	物語り	物語	claude-overruled	Standard spelling of the noun ものがたり is 物語 without trailing り
+n4_0157	meanings.vi	truyện cổ tích	câu chuyện, truyện	both	物語 means story/tale (câu chuyện, truyện), not specifically fairy tale (truyện cổ tích); mismatches English meaning
+n4_0174	meanings.en	to burn, be sunburnt	to burn, be sunburnt; to be baked, grilled	added-sense	Does not cover 'to be baked' used in example 1 (パンがおいしそうに焼けましたよ)
+n4_0174	meanings.vi	cháy	cháy, cháy nắng; được nướng chín	added-sense	Does not cover 'to be baked/grilled' (được nướng chín) used in example 1
+n4_0182	adjType	i		both	Remove adjType because 二日酔い is a noun, not an i-adjective
+n4_0182	pos	adj-i	noun	both	二日酔い (hangover) is a noun, not an i-adjective
+n4_0201	meanings.vi	lãng phí	lãng phí, vô ích	added-sense	Missing the "futile/useless" sense (vô ích) used in example 1 and listed in meanings.en
+n4_0234	adjType	i		both	Remove adjType because つい is an adverb, not an i-adjective
+n4_0234	pos	adj-i	adverb	both	つい is an adverb, not an i-adjective
+n4_0235	examples.0.ja	わからないことがあったら、疑問を聞いてください。	わからないことや疑問があったら、聞いてください。	both	疑問を聞く is unnatural Japanese for asking one's questions (should be 疑問があったら聞く or 質問する)
+n4_0239	pos	verb-group1	noun	both	世界中 is a noun, not a Group 1 verb
+n4_0239	verbGroup	1		both	Remove verbGroup because 世界中 is a noun, not a verb
+n4_0248	pos	verb-group1	adverb	both	少しずつ is an adverb, not a Group 1 verb
+n4_0248	verbGroup	1		both	Remove verbGroup because 少しずつ is an adverb, not a verb
+n4_0254	pos	verb-group1	verb-group3	both	来る is an irregular Group 3 verb, not Group 1
+n4_0254	verbGroup	1	3	both	来る is an irregular Group 3 verb, not Group 1
+n4_0299	meanings.en	thin, slender	thin, slender, narrow	added-sense	Does not cover the "narrow" sense used in example 1 (細い道)
+n4_0299	meanings.vi	thon, mảnh mai	thon, mảnh mai, nhỏ hẹp	added-sense	Does not cover the "narrow" sense (nhỏ hẹp) used in example 1 (細い道)
+n4_0312	meanings.en	autumn leaves, maple	autumn leaves, autumn colors	both	"maple" (tree) corresponds to the reading もみじ, not こうよう
+n4_0312	meanings.vi	cây thích/ cây phong	lá đỏ mùa thu	both	こうよう means autumn leaves/foliage (as used in the example), not maple tree (which is もみじ)
+n4_0321	kanji	（事故などを）起す	（事故などを）起こす	claude-overruled	Missing standard okurigana こ in 起こす (the example itself uses 起こして)
+n4_0323	pos	noun	adverb	both	少なくとも is an adverb, not a noun
+n4_0324	pos	noun	adverb	both	最低でも is an adverbial phrase, not a noun (even noted as Adv. in meanings.vi)
+n4_0342	meanings.vi	nhìn （kính ngữ của 見みる）	nhìn （kính ngữ của 見る）	both	Typo 見みる (stray furigana み) should be 見る
+n4_0344	meanings.vi	nói （kính ngữ của 言いう）	nói （kính ngữ của 言う）	both	Typo 言いう (stray furigana い) should be 言う
+n4_0354	meanings.vi	khiêm nhường ngữ của 「あります」	có （thể lịch sự của 「あります」）	both	ございます is polite language (丁寧語), not humble language (謙譲語 / khiêm nhường ngữ)
+n4_0356	meanings.vi	nói	nói, tên là （khiêm nhường ngữ）	added-sense	Does not cover "be called" (tên là) used in the example (田中と申します) and omits humble register
+n4_0357	meanings.vi	khiêm nhường ngữ「言いう」	nói （khiêm nhường ngữ của「言う」）	both	Typo 言いう (stray furigana い) should be 言う
+n4_0358	meanings.vi	khiêm nhường ngữ của biết「知しる」và nghĩ, cảm thấy「思おもう」	khiêm nhường ngữ của biết「知る」và nghĩ, cảm thấy「思う」	both	Typos 知しる and 思おもう (stray furigana) should be 知る and 思う
+n4_0358	pos	verb-group1	verb-group2	both	存じる is a Group 2 (ichidan) verb, not Group 1
+n4_0358	verbGroup	1	2	both	存じる is a Group 2 (ichidan) verb, not Group 1
+n4_0382	kanji	（道まちに）迷う	（道に）迷う	both	Contains stray wrong reading まち (道 is read みち); should be （道に）迷う.
+n4_0401	pos	noun	adverb	both	確か is an adverb (as used in the example, "if I'm not mistaken") or na-adjective ("certain"), not a noun.
+n4_0405	pos	verb-group2	noun	both	くちびる (lips) is a noun, not a Group 2 verb.
+n4_0405	verbGroup	2		both	くちびる is a noun, not a verb; remove verbGroup.
+n4_0410	meanings.vi	được nuôi nấng	lớn lên, được nuôi nấng	added-sense	Only gives a passive gloss (được nuôi nấng) and omits the primary intransitive sense "lớn lên" (to grow up) used in the example.
+n4_0411	meanings.vi	（nước bồn tắm, nước ấm） sôi lên	sôi （nước）, nóng lên （nước bồn tắm）	both	Says bath water boils (sôi lên) instead of heating up (nóng lên), contradicting the example translation.
+n4_0425	pos	noun	adverb	both	わざわざ is an adverb, not a noun.
+n4_0450	pos	verb-group1	noun	both	相撲 (sumo wrestling) is a noun, not a Group 1 verb.
+n4_0450	verbGroup	1		both	相撲 is a noun, not a verb; remove verbGroup.
+n4_0462	examples.0.ja	この道は交通が便利です。	この町は交通が便利です。	both	Unnatural collocation: 交通が便利です describes an area or town (e.g. この町), not a road (この道).
+n4_0462	meanings.en	traffic	traffic, transportation	added-sense	Does not cover the "transportation" sense used in the example (交通が便利です).
+n4_0494	examples.0.vi	Có phải đổi tàu ở Shinjuku.	Phải đổi tàu ở Shinjuku.	both	Starting a statement with "Có phải" makes it read like a yes/no question in Vietnamese.
+n4_0500	kanji	知り合	知り合い	claude-overruled	Missing final okurigana い; the correct written form is 知り合い.
+n4_0530	adjType	i		both	お手洗い is a noun, not an adjective; remove adjType.
+n4_0530	pos	adj-i	noun	both	お手洗い (restroom) is a noun, not an i-adjective.
+n4_0553	meanings.vi	ngon	ngon; giỏi, khéo	added-sense	Omits the "skillful / good at" sense (giỏi, hay) given in meanings.en and used in examples.1 (彼は歌がうまいです).
+n4_0556	adjType	na	i	both	すばらしい is an i-adjective (adjType i), not a na-adjective.
+n4_0556	pos	adj-na	adj-i	both	すばらしい is an i-adjective, not a na-adjective.
+n4_0561	meanings.en	calm, unconcerned	calm, unconcerned; fine, all right	added-sense	Does not cover the "fine / all right" sense used in example 1.
+n4_0561	meanings.vi	bình thản, bình tĩnh	bình thản, bình tĩnh; không sao	added-sense	Does not cover the "fine / all right" (không sao) sense used in example 1.
+n4_0563	examples.1.ja	来月の旅行を楽しみにしています。	来月の旅行を楽しみたいです。	both	Does not use the headword verb 楽しむ; uses the separate expression 楽しみにする (n4_0741).
+n4_0566	meanings.vi	dừng, hoãn	dừng, hủy bỏ	both	"hoãn" means postpone (延期), not cancel (中止); example 0 also translates it as "bị hủy".
+n4_0574	pos	noun	verb-group1	both	勝つ (to win) is a Group 1 verb, not a noun.
+n4_0590	meanings.vi	bị gãy, bị đứt,～	bị đứt, hết, bị cháy (bóng đèn)	both	Has stray trailing ",～", uses "bị gãy" (折れる), and omits the "burn out / run out" sense used in example 0.
+n4_0604	meanings.en	to tear	to tear; to break (a promise, rule)	added-sense	Does not cover the "break a promise" sense used in example 1.
+n4_0604	meanings.vi	làm rách	làm rách; phá vỡ (lời hứa, quy tắc)	added-sense	Does not cover the "break a promise" sense used in example 1.
+n4_0617	examples.1.ja	いい仕事が見つかるといいですね。	いい仕事が見つけられるといいですね。	both	Uses intransitive 見つかる (Group 1) instead of the headword transitive 見つける (Group 2).
+n4_0621	meanings.en	to remove, take off	to remove, take off; to leave (one's seat)	added-sense	Does not cover the "step away from one's seat" sense used in example 1.
+n4_0621	meanings.vi	tháo ～	tháo ～; rời khỏi (chỗ ngồi)	added-sense	Does not cover the "step away from one's seat" sense used in example 1.
+n4_0631	examples.0.kana	ははわたしのごうかくをとてもよろこびました。	はははわたしのごうかくをとてもよろこびました。	both	Missing topic particle は after 母 (should be ははは, not はは).
+n4_0641	meanings.en	to let flow, wash away	to let flow, wash away; to play (music)	added-sense	Does not cover the "play (music)" sense used in example 1.
+n4_0641	meanings.vi	xả, làm chảy đi	xả, làm chảy đi; phát, bật (nhạc)	added-sense	Does not cover the "play (music)" sense used in example 1.
+n4_0660	meanings.vi	cắn	cắn, nhai	added-sense	Omits "nhai" (chew), which is included in English and used in example 1.
+n4_0672	pos	noun	adverb	both	勝手に (without permission) is an adverb, not a noun.
+n4_0676	pos	noun	expression	both	自分で (by oneself) is an adverbial expression, not a noun.
+n4_0678	meanings.vi	cấm hút thuốc	bỏ thuốc lá, cai thuốc; cấm hút thuốc	both	Only covers "no smoking" and omits the verb sense "quit/abstain from smoking" used in example 0 and English.
+n4_0703	kanji	（～に）向う	（～に）向かう	claude-overruled	Missing standard okurigana か (向かう); 向う is non-standard and easily confused with 向こう.
+n4_0712	kanji	（～を）終らせる	（～を）終わらせる	claude-overruled	Missing standard okurigana わ (終わらせる), inconsistent with both examples.
+n4_0722	meanings.en	to ask (someone to do something)	to ask (someone to do something); to order (food/drink)	added-sense	Does not cover the "order (food/drink)" sense used in example 1.
+n4_0722	meanings.vi	nhờ ai đó làm gì	nhờ ai đó làm gì; gọi, đặt (món ăn)	added-sense	Does not cover the "order (food/drink)" sense used in example 1.
+n4_0723	meanings.en	to copy, transcribe	to copy, transcribe; to photograph	added-sense	Does not cover the "take a photo" sense used in example 1.
+n4_0723	meanings.vi	sao chép, chép bài	sao chép, chép bài; chụp (ảnh)	added-sense	Does not cover the "take a photo" sense used in example 1.
+n4_0727	meanings.vi	tự mãn	khoe khoang, tự hào	both	"tự mãn" means complacent/self-satisfied, not "to boast / be proud of" (khoe khoang, tự hào).
+n4_0738	meanings.vi	đi thăm	đi thăm người ốm, thăm bệnh	added-sense	Too general; お見舞い specifically means visiting someone who is sick or hospitalized.
+n4_0739	meanings.vi	ấn; nhấn; bấm	đẩy; ấn; nhấn; bấm	added-sense	Omits "đẩy" (push), which is included in English and used in example 1.
+n4_0752	meanings.vi	đo đạc （chiều dài, diện tích...）*	đo đạc （chiều dài, diện tích...）	both	Stray footnote asterisk at the end of the Vietnamese meaning.
+n4_0759	meanings.vi	tưới （nước）	cho (động vật, cây cối, người dưới); tưới （nước）	added-sense	Vietnamese meaning only covers watering and omits giving to animals/inferiors, which is in meanings.en and used in examples.1 (犬にえさをやる).
+n4_0769	meanings.en	to move	to move; to work, operate (of a machine)	added-sense	Does not cover the machine-operating sense used in examples.0 (パソコンが動かなくなりました).
+n4_0769	meanings.vi	di chuyển, chuyển động	di chuyển, chuyển động; hoạt động, chạy (máy móc)	added-sense	Does not cover the machine-operating sense used in examples.0 (パソコンが動かなくなりました).
+n4_0772	meanings.vi	bởi vì...	bởi vì..., nhưng mà...	added-sense	Vietnamese meaning omits the 'but' (nhưng mà) sense present in meanings.en and used in examples.1.
+n4_0784	meanings.vi	phát biểu	phát biểu, thuyết trình, công bố	added-sense	Vietnamese meaning only says phát biểu and omits công bố (announce), which is in meanings.en and used in examples.1.
+n4_0791	meanings.vi	119 (số điện thoại cứu hỏa bên Nhật)	119 (số điện thoại cứu hỏa và cấp cứu bên Nhật)	claude-overruled	Vietnamese meaning omits ambulance/emergency medical service (cấp cứu), unlike meanings.en.
+n4_0817	meanings.en	[boxes] be put in order, tidy up	[boxes] be put in order, be tidied up	both	片づきます is intransitive; 'tidy up' is transitive/active (片づけます) and should be 'be tidied up'.
+n4_0838	pos	suffix	expression	checker-amended	しか is a grammatical particle, not a derivational suffix; particle is unavailable in input/, so use the allowed generic expression tag.
+n4_0839	meanings.vi	khác, ngoài ra	khác	both	ほかの is a pre-noun determiner meaning 'other' (khác); 'ngoài ra' (besides/in addition) is ほかに or そのほかに.
+n4_0905	pos	suffix	expression	both	～の方 is a particle + noun phrase (の + 方), not a suffix.
+n4_0919	meanings.en	leave thing as they are	leave things as they are	both	English grammar typo: singular 'thing' does not agree with 'they are'.
+n4_1042	kana	ーこ	－こ	claude-overruled	Uses katakana prolonged sound mark ー (U+30FC) instead of fullwidth hyphen －.
+n4_1042	kanji	ー個	－個	claude-overruled	Uses katakana prolonged sound mark ー (U+30FC), which resembles kanji 一 ("one"), instead of fullwidth hyphen －.
+n4_1044	meanings.vi	cắt cỡ vừa phải	thành kích cỡ vừa phải, theo kích cỡ thích hợp	both	適当な大きさに means "to a suitable size" and does not contain the verb "cắt" (cut).
+n4_1049	examples.0.ja	野菜が煮えます。	野菜が煮えました。	both	Non-past 煮えます does not express the completed state in both translations ("Rau đã chín mềm." / "The vegetables are cooked."); past tense 煮えました is needed.
+n4_1049	examples.0.kana	やさいがにえます。	やさいがにえました。	both	Updated to match past tense 煮えました.
+n4_1056	examples.0.vi	Máy hỏng đã được sửa xong.	Hỏng hóc được sửa xong.	both	Uses past tense "đã" and adds "Máy" even though 故障が直ります is non-past ("The breakdown gets fixed.").
+n4_1082	examples.0.ja	もう７時を過ぎます。	もう７時を過ぎました。	both	もう with non-past 過ぎます means "will soon pass", contradicting both translations ("already past seven o'clock"); past tense 過ぎました is required.
+n4_1082	examples.0.kana	もう７じをすぎます。	もうしちじをすぎました。	both	Updated to match past tense 過ぎました and spell out ７時 as しちじ.
+n4_1099	kana	ーせいき	－せいき	claude-overruled	Uses katakana prolonged sound mark ー (U+30FC) instead of fullwidth hyphen －.
+n4_1099	kanji	ー世紀	－世紀	claude-overruled	Uses katakana prolonged sound mark ー (U+30FC), which resembles kanji 一 ("one"), instead of fullwidth hyphen －.
+n4_1134	meanings.en	Saudia Arabia	Saudi Arabia	both	Typo in English country name ("Saudia" instead of "Saudi").
+n4_1163	meanings.en	unpleasant, disgusting	feel sick, nauseous; unpleasant, disgusting	claude-overruled	English meaning omits the "feel sick / nauseous" sense used in the example and included in the Vietnamese meaning.
+n4_1181	examples.0.kana	おとうとはしょうがっこうの５ねんせいです。	おとうとはしょうがっこうのごねんせいです。	both	Full-width numeral ５ is left unconverted in the example kana reading; should be ご.
+n4_1181	kana	５ねんせい	ごねんせい	both	Full-width numeral ５ is left unconverted in the kana reading field; should be written in hiragana as ご.
+n4_1188	examples.0.en	Please teach me how to read kanji.	Please teach me how to study kanji.	claude	adjudicated by hand
+n4_1188	examples.0.ja	漢字の読み方の仕方を教えてください。	漢字の勉強のしかたを教えてください。	claude	adjudicated by hand
+n4_1188	examples.0.kana	かんじのよみかたのしかたをおしえてください。	かんじのべんきょうのしかたをおしえてください。	claude	adjudicated by hand
+n4_1188	examples.0.vi	Xin hãy chỉ cho tôi cách đọc kanji.	Xin hãy chỉ cho tôi cách học kanji.	claude	adjudicated by hand
+n4_1192	examples.0.en	Flowers die without water.	Fish die without water.	claude-overruled	Updated English translation to match corrected examples.0.ja.
+n4_1192	examples.0.ja	花は水がないと死にます。	魚は水がないと死にます。	claude-overruled	Unnatural Japanese: plants/flowers use 枯れます (wither/die), not 死にます; use an animal such as 魚 with 死にます.
+n4_1192	examples.0.kana	はなはみずがないとしにます。	さかなはみずがないとしにます。	claude-overruled	Updated kana to match corrected examples.0.ja.
+n4_1192	examples.0.vi	Hoa không có nước thì sẽ chết.	Cá không có nước thì sẽ chết.	claude-overruled	Updated Vietnamese translation to match corrected examples.0.ja.
+n4_1205	examples.0.kana	わたしは３０５ごうしつです。	わたしはさんまるごごうしつです。	both	Digits ３０５ are left unconverted in the example kana reading; room number 305 is read さんまるご (or さんびゃくご).
+n4_1224	meanings.en	rally, convention	rally, convention, tournament	added-sense	English meaning does not cover the "tournament" sense used in the example and included in the Vietnamese meaning ("cuộc thi lớn").
+n4_1239	kana	JL	ジェイエル	both	Headword kana uses Latin letters instead of katakana reading ジェイエル (as used in examples.0.kana).
+n4_1250	examples.0.en	I finally get the ticket.	I finally got the ticket.	claude-overruled	Updated English translation to match corrected past-tense examples.0.ja.
+n4_1250	examples.0.ja	やっとチケットを手に入れます。	やっとチケットを手に入れました。	claude-overruled	Unnatural tense: やっと ("finally") clashes with plain non-past 手に入れます; past tense 手に入れました is needed.
+n4_1250	examples.0.kana	やっとチケットをてにいれます。	やっとチケットをてにいれました。	claude-overruled	Updated kana to match corrected examples.0.ja.
+n4_1299	examples.0.ja	缶切が ありません。	缶切りが ありません。	claude-overruled	Missing standard okurigana り; the standard spelling is 缶切り.
+n4_1299	kanji	缶切	缶切り	claude-overruled	Missing standard okurigana り; the standard spelling is 缶切り.
+n4_1344	kanji	御数	おかず	claude-overruled	Obsolete/rare ateji not used in modern Japanese or JLPT; standard written form is hiragana おかず (as used in the example).
+n4_1402	meanings.en	ring	bell	both	ベル means bell (as in the example "The bell rang."), not ring.
+n4_1434	examples.0.ja	父は銀行に勤めます。	父は銀行に勤めています。	both	Current employment ("works at a bank") requires ～ています; bare 勤めます means "will start working".
+n4_1434	examples.0.kana	ちちはぎんこうにつとめます。	ちちはぎんこうにつとめています。	both	Update reading to match corrected example sentence 勤めています.
+n4_1435	examples.0.en	Please, I will sit on the chair.	Please sit on the chair.	both	Nonsensical translation of the broken Japanese sentence; should invite the listener to sit.
+n4_1435	examples.0.ja	どうぞ、いすに掛けます。	どうぞ、いすに掛けてください。	both	Ungrammatical: どうぞ (inviting the listener) cannot be paired with declarative 掛けます; should be a request like 掛けてください.
+n4_1435	examples.0.kana	どうぞ、いすにかけます。	どうぞ、いすにかけてください。	both	Update reading to match corrected example sentence 掛けてください.
+n4_1435	examples.0.vi	Xin mời, tôi ngồi xuống ghế.	Xin mời bạn ngồi xuống ghế.	both	Nonsensical translation of the broken Japanese sentence; should invite the listener to sit.
+n4_1457	examples.0.ja	あの先生は来週、授賞します。	あの先生は来週、受賞します。	both	Wrong homophone kanji: 授賞 means to confer a prize; should be 受賞 for "will be awarded a prize".
+n4_1457	kanji	授賞します	受賞します	both	Wrong homophone kanji: 授賞 means to confer/give a prize, whereas 受賞 means to receive/be awarded a prize.
+n5_0019	examples.0.kana	はははのりょうりはとてもおいしいです。	ははのりょうりはとてもおいしいです。	both	An extra は appears between 母 and の; 母 is read はは.
+n5_0032	meanings.vi	xin lỗi; cảm ơn khi áy náy vì được	xin lỗi; cảm ơn khi áy náy vì được giúp đỡ	both	The explanation is truncated after được, leaving the gratitude sense incomplete.
+n5_0036	meanings.vi	vậy à, thếà?	vậy à, thế à?	both	Missing space joins two separate Vietnamese words.
+n5_0069	meanings.en	Time, moment	o'clock (suffix indicating the hour)	both	The suffix read じ marks an hour of the day; time or moment describes other uses of 時.
+n5_0071	meanings.en	Minute / part	minute (time counter)	both	Part is a sense read ぶん, not the minute counter read ふん or ぷん.
+n5_0079	meanings.vi	sổtay	sổ tay	both	Missing space in the Vietnamese word for notebook.
+n5_0081	examples.0.kana	みちがわからないので、こうばんできました。	みちがわからないので、こうばんでききました。	both	聞きました is read ききました; the current reading drops one き.
+n5_0082	meanings.vi	đại sứquán	đại sứ quán	both	Missing space in the Vietnamese word for embassy.
+n5_0088	meanings.en	no matter how much	how much (money); what price	both	The example asks a price; no matter how much is the different concessive use with a following clause.
+n5_0103	meanings.vi	nhà; ngoài ra còn có nghĩa là	nhà; gia đình mình	both	The definition ends with an unfinished clause; the second example uses the household sense.
+n5_0110	meanings.vi	suốt	suốt; hơn nhiều (khi so sánh)	both	Suốt does not cover the much more sense used in the second example.
+n5_0121	meanings.en	Sunday	day of the month; days (counter)	both	The suffix 日 read にち counts days or specifies a date; Sunday is 日曜日.
+n5_0124	meanings.vi	… thế nào? Hỏi cảm nhận trong	… thế nào? Dùng để hỏi cảm nhận về một việc trong quá khứ.	both	The explanation is truncated and omits the past-time reference of でした.
+n5_0144	meanings.vi	xe máy; từ thường dùng trong cuộc	xe máy	both	The usage note is truncated in the middle of a phrase.
+n5_0145	meanings.vi	xe máy; từ thường dùng trong tin	xe máy	both	The usage note ends with an incomplete reference to news.
+n5_0148	kana	このおかし	この	both	The headword is この; おかし belongs to the following noun in the example.
+n5_0148	meanings.vi	cái bánh này	～ này; đứng trước danh từ	both	この means this before a noun; it does not itself mean cake or snack.
+n5_0149	kana	そのくるま	その	both	The headword is その; くるま belongs to the following noun in the example.
+n5_0149	meanings.vi	chiếc xe ô tô đó	～ đó; đứng trước danh từ	both	その means that before a noun; it does not itself mean car.
+n5_0150	kana	あのいえ	あの	both	The headword is あの; いえ belongs to the following noun in the example.
+n5_0150	meanings.vi	ngôi nhà kia; bổnghĩa cho DT	～ kia; bổ nghĩa cho danh từ	both	あの does not itself mean house; the Vietnamese phrase bổ nghĩa also lacks a space.
+n5_0158	meanings.vi	ồ; từ cảm thán, thể hiện sự ngạc	ồ; từ cảm thán, thể hiện sự ngạc nhiên	both	The word ngạc nhiên is truncated after its first syllable.
+n5_0165	meanings.vi	thành phố, thịtrấn	thành phố, thị trấn	both	Missing space in the Vietnamese word for town.
+n5_0181	examples.1.en	The tea is hot, so please be careful.	It is hot today, so please be careful.	both	Update the translation with the corrected example illustrating hot weather.
+n5_0181	examples.1.ja	お茶が熱いですから、気をつけてください。	今日は暑いですから、気をつけてください。	both	The example uses 熱い for a hot object instead of the headword 暑い for hot weather.
+n5_0181	examples.1.kana	おちゃがあついですから、きをつけてください。	きょうはあついですから、きをつけてください。	both	Update the reading with the corrected example illustrating 暑い.
+n5_0181	examples.1.vi	Trà nóng nên hãy cẩn thận.	Hôm nay trời nóng nên hãy cẩn thận.	both	Update the translation with the corrected example illustrating hot weather.
+n5_0207	meanings.vi	giờhọc	giờ học	both	Missing space between Vietnamese words.
+n5_0219	examples.1.ja	親切にありがとうございます。	親切にしてくださってありがとうございます。	both	親切に cannot directly modify ありがとうございます; thank the person for being kind.
+n5_0219	examples.1.kana	しんせつにありがとうございます。	しんせつにしてくださってありがとうございます。	both	Update the reading to match the grammatical correction in the Japanese example.
+n5_0231	meanings.vi	như thế nào, luôn đứng trước danh	như thế nào, luôn đứng trước danh từ	both	The grammatical term danh từ is truncated.
+n5_0236	examples.0.vi	Kỳ nghỉ hè tôi đi leo núi.	Kỳ nghỉ hè tôi đi lên núi.	checker-amended	山へ行きます means going to the mountains rather than climbing, but "đi đến vùng núi" is stiff/regional; "đi lên núi" is natural.
+n5_0241	meanings.vi	phía ∼	phía; hơn (dùng trong so sánh)	both	The Vietnamese gloss omits the comparative sense used in the example.
+n5_0250	meanings.en	Number one; first	most, -est; number one; first	both	The gloss omits the superlative adverbial sense used in 一番おいしい.
+n5_0254	meanings.vi	phía nào	phía nào; cái nào trong hai (thân mật)	both	The example asks which of two drinks, not which direction.
+n5_0255	meanings.en	Moon / month	month (of the year)	both	The suffix ～月 read がつ names calendar months; moon is 月 read つき.
+n5_0260	meanings.vi	phụnữ, con gái	phụ nữ, con gái	both	Missing space between Vietnamese words.
+n5_0262	meanings.vi	nữdiễn viên	nữ diễn viên	both	Missing space between Vietnamese words.
+n5_0267	meanings.vi	kỳthi, bài thi	kỳ thi, bài thi	both	Missing space between Vietnamese words.
+n5_0268	meanings.vi	lễhội	lễ hội	both	Missing space between Vietnamese words.
+n5_0290	pos	suffix	expression	checker-amended	particle is not an allowed pos value in input/; use expression (matching n4_0793 〜かな（あ）？).
+n5_0293	meanings.vi	hmmm, lời ậm ừ khi phân vân, suy	hmmm, lời ậm ừ khi phân vân, suy nghĩ	both	The Vietnamese phrase suy nghĩ is truncated.
+n5_0336	meanings.en	also, besides, left	also, besides	both	Left or remaining belongs to the noun sense of あと, not the conjunction taught here.
+n5_0348	meanings.vi	trưởng bộphận, trưởng ban	trưởng bộ phận, trưởng ban	both	Missing space between Vietnamese words.
+n5_0354	meanings.vi	sợhãi, đáng sợ	sợ hãi, đáng sợ	both	Missing space in the Vietnamese phrase sợ hãi.
+n5_0392	meanings.vi	nghỉ ngơi	nghỉ ngơi; nghỉ làm, nghỉ học	both	The definition omits taking time off work, the sense used in the second example.
+n5_0402	meanings.en	Time	hours (duration counter)	both	The suffix counts hours of duration; it does not mean time in general.
+n5_0415	meanings.en	Year, age	year; years (duration counter)	both	This suffix counts years, not a person's age; age is counted with 歳.
+n5_0447	examples.0.en	I bought souvenirs in Kyoto.	I bought souvenirs from Kyoto.	both	京都の identifies the souvenirs as being from Kyoto, not the location of the purchase.
+n5_0447	examples.0.vi	Tôi đã mua quà lưu niệm ở Kyoto.	Tôi đã mua quà lưu niệm của Kyoto.	both	京都の identifies the souvenirs as being from Kyoto, not the location of the purchase.
+n5_0469	meanings.vi	kì nghỉhè	kì nghỉ hè	both	Missing space between nghỉ and hè.
+n5_0473	meanings.vi	bểbơi	bể bơi	both	Missing space between bể and bơi.
+n5_0480	meanings.vi	áo sơ mi dài tay	áo sơ mi (công sở)	checker-amended	Long sleeves are not required for ワイシャツ, but "áo sơ mi nam" is also overly restrictive since women's and school dress shirts are called ワイシャツ; "áo sơ mi (công sở)" matches "dress shirt".
+n5_0486	meanings.vi	giới thiệu, đềxuất, gợi ý	giới thiệu, đề xuất, gợi ý	both	Missing space in the Vietnamese phrase đề xuất.
+n5_0496	kana	はいばいぱい	はい・ばい・ぱい	both	These are three alternative counter readings, not one concatenated pronunciation.
+n5_0497	meanings.en	counter for small round items	counter for small objects	both	個 also counts non-round objects; roundness is not a requirement.
+n5_0524	meanings.vi	nhà vệsinh	nhà vệ sinh	both	Missing space in the Vietnamese phrase vệ sinh.
+n5_0542	meanings.vi	thểthao	thể thao	both	Missing space between Vietnamese words.
+n5_0559	meanings.vi	đầy	đầy; nhiều	both	The example uses the adverbial sense 'a lot', which the Vietnamese gloss omits.
+n5_0603	meanings.en	Mother (someone else's)	Mother (someone else's; also used to address one's own mother)	both	The example addresses the speaker's own mother, which the gloss incorrectly excludes.
+n5_0605	meanings.vi	chịgái của mình	chị gái của mình	both	Missing space between Vietnamese words.
+n5_0606	meanings.vi	chịgái (của người khác)	chị gái (của người khác)	both	Missing space between Vietnamese words.
+n5_0610	meanings.vi	ông (của người khác)	ông (của người khác); ông cụ	both	The example means an elderly man, not someone else's grandfather.
+n5_0612	meanings.vi	bà (của người khác)	bà (của người khác); bà cụ	both	The example means an elderly woman, not someone else's grandmother.
+n5_0619	meanings.vi	đồăn	đồ ăn	both	Missing space between Vietnamese words.
+n5_0634	meanings.vi	sởthích	sở thích	both	Missing space between Vietnamese words.
+n5_0640	examples.0.en	I cook for myself.	I do the cooking myself.	both	自分で identifies who does the cooking, not who the food is for.
+n5_0643	meanings.vi	đồuống	đồ uống	both	Missing space between Vietnamese words.
+n5_0647	examples.0.kana	にちようびにおとうとゲームをします。	にちようびにおとうととゲームをします。	both	The particle と after 弟 is missing from the reading.
+n5_0669	meanings.vi	bẩn, xấu (chữviết)	bẩn, xấu (chữ viết)	both	Missing space between Vietnamese words.
+n5_0673	meanings.vi	vậy à, thếà (cách nói thân mật của	vậy à, thế à (cách nói thân mật)	both	Missing word spacing and an unfinished explanatory phrase.
+n5_0674	meanings.vi	vậy à, thếà (cách nói thân mật của	vậy à, thế à (dạng rút gọn thân mật của そうか)	both	Missing word spacing and an unfinished explanatory phrase.
+n5_0678	meanings.vi	trang sức, phụkiện	trang sức, phụ kiện	both	Missing space between Vietnamese words.
+n5_0682	meanings.en	Inside	during; in the middle of; currently doing ~	both	The suffix ～中 read ちゅう indicates an ongoing activity here, not physical location inside.
+n5_0695	meanings.vi	tất cả (mọi người) (cùng thực hiện	tất cả mọi người cùng nhau	both	The gloss is truncated before completing its explanation of doing something together.
+n5_0700	meanings.en	degree (temperature)	times (frequency)	both	The example counts occurrences, not degrees of temperature.
+n5_0705	meanings.vi	(始める) bắt đầu	bắt đầu (nội động từ)	both	始める is the transitive counterpart, not the headword 始まる.
+n5_0711	meanings.vi	xin lỗi đã để anh/chị/bạn chờ (lưu	xin lỗi đã để anh/chị/bạn chờ	both	The parenthetical note is cut off mid-word.
+n5_0714	meanings.vi	chỗngồi	chỗ ngồi	both	Missing space between Vietnamese words.
+n5_0723	meanings.en	to water (plants); to give (to an inferior/animal)	to do; to play (a sport or game)	both	Both examples use doing an activity, not giving or watering.
+n5_0728	meanings.vi	vẫn chưa (khi đi với phủđịnh), vẫn	vẫn chưa (khi đi với phủ định), vẫn	both	Missing space in phủ định.
+n5_0733	meanings.vi	thếgiới	thế giới	both	Missing space between Vietnamese words.
+n5_0737	meanings.vi	tất cảmọi người	tất cả mọi người	both	Missing space between cả and mọi.
+n5_0745	examples.0.vi	Hãy nộp báo cáo trước ngày mai.	Hãy nộp báo cáo chậm nhất là ngày mai.	both	明日までに means by tomorrow, allowing submission tomorrow.
+n5_0748	examples.1.ja	山で新しい空気を吸いました。	山で新鮮な空気を吸いました。	claude	adjudicated by hand
+n5_0748	meanings.vi	hút (thuốc)	hút (thuốc), hít (không khí)	both	The definition omits inhaling air, the sense used in the second example.
+n5_0759	meanings.vi	vậy à, thế à (sử dụng để thể hiện sự	vậy à, thế à (thể hiện sự tiếp nhận thông tin hoặc đồng cảm)	both	The explanatory note is truncated mid-sentence.
+n5_0760	meanings.vi	vậy à, thếà (cách nói suồng sã,	vậy à, thế à (cách nói thân mật)	both	Missing space in thế à and an unfinished parenthetical note.
+n5_0769	meanings.vi	chúc ngủngon	chúc ngủ ngon	both	Missing space between ngủ and ngon.
+n5_0770	meanings.vi	nào! (lời kêu gọi sựchú ý của đối	nào, nhìn kìa! (lời gọi sự chú ý của người nghe)	both	Missing space in sự chú ý and a truncated explanation.
+n5_0771	meanings.vi	không thích, không được thôi	không thích, không muốn, không chịu (cách nói thân mật)	both	Không được thôi does not convey the refusal expressed by やだ.
+n5_0781	meanings.vi	đi lại (chỉ việc thường hay đi đến	đi lại thường xuyên đến một nơi (trường học, nơi làm việc...)	both	The definition is truncated before completing the explanation.
+n5_0785	meanings.vi	liên tục	tiếp tục, kéo dài	both	続く means to continue or last; liên tục describes continuity rather than the verb meaning.
+n5_0790	meanings.vi	tốt cho cơ thể (cách chia thì và thể	tốt cho cơ thể, tốt cho sức khỏe	both	The parenthetical explanation is truncated.
+n5_0793	meanings.vi	chủtịch	chủ tịch	both	Missing space between Vietnamese words.
+n5_0798	meanings.vi	đồđánh rơi	đồ đánh rơi	both	Missing space between đồ and đánh.
+n5_0818	meanings.en	To go out, leave	to go out, leave; to come out, flow out; to attend, take part	both	The definition omits the flowing-out and participation senses used in the examples.
+n5_0818	meanings.vi	lộra, lòi ra	ra, chảy ra; tham dự	both	Missing space in lộ ra; the definition also omits flowing out and participation used in the examples.
+n5_0822	meanings.vi	bịbẩn	bị bẩn	both	Missing space between Vietnamese words.
+n5_0824	meanings.vi	bịrách	bị rách	both	Missing space between Vietnamese words.
+n5_0829	meanings.vi	có mối quan hệthân thiết (cách	có mối quan hệ thân thiết, hòa thuận	both	Missing space in quan hệ thân thiết and an unfinished parenthetical note.
+n5_0830	meanings.vi	Bạn đã làm việc vất vả rồi (chỉ có	Bạn đã làm việc vất vả rồi (thường dùng với cấp dưới)	both	The usage restriction is cut off; this expression is normally directed to subordinates.
+n5_0831	meanings.vi	tôi, tớ, tao (nhân xưng ngôi thứ1	tôi, tớ, tao (đại từ ngôi thứ nhất, thường dùng bởi nam giới trong giao tiếp thân mật)	both	The parenthetical explanation is unfinished and lacks a space before 1.
+n5_0840	meanings.vi	chữký	chữ ký	both	Missing space between Vietnamese words.
+n5_0845	meanings.vi	thẻtín dụng	thẻ tín dụng	both	Missing space between thẻ and tín.
+n5_0849	examples.0.ja	作品に手を触らないでください。	作品に触らないでください。	both	作品に手を触る incorrectly mixes 手を触れる with 作品に触る.
+n5_0849	examples.0.kana	さくひんにてをさわらないでください。	さくひんにさわらないでください。	both	Remove てを to match the corrected Japanese example.
+n5_0861	meanings.vi	anh/ chị thấy thế nào ạ? (Cách nói	anh/chị thấy thế nào ạ?; anh/chị dùng ... nhé? (cách nói lịch sự)	both	The note is truncated and the definition omits the offering sense used in the example.
+n5_0865	meanings.vi	quản lý cửa hàng, chủcửa hàng	quản lý cửa hàng, cửa hàng trưởng	both	店長 is a store manager, not necessarily the store owner (chủ cửa hàng).
+n5_0867	meanings.vi	dụng cụđồăn (bát đĩa, thìa đũa...)	dụng cụ ăn uống (bát đĩa, thìa đũa...)	both	Dụng cụđồăn is malformed Vietnamese with missing spaces.
+n5_0876	meanings.vi	cho vay, cho mượn, cho thuê (nhà,	cho vay, cho mượn, cho thuê (nhà, phòng...)	both	The parenthetical list is truncated after a comma.
+n5_0882	meanings.vi	dạy, chỉbảo, cho biết	dạy, chỉ bảo, cho biết	both	Missing space between chỉ and bảo.
+n5_0888	meanings.vi	đồng hồđeo tay	đồng hồ đeo tay	both	Missing space between Vietnamese words.
+n5_0901	examples.1.kana	ははりょうりをほめられてうれしそうでした。	はははりょうりをほめられてうれしそうでした。	both	母は is read ははは; the topic particle is missing.
+n5_0902	meanings.vi	cho (ai đó cho mình hoặc người	cho (ai đó cho mình hoặc người thân của mình)	both	The definition is truncated before identifying the recipient group.
+n5_0912	kanji	1個ずつ	一人に一個ずつ	both	The reading and both definitions specify one per person; the written form omits 一人に.
+n5_0914	meanings.vi	(thế) có được không ạ? (dùng để	(thế) có được không ạ? (dùng để xác nhận xem có thực sự được phép hay không)	both	The usage explanation is truncated mid-sentence.
+n5_0918	meanings.vi	cổhọng	cổ họng	both	Missing space between Vietnamese words.
+n5_0919	meanings.vi	∼trởlên, trên ∼	∼ trở lên, trên ∼	both	The Vietnamese words trở lên are incorrectly joined.
+n5_0920	meanings.vi	cảhai, hai bên	cả hai, hai bên	both	Missing space between Vietnamese words.
+n5_0922	meanings.vi	đồtráng miệng	đồ tráng miệng	both	Missing space between Vietnamese words.
+n5_0926	meanings.vi	sựkiện	sự kiện	both	Missing space between Vietnamese words.
+n5_0929	meanings.en	Detailed, fine	detailed, fine, small (change)	both	The English definition omits the small-change sense used in the first example.
+n5_0929	meanings.vi	nhỏnhặt, chi tiết, (tiền) lẻ	nhỏ nhặt, chi tiết, (tiền) lẻ	both	Missing space between Vietnamese words.
+n5_0944	meanings.vi	hộchiếu	hộ chiếu	both	Missing space between Vietnamese words.
+n5_0952	meanings.vi	sựđăng ký	sự đăng ký	both	Missing space between Vietnamese words.
+n5_0958	meanings.en	To take out, submit	to send, mail (a letter or postcard)	both	This entry and both examples concern mailing; the English definition describes other senses of 出す.
+n5_0965	meanings.en	this way, here (polite)	this way, here, this person (polite)	both	The example uses こちら to introduce a person, a sense missing from the English definition.
+n5_0965	pos	unknown	pronoun	both	こちら is a demonstrative pronoun.
+n5_0966	pos	unknown	pronoun	both	そちら is a demonstrative pronoun.
+n5_0967	pos	unknown	pronoun	both	こっち is a demonstrative pronoun.
+n5_0968	pos	unknown	pronoun	both	そっち is a demonstrative pronoun.
+n5_0969	pos	unknown	noun	both	外国語 is a noun meaning foreign language.
+n5_0970	pos	unknown	noun	both	お仕事 is a noun with a polite prefix.
+n5_0971	pos	unknown	noun	both	運転手 is an occupational noun.
+n5_0972	pos	unknown	noun	both	銀行員 is an occupational noun.
+n5_0975	pos	unknown	pronoun	both	あちら is a demonstrative pronoun.
+n5_0976	pos	unknown	noun	both	明後日 is a time noun.
+n5_0977	pos	unknown	noun	both	月曜日 is a weekday noun.
+n5_0978	pos	unknown	noun	both	水曜日 is a weekday noun.
+n5_0979	pos	unknown	noun	both	木曜日 is a weekday noun.
+n5_0983	pos	unknown	pronoun	both	あっち is a demonstrative pronoun.
+n5_0984	pos	unknown	pronoun	both	あそこ is a demonstrative pronoun referring to a place.
+n5_0985	pos	unknown	noun	both	世界一周 is a noun and can combine with する.
+n5_0986	pos	unknown	noun	both	寿司 is a food noun.
+n5_0987	kana	CM	シーエム	both	The reading must give the Japanese pronunciation of the letters.
+n5_0987	pos	unknown	noun	both	CM is a noun meaning a commercial.
+n5_0988	pos	unknown	noun	both	電子辞書 is a noun meaning electronic dictionary.
+n5_0989	pos	unknown	noun	both	電話番号 is a noun meaning phone number.
+n5_0990	pos	unknown	noun	both	日曜日 is a weekday noun.
+n5_0991	kana	CD	シーディー	both	The reading must give the Japanese pronunciation of the letters.
+n5_0991	pos	unknown	noun	both	CD is a noun.
+n5_0993	pos	unknown	noun	both	おすすめ is a noun meaning recommendation.
+n5_0994	kana	DVD	ディーブイディー	both	The reading must give the Japanese pronunciation of the letters.
+n5_0994	pos	unknown	noun	both	DVD is a noun.
+n5_0995	pos	unknown	noun	both	自動販売機 is a noun meaning vending machine.
+n5_0998	pos	unknown	noun	both	説明書 is a noun meaning instruction manual.
+n5_0999	pos	unknown	noun	both	健康診断 is a noun meaning health checkup.
+n5_1000	pos	unknown	adverb	both	一生懸命 functions adverbially to describe doing something with all one's effort.
+n5_1003	kana	にきをつける	きをつける	both	The leading に is not part of the written headword 気をつける.
+n5_1003	pos	unknown	verb-group2	both	気をつける conjugates through the group 2 verb つける.
+n5_1009	pos	unknown	noun	both	宅配便 is a noun meaning home delivery service.
+n5_1018	pos	unknown	noun	both	自販機 is a noun meaning vending machine.
+n5_1019	pos	unknown	noun	both	電動自転車 is a vehicle noun.
+n5_1020	pos	unknown	noun	both	電気自動車 is a vehicle noun.
+n5_1024	pos	unknown	noun	both	冷蔵庫 is a noun meaning refrigerator.
+n5_1029	pos	unknown	noun	both	日本料理 is a noun meaning Japanese cuisine.
+n5_1030	examples.0.en	Living alone is free, but lonely.	Living alone gives you freedom, but it is lonely.	both	自由 describes freedom here; saying living alone is free suggests that it costs nothing.
+n5_1030	pos	unknown	noun	both	一人暮らし is a noun meaning living alone.
+n5_1031	pos	unknown	noun	both	外国語大学 is a noun referring to a university of foreign languages.
+n5_1032	pos	unknown	verb-group3	both	電話します is the polite form of the group 3 verb 電話する.
+n5_1033	pos	unknown	verb-group3	both	勉強します is the polite form of the group 3 verb 勉強する.
+n5_1043	pos	unknown	noun	both	喫茶店 is a noun meaning cafe.
+n5_1045	pos	unknown	verb-group3	both	説明します is the polite form of the group 3 verb 説明する.
+n5_1050	pos	unknown	expression	both	人気があります is a phrase meaning to be popular.
+n5_1061	pos	unknown	verb-group1	both	頑張る is a group 1 verb, with forms such as 頑張って.
+n5_1062	kana	にまにあう	まにあう	both	The leading に is not part of the written headword 間に合う.
+n5_1062	pos	unknown	verb-group1	both	間に合う is a group 1 verb, with forms such as 間に合って.
+n5_1072	kana	をもってかえる	もってかえる	both	The leading を is not part of the written headword 持って帰る.
+n5_1072	pos	unknown	verb-group1	both	持って帰る conjugates through the group 1 verb 帰る.
+n5_1076	kana	をてつだう	てつだう	both	The leading を is not part of the written headword 手伝う.
+n5_1076	pos	unknown	verb-group1	both	手伝う is a group 1 verb, with forms such as 手伝って.
+n5_1090	kana	SF	エスエフ	both	The reading must give the Japanese pronunciation of the letters.
+n5_1090	pos	unknown	noun	both	SF is a noun meaning science fiction.
+n5_1092	pos	unknown	adverb	both	すごく is an adverb modifying the degree of an adjective.
+n5_1093	pos	unknown	adverb	both	とても is an adverb of degree.
+n5_1094	pos	unknown	adverb	both	ちょっと is an adverb meaning a little or a moment.
+n5_1097	pos	unknown	pronoun	both	これ is a demonstrative pronoun.
+n5_1098	pos	unknown	pronoun	both	それ is a demonstrative pronoun.
+n5_1099	pos	unknown	pronoun	both	あれ is a demonstrative pronoun.
+n5_1103	pos	unknown	noun	both	外国人 is a noun referring to a foreign person.
+n5_1105	pos	unknown	adverb	both	どのくらい is an interrogative adverb asking about extent, amount, or duration.
+n5_1107	kana	ねんにかい	ねん～かい	both	The reading adds に absent from the written form and omits the variable frequency slot.
+n5_1107	pos	unknown	expression	both	年～回 is a frequency expression meaning a specified number of times per year.
+n5_1108	kana	つきにかい	つき〜かい	both	The reading adds に absent from the written form and omits the variable frequency slot.
+n5_1108	pos	unknown	expression	both	月〜回 is a frequency expression meaning a specified number of times per month.
+n5_1109	kana	しゅうにかい	しゅう〜かい	both	The reading adds に absent from the written form and omits the variable frequency slot.
+n5_1109	pos	unknown	expression	both	週〜回 is a frequency expression meaning a specified number of times per week.
+n5_1110	kana	ATM	エーティーエム	both	The reading must give the Japanese pronunciation of the letters.
+n5_1110	pos	unknown	noun	both	ATM is a noun referring to a cash machine.
+n5_1111	pos	unknown	verb-group1	both	引き出す is a group 1 verb, with forms such as 引き出して.
+n5_1113	pos	unknown	noun	both	申込書 is a noun meaning application form.
+n5_1114	pos	unknown	noun	both	千円札 is a noun referring to a banknote.
+n5_1115	pos	unknown	noun	both	一万円札 is a noun referring to a banknote.
+n5_1178	examples.0.en	The rapid train is fast.	The express train is fast.	both	急行 means express train, not rapid train (快速).
+n5_1178	meanings.en	rapid	express (train)	both	急行 is an express service; rapid is 快速, a different train category.
+n5_1179	meanings.en	express	limited express (train)	both	特急 is limited express; express alone obscures its distinction from 急行.
+n5_1325	examples.0.kana	あとでんわします。	あとででんわします。	both	Missing de between atode and denwa; the reading must include both syllables.
+n5_1329	examples.0.en	I get to know this shop by asking a friend.	I learned about this shop by asking a friend.	both	Use the completed discovery sense to match the corrected Japanese and Vietnamese example.
+n5_1329	examples.0.ja	この店は友達に聞いて、知ります。	この店は友達に聞いて、知りました。	both	Use the past tense for finding out about the shop; shirimasu does not express an existing state of knowing.
+n5_1329	examples.0.kana	このみせはともだちにきいて、しります。	このみせはともだちにきいて、しりました。	both	Update the reading to match shirimashita in the corrected Japanese example.
+n5_1360	kana	JR	ジェイアール	both	JR is written form, not its kana reading; the example supplies the correct pronunciation.
+n5_1380	kana	２、３にち	にさんにち	checker-amended	The kana reading of ２、３日 is にさんにち without a comma, matching standard dictionaries and examples.0.kana.
+n5_1381	kana	２、３～	にさん～	checker-amended	The kana reading of ２、３～ is にさん～ without a comma, matching standard dictionaries and examples.0.kana.

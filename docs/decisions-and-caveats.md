@@ -1785,6 +1785,7 @@ feedback on many of these — treat them as requirements, not suggestions.
     prose must stay original. Exam state moved into the progress document so
     export/import and Drive sync cover it; the legacy key migrates once and is
     removed only after the unified document is written.
+    (The matching rule here was replaced by decision 81.)
     Caveat: Tori content is a snapshot of Kotodori; re-sync by copying its
     `src/data` to `content/kotodori/data` and running `bun run data:tori`.
 
@@ -1815,6 +1816,23 @@ feedback on many of these — treat them as requirements, not suggestions.
     corner marks: inline they pushed "Tools" out of the nav.
     Fixed with it: ruby for the added Minna phrases is now per kanji run
     (`alignFurigana`); one span used to swallow particles and brackets.
+
+81. **Vocabulary review and a meaning-aware join, 2026-11-26.** All 2,865
+    Kotodori words were reviewed (Codex N5, Antigravity N4, each cross-checked
+    by the other; Claude ruled on disagreements). Fixes live in
+    `content/tori/vocab-corrections.tsv` and are applied while packing, so
+    `content/kotodori/data` stays a verbatim copy; a row whose source text
+    changed fails the build as stale. Reported but not applied:
+    `content/tori/vocab-review-open.tsv`.
+    The join of decision 78 (written form + reading) was wrong where words share
+    both: コップ joined “cop”, うそ the bullfinch, nouns were de-conjugated into
+    verbs. English glosses now choose among candidates, kana words also look at
+    kanji entries (うそ → 嘘), only ます forms are converted, and no shared
+    meaning means no join unless the kanji spelling names exactly one entry.
+    Hand-checked exceptions: `content/tori/join-keep.json`. Don't loosen this: a
+    wrong join puts another word's Vietnamese on a dictionary page.
+    Caveats: the review covers vocabulary only (not grammar, kanji cards,
+    readings or exams), and models can miss errors.
 
 ## Planned / discussed but not built
 

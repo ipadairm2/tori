@@ -1,10 +1,11 @@
 /**
  * Joins Kotodori words onto mono's lexicon (JLPT tier + Beyond tier) so both
  * apps share one word id. A join needs written form AND reading to agree —
- * kanji-only joins mis-pair homographs (方 かた/ほう, 上手 じょうず/うわて).
+ * kanji-only joins mis-pair homographs (方 かた/ほう, 上手 じょうず/うわて) — and,
+ * since many words share both (コップ cup / cop, うそ lie / bullfinch), the
+ * English meanings decide. When unsure, don't join: a wrong join puts another
+ * word's Vietnamese on a dictionary page.
  */
-import { deconjugate } from '../../src/lib/data/deconjugate'
-
 export interface LexRow {
   id: string
   kind: 'verbs' | 'vocab'
@@ -12,6 +13,8 @@ export interface LexRow {
   kana: string
   /** 1–5 = JLPT tier, 0 = Beyond */
   level: number
+  /** English senses, `;`-separated, first sense first */
+  gloss?: string
 }
 
 /**
@@ -29,13 +32,26 @@ export function surfaceVariants(s: string): string[] {
   return [...out]
 }
 
-function forms(s: string): string[] {
-  const out = new Set<string>()
-  for (const v of surfaceVariants(s)) {
-    out.add(v)
-    for (const d of deconjugate(v)) out.add(d)
-  }
-  return [...out]
+const I_ROW = 'いきぎしじちにひびぴみり'
+const U_ROW = 'うくぐすずつぬふぶぷむる'
+
+/**
+ * Dictionary-form candidates of a ます form. Deliberately not the full
+ * de-conjugator: that also undoes potentials, which turned 焼ける into 焼く.
+ */
+function fromMasu(s: string): string[] {
+  if (!s.endsWith('ます') || s.length < 3) return []
+  const stem = s.slice(0, -2)
+  const i = I_ROW.indexOf(stem.at(-1)!)
+  return [
+    `${stem}る`,
+    ...(i >= 0 ? [stem.slice(0, -1) + U_ROW[i]] : []),
+    ...(stem.endsWith('し') ? [`${stem.slice(0, -1)}する`] : []),
+    // irregulars: 来る, and いらっしゃる / おっしゃる / なさる whose stem ends い
+    ...(stem.endsWith('き') ? [`${stem.slice(0, -1)}くる`] : []),
+    ...(stem.endsWith('来') ? [`${stem}る`] : []),
+    ...(stem.endsWith('い') ? [`${stem.slice(0, -1)}る`] : []),
+  ]
 }
 
 // runs that need a reading: kanji and digits (kana, punctuation and latin are written as read)
@@ -81,24 +97,77 @@ export function alignFurigana(kanji: string, kana: string): { t: string; r?: str
   ]
 }
 
-export function buildIndex(rows: LexRow[]): Map<string, LexRow> {
-  const idx = new Map<string, LexRow>()
-  // easiest JLPT level wins a key; Beyond (0) only fills gaps
-  const rank = (r: LexRow) => (r.level === 0 ? -1 : r.level)
+const HAS_KANJI = /[々㐀-䶿一-鿿]/
+const STOP = new Set('to a an the be is of in on at or for with one ones someone something sb sth etc used as it not'.split(' '))
+/** Content words of an English gloss, accents and abbreviation dots removed, cut to four letters. */
+function stems(s: string): string[] {
+  const plain = s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\b([a-z])\./g, '$1')
+  return (plain.match(/[a-z]+/g) ?? []).filter((w) => !STOP.has(w)).map((w) => w.slice(0, 4))
+}
+/** jog / jogging agree; cup / cop don't. */
+const alike = (a: string, b: string) => a === b || (Math.min(a.length, b.length) >= 3 && (a.startsWith(b) || b.startsWith(a)))
+
+/** A whole sense without its leading to/a/the: “to give” but not “to give (an example)”. */
+const sense = (s: string) => s.trim().toLowerCase().replace(/^(to|a|an|the) /, '')
+
+/** 0 = no shared meaning; more for a whole sense in common, the first sense agreeing, more of ours covered. */
+export function glossScore(ours: string, theirs: string): number {
+  const mine = stems(ours)
+  const shares = (t: string) => stems(t).some((w) => mine.some((m) => alike(m, w)))
+  const first = theirs.split(';').findIndex(shares)
+  if (first < 0) return 0
+  const all = stems(theirs)
+  const ourSenses = new Set(ours.split(/[,;]/).map(sense))
+  const whole = theirs.split(';').some((t) => ourSenses.has(sense(t))) ? 2 : 0
+  return 1 + whole + (first === 0 ? 1 : 0) + mine.filter((m) => all.some((w) => alike(m, w))).length / mine.length
+}
+
+export interface LexIndex {
+  byPair: Map<string, LexRow[]>
+  byKana: Map<string, LexRow[]>
+}
+
+export function buildIndex(rows: LexRow[]): LexIndex {
+  const idx: LexIndex = { byPair: new Map(), byKana: new Map() }
+  const push = (m: Map<string, LexRow[]>, key: string, r: LexRow) => {
+    const list = m.get(key)
+    if (list) list.push(r)
+    else m.set(key, [r])
+  }
   for (const r of rows) {
-    const key = `${r.kanji}|${r.kana}`
-    const prev = idx.get(key)
-    if (!prev || rank(r) > rank(prev)) idx.set(key, r)
+    push(idx.byPair, `${r.kanji}|${r.kana}`, r)
+    push(idx.byKana, r.kana, r)
   }
   return idx
 }
 
-export function matchWord(idx: Map<string, LexRow>, kanji: string, kana: string): LexRow | null {
-  const ks = forms(kanji)
-  const rs = forms(kana)
-  for (const k of ks) for (const r of rs) {
-    const hit = idx.get(`${k}|${r}`)
-    if (hit) return hit
+export function matchWord(
+  idx: LexIndex,
+  kanji: string,
+  kana: string,
+  hint: { en?: string } = {},
+): LexRow | null {
+  const written = { k: surfaceVariants(kanji), r: surfaceVariants(kana) }
+  const converted = { k: written.k.flatMap(fromMasu), r: written.r.flatMap(fromMasu) }
+  // row → whether its written form is the one we have; the forms as written go first
+  const found = new Map<LexRow, boolean>()
+  for (const { k, r } of [written, converted]) {
+    for (const a of k) for (const b of r) for (const row of idx.byPair.get(`${a}|${b}`) ?? []) found.set(row, true)
+    // written in kana here, possibly in kanji there (うそ → 嘘)
+    if (!HAS_KANJI.test(kanji))
+      for (const b of r) for (const row of idx.byKana.get(b) ?? []) if (!found.has(row)) found.set(row, false)
+    if ([...found.keys()].some((row) => !hint.en || glossScore(hint.en, row.gloss ?? '') > 0)) break
   }
-  return null
+  // easiest JLPT level wins a tie; Beyond (0) only fills gaps
+  const rank = (r: LexRow) => (r.level === 0 ? -1 : r.level)
+  const ranked = [...found]
+    .map(([row, exact]) => ({ row, exact, score: hint.en ? glossScore(hint.en, row.gloss ?? '') : 0 }))
+    .sort((a, b) => b.score - a.score || Number(b.exact) - Number(a.exact) || rank(b.row) - rank(a.row))
+  const best = ranked[0]
+  if (!best) return null
+  if (!hint.en) return best.exact ? best.row : null
+  if (best.score > 0) return best.row
+  // no shared English: trust only a kanji spelling + reading that names one entry
+  const exact = ranked.filter((c) => c.exact)
+  return exact.length === 1 && HAS_KANJI.test(exact[0].row.kanji) ? exact[0].row : null
 }

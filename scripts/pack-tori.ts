@@ -13,6 +13,7 @@ import { pathToFileURL } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 import { toRomaji } from 'wanakana'
 import { writeJsonGz } from './lib/gzip-out'
+import { applyCorrections, parseCorrections } from './lib/tori-corrections'
 import { alignFurigana, buildIndex, matchWord, type LexRow } from './lib/tori-match'
 
 const SRC = join(import.meta.dirname, '..', 'content', 'kotodori', 'data')
@@ -34,6 +35,11 @@ mkdirSync(join(OUT, 'exams'), { recursive: true })
 
 // ---- course (per chapter) ----
 const vocab = { N5: json('n5/vocabulary.json') as Row[], N4: json('n4/vocabulary.json') as Row[] }
+// review fixes first, so the chapters, the dictionary join and the added words all see them
+applyCorrections(
+  [...vocab.N5, ...vocab.N4],
+  parseCorrections(readFileSync(join(import.meta.dirname, '..', 'content', 'tori', 'vocab-corrections.tsv'), 'utf8')),
+)
 const grammar = { N5: json('n5/grammar.json') as Row[], N4: json('n4/grammar.json') as Row[] }
 const kanji = { N5: json('n5/kanji.json').chapters as Row[], N4: json('n4/kanji.json').chapters as Row[] }
 const { readingPassages } = await mod('reading-passages.ts')
@@ -48,12 +54,15 @@ const lex: LexRow[] = []
 for (const kind of ['verbs', 'vocab'] as const) {
   for (const level of [5, 4, 3, 2, 1]) {
     for (const w of JSON.parse(readFileSync(join(DATA, kind, `n${level}.json`), 'utf8')) as Row[])
-      lex.push({ id: w.id, kind, kanji: w.kanji, kana: w.kana, level })
+      lex.push({ id: w.id, kind, kanji: w.kanji, kana: w.kana, level, gloss: (w.senses?.length ? w.senses.flatMap((s: Row) => s.gloss) : w.gloss).join(';') })
   }
   const ext = JSON.parse(gunzipSync(readFileSync(join(PUB, `${kind}-ext`, 'index.json.gz'))).toString()) as unknown[][]
-  for (const r of ext) lex.push({ id: String(r[0]), kind, kanji: r[1] as string, kana: r[2] as string, level: 0 })
+  for (const r of ext) lex.push({ id: String(r[0]), kind, kanji: r[1] as string, kana: r[2] as string, level: 0, gloss: String(r[3] ?? '') })
 }
 const lexIdx = buildIndex(lex)
+// joins checked by hand whose English wording differs from the dictionary's
+const keep: Record<string, string> = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'content', 'tori', 'join-keep.json'), 'utf8'))
+const byId = new Map(lex.map((r) => [r.id, r]))
 const allVocab = [...vocab.N5, ...vocab.N4]
 const chapteredKeys = new Set(allVocab.filter((v) => v.chapter != null).map((v) => `${v.kanji}|${v.kana}`))
 const lexWords: Record<string, { vi?: string; ch?: number; minna?: number }> = {}
@@ -66,7 +75,7 @@ const POS: Record<string, string> = {
   expression: 'expression', suffix: 'suffix', conjunction: 'conjunction', interjection: 'interjection',
 }
 for (const v of allVocab) {
-  const hit = matchWord(lexIdx, v.kanji, v.kana)
+  const hit = byId.get(keep[v.id]) ?? matchWord(lexIdx, v.kanji, v.kana, { en: v.meanings.en })
   if (hit) {
     refs.set(v.id, { id: hit.id, kind: hit.kind })
     const e = (lexWords[hit.id] ??= {})
@@ -81,7 +90,7 @@ for (const v of allVocab) {
   if (decision !== 'add') continue
   const [lv, num] = v.id.split('_') // n5_0001 → 9050001: stable, outside JMdict's id range
   const id = String(9_000_000 + Number(lv.slice(1)) * 10_000 + Number(num))
-  const examples = v.examples.map((x: Row) => ({ ja: x.ja, en: x.en }))
+  const examples = v.examples.map((x: Row) => ({ ja: x.ja, en: x.en, vi: x.vi || undefined }))
   const gloss = [v.meanings.en || v.meanings.vi]
   toriWords[v.jlptLevel as 'N5' | 'N4'].push({
     id, kanji: v.kanji, kana: v.kana, romaji: toRomaji(v.kana),

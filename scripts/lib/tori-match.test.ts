@@ -24,6 +24,30 @@ describe('tori-match', () => {
     expect(matchWord(idx, '方', 'ほう')?.id).toBe('3')
     expect(matchWord(idx, '方', 'がた')).toBeNull()
   })
+  it('lets the meaning choose between words that share spelling and reading', () => {
+    const words = buildIndex([
+      { id: 'cop', kind: 'vocab', kanji: 'コップ', kana: 'コップ', level: 0, gloss: 'cop;police officer' },
+      { id: 'cup', kind: 'vocab', kanji: 'コップ', kana: 'コップ', level: 5, gloss: 'glass;tumbler;cup' },
+      { id: 'bird', kind: 'vocab', kanji: 'うそ', kana: 'うそ', level: 0, gloss: 'Eurasian bullfinch' },
+      { id: 'lie', kind: 'vocab', kanji: '嘘', kana: 'うそ', level: 4, gloss: 'lie;fib' },
+      { id: 'push', kind: 'verbs', kanji: '押し入る', kana: 'おしいる', level: 1, gloss: 'to push in' },
+    ])
+    expect(matchWord(words, 'コップ', 'コップ', { en: 'cup, glass' })?.id).toBe('cup')
+    expect(matchWord(words, 'うそ', 'うそ', { en: 'a lie' })?.id).toBe('lie')
+    expect(matchWord(words, '押し入れ', 'おしいれ', { en: 'closet' })).toBeNull()
+    expect(matchWord(words, 'うそ', 'うそ', { en: 'wow' })).toBeNull()
+    const pairs = buildIndex([
+      { id: 'burn', kind: 'verbs', kanji: '焼く', kana: 'やく', level: 4, gloss: 'to burn;to roast' },
+      { id: 'be-burnt', kind: 'verbs', kanji: '焼ける', kana: 'やける', level: 4, gloss: 'to burn;to be roasted' },
+    ])
+    expect(matchWord(pairs, '焼ける', 'やける', { en: 'to burn' })?.id).toBe('be-burnt')
+    expect(matchWord(pairs, '焼けます', 'やけます', { en: 'to burn' })?.id).toBe('be-burnt')
+    const ageru = buildIndex([
+      { id: 'cite', kind: 'verbs', kanji: '挙げる', kana: 'あげる', level: 3, gloss: 'to give (an example);to list' },
+      { id: 'give', kind: 'verbs', kanji: '上げる', kana: 'あげる', level: 5, gloss: 'to raise;to give' },
+    ])
+    expect(matchWord(ageru, 'あげる', 'あげる', { en: 'to give' })?.id).toBe('give')
+  })
   it('aligns furigana to the kanji part only', () => {
     expect(alignFurigana('～から来ました。', '～からきました。')).toEqual([{ t: '～から' }, { t: '来', r: 'き' }, { t: 'ました。' }])
     expect(alignFurigana('新大阪', 'しんおおさか')).toEqual([{ t: '新大阪', r: 'しんおおさか' }])

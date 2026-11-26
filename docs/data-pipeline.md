@@ -176,3 +176,11 @@ EDRDG-derived files (CC BY-SA 4.0) and KanjiVG-derived files (CC BY-SA 3.0)
 are deliberately kept in separate directories so the two share-alike
 licences never mix in one file. When a new source is added, update all
 three places: the About page, `LICENSE-DATA.md`, and the table above.
+
+## Tori vocabulary corrections
+
+`bun run data:tori` applies `content/tori/vocab-corrections.tsv`
+(`id, field, from, to, source, reason`) to the copied Kotodori vocabulary before
+packing. To fix a word, add a row; `from` must equal the current source text.
+After a re-sync a stale row fails the build: re-check it, then update or delete it.
+`content/tori/join-keep.json` pins hand-checked Kotodori → dictionary joins.
