@@ -1917,8 +1917,10 @@ feedback on many of these — treat them as requirements, not suggestions.
     - Not translated: the Beyond tier and proper names (no source, 200k+ rows),
       and Hán Việt readings the course did not provide (factual data, not to be
       generated).
-    - **Gap at first release**: 79 of the 267 N1 grammar points and most N1
-      example sentences are still English (translation quota ran out).
+    - **Coverage**: the first release lacked 79 N1 grammar points and most N1
+      example sentences (translation quota ran out). Filled the same day, so
+      every JLPT level is covered and `scripts/tori-vi.test.ts` requires over
+      97% of words, grammar and examples at each one.
     - Measured cost in Vietnamese mode (gzipped, words + grammar): N5 +116 KB
       on 215 KB, N4 +145 KB on 254 KB; kanji +23 KB. English mode: nothing.
     - A course meaning joins by dictionary id, which a noun shares with its する

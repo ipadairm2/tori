@@ -56,7 +56,7 @@ describe('Vietnamese content', () => {
     expect(bad.map(([slug]) => slug)).toEqual([])
   })
 
-  it.each([5, 4])('covers N%i words, grammar and examples', (level) => {
+  it.each(LEVELS)('covers N%i words, grammar and examples', (level) => {
     const w = [...words].filter(([, x]) => x.level === level)
     expect(coverage(w.map(([k]) => k), viWords)).toBeGreaterThan(0.97)
     expect(coverage([...points].filter(([, x]) => x.level === level).map(([k]) => k), viGrammar)).toBeGreaterThan(0.97)
