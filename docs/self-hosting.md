@@ -27,7 +27,7 @@ flowchart LR
 | Concern | Choice | Why, and what it costs |
 |---|---|---|
 | Runtime | Static files; one optional caption container (below) | The site itself needs nothing to patch or back up. Cost: no sync between devices (below). |
-| Host | VM, 2 vCPU, 2 GB (balloon 1 GB), 16 GB disk, DHCP | Serving needs very little; the host was already near its RAM limit. |
+| Host | VM, 4 vCPU, 6 GB (balloon minimum 1 GB), 16 GB disk, DHCP | Raised by the owner on 2026-11-27 for the caption container. It started at 2 vCPU, 2 GB, which serving alone never needed. |
 | Build | On GitHub's runners, never on the VM | Building needs far more memory than serving. Uses free private-repo minutes. |
 | Delivery | Self-hosted runner pulls the artifact (outbound only) | No inbound port, no stored access token. Cost: a runner process on the VM that runs what the repo's workflows say. |
 | Releases | `releases/<sha>` + symlink flip, health check, last 5 kept | A bad release restores itself; rollback is instant. |
