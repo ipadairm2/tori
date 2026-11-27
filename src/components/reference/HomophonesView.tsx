@@ -6,7 +6,7 @@ import { BackButton } from '@/components/layout/BackButton'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SearchBox } from '@/components/verbs/SearchBox'
-import { normalizeQuery } from '@/lib/data/search'
+import { foldVi, normalizeQuery } from '@/lib/data/search'
 import { useT } from '@/lib/tori/gloss'
 import type { HomophoneGroup } from '@/lib/tori/types'
 
@@ -14,17 +14,17 @@ export function HomophonesView({ groups }: { groups: HomophoneGroup[] }) {
   const t = useT()
   const [search, setSearch] = useState('')
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const query = normalizeQuery(search)
+  const query = foldVi(normalizeQuery(search))
 
   const filtered = useMemo(() => {
     if (!query) return groups
     return groups.filter((g) => {
-      if (g.reading.toLowerCase().includes(query)) return true
+      if (foldVi(g.reading).includes(query)) return true
       return g.words.some(
         (w) =>
-          w.kanji.toLowerCase().includes(query) ||
-          w.meaning.en.toLowerCase().includes(query) ||
-          w.meaning.vi.toLowerCase().includes(query),
+          foldVi(w.kanji).includes(query) ||
+          foldVi(w.meaning.en).includes(query) ||
+          foldVi(w.meaning.vi).includes(query),
       )
     })
   }, [groups, query])

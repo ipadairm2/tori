@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { RubyPair } from '@/components/course/ReadingFurigana'
 import { Badge } from '@/components/ui/badge'
 import { SearchBox } from '@/components/verbs/SearchBox'
-import { normalizeQuery } from '@/lib/data/search'
+import { foldVi, normalizeQuery } from '@/lib/data/search'
 import { useT } from '@/lib/tori/gloss'
 import type { ChapterShard, KanjiGroup } from '@/lib/tori/types'
 
@@ -26,7 +26,7 @@ export function KanjiTab({
   onItem?: (item: string | undefined) => void
 }) {
   const [search, setSearch] = useState('')
-  const query = normalizeQuery(search)
+  const query = foldVi(normalizeQuery(search))
 
   const totalWords = useMemo(
     () => shard.kanji.reduce((sum, g) => sum + g.words.length, 0),
@@ -36,19 +36,19 @@ export function KanjiTab({
   const filtered = useMemo(() => {
     if (!query) return shard.kanji
     return shard.kanji.filter((g) => {
-      if (g.anchor.toLowerCase().includes(query)) return true
-      if (g.hanviet?.toLowerCase().includes(query)) return true
-      if (g.meaning?.en.toLowerCase().includes(query)) return true
-      if (g.meaning?.vi.toLowerCase().includes(query)) return true
-      if (g.onyomi?.some((r) => r.toLowerCase().includes(query))) return true
-      if (g.kunyomi?.some((r) => r.toLowerCase().includes(query))) return true
+      if (foldVi(g.anchor).includes(query)) return true
+      if (foldVi(g.hanviet ?? '').includes(query)) return true
+      if (foldVi(g.meaning?.en ?? '').includes(query)) return true
+      if (foldVi(g.meaning?.vi ?? '').includes(query)) return true
+      if (g.onyomi?.some((r) => foldVi(r).includes(query))) return true
+      if (g.kunyomi?.some((r) => foldVi(r).includes(query))) return true
       return g.words.some(
         (w) =>
-          w.kanji.toLowerCase().includes(query) ||
-          w.kana.toLowerCase().includes(query) ||
-          w.hanviet.toLowerCase().includes(query) ||
-          w.meaning.en.toLowerCase().includes(query) ||
-          w.meaning.vi.toLowerCase().includes(query),
+          foldVi(w.kanji).includes(query) ||
+          foldVi(w.kana).includes(query) ||
+          foldVi(w.hanviet).includes(query) ||
+          foldVi(w.meaning.en).includes(query) ||
+          foldVi(w.meaning.vi).includes(query),
       )
     })
   }, [shard.kanji, query])

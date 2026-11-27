@@ -1,5 +1,5 @@
 import { toHiragana } from 'wanakana'
-import { normalizeQuery } from './search'
+import { meaningScore, normalizeQuery } from './search'
 import type { GrammarEntry } from './types'
 
 /**
@@ -77,8 +77,5 @@ function scoreEntry(entry: GrammarEntry, q: string, qFold: string, qKana: string
   // substring
   if (kana.includes(qKana) || title.includes(qFold) || romaji.includes(qFold)) return 2
   // meaning keeps its spaces — folding is for the ja/romaji keys only
-  const meaning = entry.meaning.toLowerCase()
-  if (meaning === q) return 1
-  if (meaning.includes(q)) return 3
-  return -1
+  return meaningScore([entry.meaning], q)
 }

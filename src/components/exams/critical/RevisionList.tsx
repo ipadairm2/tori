@@ -1,5 +1,5 @@
 import { startTransition, useEffect, useState, type ReactNode } from 'react'
-import { normalizeQuery } from '@/lib/data/search'
+import { foldVi, normalizeQuery } from '@/lib/data/search'
 import { SEARCH_DEBOUNCE_MS } from '@/components/verbs/SearchBox'
 import { useT } from '@/lib/tori/gloss'
 import { Button } from '@/components/ui/button'
@@ -8,11 +8,7 @@ import { Input } from '@/components/ui/input'
 
 export type ItemStatus = 'known' | 'review'
 type StatusFilter = ItemStatus | 'unmarked'
-const normalizeExamSearch = (s: string) =>
-  normalizeQuery(s)
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
+const normalizeExamSearch = (s: string) => foldVi(normalizeQuery(s))
 
 export function StatusActions({
   id,

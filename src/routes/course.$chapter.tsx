@@ -1,6 +1,5 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { GlossToggle } from '@/components/course/GlossToggle'
 import { GrammarTab } from '@/components/course/GrammarTab'
 import { KanjiTab } from '@/components/course/KanjiTab'
 import { ReadingTab } from '@/components/course/ReadingTab'
@@ -69,7 +68,6 @@ function ChapterPage() {
             </span>
           </h1>
           <div className="flex items-center gap-1">
-            <GlossToggle />
             {ch > 1 && (
               <Link
                 to="/course/$chapter"

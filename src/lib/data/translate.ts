@@ -1,6 +1,6 @@
 /**
- * Sentence translation (ja→en and en→ja) for the parser — free, keyless,
- * tiny payloads.
+ * Sentence translation between Japanese and the app language (English or
+ * Vietnamese) for the parser — free, keyless, tiny payloads.
  *
  * Provider chain: Google's unofficial gtx endpoint (Google-quality, CORS-open,
  * but undocumented and revocable) → MyMemory (official free API, daily cap,
@@ -8,6 +8,8 @@
  * Translate link. Results are cached per direction+sentence for the session;
  * failures are never cached so a transient outage doesn't poison retries.
  */
+import { getGloss } from '@/lib/tori/gloss'
+
 export interface Translation {
   text: string
   provider: 'google' | 'mymemory'
@@ -67,12 +69,12 @@ async function translate(sentence: string, sl: string, tl: string): Promise<Tran
   return result
 }
 
-/** ja → en: the JP→EN mode's Translation section. */
+/** ja → app language: the JP mode's Translation section. */
 export function translateSentence(sentence: string): Promise<Translation> {
-  return translate(sentence, 'ja', 'en')
+  return translate(sentence, 'ja', getGloss())
 }
 
-/** en → ja: the EN→JP mode's input step — the result feeds the parser. */
+/** app language → ja: the reverse mode's input step — the result feeds the parser. */
 export function translateToJapanese(sentence: string): Promise<Translation> {
-  return translate(sentence, 'en', 'ja')
+  return translate(sentence, getGloss(), 'ja')
 }

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { BackButton } from '@/components/layout/BackButton'
-import { GlossToggle } from '@/components/course/GlossToggle'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
 
 export function ExamShell({
@@ -18,7 +17,6 @@ export function ExamShell({
         <h1 className="text-2xl font-semibold">
           {title} <LevelBadge level={4} />
         </h1>
-        <GlossToggle />
       </div>
       <nav
         aria-label="Exam Preparation"

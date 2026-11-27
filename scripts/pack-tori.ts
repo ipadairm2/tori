@@ -162,8 +162,50 @@ for (const g of [...grammar.N5, ...grammar.N4]) {
 }
 writeJsonGz(join(OUT, 'lexicon.json.gz'), { words: lexWords, kanji: lexKanji, grammar: lexGrammar })
 
+// ---- Vietnamese mode (content/tori/vi, machine translated): per-level overlays the loader
+// applies only when the app language is Vietnamese (src/lib/data/vi.ts) ----
+const VI_SRC = join(import.meta.dirname, '..', 'content', 'tori', 'vi')
+const viContent = <T>(name: string): Record<string, T> =>
+  existsSync(join(VI_SRC, name)) ? JSON.parse(readFileSync(join(VI_SRC, name), 'utf8')) : {}
+const viAll = <T>(kind: string): Record<string, T> =>
+  Object.assign({}, ...[5, 4, 3, 2, 1].map((l) => viContent<T>(`${kind}-n${l}.json`)))
+mkdirSync(join(OUT, 'vi', 'kanji-words'), { recursive: true })
+// translations are keyed once across levels; each overlay file takes what its own rows need
+const viWords = viAll<string[]>('words')
+const viExamples = viAll<string>('examples')
+for (const kind of ['verbs', 'vocab'] as const) {
+  for (const level of [5, 4, 3, 2, 1]) {
+    const rows = JSON.parse(readFileSync(join(DATA, kind, `n${level}.json`), 'utf8')) as Row[]
+    const words: Record<string, string[]> = {}
+    const ex: Record<string, string> = {}
+    for (const w of rows) {
+      if (viWords[`${kind}:${w.id}`]) words[w.id] = viWords[`${kind}:${w.id}`]
+      for (const e of [...w.examples, ...(w.senses ?? []).flatMap((s: Row) => s.examples)] as Row[])
+        if (viExamples[e.ja]) ex[e.ja] = viExamples[e.ja]
+    }
+    writeJsonGz(join(OUT, 'vi', `${kind}-n${level}.json.gz`), { words, examples: ex })
+  }
+}
+writeJsonGz(join(OUT, 'vi', 'kanji.json.gz'), viContent<string>('kanji.json'))
+for (const level of [5, 4, 3, 2, 1])
+  writeJsonGz(join(OUT, 'vi', `grammar-n${level}.json.gz`), viContent(`grammar-n${level}.json`))
+// the kanji page's word table carries its own English gloss: one small map per shard
+for (let n = 0; ; n++) {
+  const file = join(PUB, 'kanji-words', `${n}.json.gz`)
+  if (!existsSync(file)) break
+  const shardRows = Object.values(JSON.parse(gunzipSync(readFileSync(file)).toString()) as Record<string, unknown[][]>).flat()
+  const out: Record<string, string> = {}
+  for (const [id, isVerb] of shardRows as [string, 0 | 1][]) {
+    const key = `${isVerb ? 'verbs' : 'vocab'}:${id}`
+    const meaning = lexWords[id]?.vi ?? viWords[key]?.slice(0, 3).join('; ')
+    if (meaning) out[key] = meaning
+  }
+  writeJsonGz(join(OUT, 'vi', 'kanji-words', `${n}.json.gz`), out)
+}
+console.log(`pack-tori: Vietnamese for ${Object.keys(viWords).length} words, ${Object.keys(viExamples).length} examples`)
+
 const index: Row[] = []
-const seen = { vocab: 0, grammar: 0, kanjiGroups: 0, guides: 0, practice: 0, passages: 0 }
+const seen ={ vocab: 0, grammar: 0, kanjiGroups: 0, guides: 0, practice: 0, passages: 0 }
 for (const ch of CHAPTERS) {
   const lv = levelOf(ch)
   const kanjiCh = kanji[lv].find((k) => k.chapter === ch)

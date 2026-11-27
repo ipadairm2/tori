@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link, useRouterState, type LinkProps } from '@tanstack/react-router'
 import { ChevronDown, Settings } from 'lucide-react'
+import { GlossToggle } from '@/components/course/GlossToggle'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -167,6 +168,7 @@ export function Header() {
         </nav>
         <div className="ml-auto flex items-center gap-0.5">
           <CommandPalette />
+          <GlossToggle />
           <ThemeToggle />
           <Button variant="ghost" size="icon" asChild title="Settings" aria-label="Settings">
             <Link to="/settings" activeProps={{ className: 'bg-secondary' }}>

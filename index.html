@@ -46,6 +46,8 @@
             (t !== 'light' &&
               window.matchMedia('(prefers-color-scheme: dark)').matches)
           if (dark) document.documentElement.classList.add('dark')
+          if (localStorage.getItem('nihongo-mono:gloss') === 'vi')
+            document.documentElement.lang = 'vi'
           // font preferences (default sans/sans; stored 'serif' is an
           // explicit pick) — set pre-paint to avoid font flash
           const fontText = localStorage.getItem('nihongo-mono:font-text')

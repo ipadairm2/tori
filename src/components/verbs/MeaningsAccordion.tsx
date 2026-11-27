@@ -25,13 +25,13 @@ export function MeaningsAccordion({ senses, vi }: { senses: WordSense[]; vi?: st
           {viMeaning}
         </p>
       )}
-      {viMeaning && senses.length > 0 && (
-        <h3 className="mt-3 mb-1 text-xs text-muted-foreground">English Senses</h3>
+      {viMeaning && senses.length > 0 && !senses[0].glossEn && (
+        <h3 className="mt-3 mb-1 text-xs text-muted-foreground">Nghĩa tiếng Anh</h3>
       )}
       <div className={cn('divide-y divide-border/60 rounded-lg border', senses.length === 0 && 'hidden')}>
         {senses.map((sense, i) => {
           const isOpen = open === i
-          const expandable = sense.examples.length > 0 || sense.gloss.length > 1
+          const expandable = sense.examples.length > 0 || sense.gloss.length > 1 || !!sense.glossEn
           return (
             <div key={i}>
               <button
@@ -62,6 +62,11 @@ export function MeaningsAccordion({ senses, vi }: { senses: WordSense[]; vi?: st
                   />
                 )}
               </button>
+              {isOpen && sense.glossEn && (
+                <p lang="en" className="px-3 pb-2 pl-9 text-xs text-muted-foreground">
+                  {sense.glossEn.join('; ')}
+                </p>
+              )}
               {isOpen && sense.examples.length > 0 && (
                 // top padding keeps the first line's ruby clear of the header
                 <div className="space-y-3 px-3 pt-2 pb-3 pl-9">

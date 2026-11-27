@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Chip } from '@/components/ui/chip'
 import { SegmentedTab, SegmentedTabs } from '@/components/ui/segmented-tabs'
 import { SearchBox } from '@/components/verbs/SearchBox'
-import { normalizeQuery } from '@/lib/data/search'
+import { foldVi, normalizeQuery } from '@/lib/data/search'
 import { useT } from '@/lib/tori/gloss'
 import type {
   AuxiliaryVerb,
@@ -60,7 +60,7 @@ const WEAR_QUICK: { part: Bilingual; verbs: string[] }[] = [
 ]
 
 function haystackOf(parts: (string | undefined)[]) {
-  return parts.filter(Boolean).join(' ').toLowerCase()
+  return foldVi(parts.filter(Boolean).join(' '))
 }
 const synonymHaystack = (w: SynonymWord) =>
   haystackOf([w.kanji, w.kana, w.meaning.en, w.meaning.vi, w.nuance.en, w.nuance.vi])
@@ -99,7 +99,7 @@ export function UsageView({ data }: { data: UsageData }) {
   const [synonymId, setSynonymId] = useState(() => data.synonymGroups[0]?.id ?? '')
   const [particleId, setParticleId] = useState(() => data.collocationGroups[0]?.id ?? '')
   const [search, setSearch] = useState('')
-  const query = normalizeQuery(search)
+  const query = foldVi(normalizeQuery(search))
 
   const collocationIndex = useMemo(() => {
     const byId = new Map<string, { pattern: string; groupId: string }>()

@@ -6,7 +6,7 @@ import { BackButton } from '@/components/layout/BackButton'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SearchBox } from '@/components/verbs/SearchBox'
-import { normalizeQuery } from '@/lib/data/search'
+import { foldVi, normalizeQuery } from '@/lib/data/search'
 import { useT } from '@/lib/tori/gloss'
 import type { TransitivityPattern, VerbTransitivityPair } from '@/lib/tori/types'
 import { cn } from '@/lib/utils'
@@ -21,7 +21,7 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
   const t = useT()
   const [search, setSearch] = useState('')
   const [activePattern, setActivePattern] = useState<string | null>(null)
-  const query = normalizeQuery(search)
+  const query = foldVi(normalizeQuery(search))
 
   const matches = useMemo(() => {
     if (!query) return null
@@ -39,8 +39,7 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
             p.intransitive.meaning.vi,
           ]
             .join(' ')
-            .toLowerCase()
-          return haystack.includes(query)
+          return foldVi(haystack).includes(query)
         })
         .map((p) => p.id),
     )

@@ -28,6 +28,8 @@ export interface ExampleSentence {
 /** One dictionary sense: its glosses plus example sentences for that sense. */
 export interface WordSense {
   gloss: string[]
+  /** the English glosses, kept when Vietnamese mode replaced `gloss` */
+  glossEn?: string[]
   examples: ExampleSentence[]
 }
 
@@ -170,6 +172,8 @@ export interface KanjiEntry {
   hv?: string
   vi?: string
   ch?: number
+  /** the English meanings, kept when Vietnamese mode replaced `meanings` */
+  meaningsEn?: string[]
 }
 
 export interface DatasetMeta {

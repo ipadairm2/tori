@@ -1,6 +1,5 @@
 import { createFileRoute, Link, type LinkProps } from '@tanstack/react-router'
 import { ArrowLeftRight, BookMarked, ChevronRight, Volume2 } from 'lucide-react'
-import { GlossToggle } from '@/components/course/GlossToggle'
 
 export const Route = createFileRoute('/reference/')({
   component: ReferenceIndexPage,
@@ -49,7 +48,6 @@ function ReferenceIndexPage() {
             Focused Japanese usage guides — verb pairs, near-synonyms, particles, and homophones.
           </p>
         </div>
-        <GlossToggle />
       </div>
 
       <ul className="indexed space-y-3">

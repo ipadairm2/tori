@@ -13,6 +13,7 @@ import {
   inflectAdjective,
 } from '@/lib/conjugation/adjective'
 import { CONJUGATION_FORMS, FORM_LABELS, conjugate } from '@/lib/conjugation'
+import { L } from '@/lib/tori/gloss'
 import type { VerbEntry, VocabEntry } from './types'
 import { deconjugate } from './deconjugate'
 
@@ -96,7 +97,11 @@ export function isJapaneseInput(text: string): boolean {
 export const MAX_EN_SENTENCE_LEN = 200
 
 // printable ASCII plus the punctuation English text commonly carries
-const EN_ALLOWED = /[ -~’‘“”–—…\n]/u
+const EN_ALLOWED = L(
+  /[ -~’‘“”–—…\n]/u,
+  // Vietnamese letters, precomposed or typed as combining marks
+  /[ -~’‘“”–—…\nÀ-ɏḀ-ỿ̀-ͯ]/u,
+)
 
 /** Keeps only English-typable characters (the EN→JP mode's input filter). */
 export function stripNonEnglish(text: string): string {

@@ -69,6 +69,7 @@ import {
   type TokenInfo,
 } from '@/lib/data/parse-sentence'
 import { translateToJapanese } from '@/lib/data/translate'
+import { getGloss } from '@/lib/tori/gloss'
 import type { VocabEntry } from '@/lib/data/types'
 import { cn } from '@/lib/utils'
 
@@ -1009,7 +1010,7 @@ function ParserPage() {
               , or{' '}
               <a
                 className="underline underline-offset-2"
-                href={`https://translate.google.com/?sl=en&tl=ja&text=${encodeURIComponent(en ?? '')}&op=translate`}
+                href={`https://translate.google.com/?sl=${getGloss()}&tl=ja&text=${encodeURIComponent(en ?? '')}&op=translate`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -1,5 +1,6 @@
 import { toHiragana } from 'wanakana'
 import { classGroup, type ClassGroup } from '@/lib/conjugation'
+import { getGloss, type Gloss } from '@/lib/tori/gloss'
 import { deconjugate } from './deconjugate'
 import type { VerbEntry, VocabEntry, VocabPos, WordBase } from './types'
 
@@ -29,6 +30,51 @@ export function constrains<T>(list: readonly T[] | undefined): list is readonly 
  */
 export function normalizeQuery(query: string): string {
   return query.normalize('NFKC').trim().toLowerCase()
+}
+
+const folded = new Map<string, string>()
+
+/**
+ * Tone- and mark-free form, so "thuy" finds "thuỷ". Strips Latin combining marks
+ * only (U+0300–036F) — never kana's voicing marks — so it must not move into
+ * normalizeQuery.
+ */
+export function foldVi(s: string): string {
+  let out = folded.get(s)
+  if (out === undefined) {
+    out = s
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/đ/gi, 'd')
+      .normalize('NFC')
+      .toLowerCase()
+    folded.set(s, out)
+  }
+  return out
+}
+
+/**
+ * Meaning-tier score: 1 = a whole listed meaning, 3 = found inside one, -1 = no.
+ * Vietnamese matches from a syllable start (a bare "an" must not hit "bàn") and
+ * ignores tone marks only when the query has none.
+ */
+export function meaningScore(meanings: string[], q: string, mode: Gloss = getGloss()): number {
+  if (mode !== 'vi') {
+    for (const m of meanings) {
+      const lower = m.toLowerCase()
+      if (lower === q || lower === `to ${q}`) return 1
+      if (lower.includes(q)) return 3
+    }
+    return -1
+  }
+  const bare = foldVi(q) === q
+  let best = -1
+  for (const m of meanings) {
+    const text = bare ? foldVi(m) : m.toLowerCase().normalize('NFC')
+    if (text.split(/[,;/()]/).some((part) => part.trim() === q)) return 1
+    if (` ${text.replace(/[,;/().]+/g, ' ')}`.includes(` ${q}`)) best = 3
+  }
+  return best
 }
 
 export function filterVerbs(verbs: VerbEntry[], f: VerbFilterState): VerbEntry[] {
@@ -118,11 +164,5 @@ function scoreWord(word: WordBase, q: string, qKana: string, deconj: Set<string>
   if (kana.startsWith(qKana) || word.kanji.startsWith(q) || word.romaji.startsWith(q)) return 1
   // substring
   if (kana.includes(qKana) || word.kanji.includes(q) || word.romaji.includes(q)) return 2
-  // meaning
-  for (const g of word.gloss) {
-    const lower = g.toLowerCase()
-    if (lower === q || lower === `to ${q}`) return 1
-    if (lower.includes(q)) return 3
-  }
-  return -1
+  return meaningScore(word.gloss, q)
 }

@@ -117,7 +117,7 @@ function SettingsPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-sm font-medium">Meaning Language</h2>
+        <h2 className="text-sm font-medium">Language / Ngôn ngữ</h2>
         <ChipGroup label="">
           <Chip active={gloss === 'en'} onClick={() => setGloss('en')}>English</Chip>
           <Chip active={gloss === 'vi'} onClick={() => setGloss('vi')}>Tiếng Việt</Chip>

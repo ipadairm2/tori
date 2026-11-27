@@ -1,3 +1,4 @@
+import { meaningScore } from '@/lib/data/search'
 import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link, useLocation, useNavigate } from '@tanstack/react-router'
@@ -62,7 +63,7 @@ function matchesQuery(word: VerbEntry | VocabEntry, q: string): boolean {
     word.kana.includes(query) ||
     toHiragana(word.kana).includes(kana) ||
     word.romaji.toLowerCase().includes(query) ||
-    word.gloss.some((g) => g.toLowerCase().includes(query))
+    meaningScore(word.gloss, query) > 0
   )
 }
 

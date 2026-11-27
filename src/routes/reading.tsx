@@ -1,5 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { GlossToggle } from '@/components/course/GlossToggle'
 import { ReadingTab } from '@/components/course/ReadingTab'
 import { Chip } from '@/components/ui/chip'
 import { loadChapter } from '@/lib/tori/loader'
@@ -40,7 +39,6 @@ function ReadingPage() {
             Read the full text, check the situation, then explore any sentence for its meaning and grammar.
           </p>
         </div>
-        <GlossToggle />
       </div>
       <div className="flex gap-1 overflow-x-auto pb-1" role="tablist" aria-label="Chapter">
         {READING_CHAPTERS.map((ch) => (

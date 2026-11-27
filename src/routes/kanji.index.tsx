@@ -7,6 +7,7 @@ import { Chip, ChipGroup } from '@/components/ui/chip'
 import { SearchBox } from '@/components/verbs/SearchBox'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
 import { loadKanjiCore, loadKanjiExt } from '@/lib/data/loader'
+import { foldVi, meaningScore } from '@/lib/data/search'
 import type { KanjiEntry, WordLevel } from '@/lib/data/types'
 import { rowClickGuard } from '@/lib/row-click'
 
@@ -37,11 +38,6 @@ function parseLevels(levels: string | undefined): WordLevel[] {
   return [...new Set(levels.split(',').map(Number))].sort((a, b) => b - a) as WordLevel[]
 }
 
-/** Vietnamese without tone marks, lower-case: "Thuỷ" → "thuy", "Đại" → "dai". */
-function foldVi(s: string): string {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase()
-}
-
 /** Okurigana dots (た.べる) split stem from ending — drop them for matching. */
 function bare(reading: string): string {
   return reading.replace(/[.-]/g, '')
@@ -70,7 +66,11 @@ function scoreKanji(entry: KanjiEntry, q: string, hira: string, kata: string): n
     if (hv === fq) return 1
     if (hv.split(/[\s,]+/).includes(fq)) return 2
   }
-  if (entry.vi && foldVi(entry.vi).includes(foldVi(lower))) return 5
+  if (entry.vi) {
+    const score = meaningScore([entry.vi], lower, 'vi')
+    if (score === 1) return 3
+    if (score > 0) return 5
+  }
   for (const m of entry.meanings) {
     const ml = m.toLowerCase()
     if (ml === lower) return 3

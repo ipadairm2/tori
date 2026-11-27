@@ -1,16 +1,15 @@
-import { useSyncExternalStore } from 'react'
 import type { Bilingual } from './types'
 
 /**
- * Gloss language for the Kotodori course content, which is authored in both
- * English and Vietnamese. App chrome stays English (mono's UI).
+ * The app's language: interface text, dictionary meanings, search and parser
+ * translations. Read once per page load; switching reloads, so module-level
+ * strings and the loaders' caches can never mix languages.
  */
 export type Gloss = 'en' | 'vi'
 
 const KEY = 'nihongo-mono:gloss'
-const listeners = new Set<() => void>()
 
-export function getGloss(): Gloss {
+function read(): Gloss {
   try {
     return localStorage.getItem(KEY) === 'vi' ? 'vi' : 'en'
   } catch {
@@ -18,27 +17,27 @@ export function getGloss(): Gloss {
   }
 }
 
+const current = read()
+
+export function getGloss(): Gloss {
+  return current
+}
+
+export const useGloss = getGloss
+
 export function setGloss(g: Gloss): void {
+  if (g === current) return
   try {
     localStorage.setItem(KEY, g)
   } catch {
-    /* private mode: in-memory only for this page */
+    return // storage blocked: the choice could not survive the reload
   }
-  listeners.forEach((l) => l())
+  location.reload()
 }
 
-function subscribe(l: () => void) {
-  listeners.add(l)
-  const onStorage = (e: StorageEvent) => e.key === KEY && l()
-  window.addEventListener('storage', onStorage)
-  return () => {
-    listeners.delete(l)
-    window.removeEventListener('storage', onStorage)
-  }
-}
-
-export function useGloss(): Gloss {
-  return useSyncExternalStore(subscribe, getGloss, () => 'en')
+/** Interface strings: L('Home', 'Trang chủ'). Safe anywhere, module level included. */
+export function L<T>(en: T, vi: T): T {
+  return current === 'vi' ? vi : en
 }
 
 /** Pick the active language, falling back to the other one when it's empty. */
@@ -49,6 +48,5 @@ export function pick(text: Bilingual | undefined | null, g: Gloss): string {
 
 /** Hook form: const t = useT(); t(entry.meaning) */
 export function useT(): (text: Bilingual | undefined | null) => string {
-  const g = useGloss()
-  return (text) => pick(text, g)
+  return (text) => pick(text, current)
 }

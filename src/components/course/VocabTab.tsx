@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react'
 import { Chip, ChipGroup } from '@/components/ui/chip'
 import { ParseSentenceLink } from '@/components/verbs/ExampleSentences'
 import { SearchBox } from '@/components/verbs/SearchBox'
-import { normalizeQuery } from '@/lib/data/search'
+import { foldVi, normalizeQuery } from '@/lib/data/search'
 import { useT } from '@/lib/tori/gloss'
 import type { ChapterShard, VocabEntry } from '@/lib/tori/types'
 import { cn } from '@/lib/utils'
@@ -27,7 +27,7 @@ const POS_LABEL: Record<string, string> = {
 
 function matches(v: VocabEntry, q: string): boolean {
   if (!q) return true
-  return [v.kanji, v.kana, v.meanings.en, v.meanings.vi].some((s) => normalizeQuery(s ?? '').includes(q))
+  return [v.kanji, v.kana, v.meanings.en, v.meanings.vi].some((s) => foldVi(normalizeQuery(s ?? '')).includes(q))
 }
 
 export function VocabTab({ shard }: { shard: ChapterShard }) {
@@ -37,7 +37,7 @@ export function VocabTab({ shard }: { shard: ChapterShard }) {
   const [open, setOpen] = useState<string | null>(null)
 
   const rows = useMemo(() => {
-    const nq = normalizeQuery(q)
+    const nq = foldVi(normalizeQuery(q))
     const groups = POS_GROUPS.filter((g) => pos.includes(g.id))
     return shard.vocab.filter((v) => matches(v, nq) && (groups.length === 0 || groups.some((g) => g.match(v.pos))))
   }, [shard.vocab, q, pos])

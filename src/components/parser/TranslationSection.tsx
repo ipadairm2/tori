@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { translateSentence, type Translation } from '@/lib/data/translate'
+import { getGloss } from '@/lib/tori/gloss'
 
 export type TranslationState =
   | { status: 'loading' }
@@ -85,7 +86,7 @@ export function TranslationSection({
             )}
             <Button asChild variant="outline" size="sm">
               <a
-                href={`https://translate.google.com/?sl=ja&tl=en&text=${encodeURIComponent(sentence)}&op=translate`}
+                href={`https://translate.google.com/?sl=ja&tl=${getGloss()}&text=${encodeURIComponent(sentence)}&op=translate`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

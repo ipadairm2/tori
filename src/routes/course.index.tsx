@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { GlossToggle } from '@/components/course/GlossToggle'
 import { loadCourseIndex } from '@/lib/tori/loader'
 import type { ChapterMeta } from '@/lib/tori/types'
 
@@ -45,7 +44,6 @@ function CourseIndexPage() {
             33 textbook chapters: vocabulary, grammar, kanji, and reading, chapter by chapter.
           </p>
         </div>
-        <GlossToggle />
       </div>
       {(['N5', 'N4'] as const).map((lv) => (
         <section key={lv} className="space-y-2">
