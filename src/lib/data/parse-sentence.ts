@@ -13,7 +13,7 @@ import {
   inflectAdjective,
 } from '@/lib/conjugation/adjective'
 import { CONJUGATION_FORMS, FORM_LABELS, conjugate } from '@/lib/conjugation'
-import { L } from '@/lib/tori/gloss'
+import { L } from '@/lib/lang'
 import type { VerbEntry, VocabEntry } from './types'
 import { deconjugate } from './deconjugate'
 
