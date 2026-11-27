@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { loadExamManifest } from '@/lib/tori/loader'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import { attemptKey, useExamStore } from '@/lib/exams/store'
 import { SECTION_LABELS } from '@/lib/exams/scoring'
@@ -17,7 +18,7 @@ function ExamsPage() {
     t = useT()
   const { attempts, mistakes } = useExamStore((s) => s)
   return (
-    <ExamShell title="JLPT Exams">
+    <ExamShell title={L('JLPT Exams', 'Đề thi JLPT')}>
       <div className="indexed grid gap-2 sm:grid-cols-2">
         <Link
           preload={false}
@@ -25,9 +26,14 @@ function ExamsPage() {
           search={{ tab: 'overview', sub: '' }}
           className="fx rounded-lg border p-3"
         >
-          <h2 className="font-medium">Critical Revision · December 2026</h2>
+          <h2 className="font-medium">
+            {L('Critical Revision · December 2026', 'Ôn trọng tâm · Tháng 12/2026')}
+          </h2>
           <p className="text-sm text-muted-foreground">
-            Grammar, Kanji, Vocabulary & Sprint Days
+            {L(
+              'Grammar, Kanji, Vocabulary & Sprint Days',
+              'Ngữ pháp, Kanji, Từ vựng & chặng nước rút',
+            )}
           </p>
         </Link>
         <Link
@@ -35,9 +41,12 @@ function ExamsPage() {
           to="/exams/plan"
           className="fx rounded-lg border p-3"
         >
-          <h2 className="font-medium">Study Plan</h2>
+          <h2 className="font-medium">{L('Study Plan', 'Lộ trình học')}</h2>
           <p className="text-sm text-muted-foreground">
-            Roadmap, Pacing & Weakness Radar
+            {L(
+              'Roadmap, Pacing & Weakness Radar',
+              'Lộ trình, phân bổ thời gian & điểm yếu',
+            )}
           </p>
         </Link>
         <Link
@@ -46,9 +55,12 @@ function ExamsPage() {
           search={{ section: 'vocab' }}
           className="fx rounded-lg border p-3"
         >
-          <h2 className="font-medium">07/2026 Audit</h2>
+          <h2 className="font-medium">{L('07/2026 Audit', 'Rà soát 07/2026')}</h2>
           <p className="text-sm text-muted-foreground">
-            Recall Checklist & Exam Takeaways
+            {L(
+              'Recall Checklist & Exam Takeaways',
+              'Danh sách kiểm tra & điểm cần nhớ',
+            )}
           </p>
         </Link>
         <Link
@@ -58,10 +70,13 @@ function ExamsPage() {
           className="fx rounded-lg border p-3"
         >
           <h2 className="font-medium">
-            Mistake Notebook · {Object.keys(mistakes).length}
+            {L('Mistake Notebook', 'Sổ lỗi sai')} · {Object.keys(mistakes).length}
           </h2>
           <p className="text-sm text-muted-foreground">
-            Saved Questions & Spaced Retries
+            {L(
+              'Saved Questions & Spaced Retries',
+              'Câu đã lưu & ôn lại cách quãng',
+            )}
           </p>
         </Link>
       </div>
@@ -73,13 +88,14 @@ function ExamsPage() {
           >
             <Badge variant="outline">
               {paper.kind === 'official_past'
-                ? 'Official Past Paper'
-                : 'VDJ Mock'}
+                ? L('Official Past Paper', 'Đề thi thật các năm')
+                : L('VDJ Mock', 'Đề thi thử VDJ')}
             </Badge>
             <h2 className="text-lg font-semibold">{t(paper.title)}</h2>
             <p className="text-sm text-muted-foreground">{t(paper.subtitle)}</p>
             <p className="text-xs text-muted-foreground">
-              {paper.totalQuestions} Questions · ~{paper.recommendedMinutes}m
+              {L(`${paper.totalQuestions} Questions`, `${paper.totalQuestions} câu`)} · ~
+              {L(`${paper.recommendedMinutes}m`, `${paper.recommendedMinutes} phút`)}
             </p>
             <div className="flex flex-wrap gap-2">
               {paper.sections.map((section) => {

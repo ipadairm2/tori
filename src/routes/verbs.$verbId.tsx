@@ -12,6 +12,7 @@ import { BackButton } from '@/components/layout/BackButton'
 import { WordPractice } from '@/components/progress/WordPractice'
 import { CLASS_LABELS } from '@/lib/conjugation'
 import { findVerb } from '@/lib/data/loader'
+import { L } from '@/lib/lang'
 
 export const Route = createFileRoute('/verbs/$verbId')({
   loader: async ({ params }) => {
@@ -22,12 +23,14 @@ export const Route = createFileRoute('/verbs/$verbId')({
   component: VerbDetailPage,
   notFoundComponent: () => (
     <div className="py-16 text-center">
-      <p className="text-muted-foreground">This verb doesn&apos;t exist.</p>
+      <p className="text-muted-foreground">
+        {L("This verb doesn't exist.", 'Động từ này không tồn tại.')}
+      </p>
       <Link
         to="/verbs"
         className="mt-3 inline-block text-primary underline-offset-2 hover:underline"
       >
-        Back to the verb list
+        {L('Back to the verb list', 'Về danh sách động từ')}
       </Link>
     </div>
   ),
@@ -40,7 +43,7 @@ function VerbDetailPage() {
     <div className="space-y-8">
       <header>
         <div className="mb-2">
-          <BackButton fallback="/verbs" label="Verb Vocabulary" />
+          <BackButton fallback="/verbs" label={L('Verb Vocabulary', 'Động từ')} />
         </div>
         <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
           <Furigana segments={verb.furigana} className="text-4xl leading-tight" />
@@ -56,7 +59,9 @@ function VerbDetailPage() {
           <TransBadge trans={verb.transitivity} />
           <span className="text-xs text-muted-foreground">{CLASS_LABELS[verb.class]}</span>
           {verb.common && (
-            <span className="text-xs text-muted-foreground">· common verb</span>
+            <span className="text-xs text-muted-foreground">
+              {L('· common verb', '· động từ thông dụng')}
+            </span>
           )}
         </div>
         <CourseWordLinks word={verb} />
@@ -67,7 +72,7 @@ function VerbDetailPage() {
 
       {verb.examples.length > 0 && (
         <section>
-          <h2 className="mb-2 text-lg font-semibold">Example Sentences</h2>
+          <h2 className="mb-2 text-lg font-semibold">{L('Example Sentences', 'Câu ví dụ')}</h2>
           <ExampleSentences examples={verb.examples} />
         </section>
       )}
@@ -75,16 +80,16 @@ function VerbDetailPage() {
       <CourseExamples word={verb} />
 
       <section>
-        <h2 className="mb-2 text-lg font-semibold">Conjugations</h2>
+        <h2 className="mb-2 text-lg font-semibold">{L('Conjugations', 'Chia động từ')}</h2>
         <p className="mb-3 text-xs text-muted-foreground">
-          Click a row to see how the form is built.
+          {L('Click a row to see how the form is built.', 'Nhấn vào một dòng để xem cách chia.')}
         </p>
         <ConjugationTable verb={verb} />
       </section>
 
       {verb.kanjiChars.length > 0 && (
         <section>
-          <h2 className="mb-2 text-lg font-semibold">Kanji</h2>
+          <h2 className="mb-2 text-lg font-semibold">{L('Kanji', 'Kanji')}</h2>
           <KanjiBreakdown chars={verb.kanjiChars} />
         </section>
       )}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 import { Chip } from '@/components/ui/chip'
+import { L } from '@/lib/lang'
 
 /**
  * Mid-quiz display preferences, shared by both quiz types and persisted:
@@ -60,7 +61,7 @@ export function QuizDisplayToggles({
       <Chip
         active={display.ruby}
         onClick={() => onChange({ ruby: !display.ruby })}
-        title={display.ruby ? 'Hide furigana' : 'Show furigana'}
+        title={display.ruby ? L('Hide furigana', 'Ẩn furigana') : L('Show furigana', 'Hiện furigana')}
       >
         <span className="flex items-center gap-1">
           <Icon shown={display.ruby} /> Furigana
@@ -71,12 +72,12 @@ export function QuizDisplayToggles({
         onClick={() => onChange({ info: !display.info })}
         title={
           display.info
-            ? 'Hide word types and meanings'
-            : 'Show word types and meanings'
+            ? L('Hide word types and meanings', 'Ẩn loại từ và nghĩa')
+            : L('Show word types and meanings', 'Hiện loại từ và nghĩa')
         }
       >
         <span className="flex items-center gap-1">
-          <Icon shown={display.info} /> Word Info
+          <Icon shown={display.info} /> {L('Word Info', 'Thông tin từ')}
         </span>
       </Chip>
     </div>

@@ -11,9 +11,14 @@ describe('Vietnamese meaning search', () => {
     expect(vi('ăn cắp, ăn trộm', 'ăn')).toBe(3)
   })
   it('ignores tone marks only when the query has none', () => {
-    expect(vi('nghiên cứu', 'nghien cuu')).toBe(1)
-    expect(vi('đỗ (xe)', 'do')).toBe(1)
+    expect(vi('nghiên cứu', 'nghien cuu')).toBe(1.5)
+    expect(vi('đỗ (xe)', 'do')).toBe(1.5)
     expect(vi('cái bàn', 'bán')).toBe(-1)
+  })
+  it('ranks the untoned word first and does not count a note as a meaning', () => {
+    expect(vi('mua, sắm', 'mua')).toBe(1)
+    expect(vi('mưa', 'mua')).toBe(1.5)
+    expect(vi('đến (mùa)', 'mua')).toBe(3)
   })
   it('matches from a syllable start, not mid-syllable', () => {
     expect(vi('cái bàn', 'an')).toBe(-1)
@@ -59,6 +64,12 @@ describe('applyViWords', () => {
   })
   it('puts a teacher-written meaning first', () => {
     expect(applyViWords([word({ vi: 'uống, hớp' })], overlay, 'vi')[0].gloss).toEqual(['uống, hớp'])
+  })
+  it("drops the noun's course meaning from its する verb", () => {
+    const verb = { ...word({ vi: 'bài văn', kana: 'さくぶんする' }), class: 'vs' }
+    const [w] = applyViWords([verb], overlay, 'vi')
+    expect(w.vi).toBeUndefined()
+    expect(w.gloss).toEqual(['uống'])
   })
   it('leaves English alone in English mode, and when the senses no longer line up', () => {
     expect(applyViWords([word()], overlay, 'en')[0].gloss).toEqual(['to drink'])

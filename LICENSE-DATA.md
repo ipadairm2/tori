@@ -18,6 +18,10 @@ source, including attribution.
 | `public/fonts/` | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) v2.304 webfont files (`Regular`, `Medium`, `Bold` `.woff2`) by JetBrains s.r.o. | [SIL Open Font License 1.1](public/fonts/OFL.txt) |
 | bundled from `@fontsource-variable/inter-tight` | [Inter Tight](https://github.com/googlefonts/inter) webfont (variable weight) | [SIL Open Font License 1.1](https://openfontlicense.org/) |
 
+`content/tori/vi/` and `public/data/tori/vi/` are machine translations of the
+entries above and of the grammar content, and carry the licence of what they
+translate.
+
 Content embedded inside the word-entry files above (attribution-only
 licences, compatible with inclusion in the CC BY-SA files):
 

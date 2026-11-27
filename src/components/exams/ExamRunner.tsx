@@ -5,6 +5,7 @@ import type {
   ExamQuestion,
   ExamSectionCode,
 } from '@/lib/tori/exam-types'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import { attemptKey, mistakeKey, useExamStore } from '@/lib/exams/store'
 import {
@@ -156,7 +157,7 @@ export function ExamRunner({
       </div>
       <SegmentedTabs
         className="flex w-fit max-w-full flex-wrap"
-        aria-label="Exam Sections"
+        aria-label={L('Exam Sections', 'Các phần thi')}
       >
         {paper.sectionMeta.map((meta) => (
           <SegmentedTab
@@ -170,12 +171,12 @@ export function ExamRunner({
       </SegmentedTabs>
       <div className="flex flex-wrap items-center gap-2">
         {!drill && (
-          <SegmentedTabs aria-label="Exam Mode">
+          <SegmentedTabs aria-label={L('Exam Mode', 'Chế độ làm bài')}>
             <SegmentedTab
               active={mode === 'study'}
               onClick={() => setMode('study')}
             >
-              Study
+              {L('Study', 'Tự học')}
             </SegmentedTab>
             <SegmentedTab
               active={mode === 'test'}
@@ -184,7 +185,7 @@ export function ExamRunner({
                 setRevealAll(false)
               }}
             >
-              Timed Test
+              {L('Timed Test', 'Thi bấm giờ')}
             </SegmentedTab>
           </SegmentedTabs>
         )}
@@ -200,13 +201,13 @@ export function ExamRunner({
             variant="outline"
             onClick={() => setRevealAll((v) => !v)}
           >
-            {revealAll ? 'Hide Solutions' : 'Reveal All'}
+            {revealAll ? L('Hide Solutions', 'Ẩn đáp án') : L('Reveal All', 'Hiện tất cả')}
           </Button>
         )}
         {drill ? (
           <>
             <span className="text-sm">
-              Mistake Drill · {Object.keys(drillAnswers).length}/{drillIds.size}
+              {L('Mistake Drill', 'Luyện câu sai')} · {Object.keys(drillAnswers).length}/{drillIds.size}
             </span>
             <Button
               size="sm"
@@ -217,19 +218,19 @@ export function ExamRunner({
                 setRevealAll(false)
               }}
             >
-              Retry Batch
+              {L('Retry Batch', 'Làm lại loạt này')}
             </Button>
           </>
         ) : (
           <>
             <span className="text-sm tabular-nums">
-              {answered}/{questions.length} Answered
+              {L(`${answered}/${questions.length} Answered`, `Đã làm ${answered}/${questions.length}`)}
             </span>
             {mode === 'test' && (
               <>
                 <span
                   role="timer"
-                  aria-label="Elapsed Time"
+                  aria-label={L('Elapsed Time', 'Thời gian đã làm')}
                   className="font-mono text-sm"
                 >
                   {timer(elapsed)} / {minutes}:00
@@ -240,13 +241,13 @@ export function ExamRunner({
                   disabled={submitted}
                   onClick={() => setPaused((p) => !p)}
                 >
-                  {paused ? 'Resume' : 'Pause'}
+                  {paused ? L('Resume', 'Tiếp tục') : L('Pause', 'Tạm dừng')}
                 </Button>
               </>
             )}
             {!submitted && (
               <Button size="sm" onClick={() => setConfirm('submit')}>
-                Submit Section
+                {L('Submit Section', 'Nộp phần này')}
               </Button>
             )}
             <Button
@@ -254,7 +255,7 @@ export function ExamRunner({
               variant="outline"
               onClick={() => setConfirm('reset')}
             >
-              Reset Section
+              {L('Reset Section', 'Làm lại phần này')}
             </Button>
           </>
         )}
@@ -270,25 +271,29 @@ export function ExamRunner({
       {submitted && !drill && (
         <section
           className="space-y-3 rounded-lg border p-4"
-          aria-label="Section Results"
+          aria-label={L('Section Results', 'Kết quả phần thi')}
         >
           <h3 className="text-lg font-semibold">
             {score.correct}/{score.total} · {score.percent}%
           </h3>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
             <span>
-              Language + Reading: {estimate.knowledgeReadingScore ?? '—'}/120
-              (≥38)
+              {L('Language + Reading:', 'Kiến thức ngôn ngữ + Đọc hiểu:')}{' '}
+              {estimate.knowledgeReadingScore ?? '—'}/120 (≥38)
             </span>
-            <span>Listening: {estimate.listeningScore ?? '—'}/60 (≥19)</span>
-            <span>Total: {estimate.totalScore ?? '—'}/180 (≥90)</span>
+            <span>
+              {L('Listening:', 'Nghe hiểu:')} {estimate.listeningScore ?? '—'}/60 (≥19)
+            </span>
+            <span>
+              {L('Total:', 'Tổng:')} {estimate.totalScore ?? '—'}/180 (≥90)
+            </span>
           </div>
           <p className="text-sm">
             {estimate.passed === null
-              ? 'Complete Both Scoring Groups'
+              ? L('Complete Both Scoring Groups', 'Hoàn thành cả hai nhóm điểm')
               : estimate.passed
-                ? 'Estimated Pass'
-                : 'Below Pass Marks'}
+                ? L('Estimated Pass', 'Ước tính đạt')
+                : L('Below Pass Marks', 'Chưa đạt mức đỗ')}
           </p>
           <p className="text-xs text-muted-foreground">
             {t({
@@ -307,7 +312,7 @@ export function ExamRunner({
       <div
         className="flex flex-wrap gap-1"
         role="group"
-        aria-label="Mondai Filter"
+        aria-label={L('Mondai Filter', 'Lọc Mondai')}
       >
         <Button
           size="xs"
@@ -336,7 +341,7 @@ export function ExamRunner({
           </Chip>
         ))}
       </div>
-      <div className="flex flex-wrap gap-1" aria-label="Question Navigator">
+      <div className="flex flex-wrap gap-1" aria-label={L('Question Navigator', 'Chuyển nhanh câu hỏi')}>
         {visible
           .flatMap((m) => m.questions)
           .map((q) => (
@@ -358,7 +363,7 @@ export function ExamRunner({
       </div>
       {drill && !visible.length && (
         <p className="text-sm text-muted-foreground">
-          No Mistakes In This Section.
+          {L('No Mistakes In This Section.', 'Không có câu sai trong phần này.')}
         </p>
       )}
       {visible.map((m) => (
@@ -411,7 +416,7 @@ export function ExamRunner({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h4 className="font-medium">
-                      Question {q.number}
+                      {L(`Question ${q.number}`, `Câu ${q.number}`)}
                       {passage ? (
                         <span
                           lang="ja"
@@ -428,7 +433,7 @@ export function ExamRunner({
                           store.toggleFlag(paper.id, section, q.id)
                         }
                       >
-                        Flag
+                        {L('Flag', 'Gắn cờ')}
                       </Chip>
                       <Chip
                         active={
@@ -444,7 +449,7 @@ export function ExamRunner({
                           )
                         }
                       >
-                        Save
+                        {L('Save', 'Lưu')}
                       </Chip>
                     </div>
                   </div>
@@ -470,7 +475,7 @@ export function ExamRunner({
                   <div
                     className="grid min-w-0 gap-2 sm:grid-cols-2"
                     role="group"
-                    aria-label={`Question ${q.number} Choices`}
+                    aria-label={L(`Question ${q.number} Choices`, `Lựa chọn câu ${q.number}`)}
                   >
                     {q.choices.map((choice, idx) => (
                       <Button
@@ -509,7 +514,7 @@ export function ExamRunner({
                         setRevealed((prev) => ({ ...prev, [q.id]: true }))
                       }
                     >
-                      Check Answer
+                      {L('Check Answer', 'Xem đáp án')}
                     </Button>
                   )}
                   {reveal && (
@@ -534,16 +539,24 @@ export function ExamRunner({
       >
         <DialogContent>
           <DialogTitle>
-            {confirm === 'reset' ? 'Reset Section?' : 'Submit Section?'}
+            {confirm === 'reset'
+              ? L('Reset Section?', 'Làm lại phần này?')
+              : L('Submit Section?', 'Nộp phần này?')}
           </DialogTitle>
           <DialogDescription>
             {confirm === 'reset'
-              ? 'Clear answers and timer for this section. History and saved mistakes remain.'
-              : `${answered}/${questions.length} answered. Unanswered questions count as incorrect.`}
+              ? L(
+                  'Clear answers and timer for this section. History and saved mistakes remain.',
+                  'Xóa đáp án và đồng hồ của phần này. Lịch sử và sổ lỗi sai vẫn được giữ.',
+                )
+              : L(
+                  `${answered}/${questions.length} answered. Unanswered questions count as incorrect.`,
+                  `Đã làm ${answered}/${questions.length} câu. Câu bỏ trống tính là sai.`,
+                )}
           </DialogDescription>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirm(null)}>
-              Cancel
+              {L('Cancel', 'Hủy')}
             </Button>
             <Button
               onClick={() => {
@@ -557,7 +570,7 @@ export function ExamRunner({
                 setConfirm(null)
               }}
             >
-              {confirm === 'reset' ? 'Reset' : 'Submit'}
+              {confirm === 'reset' ? L('Reset', 'Làm lại') : L('Submit', 'Nộp bài')}
             </Button>
           </DialogFooter>
         </DialogContent>

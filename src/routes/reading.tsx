@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ReadingTab } from '@/components/course/ReadingTab'
 import { Chip } from '@/components/ui/chip'
+import { L } from '@/lib/lang'
 import { loadChapter } from '@/lib/tori/loader'
 
 /** Chapters whose textbook has reading exercises (Kotodori's 読解 page). */
@@ -33,14 +34,18 @@ function ReadingPage() {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <h1 className="text-2xl font-semibold">
-            Reading <span lang="ja" className="text-base font-normal text-muted-foreground">読解</span>
+            {L('Reading', 'Đọc hiểu')}{' '}
+            <span lang="ja" className="text-base font-normal text-muted-foreground">読解</span>
           </h1>
           <p className="text-sm text-muted-foreground">
-            Read the full text, check the situation, then explore any sentence for its meaning and grammar.
+            {L(
+              'Read the full text, check the situation, then explore any sentence for its meaning and grammar.',
+              'Đọc cả bài, nắm tình huống, rồi chọn từng câu để xem nghĩa và ngữ pháp.',
+            )}
           </p>
         </div>
       </div>
-      <div className="flex gap-1 overflow-x-auto pb-1" role="tablist" aria-label="Chapter">
+      <div className="flex gap-1 overflow-x-auto pb-1" role="tablist" aria-label={L('Chapter', 'Bài học')}>
         {READING_CHAPTERS.map((ch) => (
           <Chip key={ch} active={ch === shard.chapter} onClick={() => navigate({ search: { ch }, replace: true })}>
             {ch}

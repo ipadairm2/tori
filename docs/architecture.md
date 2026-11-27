@@ -836,6 +836,11 @@ regardless of host compression config.
   levels select content, so list routes accept a `levels=none` URL
   sentinel for that state. Quiz Start buttons disable while any
   required group is empty.
+- **App language** (decision 87): the header's EN/VI switch. Interface strings
+  are `L('…', '…')` from `src/lib/lang.ts`; data comes through the loaders'
+  Vietnamese overlays (`src/lib/data/vi.ts`); meaning search is
+  `meaningScore` in `search.ts`. `index.html` sets `<html lang="vi">` before
+  first paint.
 - **Header** (`components/layout/Header.tsx`): Home · Dictionary · Kanji ·
   **Language** (dropdown: Verb Vocabulary / Non-Verb Vocabulary / Antonyms /
   Proper Names / Cheatsheet / Resources) · **Tools** (dropdown: Sentence Parser / Quiz /

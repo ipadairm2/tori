@@ -7,6 +7,7 @@ import { Furigana } from '@/components/verbs/Furigana'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
 import { loadVocabLevels } from '@/lib/data/loader'
 import type { JlptLevel, VocabEntry } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 
 interface AntonymsSearch {
   /** e.g. "5,4" — omitted means all levels, so no pair is hidden by level */
@@ -125,16 +126,18 @@ function AntonymsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold">Adjective antonyms</h1>
+        <h1 className="text-2xl font-semibold">{L('Adjective antonyms', 'Tính từ trái nghĩa')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Learning adjectives in opposite pairs makes both stick. Click a word for
-          its detail page.
+          {L(
+            'Learning adjectives in opposite pairs makes both stick. Click a word for its detail page.',
+            'Học tính từ theo cặp trái nghĩa giúp nhớ lâu hơn. Nhấn vào từ để xem chi tiết.',
+          )}
         </p>
       </div>
       <ChipGroup
-        label="Level"
+        label={L('Level', 'Cấp độ')}
         onLabelClick={toggleAllLevels}
-        labelTitle="select/deselect all JLPT levels"
+        labelTitle={L('select/deselect all JLPT levels', 'chọn/bỏ chọn tất cả cấp độ JLPT')}
       >
         {([5, 4, 3, 2, 1] as const).map((level) => (
           <Chip key={level} active={levels.includes(level)} onClick={() => toggleLevel(level)}>
@@ -144,13 +147,13 @@ function AntonymsPage() {
       </ChipGroup>
 
       {pairs === null ? (
-        <div className="py-12 text-center text-sm text-muted-foreground">Loading…</div>
+        <div className="py-12 text-center text-sm text-muted-foreground">{L('Loading…', 'Đang tải…')}</div>
       ) : (
         <>
           <div className="overflow-hidden rounded-lg border">
             <div className="grid grid-cols-2 border-b bg-muted/40 text-xs font-medium text-muted-foreground">
-              <div className="p-2 pl-3">Adjective</div>
-              <div className="border-l p-2 pl-3">Antonym</div>
+              <div className="p-2 pl-3">{L('Adjective', 'Tính từ')}</div>
+              <div className="border-l p-2 pl-3">{L('Antonym', 'Trái nghĩa')}</div>
             </div>
             {pairs.paired.map(([left, right]) => (
               <div
@@ -177,10 +180,12 @@ function AntonymsPage() {
           </div>
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span>
-              {pairs.paired.length} antonym pair{pairs.paired.length === 1 ? '' : 's'} ·{' '}
-              {pairs.alone.length} without a known antonym
+              {L(
+                `${pairs.paired.length} antonym pair${pairs.paired.length === 1 ? '' : 's'} · ${pairs.alone.length} without a known antonym`,
+                `${pairs.paired.length} cặp trái nghĩa · ${pairs.alone.length} từ chưa có cặp`,
+              )}
               {pairs.alone.length > unpairedShown &&
-                ` (showing ${unpairedShown})`}
+                L(` (showing ${unpairedShown})`, ` (đang hiện ${unpairedShown})`)}
             </span>
             {pairs.alone.length > unpairedShown && (
               <Button
@@ -188,7 +193,7 @@ function AntonymsPage() {
                 size="sm"
                 onClick={() => setUnpairedShown((v) => v + UNPAIRED_PAGE)}
               >
-                Show More
+                {L('Show More', 'Xem thêm')}
               </Button>
             )}
           </div>

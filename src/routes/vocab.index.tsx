@@ -8,6 +8,7 @@ import { searchVocabRows } from '@/lib/data/ext-search'
 import { loadVocabExtIndex, loadVocabLevels } from '@/lib/data/loader'
 import { filterVocab, searchWords } from '@/lib/data/search'
 import type { JlptLevel, VocabEntry, VocabIndexRow, VocabPos, WordLevel } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 
 interface VocabSearch {
   q?: string
@@ -149,10 +150,13 @@ function VocabListPage() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Non-Verb Vocabulary</h1>
+        <h1 className="text-2xl font-semibold">{L('Non-Verb Vocabulary', 'Từ vựng')}</h1>
         {results && (
           <span className="text-xs text-muted-foreground">
-            {results.total.toLocaleString()} word{results.total === 1 ? '' : 's'}
+            {L(
+              `${results.total.toLocaleString()} word${results.total === 1 ? '' : 's'}`,
+              `${results.total.toLocaleString()} từ`,
+            )}
           </span>
         )}
       </div>
@@ -162,9 +166,9 @@ function VocabListPage() {
       />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <ChipGroup
-          label="Level"
+          label={L('Level', 'Cấp độ')}
           onLabelClick={toggleAllLevels}
-          labelTitle="select/deselect all JLPT levels"
+          labelTitle={L('select/deselect all JLPT levels', 'chọn/bỏ chọn tất cả cấp độ JLPT')}
         >
           {([5, 4, 3, 2, 1] as const).map((level) => (
             <Chip key={level} active={levels.includes(level)} onClick={() => toggleLevel(level)}>
@@ -174,19 +178,19 @@ function VocabListPage() {
           <Chip
             active={levels.includes(0)}
             onClick={() => toggleLevel(0)}
-            title="every other JMdict word, beyond the JLPT lists"
+            title={L('every other JMdict word, beyond the JLPT lists', 'mọi từ JMdict khác, ngoài danh sách JLPT')}
           >
-            Beyond
+            {L('Beyond', 'Mở rộng')}
           </Chip>
         </ChipGroup>
         <ChipGroup
-          label="Type"
+          label={L('Type', 'Loại')}
           onLabelClick={() =>
             setSearch({
               pos: POS_VALUES.every((p) => pos.includes(p)) ? undefined : POS_VALUES.join(','),
             })
           }
-          labelTitle="select/deselect all word types"
+          labelTitle={L('select/deselect all word types', 'chọn/bỏ chọn tất cả loại từ')}
         >
           {POS_VALUES.map((p) => (
             <Chip
@@ -205,22 +209,27 @@ function VocabListPage() {
           active={search.common === true}
           onClick={() => setSearch({ common: search.common ? undefined : true })}
         >
-          Common Only
+          {L('Common Only', 'Thông dụng')}
         </Chip>
       </div>
       {results === null ? (
-        <div className="py-12 text-center text-sm text-muted-foreground">Loading…</div>
+        <div className="py-12 text-center text-sm text-muted-foreground">{L('Loading…', 'Đang tải…')}</div>
       ) : (
         <>
           {results.extLoading && (
             <p className="text-xs text-muted-foreground">
-              Loading the full dictionary… (a one-time download, cached afterwards)
+              {L(
+                'Loading the full dictionary… (a one-time download, cached afterwards)',
+                'Đang tải từ điển đầy đủ… (chỉ tải một lần, sau đó lưu đệm)',
+              )}
             </p>
           )}
           {!results.extLoading && beyond && results.total > results.entries.length && (
             <p className="text-xs text-muted-foreground">
-              Showing the {EXT_LIMIT.toLocaleString()} best beyond-JLPT matches —
-              search to narrow the rest down.
+              {L(
+                `Showing the ${EXT_LIMIT.toLocaleString()} best beyond-JLPT matches — search to narrow the rest down.`,
+                `Đang hiện ${EXT_LIMIT.toLocaleString()} kết quả mở rộng phù hợp nhất. Nhập từ khóa để thu hẹp.`,
+              )}
             </p>
           )}
           <VocabTable words={results.entries} />

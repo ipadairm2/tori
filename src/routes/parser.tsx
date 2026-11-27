@@ -69,6 +69,7 @@ import {
   type TokenInfo,
 } from '@/lib/data/parse-sentence'
 import { translateToJapanese } from '@/lib/data/translate'
+import { L } from '@/lib/lang'
 import { getGloss } from '@/lib/tori/gloss'
 import type { VocabEntry } from '@/lib/data/types'
 import { cn } from '@/lib/utils'
@@ -151,10 +152,10 @@ const POS_DECOR_FADED: Record<PosKey, string> = {
 const UNDERLINE = 'parser-underline underline decoration-(--pos-line) underline-offset-4'
 
 const LEGEND: { key: PosKey; label: string; swatch: string }[] = [
-  { key: 'verb', label: 'Verb', swatch: 'border-solid' },
-  { key: 'noun', label: 'Noun', swatch: 'border-dotted' },
-  { key: 'adjective', label: 'Adjective', swatch: 'border-dashed' },
-  { key: 'adverb', label: 'Adverb', swatch: 'border-double !border-b-[3px]' },
+  { key: 'verb', label: L('Verb', 'Động từ'), swatch: 'border-solid' },
+  { key: 'noun', label: L('Noun', 'Danh từ'), swatch: 'border-dotted' },
+  { key: 'adjective', label: L('Adjective', 'Tính từ'), swatch: 'border-dashed' },
+  { key: 'adverb', label: L('Adverb', 'Trạng từ'), swatch: 'border-double !border-b-[3px]' },
 ]
 
 function wordPosKey(word: ParsedWord): PosKey {
@@ -211,16 +212,22 @@ function LatinSpan({ text }: { text: string }) {
         <span
           data-literal="latin"
           tabIndex={0}
-          aria-label={`${text}. Latin characters, not analyzed`}
+          aria-label={L(
+            `${text}. Latin characters, not analyzed`,
+            `${text}. Ký tự Latin, không phân tích`,
+          )}
           className="cursor-help rounded-sm text-muted-foreground transition-colors duration-100 hover:bg-muted focus-visible:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           {text}
         </span>
       }
     >
-      <p className="font-medium">Latin characters</p>
+      <p className="font-medium">{L('Latin characters', 'Ký tự Latin')}</p>
       <p className="mt-1 text-xs text-muted-foreground">
-        Shown for sentence context only — not analyzed or included in Words Found.
+        {L(
+          'Shown for sentence context only — not analyzed or included in Words Found.',
+          'Chỉ hiển thị để giữ ngữ cảnh câu, không phân tích và không tính vào Từ tìm được.',
+        )}
       </p>
     </TooltipShell>
   )
@@ -261,8 +268,16 @@ function WordSpan({
       </div>
       {word.formLabel && (
         <p className="mt-1 text-xs text-primary">
-          {word.formLabel === 'Conjugated' ? 'Conjugated form' : word.formLabel} of{' '}
-          <span lang="ja">{word.entry.kanji}</span>
+          {L(
+            <>
+              {word.formLabel === 'Conjugated' ? 'Conjugated form' : word.formLabel} of{' '}
+              <span lang="ja">{word.entry.kanji}</span>
+            </>,
+            <>
+              {word.formLabel === 'Conjugated' ? 'Dạng đã chia' : word.formLabel} của{' '}
+              <span lang="ja">{word.entry.kanji}</span>
+            </>,
+          )}
         </p>
       )}
       <p className="mt-1 text-xs text-muted-foreground">
@@ -271,12 +286,12 @@ function WordSpan({
       <div className="mt-1.5 flex items-center gap-1.5">
         {word.counterUse && (
           <Badge variant="outline" className="px-1.5 font-normal text-primary">
-            Counter here
+            {L('Counter here', 'Dùng làm lượng từ')}
           </Badge>
         )}
         {word.isVerb ? (
           <Badge variant="outline" className="px-1.5 font-normal text-muted-foreground">
-            Verb
+            {L('Verb', 'Động từ')}
           </Badge>
         ) : (
           <PosBadge pos={(word.entry as VocabEntry).pos} />
@@ -314,7 +329,14 @@ function TokenSpan({ text, token }: { text: string; token: TokenInfo }) {
       </div>
       {token.baseForm && (
         <p className="mt-1 text-xs text-muted-foreground">
-          Dictionary form: <span lang="ja">{token.baseForm}</span>
+          {L(
+            <>
+              Dictionary form: <span lang="ja">{token.baseForm}</span>
+            </>,
+            <>
+              Dạng từ điển: <span lang="ja">{token.baseForm}</span>
+            </>,
+          )}
         </p>
       )}
       <div className="mt-1.5 flex items-center gap-1.5">
@@ -322,7 +344,9 @@ function TokenSpan({ text, token }: { text: string; token: TokenInfo }) {
           {token.posLabel}
         </Badge>
         {contentWord && (
-          <span className="text-xs text-muted-foreground">no dictionary entry</span>
+          <span className="text-xs text-muted-foreground">
+            {L('no dictionary entry', 'không có trong từ điển')}
+          </span>
         )}
       </div>
     </TooltipShell>
@@ -787,9 +811,12 @@ function ParserPage() {
     <TooltipPrimitive.Provider delayDuration={150}>
       <div className="mx-auto max-w-3xl space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold">Sentence Parser</h1>
+          <h1 className="text-2xl font-semibold">{L('Sentence Parser', 'Phân tích câu')}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Paste a Japanese sentence, or English text to translate, and see it broken down word by word. Hover for a quick explanation, or click a word for more details.
+            {L(
+              'Paste a Japanese sentence, or English text to translate, and see it broken down word by word. Hover for a quick explanation, or click a word for more details.',
+              'Dán một câu tiếng Nhật hoặc văn bản tiếng Việt cần dịch để xem phân tích từng từ. Di chuột để xem nhanh, hoặc nhấp vào từng từ để xem chi tiết.',
+            )}
           </p>
         </div>
 
@@ -800,7 +827,7 @@ function ParserPage() {
             aria-expanded={noticeOpen}
             className="flex w-full items-center gap-1.5 px-3.5 py-3 text-left font-medium"
           >
-            <TriangleAlert className="size-4 shrink-0" /> Important Notice
+            <TriangleAlert className="size-4 shrink-0" /> {L('Important Notice', 'Lưu ý quan trọng')}
             <ChevronDown
               className={cn(
                 'ml-auto size-4 shrink-0 transition-transform duration-100',
@@ -811,37 +838,83 @@ function ParserPage() {
           {noticeOpen && (
             <ul className="list-disc space-y-1 pr-3.5 pb-3 pl-8 text-muted-foreground">
               <li>
-                The default breakdown is heuristic dictionary matching, not a full
-                grammar analyzer — incoherent sentences, typos, or unusual
-                spellings will produce an inaccurate breakdown. Turning on{' '}
-                <span className="font-medium">Smart Parsing</span> (a one-time
-                ~17&nbsp;MB download) switches to a proper morphological analyzer,
-                which is much better but still not infallible.
+                {L(
+                  <>
+                    The default breakdown is heuristic dictionary matching, not a full
+                    grammar analyzer — incoherent sentences, typos, or unusual
+                    spellings will produce an inaccurate breakdown. Turning on{' '}
+                    <span className="font-medium">Smart Parsing</span> (a one-time
+                    ~17&nbsp;MB download) switches to a proper morphological analyzer,
+                    which is much better but still not infallible.
+                  </>,
+                  <>
+                    Chế độ phân tích mặc định chỉ khớp từ điển theo quy tắc đơn giản,
+                    không phải bộ phân tích ngữ pháp đầy đủ, nên câu rời rạc, lỗi chính
+                    tả hoặc cách viết hiếm gặp sẽ cho kết quả sai lệch. Bật{' '}
+                    <span className="font-medium">Phân tích thông minh</span> (tải một
+                    lần ~17&nbsp;MB) để dùng bộ phân tích hình thái học chuẩn xác hơn,
+                    dù vẫn không tuyệt đối.
+                  </>,
+                )}
               </li>
               <li>
-                The Japanese tab accepts <span lang="ja">かな</span>,{' '}
-                <span lang="ja">漢字</span>, numbers (<span lang="ja">3人</span>,{' '}
-                <span lang="ja">２０時</span>), and ASCII/full-width Latin letters.
-                Latin names are preserved for translation and shown in the
-                breakdown as untagged gray context, but they are not analyzed or
-                included in Words Found. Romaji is not transliterated, so type{' '}
-                <span lang="ja">たべた</span>, not &quot;tabeta&quot;, when you want a
-                Japanese word analyzed.
+                {L(
+                  <>
+                    The Japanese tab accepts <span lang="ja">かな</span>,{' '}
+                    <span lang="ja">漢字</span>, numbers (<span lang="ja">3人</span>,{' '}
+                    <span lang="ja">２０時</span>), and ASCII/full-width Latin letters.
+                    Latin names are preserved for translation and shown in the
+                    breakdown as untagged gray context, but they are not analyzed or
+                    included in Words Found. Romaji is not transliterated, so type{' '}
+                    <span lang="ja">たべた</span>, not &quot;tabeta&quot;, when you want a
+                    Japanese word analyzed.
+                  </>,
+                  <>
+                    Tab Nhật → Việt nhận <span lang="ja">かな</span>,{' '}
+                    <span lang="ja">漢字</span>, chữ số (<span lang="ja">3人</span>,{' '}
+                    <span lang="ja">２０時</span>), và chữ Latin thường hoặc toàn giác.
+                    Tên Latin được giữ lại để dịch và hiển thị màu xám làm ngữ cảnh,
+                    nhưng không được phân tích hay tính vào Từ tìm được. Romaji không
+                    được chuyển tự, nên hãy gõ <span lang="ja">たべた</span> thay vì
+                    &quot;tabeta&quot; nếu muốn phân tích từ tiếng Nhật.
+                  </>,
+                )}
               </li>
               <li>
-                The <span className="font-medium">English → Japanese</span> tab
-                accepts English only: the sentence is machine-translated to
-                Japanese first, and the breakdown parses that generated
-                Japanese. Incoherent, grammatically incorrect, or non-English
-                input will yield an inaccurate translation and breakdown — this
-                tool only parses; it never fixes input mistakes.
+                {L(
+                  <>
+                    The <span className="font-medium">English → Japanese</span> tab
+                    accepts English only: the sentence is machine-translated to
+                    Japanese first, and the breakdown parses that generated
+                    Japanese. Incoherent, grammatically incorrect, or non-English
+                    input will yield an inaccurate translation and breakdown — this
+                    tool only parses; it never fixes input mistakes.
+                  </>,
+                  <>
+                    Tab <span className="font-medium">Việt → Nhật</span> chỉ nhận tiếng
+                    Việt: câu sẽ được dịch máy sang tiếng Nhật trước, rồi phân tích phần
+                    tiếng Nhật đó. Câu nhập lộn xộn, sai ngữ pháp hoặc không phải tiếng
+                    Việt sẽ cho bản dịch và phân tích thiếu chính xác, vì công cụ chỉ
+                    phân tích chứ không tự sửa lỗi đầu vào.
+                  </>,
+                )}
               </li>
               <li>
-                Only JLPT-listed words are clickable in the default mode. With
-                Smart Parsing, other dictionary words link too (marked{' '}
-                <span className="font-medium">Beyond</span>), and anything not in
-                the dictionary still shows its reading and part of speech on
-                hover.
+                {L(
+                  <>
+                    Only JLPT-listed words are clickable in the default mode. With
+                    Smart Parsing, other dictionary words link too (marked{' '}
+                    <span className="font-medium">Beyond</span>), and anything not in
+                    the dictionary still shows its reading and part of speech on
+                    hover.
+                  </>,
+                  <>
+                    Ở chế độ mặc định chỉ các từ thuộc danh sách JLPT mới nhấp được. Khi
+                    bật Phân tích thông minh, các từ khác trong từ điển cũng liên kết
+                    được (gắn nhãn <span className="font-medium">Ngoài JLPT</span>), và từ
+                    chưa có trong từ điển vẫn hiện cách đọc cùng từ loại khi di chuột.
+                  </>,
+                )}
               </li>
             </ul>
           )}
@@ -851,11 +924,11 @@ function ParserPage() {
           {/* direction tabs: two independent features — each keeps its own
               input and result; switching never resets or transfers them */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <SegmentedTabs aria-label="Translation direction">
+            <SegmentedTabs aria-label={L('Translation direction', 'Hướng dịch')}>
               {(
                 [
-                  ['ja', 'Japanese → English'],
-                  ['en', 'English → Japanese'],
+                  ['ja', L('Japanese → English', 'Nhật → Việt')],
+                  ['en', L('English → Japanese', 'Việt → Nhật')],
                 ] as const
               ).map(([d, label]) => (
                 <SegmentedTab
@@ -875,10 +948,13 @@ function ParserPage() {
               <Chip
                 active={smart}
                 onClick={toggleSmart}
-                title="segment with the kuromoji morphological analyzer (one-time ~17 MB download)"
+                title={L(
+                  'segment with the kuromoji morphological analyzer (one-time ~17 MB download)',
+                  'tách từ bằng bộ phân tích hình thái kuromoji (tải một lần ~17 MB)',
+                )}
               >
                 <span className="flex items-center gap-1">
-                  <Sparkles className="size-3" /> Smart Parsing
+                  <Sparkles className="size-3" /> {L('Smart Parsing', 'Phân tích thông minh')}
                 </span>
               </Chip>
               <Chip
@@ -888,21 +964,32 @@ function ParserPage() {
                 title={
                   OCR_SUPPORTED
                     ? ocrView
-                      ? 'back to typing (the scanned image is kept)'
-                      : 'scan text out of an image — on-device OCR (one-time ~3.5 MB download)'
-                    : "this browser can't run the on-device OCR engine (WebAssembly required)"
+                      ? L(
+                          'back to typing (the scanned image is kept)',
+                          'quay lại gõ chữ (ảnh đã quét vẫn được giữ)',
+                        )
+                      : L(
+                          'scan text out of an image — on-device OCR (one-time ~3.5 MB download)',
+                          'quét chữ từ ảnh bằng OCR trên thiết bị (tải một lần ~3.5 MB)',
+                        )
+                    : L(
+                        "this browser can't run the on-device OCR engine (WebAssembly required)",
+                        'trình duyệt này không chạy được OCR trên thiết bị (cần WebAssembly)',
+                      )
                 }
               >
                 <span className="flex items-center gap-1">
-                  <ScanText className="size-3" /> Scan Image
+                  <ScanText className="size-3" /> {L('Scan Image', 'Quét ảnh')}
                 </span>
               </Chip>
             </div>
           </div>
           {dir === 'en' && (
             <p className="text-xs text-muted-foreground">
-              English input only. The sentence is machine-translated to Japanese,
-              then broken down.
+              {L(
+                'English input only. The sentence is machine-translated to Japanese, then broken down.',
+                'Chỉ nhập tiếng Việt. Câu sẽ được dịch máy sang tiếng Nhật rồi phân tích.',
+              )}
             </p>
           )}
           {/* one wrapper per view so the swap can animate the whole
@@ -919,7 +1006,10 @@ function ParserPage() {
               style={taHeight ? { height: `${taHeight}px` } : undefined}
               placeholder={
                 dir === 'en'
-                  ? 'The best part of traveling is, after all, eating the local specialties.'
+                  ? L(
+                      'The best part of traveling is, after all, eating the local specialties.',
+                      'Điều tuyệt nhất khi đi du lịch suy cho cùng vẫn là thưởng thức đặc sản địa phương.',
+                    )
                   : '旅行の楽しみは、何といってもやはり、その土地の名物料理を食べることだろう。'
               }
               className="min-h-32 w-full resize-none rounded-md border bg-transparent px-3 py-2 text-lg outline-none placeholder:text-muted-foreground/60 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
@@ -929,8 +1019,8 @@ function ParserPage() {
               onDoubleClick={() => setTaHeight(null)}
               role="separator"
               aria-orientation="horizontal"
-              aria-label="Resize the sentence input"
-              title="Drag to resize — double-click to reset"
+              aria-label={L('Resize the sentence input', 'Đổi kích thước ô nhập câu')}
+              title={L('Drag to resize — double-click to reset', 'Kéo để đổi kích thước, nhấp đúp để đặt lại')}
               className="group flex h-4 w-full cursor-ns-resize touch-none items-center justify-center"
             >
               <div className="h-1 w-16 rounded-full bg-border transition-colors duration-100 group-hover:bg-muted-foreground/40" />
@@ -940,14 +1030,18 @@ function ParserPage() {
             <p className="text-xs text-muted-foreground">
               {dir === 'ja' && blocked && (
                 <span className="text-destructive">
-                  Unsupported characters were removed — use kana, kanji, A–Z/Ａ–Ｚ,
-                  and numbers.{' '}
+                  {L(
+                    'Unsupported characters were removed — use kana, kanji, A–Z/Ａ–Ｚ, and numbers.',
+                    'Đã xóa ký tự không hỗ trợ, chỉ dùng kana, kanji, A–Z/Ａ–Ｚ và chữ số.',
+                  )}{' '}
                 </span>
               )}
               {dir === 'en' && enBlocked && (
                 <span className="text-destructive">
-                  Non-English characters were removed. This mode accepts English
-                  only.{' '}
+                  {L(
+                    'Non-English characters were removed. This mode accepts English only.',
+                    'Đã xóa ký tự không hợp lệ. Chế độ này chỉ nhận tiếng Việt.',
+                  )}{' '}
                 </span>
               )}
               <span className={overLimit ? 'font-medium text-destructive' : undefined}>
@@ -956,8 +1050,10 @@ function ParserPage() {
               {overLimit && (
                 <span className="text-destructive">
                   {' '}
-                  — {activeText.length - maxLen} over the limit; shorten the text
-                  to break it down
+                  {L(
+                    `— ${activeText.length - maxLen} over the limit; shorten the text to break it down`,
+                    `, dư ${activeText.length - maxLen} ký tự, hãy rút ngắn để phân tích`,
+                  )}
                 </span>
               )}
             </p>
@@ -971,9 +1067,9 @@ function ParserPage() {
             >
               {dicts || !dictsWanted
                 ? dir === 'en'
-                  ? 'Translate & Break Down'
-                  : 'Break Down'
-                : 'Loading dictionary…'}
+                  ? L('Translate & Break Down', 'Dịch & phân tích')
+                  : L('Break Down', 'Phân tích')
+                : L('Loading dictionary…', 'Đang tải từ điển…')}
             </Button>
           </div>
           </div>
@@ -995,45 +1091,78 @@ function ParserPage() {
             </div>
           )}
           {dir === 'en' && enToJa?.status === 'loading' && (
-            <p className="text-xs text-muted-foreground">Translating to Japanese…</p>
+            <p className="text-xs text-muted-foreground">
+              {L('Translating to Japanese…', 'Đang dịch sang tiếng Nhật…')}
+            </p>
           )}
           {dir === 'en' && enToJa?.status === 'error' && (
             <p className="text-xs text-destructive">
-              The translation services couldn&apos;t produce Japanese —{' '}
-              <button
-                type="button"
-                onClick={() => setEnAttempt((a) => a + 1)}
-                className="cursor-pointer underline underline-offset-2"
-              >
-                try again
-              </button>
-              , or{' '}
-              <a
-                className="underline underline-offset-2"
-                href={`https://translate.google.com/?sl=${getGloss()}&tl=ja&text=${encodeURIComponent(en ?? '')}&op=translate`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                open Google Translate
-              </a>{' '}
-              and paste the result into the Japanese tab.
+              {L(
+                <>
+                  The translation services couldn&apos;t produce Japanese —{' '}
+                  <button
+                    type="button"
+                    onClick={() => setEnAttempt((a) => a + 1)}
+                    className="cursor-pointer underline underline-offset-2"
+                  >
+                    try again
+                  </button>
+                  , or{' '}
+                  <a
+                    className="underline underline-offset-2"
+                    href={`https://translate.google.com/?sl=${getGloss()}&tl=ja&text=${encodeURIComponent(en ?? '')}&op=translate`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    open Google Translate
+                  </a>{' '}
+                  and paste the result into the Japanese tab.
+                </>,
+                <>
+                  Dịch vụ dịch không tạo được tiếng Nhật, hãy{' '}
+                  <button
+                    type="button"
+                    onClick={() => setEnAttempt((a) => a + 1)}
+                    className="cursor-pointer underline underline-offset-2"
+                  >
+                    thử lại
+                  </button>
+                  , hoặc{' '}
+                  <a
+                    className="underline underline-offset-2"
+                    href={`https://translate.google.com/?sl=${getGloss()}&tl=ja&text=${encodeURIComponent(en ?? '')}&op=translate`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    mở Google Translate
+                  </a>{' '}
+                  rồi dán kết quả vào tab Nhật → Việt.
+                </>,
+              )}
             </p>
           )}
           {download && (
             <p className="text-xs text-muted-foreground">
-              Downloading the analyzer… {download.done}/{download.total} files (one-time,
-              cached afterwards)
+              {L(
+                `Downloading the analyzer… ${download.done}/${download.total} files (one-time, cached afterwards)`,
+                `Đang tải bộ phân tích… ${download.done}/${download.total} tệp (chỉ một lần, sau đó được lưu đệm)`,
+              )}
             </p>
           )}
           {analyzerFailed && (
             <p className="text-xs text-destructive">
-              The analyzer couldn&apos;t be downloaded — showing the basic
-              dictionary-match breakdown instead.
+              {L(
+                "The analyzer couldn't be downloaded — showing the basic dictionary-match breakdown instead.",
+                'Không tải được bộ phân tích, đang hiển thị bản phân tích khớp từ điển cơ bản.',
+              )}
             </p>
           )}
           {extLoading && (
             <p className="text-xs text-muted-foreground">
-              Checking the full dictionary for words outside the JLPT lists…
+              {L(
+                'Checking the full dictionary for words outside the JLPT lists…',
+                'Đang tra từ điển đầy đủ cho các từ ngoài danh sách JLPT…',
+              )}
             </p>
           )}
         </div>
@@ -1042,15 +1171,27 @@ function ParserPage() {
             shown above its breakdown with an honest provenance note */}
         {dir === 'en' && enToJa?.status === 'done' && (
           <section>
-            <h2 className="mb-2 text-lg font-semibold">Japanese Translation</h2>
+            <h2 className="mb-2 text-lg font-semibold">
+              {L('Japanese Translation', 'Bản dịch tiếng Nhật')}
+            </h2>
             <p className="rounded-lg border p-4 text-xl/relaxed">
               <JaText text={enToJa.ja} />
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
-              Machine translation via{' '}
-              {enToJa.provider === 'google' ? 'Google Translate' : 'MyMemory'} — may be
-              imperfect; the breakdown below parses this generated sentence.
-              {enToJa.truncated && ` Trimmed to the parser's ${MAX_LEN}-character limit.`}
+              {L(
+                <>
+                  Machine translation via{' '}
+                  {enToJa.provider === 'google' ? 'Google Translate' : 'MyMemory'} — may be
+                  imperfect; the breakdown below parses this generated sentence.
+                  {enToJa.truncated && ` Trimmed to the parser's ${MAX_LEN}-character limit.`}
+                </>,
+                <>
+                  Dịch máy qua{' '}
+                  {enToJa.provider === 'google' ? 'Google Translate' : 'MyMemory'}, có thể
+                  chưa tự nhiên; phần phân tích bên dưới xử lý câu tiếng Nhật này.
+                  {enToJa.truncated && ` Đã cắt bớt theo giới hạn ${MAX_LEN} ký tự.`}
+                </>,
+              )}
             </p>
           </section>
         )}
@@ -1059,15 +1200,17 @@ function ParserPage() {
           <>
             <section>
               <div className="mb-2 flex items-center gap-1.5">
-                <h2 className="text-lg font-semibold">Breakdown</h2>
+                <h2 className="text-lg font-semibold">{L('Breakdown', 'Phân tích câu')}</h2>
                 <CopyButton
                   text={result.segments.map((seg) => seg.text).join('')}
-                  label="Copy the broken-down sentence"
+                  label={L('Copy the broken-down sentence', 'Sao chép câu đã phân tích')}
                 />
               </div>
               <p className="mb-3 text-xs text-muted-foreground">
-                Dotted words are recognized. Hover for a quick look, click for a
-                summary popup. Latin text stays visible in gray but is not analyzed.
+                {L(
+                  'Dotted words are recognized. Hover for a quick look, click for a summary popup. Latin text stays visible in gray but is not analyzed.',
+                  'Các từ có gạch chân là từ đã nhận dạng. Di chuột để xem nhanh, nhấp để mở tóm tắt. Chữ Latin hiện màu xám và không được phân tích.',
+                )}
               </p>
               <p className="rounded-lg border p-4 text-2xl/loose">
                 {result.segments.map((seg, i) =>
@@ -1092,13 +1235,20 @@ function ParserPage() {
                       {l.label}
                     </span>
                   ))}
-                  <span>· faded underline = not in the dictionary · faint dots = particles &amp; endings</span>
+                  <span>
+                    {L(
+                      '· faded underline = not in the dictionary · faint dots = particles & endings',
+                      '· gạch mờ = chưa có trong từ điển · chấm mờ = trợ từ & đuôi chia',
+                    )}
+                  </span>
                 </div>
               ) : (
                 !smart && (
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Tip: enable Smart Parsing for analyzer-grade segmentation,
-                    furigana on every word, and hover info for non-JLPT words.
+                    {L(
+                      'Tip: enable Smart Parsing for analyzer-grade segmentation, furigana on every word, and hover info for non-JLPT words.',
+                      'Mẹo: bật Phân tích thông minh để tách từ chính xác hơn, hiện furigana mọi từ và xem thông tin từ ngoài JLPT khi di chuột.',
+                    )}
                   </p>
                 )
               )}
@@ -1115,12 +1265,15 @@ function ParserPage() {
 
             <section>
               <h2 className="mb-2 text-lg font-semibold">
-                Words Found{words.length > 0 ? ` (${words.length})` : ''}
+                {L('Words Found', 'Từ tìm được')}
+                {words.length > 0 ? ` (${words.length})` : ''}
               </h2>
               {words.length === 0 ? (
                 <p className="text-sm text-muted-foreground">
-                  Nothing recognized. The sentence may use words outside the JLPT
-                  lists, or an unusual spelling.
+                  {L(
+                    'Nothing recognized. The sentence may use words outside the JLPT lists, or an unusual spelling.',
+                    'Không nhận dạng được từ nào. Câu có thể dùng từ ngoài danh sách JLPT hoặc cách viết hiếm gặp.',
+                  )}
                 </p>
               ) : (
                 // grid-cols-1 (minmax(0,1fr)): an implicit auto column grows past the
@@ -1144,7 +1297,9 @@ function ParserPage() {
                       </span>
                       {word.formLabel && (
                         <Badge variant="outline" className="px-1.5 font-normal text-primary">
-                          {word.formLabel === 'Conjugated' ? 'Conjugated form' : word.formLabel}
+                          {word.formLabel === 'Conjugated'
+                            ? L('Conjugated form', 'Dạng đã chia')
+                            : word.formLabel}
                         </Badge>
                       )}
                       {word.isVerb ? (
@@ -1152,7 +1307,7 @@ function ParserPage() {
                           variant="outline"
                           className="px-1.5 font-normal text-muted-foreground"
                         >
-                          Verb
+                          {L('Verb', 'Động từ')}
                         </Badge>
                       ) : (
                         <PosBadge pos={(word.entry as VocabEntry).pos} />
@@ -1169,8 +1324,16 @@ function ParserPage() {
         {!result && (
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <ScanText className="size-3.5" />
-            Tip: the Ctrl/Cmd+K search offers &quot;Break Down as Sentence&quot; when a
-            Japanese query matches no word.
+            {L(
+              <>
+                Tip: the Ctrl/Cmd+K search offers &quot;Break Down as Sentence&quot; when a
+                Japanese query matches no word.
+              </>,
+              <>
+                Mẹo: ô tìm kiếm Ctrl/Cmd+K có nút &quot;Phân tích câu&quot; khi từ khóa
+                tiếng Nhật không khớp từ nào.
+              </>,
+            )}
           </p>
         )}
 
@@ -1186,31 +1349,41 @@ function ParserPage() {
                 <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
                   <Sparkles className="size-5 text-primary" />
                 </div>
-                <DialogTitle>Enable Smart Parsing?</DialogTitle>
+                <DialogTitle>{L('Enable Smart Parsing?', 'Bật Phân tích thông minh?')}</DialogTitle>
               </div>
               <DialogDescription>
-                Sentences get segmented by the kuromoji morphological
-                analyzer: better word boundaries, furigana on every word, and
-                clickable entries even beyond the JLPT lists.
+                {L(
+                  'Sentences get segmented by the kuromoji morphological analyzer: better word boundaries, furigana on every word, and clickable entries even beyond the JLPT lists.',
+                  'Câu được tách bằng bộ phân tích hình thái kuromoji: ranh giới từ chuẩn hơn, có furigana cho mọi từ và nhấp xem được cả từ ngoài danh sách JLPT.',
+                )}
               </DialogDescription>
             </DialogHeader>
             <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
               <p className="flex items-center gap-2 text-sm font-semibold">
                 <HardDriveDownload className="size-4 shrink-0 text-primary" />
-                One-time download: ~17&nbsp;MB
+                {L(<>One-time download: ~17&nbsp;MB</>, <>Tải một lần: ~17&nbsp;MB</>)}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                The analyzer + its IPADIC dictionary, cached by your browser
-                afterwards. Sentences with words beyond the JLPT lists add a
-                ~6&nbsp;MB full-dictionary index on first use.
+                {L(
+                  <>
+                    The analyzer + its IPADIC dictionary, cached by your browser
+                    afterwards. Sentences with words beyond the JLPT lists add a
+                    ~6&nbsp;MB full-dictionary index on first use.
+                  </>,
+                  <>
+                    Gồm bộ phân tích và từ điển IPADIC, được trình duyệt lưu đệm
+                    sau khi tải. Câu có từ ngoài JLPT sẽ tải thêm chỉ mục từ
+                    điển đầy đủ ~6&nbsp;MB ở lần đầu.
+                  </>,
+                )}
               </p>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setConfirmOpen(false)}>
-                Cancel
+                {L('Cancel', 'Hủy')}
               </Button>
               <Button onClick={confirmSmart}>
-                <HardDriveDownload /> Download &amp; Enable
+                <HardDriveDownload /> {L('Download & Enable', 'Tải & bật')}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -1223,38 +1396,52 @@ function ParserPage() {
                 <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
                   <ScanText className="size-5 text-primary" />
                 </div>
-                <DialogTitle>Enable Image Scanning?</DialogTitle>
+                <DialogTitle>{L('Enable Image Scanning?', 'Bật quét chữ từ ảnh?')}</DialogTitle>
               </div>
               <DialogDescription>
-                Read printed text straight out of images — paste, upload, or
-                photograph it, and the result lands in the input box ready to
-                break down.
+                {L(
+                  'Read printed text straight out of images — paste, upload, or photograph it, and the result lands in the input box ready to break down.',
+                  'Đọc chữ in trực tiếp từ ảnh: dán, tải lên hoặc chụp ảnh, kết quả sẽ đưa vào ô nhập để phân tích ngay.',
+                )}
               </DialogDescription>
             </DialogHeader>
             <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
               <p className="flex items-center gap-2 text-sm font-semibold">
                 <HardDriveDownload className="size-4 shrink-0 text-primary" />
-                One-time download: ~3.5&nbsp;MB
+                {L(<>One-time download: ~3.5&nbsp;MB</>, <>Tải một lần: ~3.5&nbsp;MB</>)}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                The Tesseract OCR engine (~1.8&nbsp;MB) plus the active
-                tab&apos;s recognition model (Japanese ~1.5&nbsp;MB / English
-                ~2&nbsp;MB), cached by your browser afterwards. Vertical
-                Japanese is an optional separate ~1.9&nbsp;MB model, confirmed
-                only when selected.
+                {L(
+                  <>
+                    The Tesseract OCR engine (~1.8&nbsp;MB) plus the active
+                    tab&apos;s recognition model (Japanese ~1.5&nbsp;MB / English
+                    ~2&nbsp;MB), cached by your browser afterwards. Vertical
+                    Japanese is an optional separate ~1.9&nbsp;MB model, confirmed
+                    only when selected.
+                  </>,
+                  <>
+                    Gồm bộ máy Tesseract OCR (~1.8&nbsp;MB) cùng mô hình nhận dạng
+                    của tab đang chọn (tiếng Nhật ~1.5&nbsp;MB / tiếng Anh
+                    ~2&nbsp;MB), sau đó được trình duyệt lưu đệm. Chữ Nhật dọc
+                    dùng mô hình riêng tùy chọn (~1.9&nbsp;MB), chỉ hỏi tải khi
+                    bạn chọn.
+                  </>,
+                )}
               </p>
             </div>
             <p className="flex items-center gap-2 text-xs text-muted-foreground">
               <ShieldCheck className="size-4 shrink-0 text-success" />
-              Scanning runs entirely on this device — images never leave your
-              browser.
+              {L(
+                'Scanning runs entirely on this device — images never leave your browser.',
+                'Quét ảnh chạy hoàn toàn trên thiết bị, ảnh không rời khỏi trình duyệt của bạn.',
+              )}
             </p>
             <DialogFooter>
               <Button variant="outline" onClick={() => setOcrConfirmOpen(false)}>
-                Cancel
+                {L('Cancel', 'Hủy')}
               </Button>
               <Button onClick={confirmOcr}>
-                <HardDriveDownload /> Download &amp; Enable
+                <HardDriveDownload /> {L('Download & Enable', 'Tải & bật')}
               </Button>
             </DialogFooter>
           </DialogContent>

@@ -1,6 +1,7 @@
 import { Chip, ChipGroup } from '@/components/ui/chip'
 import type { ClassGroup } from '@/lib/conjugation'
 import type { WordLevel } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 
 /**
  * All chip groups are multi-select; empty = no constraint (everything
@@ -54,9 +55,9 @@ export function VerbFilters({
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <ChipGroup
-        label="Level"
+        label={L('Level', 'Cấp độ')}
         onLabelClick={toggleAllLevels}
-        labelTitle="select/deselect all JLPT levels"
+        labelTitle={L('select/deselect all JLPT levels', 'chọn/bỏ chọn tất cả cấp độ JLPT')}
       >
         {([5, 4, 3, 2, 1] as const).map((level) => (
           <Chip
@@ -70,15 +71,15 @@ export function VerbFilters({
         <Chip
           active={filters.levels.includes(0)}
           onClick={() => toggleLevel(0)}
-          title="every other JMdict verb, beyond the JLPT lists"
+          title={L('every other JMdict verb, beyond the JLPT lists', 'mọi động từ JMdict khác, ngoài danh sách JLPT')}
         >
-          Beyond
+          {L('Beyond', 'Mở rộng')}
         </Chip>
       </ChipGroup>
       <ChipGroup
-        label="Type"
+        label={L('Type', 'Loại')}
         onLabelClick={() => onChange({ ...filters, groups: toggleAll(filters.groups, ALL_GROUPS) })}
-        labelTitle="select/deselect all types"
+        labelTitle={L('select/deselect all types', 'chọn/bỏ chọn tất cả loại')}
       >
         {ALL_GROUPS.map((group) => (
           <Chip
@@ -91,11 +92,11 @@ export function VerbFilters({
         ))}
       </ChipGroup>
       <ChipGroup
-        label="Ends"
+        label={L('Ends', 'Đuôi')}
         onLabelClick={() =>
           onChange({ ...filters, endings: toggleAll(filters.endings, ALL_ENDINGS) })
         }
-        labelTitle="select/deselect all endings"
+        labelTitle={L('select/deselect all endings', 'chọn/bỏ chọn tất cả đuôi')}
       >
         <Chip
           active={filters.endings.includes('ru')}
@@ -107,34 +108,34 @@ export function VerbFilters({
           active={filters.endings.includes('other')}
           onClick={() => onChange({ ...filters, endings: toggleItem(filters.endings, 'other') })}
         >
-          Other
+          {L('Other', 'Khác')}
         </Chip>
       </ChipGroup>
       <ChipGroup
-        label="Trans."
+        label={L('Trans.', 'Tha/Tự')}
         onLabelClick={() => onChange({ ...filters, trans: toggleAll(filters.trans, ALL_TRANS) })}
-        labelTitle="select/deselect both transitivities"
+        labelTitle={L('select/deselect both transitivities', 'chọn/bỏ chọn cả hai')}
       >
         <Chip
           active={filters.trans.includes('vt')}
           onClick={() => onChange({ ...filters, trans: toggleItem(filters.trans, 'vt') })}
-          title="transitive"
+          title={L('transitive', 'tha động từ')}
         >
-          VT
+          {L('VT', 'Tha ĐT')}
         </Chip>
         <Chip
           active={filters.trans.includes('vi')}
           onClick={() => onChange({ ...filters, trans: toggleItem(filters.trans, 'vi') })}
-          title="intransitive"
+          title={L('intransitive', 'tự động từ')}
         >
-          VI
+          {L('VI', 'Tự ĐT')}
         </Chip>
       </ChipGroup>
       <Chip
         active={filters.common === true}
         onClick={() => onChange({ ...filters, common: filters.common ? undefined : true })}
       >
-        Common Only
+        {L('Common Only', 'Thông dụng')}
       </Chip>
     </div>
   )

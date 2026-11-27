@@ -6,6 +6,7 @@ import { BreakdownBadge, GrammarIdChip, SentenceBreakdown } from '@/components/c
 import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/chip'
 import { SegmentedTab, SegmentedTabs } from '@/components/ui/segmented-tabs'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import type {
   GrammarPoint,
@@ -100,10 +101,13 @@ export function ReadingPassage({
       {(chapterGrammar.length > 0 || otherGrammarIds.length > 0) && (
         <details className="rounded-lg border bg-muted/30 px-3.5 py-2.5" open>
           <summary className="text-sm font-medium">
-            Grammar Map · Chapter {chapter}
+            {L(`Grammar Map · Chapter ${chapter}`, `Sơ đồ ngữ pháp · Bài ${chapter}`)}
           </summary>
           <p className="mt-1 text-xs text-muted-foreground">
-            Select a pattern to highlight every sentence in this passage that uses it.
+            {L(
+              'Select a pattern to highlight every sentence in this passage that uses it.',
+              'Chọn một mẫu ngữ pháp để tô sáng các câu dùng mẫu đó trong bài.',
+            )}
           </p>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {chapterGrammar.map((g) => {
@@ -121,7 +125,7 @@ export function ReadingPassage({
                     {g.pattern}
                   </span>
                   <span className="ml-1.5 text-[11px] text-muted-foreground">
-                    {count > 0 ? `×${count}` : 'not tagged'}
+                    {count > 0 ? `×${count}` : L('not tagged', 'chưa gắn')}
                   </span>
                 </Chip>
               )
@@ -151,7 +155,10 @@ export function ReadingPassage({
                 />
               ) : (
                 <span className="font-mono text-muted-foreground">
-                  Highlighting sentences tagged with {focusGrammar}
+                  {L(
+                    `Highlighting sentences tagged with ${focusGrammar}`,
+                    `Đang tô sáng các câu gắn ${focusGrammar}`,
+                  )}
                 </span>
               )}
               <Button
@@ -159,7 +166,7 @@ export function ReadingPassage({
                 size="xs"
                 onClick={() => setFocusGrammar(null)}
               >
-                Clear Highlight
+                {L('Clear Highlight', 'Bỏ tô sáng')}
               </Button>
             </div>
           )}
@@ -167,7 +174,7 @@ export function ReadingPassage({
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <SegmentedTabs size="compact" aria-label="Reading view mode">
+        <SegmentedTabs size="compact" aria-label={L('Reading view mode', 'Chế độ xem bài đọc')}>
           <SegmentedTab
             active={view === 'sentences'}
             onClick={() => {
@@ -175,7 +182,7 @@ export function ReadingPassage({
               setSelected(null)
             }}
           >
-            Sentences
+            {L('Sentences', 'Từng câu')}
           </SegmentedTab>
           <SegmentedTab
             active={view === 'paragraphs'}
@@ -184,7 +191,7 @@ export function ReadingPassage({
               setSelected(null)
             }}
           >
-            Paragraphs
+            {L('Paragraphs', 'Theo đoạn')}
           </SegmentedTab>
         </SegmentedTabs>
 
@@ -195,15 +202,23 @@ export function ReadingPassage({
             aria-pressed={showAllTranslations}
             onClick={() => setShowAllTranslations((v) => !v)}
           >
-            {showAllTranslations ? 'Hide Translations' : 'Show Translations'}
+            {showAllTranslations
+              ? L('Hide Translations', 'Ẩn bản dịch')
+              : L('Show Translations', 'Hiện bản dịch')}
           </Button>
         )}
       </div>
 
       <p className="text-xs text-muted-foreground">
         {view === 'sentences'
-          ? 'Select any sentence to inspect its translation, grammar, and phrase breakdown.'
-          : 'Read each paragraph straight through, then open it to check sentence-by-sentence translations.'}
+          ? L(
+              'Select any sentence to inspect its translation, grammar, and phrase breakdown.',
+              'Chọn câu bất kỳ để xem bản dịch, ngữ pháp và phân tích cụm từ.',
+            )
+          : L(
+              'Read each paragraph straight through, then open it to check sentence-by-sentence translations.',
+              'Đọc liền cả đoạn rồi mở ra để xem bản dịch từng câu.',
+            )}
       </p>
 
       <div className="space-y-5">
@@ -213,7 +228,7 @@ export function ReadingPassage({
             <section key={pIdx} className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-1.5">
                 <span className="text-xs font-medium text-muted-foreground">
-                  Paragraph {pIdx + 1}
+                  {L(`Paragraph ${pIdx + 1}`, `Đoạn ${pIdx + 1}`)}
                 </span>
                 {paragraph.length > 1 && (
                   <button
@@ -223,7 +238,9 @@ export function ReadingPassage({
                     aria-controls={`reading-para-${pIdx}`}
                     className="text-xs text-muted-foreground underline-offset-2 transition-colors duration-100 hover:text-foreground hover:underline"
                   >
-                    {paraOpen ? 'Hide Whole Paragraph' : 'Analyze Whole Paragraph'}
+                    {paraOpen
+                      ? L('Hide Whole Paragraph', 'Ẩn cả đoạn')
+                      : L('Analyze Whole Paragraph', 'Phân tích cả đoạn')}
                   </button>
                 )}
               </div>
@@ -361,7 +378,7 @@ function AnalysisPanel({
   return (
     <div className="my-2 rounded-lg border bg-muted/30 p-3.5 text-sm leading-relaxed">
       <div className="text-xs font-medium text-muted-foreground">
-        {whole ? 'Sentence by Sentence' : 'Translation'}
+        {whole ? L('Sentence by Sentence', 'Dịch từng câu') : L('Translation', 'Bản dịch')}
       </div>
 
       {whole ? (
@@ -390,7 +407,9 @@ function AnalysisPanel({
 
       {grammarIds.length > 0 && (
         <div className="mt-3 space-y-1.5 border-t pt-3">
-          <div className="text-xs font-medium text-muted-foreground">Grammar Used Here</div>
+          <div className="text-xs font-medium text-muted-foreground">
+            {L('Grammar Used Here', 'Ngữ pháp đã dùng')}
+          </div>
           <div className="flex flex-wrap gap-1.5">
             {grammarIds.map((id) => (
               <GrammarIdChip

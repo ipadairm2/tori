@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { SyncStatusInline } from '@/components/sync/SyncStatusInline'
 import { Button } from '@/components/ui/button'
 import { FORM_LABELS, type ConjugationForm } from '@/lib/conjugation'
+import { L } from '@/lib/lang'
 import type { Question } from '@/lib/quiz/engine'
 
 export interface QuestionResult {
@@ -36,14 +37,14 @@ export function SessionSummary({
       <div className="rounded-lg border p-4 text-center">
         <div className="text-4xl font-semibold">{pct}%</div>
         <div className="mt-1 text-sm text-muted-foreground">
-          {correct} of {results.length} correct
+          {L(`${correct} of ${results.length} correct`, `Đúng ${correct}/${results.length} câu`)}
         </div>
         {/* the auto-sync fires right when this screen appears — show it */}
         <SyncStatusInline className="mt-2 justify-center" />
       </div>
 
       <section>
-        <h2 className="mb-2 text-sm font-medium">By conjugation</h2>
+        <h2 className="mb-2 text-sm font-medium">{L('By conjugation', 'Theo thể chia')}</h2>
         <ul className="space-y-1 text-sm">
           {[...byForm.entries()].map(([form, s]) => (
             <li key={form} className="flex items-center justify-between border-b border-border/60 py-1">
@@ -58,7 +59,7 @@ export function SessionSummary({
 
       {missed.length > 0 && (
         <section>
-          <h2 className="mb-2 text-sm font-medium">Worth reviewing</h2>
+          <h2 className="mb-2 text-sm font-medium">{L('Worth reviewing', 'Cần ôn lại')}</h2>
           <ul className="space-y-1 text-sm">
             {missed.map((r, i) => (
               <li key={i} className="flex flex-wrap items-baseline gap-x-3 border-b border-border/60 py-1">
@@ -81,12 +82,14 @@ export function SessionSummary({
       )}
 
       <div className="flex flex-wrap gap-2">
-        <Button onClick={onRetry}>Same Settings Again</Button>
+        <Button onClick={onRetry}>{L('Same Settings Again', 'Làm lại cài đặt cũ')}</Button>
         <Button variant="outline" asChild>
-          <Link to="/quiz" search={{ chapters: chapters.join(',') || undefined }}>Change Settings</Link>
+          <Link to="/quiz" search={{ chapters: chapters.join(',') || undefined }}>
+            {L('Change Settings', 'Đổi cài đặt')}
+          </Link>
         </Button>
         <Button variant="outline" asChild>
-          <Link to="/progress">View Progress</Link>
+          <Link to="/progress">{L('View Progress', 'Xem tiến độ')}</Link>
         </Button>
       </div>
     </div>

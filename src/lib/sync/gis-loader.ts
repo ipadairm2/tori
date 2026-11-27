@@ -26,6 +26,8 @@
  *   superseded request are dropped (stale-callback defense).
  */
 
+import { L } from '@/lib/lang'
+
 export const DRIVE_FILE_SCOPE = 'https://www.googleapis.com/auth/drive.file'
 const GSI_SRC = 'https://accounts.google.com/gsi/client'
 const SCRIPT_TIMEOUT_MS = 15_000
@@ -105,17 +107,24 @@ export function loadGis(): Promise<void> {
       script.async = true
       const timer = setTimeout(() => {
         script.remove()
-        reject(new Error('Google sign-in script timed out.'))
+        reject(new Error(L('Google sign-in script timed out.', 'Hết thời gian tải công cụ đăng nhập Google.')))
       }, SCRIPT_TIMEOUT_MS)
       script.onload = () => {
         clearTimeout(timer)
         if (window.google?.accounts?.oauth2) resolve()
-        else reject(new Error('Google sign-in script loaded but is unusable.'))
+        else reject(new Error(L('Google sign-in script loaded but is unusable.', 'Công cụ đăng nhập Google đã tải nhưng không dùng được.')))
       }
       script.onerror = () => {
         clearTimeout(timer)
         script.remove()
-        reject(new Error("Couldn't reach Google — check your network or content blockers."))
+        reject(
+          new Error(
+            L(
+              "Couldn't reach Google — check your network or content blockers.",
+              'Không kết nối được Google, hãy kiểm tra mạng hoặc trình chặn nội dung.',
+            ),
+          ),
+        )
       }
       document.head.appendChild(script)
     })
@@ -129,7 +138,7 @@ export function loadGis(): Promise<void> {
 function ensureTokenClient(): GoogleTokenClient {
   if (tokenClient) return tokenClient
   const oauth2 = window.google?.accounts?.oauth2
-  if (!oauth2) throw new Error('Google sign-in is not loaded.')
+  if (!oauth2) throw new Error(L('Google sign-in is not loaded.', 'Chưa tải được công cụ đăng nhập Google.'))
   tokenClient = oauth2.initTokenClient({
     client_id: clientId(),
     scope: DRIVE_FILE_SCOPE,
@@ -141,13 +150,13 @@ function ensureTokenClient(): GoogleTokenClient {
         p.reject(
           response.error === 'access_denied' || response.error === 'interaction_required'
             ? new AuthRequiredError(response.error)
-            : new Error(response.error_description || response.error || 'Sign-in failed.'),
+            : new Error(response.error_description || response.error || L('Sign-in failed.', 'Đăng nhập thất bại.')),
         )
         return
       }
       const oauth = window.google?.accounts?.oauth2
       if (oauth && !oauth.hasGrantedAllScopes(response, DRIVE_FILE_SCOPE)) {
-        p.reject(new Error('Google Drive access was not granted.'))
+        p.reject(new Error(L('Google Drive access was not granted.', 'Chưa cấp quyền truy cập Google Drive.')))
         return
       }
       const expiresIn = Number(response.expires_in ?? 0)
@@ -167,7 +176,7 @@ function ensureTokenClient(): GoogleTokenClient {
       p.reject(
         error.type === 'popup_closed' || error.type === 'popup_failed_to_open'
           ? new AuthRequiredError(error.type)
-          : new Error(error.message || 'Google sign-in failed.'),
+          : new Error(error.message || L('Google sign-in failed.', 'Đăng nhập Google thất bại.')),
       )
     },
   })

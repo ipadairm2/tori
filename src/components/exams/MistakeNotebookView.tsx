@@ -7,6 +7,7 @@ import type {
   ExamSectionCode,
 } from '@/lib/tori/exam-types'
 import { loadExamPaper } from '@/lib/tori/loader'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import { mistakeKey, useExamStore } from '@/lib/exams/store'
 import { FORMAT_LABELS, SECTION_LABELS } from '@/lib/exams/scoring'
@@ -59,7 +60,7 @@ export function MistakeNotebookView({
         .catch((e) => {
           if (live) setError(String(e))
         })
-    else if (paperId) setError('This Paper Is No Longer Available.')
+    else if (paperId) setError(L('This Paper Is No Longer Available.', 'Đề thi này không còn khả dụng.'))
     return () => {
       live = false
     }
@@ -85,7 +86,7 @@ export function MistakeNotebookView({
       </p>
       <SegmentedTabs
         className="flex w-fit max-w-full flex-wrap"
-        aria-label="Mistake Sections"
+        aria-label={L('Mistake Sections', 'Phần thi có lỗi sai')}
       >
         {['', 'vocab', 'grammar', 'reading', 'listening'].map((s) => (
           <SegmentedTab
@@ -96,7 +97,7 @@ export function MistakeNotebookView({
               setLimit(36)
             }}
           >
-            {s ? t(SECTION_LABELS[s as ExamSectionCode]) : 'All Sections'}
+            {s ? t(SECTION_LABELS[s as ExamSectionCode]) : L('All Sections', 'Tất cả phần')}
           </SegmentedTab>
         ))}
       </SegmentedTabs>
@@ -119,7 +120,7 @@ export function MistakeNotebookView({
                 params={{ paperId: entry.examId }}
                 search={{ section: entry.section, drill: true }}
               >
-                Retry Mistakes · {entry.examId} ·{' '}
+                {L('Retry Mistakes', 'Làm lại câu sai')} · {entry.examId} ·{' '}
                 {t(SECTION_LABELS[entry.section])}
               </Link>
             </Button>
@@ -128,7 +129,7 @@ export function MistakeNotebookView({
       </div>
       {!entries.length && (
         <p className="rounded-lg border p-4 text-sm text-muted-foreground">
-          Your Mistake Notebook Is Empty.
+          {L('Your Mistake Notebook Is Empty.', 'Sổ lỗi sai đang trống.')}
         </p>
       )}
       {entries.slice(0, limit).map((e) => {
@@ -140,9 +141,10 @@ export function MistakeNotebookView({
               {t(SECTION_LABELS[e.section])}
             </p>
             <p className="text-xs text-muted-foreground">
-              {e.questionId} · {t(FORMAT_LABELS[e.format])} · {e.wrongCount}{' '}
-              Wrong · Streak {e.correctStreak}/2
-              {e.bookmarked ? ' · Bookmarked' : ''}
+              {e.questionId} · {t(FORMAT_LABELS[e.format])} ·{' '}
+              {L(`${e.wrongCount} Wrong`, `Sai ${e.wrongCount} lần`)} ·{' '}
+              {L(`Streak ${e.correctStreak}/2`, `Chuỗi đúng ${e.correctStreak}/2`)}
+              {e.bookmarked ? L(' · Bookmarked', ' · Đã lưu') : ''}
             </p>
             <div className="flex flex-wrap gap-2">
               <Button
@@ -151,10 +153,10 @@ export function MistakeNotebookView({
                 aria-expanded={open === key}
                 onClick={() => setOpen(open === key ? null : key)}
               >
-                {open === key ? 'Hide Solution' : 'Review Solution'}
+                {open === key ? L('Hide Solution', 'Ẩn lời giải') : L('Review Solution', 'Xem lời giải')}
               </Button>
               <Button size="sm" variant="ghost" onClick={() => setRemove(key)}>
-                Remove
+                {L('Remove', 'Xóa')}
               </Button>
             </div>
             {open === key &&
@@ -166,7 +168,7 @@ export function MistakeNotebookView({
                     variant="ghost"
                     onClick={() => setRetry((v) => v + 1)}
                   >
-                    Retry
+                    {L('Retry', 'Thử lại')}
                   </Button>
                 </div>
               ) : question ? (
@@ -186,7 +188,7 @@ export function MistakeNotebookView({
                 </div>
               ) : (
                 <p role="status" className="text-sm">
-                  Loading…
+                  {L('Loading…', 'Đang tải…')}
                 </p>
               ))}
           </article>
@@ -198,7 +200,7 @@ export function MistakeNotebookView({
           size="sm"
           onClick={() => setLimit((n) => n + 36)}
         >
-          Load More
+          {L('Load More', 'Tải thêm')}
         </Button>
       )}
       <Dialog
@@ -208,14 +210,16 @@ export function MistakeNotebookView({
         }}
       >
         <DialogContent>
-          <DialogTitle>Remove Saved Question?</DialogTitle>
+          <DialogTitle>{L('Remove Saved Question?', 'Xóa câu đã lưu?')}</DialogTitle>
           <DialogDescription>
-            Remove this mistake and its bookmark from the notebook. Attempt
-            history remains.
+            {L(
+              'Remove this mistake and its bookmark from the notebook. Attempt history remains.',
+              'Xóa câu sai và dấu lưu này khỏi sổ. Lịch sử làm bài vẫn được giữ.',
+            )}
           </DialogDescription>
           <DialogFooter>
             <Button variant="outline" onClick={() => setRemove(null)}>
-              Cancel
+              {L('Cancel', 'Hủy')}
             </Button>
             <Button
               onClick={() => {
@@ -223,7 +227,7 @@ export function MistakeNotebookView({
                 setRemove(null)
               }}
             >
-              Remove
+              {L('Remove', 'Xóa')}
             </Button>
           </DialogFooter>
         </DialogContent>

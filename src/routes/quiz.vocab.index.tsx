@@ -10,6 +10,7 @@ import { QuizTabs } from '@/components/quiz/QuizTabs'
 import { toggleAll, ToggleAllHeading } from '@/components/quiz/ToggleAllHeading'
 import { POS_LABELS } from '@/components/vocab/PosBadge'
 import type { JlptLevel, VocabPos } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { QUIZ_LENGTHS } from '@/lib/quiz/config'
 import {
   ALL_VOCAB_MODES,
@@ -47,10 +48,12 @@ function VocabQuizSetupPage() {
     <div className="max-w-2xl space-y-6">
       <QuizTabs active="/quiz/vocab" />
       <div>
-        <h1 className="text-2xl font-semibold">Vocabulary quiz</h1>
+        <h1 className="text-2xl font-semibold">{L('Vocabulary quiz', 'Luyện từ vựng')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Type the reading of a word, pick its meaning, or pick the word for a
-          meaning — depending on the answer mode drawn for each question.
+          {L(
+            'Type the reading of a word, pick its meaning, or pick the word for a meaning — depending on the answer mode drawn for each question.',
+            'Gõ cách đọc, chọn nghĩa hoặc chọn từ tiếng Nhật tùy theo chế độ trả lời của mỗi câu.',
+          )}
         </p>
       </div>
 
@@ -65,7 +68,7 @@ function VocabQuizSetupPage() {
             setConfig({ ...config, levels: toggleAll(config.levels, [5, 4, 3, 2, 1]) })
           }
         >
-          JLPT level
+          {L('JLPT level', 'Cấp độ JLPT')}
         </ToggleAllHeading>
         <ChipGroup label="">
           {([5, 4, 3, 2, 1] as JlptLevel[]).map((level) => (
@@ -84,7 +87,7 @@ function VocabQuizSetupPage() {
         <ToggleAllHeading
           onClick={() => setConfig({ ...config, pos: toggleAll(config.pos, QUIZ_POS) })}
         >
-          Word type
+          {L('Word type', 'Loại từ')}
         </ToggleAllHeading>
         <ChipGroup label="">
           {QUIZ_POS.map((pos: VocabPos) => (
@@ -100,13 +103,16 @@ function VocabQuizSetupPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-sm font-medium">Verbs</h2>
+        <h2 className="text-sm font-medium">{L('Verbs', 'Động từ')}</h2>
         <label className="flex cursor-pointer items-center gap-2 text-sm">
           <Checkbox
             checked={config.verbs}
             onCheckedChange={() => setConfig({ ...config, verbs: !config.verbs })}
           />
-          Include verbs in dictionary form (食べる, 飲む…) as questions
+          {L(
+            'Include verbs in dictionary form (食べる, 飲む…) as questions',
+            'Gồm cả động từ ở thể từ điển (食べる, 飲む…) làm câu hỏi',
+          )}
         </label>
       </section>
 
@@ -116,14 +122,14 @@ function VocabQuizSetupPage() {
             setConfig({ ...config, modes: toggleAll(config.modes, ALL_VOCAB_MODES) })
           }
         >
-          Answer mode
+          {L('Answer mode', 'Cách trả lời')}
         </ToggleAllHeading>
         <div className="flex flex-col gap-y-2 text-sm">
           {(
             [
-              ['input', 'Type the reading (romaji auto-converts to kana)'],
-              ['choice', 'Shown the Japanese word — pick the meaning'],
-              ['choice-ja', 'Shown the meaning — pick the Japanese word'],
+              ['input', L('Type the reading (romaji auto-converts to kana)', 'Gõ cách đọc (romaji tự chuyển sang kana)')],
+              ['choice', L('Shown the Japanese word — pick the meaning', 'Hiện từ tiếng Nhật, chọn nghĩa')],
+              ['choice-ja', L('Shown the meaning — pick the Japanese word', 'Hiện nghĩa, chọn từ tiếng Nhật')],
             ] as [VocabQuizMode, string][]
           ).map(([mode, label]) => (
             <label key={mode} className="flex cursor-pointer items-center gap-2">
@@ -139,13 +145,16 @@ function VocabQuizSetupPage() {
         </div>
         {config.modes.length > 1 && (
           <p className="text-xs text-muted-foreground">
-            Multiple selected — the mode is picked at random per question.
+            {L(
+              'Multiple selected — the mode is picked at random per question.',
+              'Đã chọn nhiều chế độ, mỗi câu sẽ chọn ngẫu nhiên một kiểu.',
+            )}
           </p>
         )}
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-sm font-medium">Questions</h2>
+        <h2 className="text-sm font-medium">{L('Questions', 'Số câu')}</h2>
         <ChipGroup label="">
           {QUIZ_LENGTHS.map((n) => (
             <Chip
@@ -168,7 +177,7 @@ function VocabQuizSetupPage() {
           config.modes.length === 0
         }
       >
-        Start Quiz
+        {L('Start Quiz', 'Bắt đầu')}
       </Button>
     </div>
   )

@@ -10,6 +10,7 @@ import {
   type ConjugationForm,
 } from '@/lib/conjugation'
 import type { VerbEntry } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { cn } from '@/lib/utils'
 import { RuleCheatsheet } from './RuleCheatsheet'
 
@@ -23,14 +24,14 @@ export function ConjugationTable({ verb }: { verb: VerbEntry }) {
       <div className="flex items-center gap-2">
         <Chip active={showPolite} onClick={() => setShowPolite((v) => !v)}>
           <Sparkles className="mr-1 inline size-3" />
-          Polite Forms
+          {L('Polite Forms', 'Thể lịch sự')}
         </Chip>
         <span className="flex items-center gap-3 text-xs text-muted-foreground">
           <span className="flex items-center gap-1">
-            <Sparkles className="size-3" /> polite
+            <Sparkles className="size-3" /> {L('polite', 'lịch sự')}
           </span>
           <span className="flex items-center gap-1">
-            <Ban className="size-3" /> negative
+            <Ban className="size-3" /> {L('negative', 'phủ định')}
           </span>
         </span>
       </div>
@@ -61,10 +62,16 @@ export function ConjugationTable({ verb }: { verb: VerbEntry }) {
                           <span className="inline-flex items-center gap-1.5">
                             {FORM_LABELS[form].label}
                             {POLITE_FORMS.has(form) && (
-                              <Sparkles className="size-3 shrink-0 text-muted-foreground/70" aria-label="polite" />
+                              <Sparkles
+                                className="size-3 shrink-0 text-muted-foreground/70"
+                                aria-label={L('polite', 'lịch sự')}
+                              />
                             )}
                             {NEGATIVE_FORMS.has(form) && (
-                              <Ban className="size-3 shrink-0 text-muted-foreground/70" aria-label="negative" />
+                              <Ban
+                                className="size-3 shrink-0 text-muted-foreground/70"
+                                aria-label={L('negative', 'phủ định')}
+                              />
                             )}
                           </span>
                         </td>

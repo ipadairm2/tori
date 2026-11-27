@@ -27,6 +27,7 @@ import type {
   VocabEntry,
   VocabIndexRow,
 } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { cn } from '@/lib/utils'
 
 type Hit =
@@ -230,10 +231,10 @@ export function CommandPalette() {
           variant="outline"
           size="sm"
           className="gap-2 px-2 font-normal text-muted-foreground sm:pr-1.5"
-          aria-label="Search everything"
+          aria-label={L('Search everything', 'Tìm kiếm toàn bộ')}
         >
           <Search className="size-4" />
-          <span className="hidden sm:inline">Search</span>
+          <span className="hidden sm:inline">{L('Search', 'Tìm kiếm')}</span>
           <kbd className="hidden rounded border bg-muted px-1 py-px font-sans text-[10px] sm:inline">
             {isMac ? '⌘K' : 'Ctrl K'}
           </kbd>
@@ -248,7 +249,7 @@ export function CommandPalette() {
           aria-describedby={undefined}
           className="fixed top-[12%] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border bg-background shadow-lg outline-none"
         >
-          <DialogPrimitive.Title className="sr-only">Search</DialogPrimitive.Title>
+          <DialogPrimitive.Title className="sr-only">{L('Search', 'Tìm kiếm')}</DialogPrimitive.Title>
           <div className="flex items-center gap-2 border-b px-3">
             <Search className="size-4 shrink-0 text-muted-foreground" />
             <input
@@ -256,20 +257,32 @@ export function CommandPalette() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={onInputKey}
-              placeholder="Search words & grammar — kanji, kana, romaji, English, or a conjugated form…"
+              placeholder={L(
+                'Search words & grammar — kanji, kana, romaji, English, or a conjugated form…',
+                'Tìm từ & ngữ pháp: kanji, kana, romaji, tiếng Việt hoặc thể đã chia…',
+              )}
               className="h-11 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
           </div>
           <div ref={listRef} className="max-h-80 overflow-y-auto p-1.5">
             {!query.trim() ? (
               <p className="px-3 py-8 text-center text-sm text-muted-foreground">
-                Try “taberu”, “tabeta”, 食べた, or “eat”.
+                {L(
+                  'Try “taberu”, “tabeta”, 食べた, or “eat”.',
+                  'Thử “taberu”, “tabeta”, 食べた hoặc “ăn”.',
+                )}
               </p>
             ) : hits === null ? (
-              <p className="px-3 py-8 text-center text-sm text-muted-foreground">Loading…</p>
+              <p className="px-3 py-8 text-center text-sm text-muted-foreground">
+                {L('Loading…', 'Đang tải…')}
+              </p>
             ) : hits.length === 0 ? (
               <div className="px-3 py-8 text-center text-sm text-muted-foreground">
-                <p>No matches{ext ? '' : ' among JLPT words & grammar'}.</p>
+                <p>
+                  {ext
+                    ? L('No matches.', 'Không tìm thấy.')
+                    : L('No matches among JLPT words & grammar.', 'Không tìm thấy trong từ vựng & ngữ pháp JLPT.')}
+                </p>
                 {/* A whole sentence isn't a dictionary lookup. Mixed Latin is
                     safe here: /parser preserves it for translation and derives
                     a Japanese-only breakdown string. Pure Latin still belongs
@@ -286,7 +299,7 @@ export function CommandPalette() {
                     }}
                     className="mt-3 inline-flex items-center gap-1.5 text-primary underline-offset-2 hover:underline"
                   >
-                    <ScanText className="size-4" /> Break Down as Sentence
+                    <ScanText className="size-4" /> {L('Break Down as Sentence', 'Phân tích câu')}
                   </button>
                 )}
               </div>
@@ -307,7 +320,7 @@ export function CommandPalette() {
                       <span lang={hit.chapter ? 'ja' : undefined} className="min-w-0 flex-1 text-sm">
                         {hit.title}
                       </span>
-                      <span className="text-xs text-muted-foreground">Open</span>
+                      <span className="text-xs text-muted-foreground">{L('Open', 'Mở')}</span>
                     </>
                   ) : hit.kind === 'grammar' ? (
                     <>
@@ -318,7 +331,7 @@ export function CommandPalette() {
                         {hit.entry.meaning}
                       </span>
                       <span className="shrink-0 text-[10px] tracking-wide text-muted-foreground uppercase">
-                        Grammar
+                        {L('Grammar', 'Ngữ pháp')}
                       </span>
                       <LevelBadge level={hit.entry.jlpt} className="shrink-0" />
                     </>
@@ -329,7 +342,7 @@ export function CommandPalette() {
                         {meaning(hit.word, true)}
                       </span>
                       <span className="shrink-0 text-[10px] tracking-wide text-muted-foreground uppercase">
-                        {hit.kind === 'verb' ? 'Verb' : POS_LABELS[hit.word.pos]}
+                        {hit.kind === 'verb' ? L('Verb', 'Động từ') : POS_LABELS[hit.word.pos]}
                       </span>
                       <LevelBadge level={hit.word.jlpt} className="shrink-0" />
                     </>
@@ -339,11 +352,11 @@ export function CommandPalette() {
             )}
           </div>
           <div className="flex items-center justify-between border-t px-3 py-2 text-xs text-muted-foreground">
-            <span>↑↓ to navigate · Enter to open</span>
+            <span>{L('↑↓ to navigate · Enter to open', '↑↓ để chọn · Enter để mở')}</span>
             {ext ? (
               <span className="flex items-center gap-1">
                 <BookOpen className="size-3.5" />
-                Full dictionary included
+                {L('Full dictionary included', 'Đã gồm từ điển đầy đủ')}
               </span>
             ) : (
               <button
@@ -353,7 +366,9 @@ export function CommandPalette() {
                 disabled={extLoading}
               >
                 <BookOpen className="size-3.5" />
-                {extLoading ? 'Loading full dictionary…' : 'Include Full Dictionary'}
+                {extLoading
+                  ? L('Loading full dictionary…', 'Đang tải từ điển đầy đủ…')
+                  : L('Include Full Dictionary', 'Gồm từ điển đầy đủ')}
               </button>
             )}
           </div>

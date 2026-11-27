@@ -1,5 +1,6 @@
 import { Link, useCanGoBack, useRouter, type LinkProps } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
+import { L } from '@/lib/lang'
 
 const linkClass =
   '-ml-1.5 inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs text-muted-foreground transition-colors duration-100 hover:text-foreground'
@@ -18,13 +19,13 @@ export function BackButton({ fallback, label }: { fallback: LinkProps['to']; lab
   if (canGoBack) {
     return (
       <button type="button" onClick={() => router.history.back()} className={linkClass}>
-        <ArrowLeft className="size-3.5" /> Back
+        <ArrowLeft className="size-3.5" /> {L('Back', 'Quay lại')}
       </button>
     )
   }
   return (
     <Link to={fallback} className={linkClass}>
-      <ArrowLeft className="size-3.5" /> Back to {label}
+      <ArrowLeft className="size-3.5" /> {L(`Back to ${label}`, `Về ${label}`)}
     </Link>
   )
 }

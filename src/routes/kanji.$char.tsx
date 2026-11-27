@@ -15,6 +15,7 @@ import {
   loadVocabExtIndex,
 } from '@/lib/data/loader'
 import type { KanjiEntry, KanjiWordRow, WordLevel } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { rowClickGuard } from '@/lib/row-click'
 
 export const Route = createFileRoute('/kanji/$char')({
@@ -34,12 +35,14 @@ export const Route = createFileRoute('/kanji/$char')({
   component: KanjiDetailPage,
   notFoundComponent: () => (
     <div className="py-16 text-center">
-      <p className="text-muted-foreground">This kanji isn&apos;t in the dataset.</p>
+      <p className="text-muted-foreground">
+        {L("This kanji isn't in the dataset.", 'Kanji này không có trong dữ liệu.')}
+      </p>
       <Link
         to="/kanji"
         className="mt-3 inline-block text-primary underline-offset-2 hover:underline"
       >
-        Back to the kanji list
+        {L('Back to the kanji list', 'Về danh sách Kanji')}
       </Link>
     </div>
   ),
@@ -47,9 +50,9 @@ export const Route = createFileRoute('/kanji/$char')({
 
 function gradeLabel(grade: number | null): string | null {
   if (grade === null) return null
-  if (grade <= 6) return `taught in grade ${grade} (kyōiku)`
-  if (grade === 8) return 'taught in secondary school (jōyō)'
-  return 'name-use kanji (jinmeiyō)'
+  if (grade <= 6) return L(`taught in grade ${grade} (kyōiku)`, `học ở lớp ${grade} (kyōiku)`)
+  if (grade === 8) return L('taught in secondary school (jōyō)', 'học ở bậc trung học (jōyō)')
+  return L('name-use kanji (jinmeiyō)', 'Kanji dùng cho tên riêng (jinmeiyō)')
 }
 
 const WORDS_PAGE = 50
@@ -66,9 +69,12 @@ function LoadAllWordsButton({ loading, onClick }: { loading: boolean; onClick: (
       size="sm"
       onClick={onClick}
       disabled={loading}
-      title="include every dictionary word beyond the JLPT lists (downloads the ~6 MB full-dictionary index once; shared with the other Beyond features)"
+      title={L(
+        'include every dictionary word beyond the JLPT lists (downloads the ~6 MB full-dictionary index once; shared with the other Beyond features)',
+        'gồm mọi từ trong từ điển ngoài danh sách JLPT (tải một lần chỉ mục ~6 MB; dùng chung với các tính năng Mở rộng khác)',
+      )}
     >
-      {loading ? 'Loading Full Dictionary…' : 'Load All Words'}
+      {loading ? L('Loading Full Dictionary…', 'Đang tải từ điển…') : L('Load All Words', 'Tải tất cả từ')}
     </Button>
   )
 }
@@ -135,7 +141,7 @@ function KanjiDetailPage() {
     <div className="space-y-8">
       <header>
         <div className="mb-2">
-          <BackButton fallback="/kanji" label="Kanji" />
+          <BackButton fallback="/kanji" label={L('Kanji', 'Kanji')} />
         </div>
         <div className="flex flex-wrap items-start gap-x-6 gap-y-3">
           <span lang="ja" className="text-8xl leading-none">
@@ -152,61 +158,70 @@ function KanjiDetailPage() {
                 search={{ tab: 'kanji' }}
                 className="mt-1 inline-block text-sm text-muted-foreground underline-offset-2 hover:underline"
               >
-                Course · Chapter {entry.ch}
+                {L(`Course · Chapter ${entry.ch}`, `Giáo trình · Bài ${entry.ch}`)}
               </Link>
             )}
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
               <LevelBadge level={(entry.jlpt ?? 0) as WordLevel} />
               <Badge variant="outline" className="px-1.5 font-normal text-muted-foreground">
-                {entry.strokes} strokes
+                {L(`${entry.strokes} strokes`, `${entry.strokes} nét`)}
               </Badge>
               {entry.freq !== null && (
                 <Badge variant="outline" className="px-1.5 font-normal text-muted-foreground">
-                  freq #{entry.freq}
+                  {L(`freq #${entry.freq}`, `tần suất #${entry.freq}`)}
                 </Badge>
               )}
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
               {entry.freq !== null
-                ? `Common — the #${entry.freq} most frequent of the 2,501 newspaper-ranked kanji`
-                : 'Not among the 2,501 frequency-ranked kanji'}
+                ? L(
+                    `Common — the #${entry.freq} most frequent of the 2,501 newspaper-ranked kanji`,
+                    `Thông dụng, đứng thứ #${entry.freq} trong 2.501 Kanji phổ biến trên báo chí`,
+                  )
+                : L('Not among the 2,501 frequency-ranked kanji', 'Không thuộc 2.501 Kanji xếp hạng tần suất')}
               {grade ? ` · ${grade}` : ''}
-              {entry.jlpt === null ? ' · beyond the JLPT kanji lists' : ''}
+              {entry.jlpt === null ? L(' · beyond the JLPT kanji lists', ' · ngoài danh sách Kanji JLPT') : ''}
             </p>
           </div>
         </div>
       </header>
 
       <section>
-        <h2 className="mb-2 text-lg font-semibold">Readings</h2>
+        <h2 className="mb-2 text-lg font-semibold">{L('Readings', 'Cách đọc')}</h2>
         <dl className="space-y-2 text-base">
           <div className="flex flex-wrap items-baseline gap-x-3">
             <dt className="w-24 shrink-0 text-sm text-muted-foreground">
-              On&apos;yomi <span lang="ja">音</span>
+              {L("On'yomi", 'Âm On')} <span lang="ja">音</span>
             </dt>
             <dd lang="ja">{entry.on.length > 0 ? entry.on.join('、') : '—'}</dd>
           </div>
           <div className="flex flex-wrap items-baseline gap-x-3">
             <dt className="w-24 shrink-0 text-sm text-muted-foreground">
-              Kun&apos;yomi <span lang="ja">訓</span>
+              {L("Kun'yomi", 'Âm Kun')} <span lang="ja">訓</span>
             </dt>
             <dd lang="ja">{entry.kun.length > 0 ? entry.kun.join('、') : '—'}</dd>
           </div>
         </dl>
         {entry.kun.some((r) => r.includes('.')) && (
           <p className="mt-2 text-xs text-muted-foreground">
-            Dots split a kun reading from its okurigana: た.べる → 食べる.
+            {L(
+              'Dots split a kun reading from its okurigana: た.べる → 食べる.',
+              'Dấu chấm tách âm kun khỏi okurigana: た.べる → 食べる.',
+            )}
           </p>
         )}
       </section>
 
-      <StrokeOrder char={entry.char} heading="Stroke Order" frameClass="size-14" />
+      <StrokeOrder char={entry.char} heading={L('Stroke Order', 'Thứ tự nét')} frameClass="size-14" />
 
       {components.length > 0 && (
         <section>
-          <h2 className="mb-2 text-lg font-semibold">Components</h2>
+          <h2 className="mb-2 text-lg font-semibold">{L('Components', 'Bộ phận cấu thành')}</h2>
           <p className="mb-3 text-xs text-muted-foreground">
-            The visual parts this character is built from (KRADFILE decomposition).
+            {L(
+              'The visual parts this character is built from (KRADFILE decomposition).',
+              'Các bộ tạo nên chữ này (phân tách theo KRADFILE).',
+            )}
           </p>
           <div className="flex flex-wrap gap-2">
             {components.map(({ char, entry: comp }) =>
@@ -228,7 +243,7 @@ function KanjiDetailPage() {
                 <span
                   key={char}
                   className="flex items-center rounded-md border p-2.5"
-                  title="no dictionary entry for this component"
+                  title={L('no dictionary entry for this component', 'không có mục từ điển cho bộ này')}
                 >
                   <span lang="ja" className="text-3xl leading-none">
                     {char}
@@ -239,22 +254,25 @@ function KanjiDetailPage() {
           </div>
           {linkedComponents.length < components.length && (
             <p className="mt-2 text-xs text-muted-foreground">
-              Components without a card link have no KANJIDIC2 entry of their own.
+              {L(
+                'Components without a card link have no KANJIDIC2 entry of their own.',
+                'Bộ không có liên kết là bộ không có mục riêng trong KANJIDIC2.',
+              )}
             </p>
           )}
         </section>
       )}
 
       <section>
-        <h2 className="mb-2 text-lg font-semibold">Words Using {entry.char}</h2>
+        <h2 className="mb-2 text-lg font-semibold">{L(`Words Using ${entry.char}`, `Từ dùng ${entry.char}`)}</h2>
         {allWords === null ? (
-          <div className="py-4 text-sm text-muted-foreground">Loading words…</div>
+          <div className="py-4 text-sm text-muted-foreground">{L('Loading words…', 'Đang tải từ…')}</div>
         ) : allWords.length === 0 ? (
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
               {extWords === null
-                ? 'No JLPT-listed verbs or vocabulary use this kanji.'
-                : 'No dictionary words use this kanji.'}
+                ? L('No JLPT-listed verbs or vocabulary use this kanji.', 'Không có từ JLPT nào dùng Kanji này.')
+                : L('No dictionary words use this kanji.', 'Không có từ nào trong từ điển dùng Kanji này.')}
             </p>
             {extWords === null && <LoadAllWordsButton loading={extLoading} onClick={loadAllWords} />}
           </div>
@@ -263,11 +281,11 @@ function KanjiDetailPage() {
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b text-left text-xs text-muted-foreground">
-                  <th className="py-1.5 pr-2 font-medium">Word</th>
-                  <th className="hidden py-1.5 pr-2 font-medium sm:table-cell">Reading</th>
-                  <th className="py-1.5 pr-2 font-medium">Meaning</th>
-                  <th className="py-1.5 pr-2 font-medium">Type</th>
-                  <th className="py-1.5 font-medium">Level</th>
+                  <th className="py-1.5 pr-2 font-medium">{L('Word', 'Từ')}</th>
+                  <th className="hidden py-1.5 pr-2 font-medium sm:table-cell">{L('Reading', 'Cách đọc')}</th>
+                  <th className="py-1.5 pr-2 font-medium">{L('Meaning', 'Nghĩa')}</th>
+                  <th className="py-1.5 pr-2 font-medium">{L('Type', 'Loại')}</th>
+                  <th className="py-1.5 font-medium">{L('Level', 'Cấp độ')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -308,7 +326,7 @@ function KanjiDetailPage() {
                     </td>
                     <td className="py-1.5 pr-2">
                       <Badge variant="outline" className="px-1.5 font-normal text-muted-foreground">
-                        {isVerb ? 'Verb' : 'Vocab'}
+                        {isVerb ? L('Verb', 'Động từ') : L('Vocab', 'Từ vựng')}
                       </Badge>
                     </td>
                     <td className="py-1.5">
@@ -320,10 +338,17 @@ function KanjiDetailPage() {
             </table>
             <div className="flex flex-wrap items-center justify-between gap-2 py-3 text-xs text-muted-foreground">
               <span>
-                {Math.min(visible, allWords.length)} of {allWords.length} word
-                {allWords.length === 1 ? '' : 's'}
+                {L(
+                  `${Math.min(visible, allWords.length)} of ${allWords.length} word${allWords.length === 1 ? '' : 's'}`,
+                  `${Math.min(visible, allWords.length)} / ${allWords.length} từ`,
+                )}
                 {extWords !== null && extWords.length > 0 && (
-                  <> · {extWords.length.toLocaleString()} beyond JLPT</>
+                  <>
+                    {L(
+                      ` · ${extWords.length.toLocaleString()} beyond JLPT`,
+                      ` · ${extWords.length.toLocaleString()} ngoài JLPT`,
+                    )}
+                  </>
                 )}
               </span>
               <span className="flex items-center gap-2">
@@ -336,7 +361,7 @@ function KanjiDetailPage() {
                     size="sm"
                     onClick={() => setVisible((v) => v + WORDS_PAGE)}
                   >
-                    Show More
+                    {L('Show More', 'Xem thêm')}
                   </Button>
                 )}
               </span>

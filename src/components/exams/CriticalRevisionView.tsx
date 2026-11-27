@@ -5,6 +5,7 @@ import type {
   CriticalPillar,
   BilingualText,
 } from '@/lib/tori/exam-types'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import { useExamStore } from '@/lib/exams/store'
 import { Badge } from '@/components/ui/badge'
@@ -14,31 +15,31 @@ import { CriticalOverviewTab } from './critical/CriticalOverviewTab'
 import { RevisionList } from './critical/RevisionList'
 
 const grammarSubs = [
-  ['tier_s', 'Tier S Hot'],
-  ['tier_a', 'Tier A Rotation'],
-  ['blind_spots', 'Blind Spots'],
-  ['n5_crossover', 'N5 Traps'],
-  ['all_n4', 'All N4'],
-  ['showdowns', 'Showdowns'],
-  ['star_cloze', '★ & Cloze'],
+  ['tier_s', L('Tier S Hot', 'Hạng S hay ra')],
+  ['tier_a', L('Tier A Rotation', 'Hạng A xoay vòng')],
+  ['blind_spots', L('Blind Spots', 'Điểm mù')],
+  ['n5_crossover', L('N5 Traps', 'Bẫy N5')],
+  ['all_n4', L('All N4', 'Toàn bộ N4')],
+  ['showdowns', L('Showdowns', 'Cặp dễ nhầm')],
+  ['star_cloze', L('★ & Cloze', '★ & Điền đoạn')],
 ]
 const kanjiSubs = [
-  ['tested', 'Tested M1/M2'],
-  ['anchors', 'N4 Anchors'],
-  ['non_anchor', 'Non-Anchors'],
-  ['lookalikes', 'Look-Alikes'],
+  ['tested', L('Tested M1/M2', 'Đã ra M1/M2')],
+  ['anchors', L('N4 Anchors', 'Kanji trụ cột N4')],
+  ['non_anchor', L('Non-Anchors', 'Ngoài trụ cột')],
+  ['lookalikes', L('Look-Alikes', 'Chữ gần giống')],
 ]
 const vocabSubs = [
-  ['m5_usage', 'M5 Usage Traps'],
-  ['m4_paraphrase', 'M4 Paraphrases'],
-  ['adverbs', 'Adverbs & Connectors'],
-  ['transitivity', 'Transitivity Pairs'],
-  ['verbs', 'Core Verbs'],
-  ['kango', 'Kango & Suru'],
-  ['adjectives', 'Adjectives'],
+  ['m5_usage', L('M5 Usage Traps', 'Bẫy cách dùng M5')],
+  ['m4_paraphrase', L('M4 Paraphrases', 'Đồng nghĩa M4')],
+  ['adverbs', L('Adverbs & Connectors', 'Trạng từ & liên từ')],
+  ['transitivity', L('Transitivity Pairs', 'Cặp tự - tha động từ')],
+  ['verbs', L('Core Verbs', 'Động từ cốt lõi')],
+  ['kango', L('Kango & Suru', 'Từ Hán & する')],
+  ['adjectives', L('Adjectives', 'Tính từ')],
   ['katakana', 'Katakana'],
-  ['keigo', 'Keigo'],
-  ['objects_suffixes', 'Objects & Suffixes'],
+  ['keigo', L('Keigo', 'Kính ngữ')],
+  ['objects_suffixes', L('Objects & Suffixes', 'Đồ vật & hậu tố')],
 ]
 
 export function CriticalRevisionView({
@@ -90,7 +91,7 @@ export function CriticalRevisionView({
         params={{ chapter: String(n) }}
         className="text-xs underline"
       >
-        Chapter {n}
+        {L(`Chapter ${n}`, `Bài ${n}`)}
       </Link>
     ) : null
   return (
@@ -99,13 +100,13 @@ export function CriticalRevisionView({
         <h2 className="text-xl font-semibold">{t(data.title)}</h2>
         <p className="text-sm text-muted-foreground">{t(data.subtitle)}</p>
         <p className="text-xs text-muted-foreground">
-          {data.examDate} · {known}/{ids.length} Known · {review} Review ·{' '}
+          {data.examDate} · {known}/{ids.length} {L('Known', 'đã chắc')} · {review} {L('Review', 'cần ôn')} ·{' '}
           {data.version}
         </p>
       </div>
       <SegmentedTabs
         className="flex w-fit max-w-full flex-wrap"
-        aria-label="Critical Revision Tabs"
+        aria-label={L('Critical Revision Tabs', 'Thẻ ôn trọng tâm')}
       >
         {(['overview', 'grammar', 'kanji', 'vocab'] as const).map((p) => (
           <SegmentedTab
@@ -114,12 +115,12 @@ export function CriticalRevisionView({
             onClick={() => onChange(p, '')}
           >
             {p === 'overview'
-              ? 'Overview & Sprint'
+              ? L('Overview & Sprint', 'Tổng quan & nước rút')
               : p === 'grammar'
-                ? 'Grammar'
+                ? L('Grammar', 'Ngữ pháp')
                 : p === 'kanji'
-                  ? 'Kanji'
-                  : 'Vocabulary'}
+                  ? L('Kanji', 'Kanji')
+                  : L('Vocabulary', 'Từ vựng')}
           </SegmentedTab>
         ))}
       </SegmentedTabs>
@@ -130,7 +131,7 @@ export function CriticalRevisionView({
           <div
             className="flex flex-wrap gap-1"
             role="group"
-            aria-label="Revision Category"
+            aria-label={L('Revision Category', 'Nhóm ôn tập')}
           >
             {subs.map(([id, label]) => (
               <Chip
@@ -282,7 +283,7 @@ export function CriticalRevisionView({
               <>
                 {active === 'anchors' && (
                   <ChipGroup
-                    label="Tier"
+                    label={L('Tier', 'Hạng')}
                     onLabelClick={() =>
                       setTiers(tiers.length ? [] : ['S', 'A', 'B'])
                     }
@@ -345,7 +346,7 @@ export function CriticalRevisionView({
                       {x.mondai && (
                         <p className="text-xs">
                           {x.mondai.join(' · ')}
-                          {x.isAnchor ? ' · Anchor' : ''}
+                          {x.isAnchor ? L(' · Anchor', ' · Trụ cột') : ''}
                         </p>
                       )}
                       {hits(x.examHits)}

@@ -4,6 +4,7 @@ import type {
   ExamQuestion,
   MondaiFormat,
 } from '@/lib/tori/exam-types'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import {
   cancelSpeech,
@@ -98,11 +99,11 @@ export function ListeningPlayer({
                 )
           }
         >
-          {playing ? 'Stop Audio' : 'Play Dialogue (TTS)'}
+          {playing ? L('Stop Audio', 'Dừng phát') : L('Play Dialogue (TTS)', 'Phát hội thoại (TTS)')}
         </Button>
         <div
           role="group"
-          aria-label="Playback Speed"
+          aria-label={L('Playback Speed', 'Tốc độ phát')}
           className="flex flex-wrap gap-1"
         >
           {[0.8, 0.9, 1].map((r) => (
@@ -144,7 +145,7 @@ export function ListeningPlayer({
                     disabled={!isSpeechSupported()}
                     onClick={() => speak(x.jp, { id: `${id}-${i}`, rate })}
                   >
-                    Replay Line
+                    {L('Replay Line', 'Nghe lại câu')}
                   </Button>
                 </div>
                 <p>

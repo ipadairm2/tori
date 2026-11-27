@@ -1,6 +1,7 @@
 import { emptyExams, parseSavedState, type ExamData } from '@/lib/exams/data'
 import { mergeExams } from '@/lib/exams/merge'
 import type { ConjugationForm } from '@/lib/conjugation'
+import { L } from '@/lib/lang'
 import { bumpStreak, todayLocal, type StreakData } from './streak'
 
 /**
@@ -169,26 +170,32 @@ export function parseImported(text: string): ProgressData {
   try {
     raw = JSON.parse(text)
   } catch {
-    throw new Error('Not a JSON file.')
+    throw new Error(L('Not a JSON file.', 'Không phải tệp JSON.'))
   }
   if (isKotodoriBackup(raw)) {
     const exams = parseSavedState(JSON.stringify(raw.state))
-    if (!exams.attempts || !exams.mistakes) throw new Error('Not a Kotodori exam backup.')
+    if (!exams.attempts || !exams.mistakes) {
+      throw new Error(L('Not a Kotodori exam backup.', 'Không phải tệp sao lưu đề thi Kotodori.'))
+    }
     return { ...emptyProgress(), exams: { ...emptyExams(), ...exams } }
   }
   if (!raw || typeof raw !== 'object' || (raw as ProgressData).version !== 1) {
-    throw new Error('Not a Tori progress file (missing version: 1).')
+    throw new Error(
+      L('Not a Tori progress file (missing version: 1).', 'Không phải tệp tiến độ Tori (thiếu version: 1).'),
+    )
   }
   const data = raw as ProgressData
   if (!data.verbs || typeof data.verbs !== 'object' || Array.isArray(data.verbs) || !Array.isArray(data.sessions)) {
-    throw new Error('Progress file is malformed.')
+    throw new Error(L('Progress file is malformed.', 'Tệp tiến độ bị sai định dạng.'))
   }
   if (data.exams !== undefined) {
     if (!data.exams || typeof data.exams !== 'object' || Array.isArray(data.exams))
-      throw new Error('Exam progress is malformed.')
+      throw new Error(L('Exam progress is malformed.', 'Dữ liệu tiến độ đề thi bị sai định dạng.'))
     const parsed = parseSavedState(JSON.stringify(data.exams))
     for (const key of Object.keys(emptyExams()) as (keyof ExamData)[]) {
-      if (key in data.exams && !(key in parsed)) throw new Error('Exam progress is malformed.')
+      if (key in data.exams && !(key in parsed)) {
+        throw new Error(L('Exam progress is malformed.', 'Dữ liệu tiến độ đề thi bị sai định dạng.'))
+      }
     }
   }
   return migrate(data)

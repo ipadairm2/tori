@@ -195,9 +195,11 @@ for (let n = 0; ; n++) {
   if (!existsSync(file)) break
   const shardRows = Object.values(JSON.parse(gunzipSync(readFileSync(file)).toString()) as Record<string, unknown[][]>).flat()
   const out: Record<string, string> = {}
-  for (const [id, isVerb] of shardRows as [string, 0 | 1][]) {
+  for (const [id, isVerb, , kana] of shardRows as [string, 0 | 1, number, string][]) {
     const key = `${isVerb ? 'verbs' : 'vocab'}:${id}`
-    const meaning = lexWords[id]?.vi ?? viWords[key]?.slice(0, 3).join('; ')
+    // a course meaning belongs to the noun, not its する verb (same rule as src/lib/data/vi.ts)
+    const course = isVerb && kana.endsWith('する') && kana !== 'する' ? undefined : lexWords[id]?.vi
+    const meaning = course ?? viWords[key]?.slice(0, 3).join('; ')
     if (meaning) out[key] = meaning
   }
   writeJsonGz(join(OUT, 'vi', 'kanji-words', `${n}.json.gz`), out)

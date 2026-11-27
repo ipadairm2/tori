@@ -12,6 +12,8 @@
  * actual files live in Cache Storage under OFFLINE_CACHE.
  */
 
+import { L } from '@/lib/lang'
+
 /** Must match the cache name in public/sw.js. */
 export const OFFLINE_CACHE = 'nihongo-mono-offline-v1'
 const META_KEY = 'nihongo-mono:offline:v1'
@@ -102,14 +104,16 @@ export function parseManifest(text: string): OfflineManifest {
         Array.isArray(f) && typeof f[0] === 'string' && f[0].startsWith('/') && typeof f[1] === 'number',
     )
   ) {
-    throw new Error('offline manifest is malformed')
+    throw new Error(L('offline manifest is malformed', 'danh sách tệp ngoại tuyến không hợp lệ'))
   }
   return { version: data.version, totalBytes: data.totalBytes, files: data.files }
 }
 
 export async function fetchManifest(): Promise<OfflineManifest> {
   const res = await fetch(MANIFEST_URL, { cache: 'no-store' })
-  if (!res.ok) throw new Error(`manifest fetch failed (${res.status})`)
+  if (!res.ok) {
+    throw new Error(L(`manifest fetch failed (${res.status})`, `tải danh sách tệp thất bại (${res.status})`))
+  }
   return parseManifest(await res.text())
 }
 
@@ -164,7 +168,7 @@ export async function enableOffline(
         // no-cache: revalidate against the server so the offline copy is
         // the live version, not whatever the HTTP cache had lying around
         const res = await fetch(path, { cache: 'no-cache', signal })
-        if (!res.ok) throw new Error(`${path} failed (${res.status})`)
+        if (!res.ok) throw new Error(L(`${path} failed (${res.status})`, `${path} thất bại (${res.status})`))
         await cache.put(path, res)
         done += size
         onProgress(done)

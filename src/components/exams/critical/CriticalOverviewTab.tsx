@@ -2,6 +2,7 @@ import type {
   CriticalPillar,
   CriticalRevisionData,
 } from '@/lib/tori/exam-types'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import { useExamStore } from '@/lib/exams/store'
 import { Button } from '@/components/ui/button'
@@ -22,7 +23,7 @@ export function CriticalOverviewTab({
   return (
     <div className="space-y-6">
       <section className="space-y-3">
-        <h3 className="font-semibold">Blind Spots</h3>
+        <h3 className="font-semibold">{L('Blind Spots', 'Điểm mù')}</h3>
         <div className="grid gap-3 md:grid-cols-3">
           {data.blindSpotAlerts.map((a) => (
             <article key={a.id} className="space-y-2 rounded-lg border p-3">
@@ -34,21 +35,21 @@ export function CriticalOverviewTab({
                 variant="outline"
                 onClick={() => onJump(a.pillar, a.subView)}
               >
-                Open & Drill
+                {L('Open & Drill', 'Mở & luyện')}
               </Button>
             </article>
           ))}
         </div>
       </section>
       <section className="space-y-3">
-        <h3 className="font-semibold">December 2026 Rotation Radar</h3>
+        <h3 className="font-semibold">{L('December 2026 Rotation Radar', 'Radar xoay vòng tháng 12/2026')}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           {data.rotationRadar.map((a) => (
             <article key={a.id} className="space-y-2 rounded-lg border p-3">
               <Badge variant="outline">
                 {a.priority === 'hot'
-                  ? 'Every-Sitting Hot'
-                  : 'Overdue Rotation'}
+                  ? L('Every-Sitting Hot', 'Ra mọi kỳ')
+                  : L('Overdue Rotation', 'Lâu chưa ra')}
               </Badge>
               <h4 className="font-medium">{t(a.title)}</h4>
               <p lang="ja">{a.targetJa}</p>
@@ -58,7 +59,7 @@ export function CriticalOverviewTab({
                 variant="outline"
                 onClick={() => onJump(a.pillar, a.subView)}
               >
-                Open & Drill
+                {L('Open & Drill', 'Mở & luyện')}
               </Button>
             </article>
           ))}
@@ -66,7 +67,7 @@ export function CriticalOverviewTab({
       </section>
       <section className="space-y-3">
         <h3 className="font-semibold">
-          Sprint Days · {tasks.filter((x) => completedTasks[x.id]).length}/
+          {L('Sprint Days', 'Chặng nước rút')} · {tasks.filter((x) => completedTasks[x.id]).length}/
           {tasks.length}
         </h3>
         {data.sprintDays.map((day) => (
@@ -95,7 +96,7 @@ export function CriticalOverviewTab({
                       onCheckedChange={() => toggleTask(task.id)}
                     />
                     <span className="text-sm font-medium">
-                      {t(task.title)} · {task.minutes}m
+                      {t(task.title)} · {L(`${task.minutes}m`, `${task.minutes} phút`)}
                     </span>
                   </label>
                   <p className="text-sm text-muted-foreground">
@@ -109,12 +110,12 @@ export function CriticalOverviewTab({
                         onJump(task.jumpPillar!, task.jumpSub ?? '')
                       }
                     >
-                      Open Revision
+                      {L('Open Revision', 'Mở phần ôn')}
                     </Button>
                   )}
                   {task.href && (
                     <TaskLink href={task.href}>
-                      {t(task.hrefLabel) || 'Open Task'}
+                      {t(task.hrefLabel) || L('Open Task', 'Mở bài tập')}
                     </TaskLink>
                   )}
                 </div>
@@ -125,7 +126,7 @@ export function CriticalOverviewTab({
       </section>
       <details className="rounded-lg border p-3">
         <summary className="cursor-pointer font-medium">
-          Exam Morning Checklist
+          {L('Exam Morning Checklist', 'Danh sách sáng ngày thi')}
         </summary>
         <div className="mt-3 space-y-3">
           {data.examMorningChecklist.map((item) => (

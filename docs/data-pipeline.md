@@ -193,3 +193,15 @@ modules) is corrected through `content/tori/content-corrections.tsv`
 (`file, path, from, to, source, reason`), applied as pack-tori reads each file,
 with the same stale-row rule. `content-review-open.tsv` lists review findings
 that were not applied. Decision 86 explains the `source` values.
+
+## Vietnamese content
+
+`content/tori/vi/` holds the translations, one entry per line:
+`words-n{level}.json` (`verbs:<id>` / `vocab:<id>` → one string per sense),
+`examples-n{level}.json` (Japanese sentence → Vietnamese),
+`grammar-n{level}.json` (slug → meaning, summary, structure, pitfalls,
+example translations, relation notes) and `kanji.json`. Edit them by hand to
+fix a translation, then run `bun run data:tori`, which writes
+`public/data/tori/vi/`. `scripts/tori-vi.test.ts` checks them against
+`src/data`: a stale sense or line count fails. The batch kit that produced them
+lives outside the repo (`Nihongo/tori-vi-kit`).

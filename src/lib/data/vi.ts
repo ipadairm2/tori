@@ -47,7 +47,10 @@ export function applyViWords<T extends WordBase>(rows: T[], vi: ViWords | null, 
     if (senses && senses.length === r.senses?.length) {
       r.senses = r.senses.map((s, i) => ({ ...s, gloss: [senses[i]], glossEn: s.gloss }))
     }
-    // a teacher-written meaning (r.vi, from the course) outranks the translated senses
+    // course meanings join by dictionary id, which a noun shares with its する verb:
+    // "bài văn" (an essay) is not what 作文する means
+    if (senses && r.kana !== 'する' && (r as { class?: string }).class?.startsWith('vs')) delete r.vi
+    // otherwise a teacher-written meaning (r.vi) outranks the translated senses
     const next = r.vi ? [r.vi] : senses?.slice(0, r.gloss.length)
     if (next?.length) r.gloss = next
     if (vi) {

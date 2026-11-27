@@ -1,6 +1,7 @@
 import { startTransition, useEffect, useState, type ReactNode } from 'react'
 import { foldVi, normalizeQuery } from '@/lib/data/search'
 import { SEARCH_DEBOUNCE_MS } from '@/components/verbs/SearchBox'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import { Button } from '@/components/ui/button'
 import { Chip, ChipGroup } from '@/components/ui/chip'
@@ -83,8 +84,8 @@ export function RevisionList<T extends { id: string }>({
       <div className="flex flex-wrap gap-2">
         <Input
           type="search"
-          aria-label="Search Revision"
-          placeholder="Search Japanese, English, Vietnamese…"
+          aria-label={L('Search Revision', 'Tìm kiếm nội dung ôn')}
+          placeholder={L('Search Japanese, English, Vietnamese…', 'Tìm tiếng Nhật, Anh, Việt…')}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           className="min-w-0 flex-1 basis-60"
@@ -95,7 +96,7 @@ export function RevisionList<T extends { id: string }>({
           aria-pressed={recall}
           onClick={() => setRecall((v) => !v)}
         >
-          {recall ? 'Active Recall: Hidden' : 'Browse: All Shown'}
+          {recall ? L('Active Recall: Hidden', 'Tự nhớ: Đang ẩn') : L('Browse: All Shown', 'Xem hết: Đang hiện')}
         </Button>
         {recall && (
           <Button
@@ -108,12 +109,12 @@ export function RevisionList<T extends { id: string }>({
               }))
             }
           >
-            Reveal Page
+            {L('Reveal Page', 'Hiện cả trang')}
           </Button>
         )}
       </div>
       <ChipGroup
-        label="Status"
+        label={L('Status', 'Trạng thái')}
         onLabelClick={() => {
           setFilters(filters.length ? [] : ['known', 'review', 'unmarked'])
           setPage(1)
@@ -130,14 +131,14 @@ export function RevisionList<T extends { id: string }>({
               setPage(1)
             }}
           >
-            {s === 'known' ? 'Known' : s === 'review' ? 'Review' : 'Unchecked'}
+            {s === 'known' ? L('Known', 'Đã chắc') : s === 'review' ? L('Review', 'Cần ôn') : L('Unchecked', 'Chưa đánh dấu')}
           </Chip>
         ))}
       </ChipGroup>
       <p className="text-xs text-muted-foreground">
         {filtered.length} {t({ en: 'items', vi: 'mục' })} ·{' '}
-        {items.filter((x) => statuses[x.id] === 'known').length} Known ·{' '}
-        {items.filter((x) => statuses[x.id] === 'review').length} Review
+        {items.filter((x) => statuses[x.id] === 'known').length} {L('Known', 'đã chắc')} ·{' '}
+        {items.filter((x) => statuses[x.id] === 'review').length} {L('Review', 'cần ôn')}
       </p>
       {visible.map((item) => (
         <article
@@ -161,7 +162,7 @@ export function RevisionList<T extends { id: string }>({
                 setRevealed((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
               }
             >
-              {revealed[item.id] ? 'Hide' : 'Reveal'}
+              {revealed[item.id] ? L('Hide', 'Ẩn') : L('Reveal', 'Hiện')}
             </Button>
           )}
           {(!recall || revealed[item.id]) && (
@@ -170,7 +171,7 @@ export function RevisionList<T extends { id: string }>({
         </article>
       ))}
       {!filtered.length && (
-        <p className="text-sm text-muted-foreground">No Matching Items.</p>
+        <p className="text-sm text-muted-foreground">{L('No Matching Items.', 'Không có mục phù hợp.')}</p>
       )}
       {pages > 1 && (
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -180,7 +181,7 @@ export function RevisionList<T extends { id: string }>({
             disabled={current === 1}
             onClick={() => setPage(current - 1)}
           >
-            Previous
+            {L('Previous', 'Trước')}
           </Button>
           <span className="text-sm">
             {current}/{pages}
@@ -191,7 +192,7 @@ export function RevisionList<T extends { id: string }>({
             disabled={current === pages}
             onClick={() => setPage(current + 1)}
           >
-            Next
+            {L('Next', 'Sau')}
           </Button>
         </div>
       )}

@@ -13,6 +13,7 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react'
+import { L } from '@/lib/lang'
 
 /**
  * Homepage shortcut cards: Essentials (the two main features), then the
@@ -31,51 +32,106 @@ interface Entry {
 const ESSENTIALS: Entry[] = [
   {
     to: '/course',
-    label: 'Course',
-    description: '33 textbook chapters: words, grammar, kanji, reading',
+    label: L('Course', 'Giáo trình'),
+    description: L('33 textbook chapters: words, grammar, kanji, reading', '33 bài học: từ vựng, ngữ pháp, kanji, đọc hiểu'),
     glyph: '課',
   },
   {
     to: '/reading',
-    label: 'Reading',
-    description: 'Chapter readings with sentence breakdowns',
+    label: L('Reading', 'Đọc hiểu'),
+    description: L('Chapter readings with sentence breakdowns', 'Bài đọc theo giáo trình kèm phân tích câu'),
     glyph: '読',
   },
   {
     to: '/exams',
-    label: 'Exams',
-    description: 'JLPT N4 papers, Dec 2026 critical revision, mistakes',
+    label: L('Exams', 'Đề thi'),
+    description: L('JLPT N4 papers, Dec 2026 critical revision, mistakes', 'Đề JLPT N4, ôn tập kỳ 12/2026, lỗi sai'),
     glyph: '試',
   },
   {
     to: '/dictionary',
-    label: 'Dictionary',
-    description: 'Every verb and vocabulary word in one searchable table',
+    label: L('Dictionary', 'Từ điển'),
+    description: L('Every verb and vocabulary word in one searchable table', 'Toàn bộ động từ và từ vựng trong một bảng tra cứu'),
     icon: BookOpenText,
   },
   {
     to: '/kanji',
     label: 'Kanji',
-    description: 'Readings, meanings, and stroke order by JLPT level',
+    description: L('Readings, meanings, and stroke order by JLPT level', 'Âm đọc, nghĩa và thứ tự nét theo cấp độ JLPT'),
     glyph: '漢',
   },
 ]
 
 const TOOLS: Entry[] = [
-  { to: '/parser', label: 'Sentence Parser', description: 'Break down and translate a sentence', icon: ScanText },
-  { to: '/quiz', label: 'Quiz', description: 'Practice conjugations and vocabulary', icon: GraduationCap },
-  { to: '/progress', label: 'Progress', description: 'Streaks, accuracy, and weak spots', icon: ChartNoAxesColumn },
+  {
+    to: '/parser',
+    label: L('Sentence Parser', 'Phân tích câu'),
+    description: L('Break down and translate a sentence', 'Tách từ và dịch câu tiếng Nhật'),
+    icon: ScanText,
+  },
+  {
+    to: '/quiz',
+    label: L('Quiz', 'Luyện tập'),
+    description: L('Practice conjugations and vocabulary', 'Luyện chia động từ và từ vựng'),
+    icon: GraduationCap,
+  },
+  {
+    to: '/progress',
+    label: L('Progress', 'Tiến độ'),
+    description: L('Streaks, accuracy, and weak spots', 'Chuỗi ngày, độ chính xác và điểm yếu'),
+    icon: ChartNoAxesColumn,
+  },
 ]
 
 const LANGUAGE: Entry[] = [
-  { to: '/verbs', label: 'Verb Vocabulary', description: 'Every conjugation of every JLPT verb', icon: BookA },
-  { to: '/vocab', label: 'Non-Verb Vocabulary', description: 'Nouns, adjectives, adverbs, and more', icon: Library },
-  { to: '/vocab/antonyms', label: 'Antonyms', description: 'Adjectives learned in opposite pairs', icon: ArrowLeftRight },
-  { to: '/grammar', label: 'Grammar Points', description: 'Every JLPT grammar pattern explained', icon: Blocks },
-  { to: '/names', label: 'Proper Names', description: 'Search 743k names and places', icon: Users },
-  { to: '/reference', label: 'Reference', description: 'Transitivity pairs, usage, homophones', icon: ArrowLeftRight },
-  { to: '/cheatsheet', label: 'Cheatsheet', description: 'Skimmable summaries for quick recall', icon: NotebookText },
-  { to: '/resources', label: 'Resources', description: 'Hand-picked sites for learning Japanese', icon: Globe },
+  {
+    to: '/verbs',
+    label: L('Verb Vocabulary', 'Từ vựng động từ'),
+    description: L('Every conjugation of every JLPT verb', 'Các thể chia của mọi động từ JLPT'),
+    icon: BookA,
+  },
+  {
+    to: '/vocab',
+    label: L('Non-Verb Vocabulary', 'Từ vựng khác'),
+    description: L('Nouns, adjectives, adverbs, and more', 'Danh từ, tính từ, trạng từ và nhiều loại khác'),
+    icon: Library,
+  },
+  {
+    to: '/vocab/antonyms',
+    label: L('Antonyms', 'Từ trái nghĩa'),
+    description: L('Adjectives learned in opposite pairs', 'Học tính từ theo cặp trái nghĩa'),
+    icon: ArrowLeftRight,
+  },
+  {
+    to: '/grammar',
+    label: L('Grammar Points', 'Ngữ pháp'),
+    description: L('Every JLPT grammar pattern explained', 'Giải thích các mẫu ngữ pháp JLPT'),
+    icon: Blocks,
+  },
+  {
+    to: '/names',
+    label: L('Proper Names', 'Tên riêng'),
+    description: L('Search 743k names and places', 'Tìm 743k tên người và địa danh'),
+    icon: Users,
+  },
+  {
+    to: '/reference',
+    label: L('Reference', 'Tra cứu'),
+    description: L('Transitivity pairs, usage, homophones', 'Cặp tha/tự động từ, cách dùng, từ đồng âm'),
+    icon: ArrowLeftRight,
+  },
+  {
+    to: '/cheatsheet',
+    label: L('Cheatsheet', 'Tóm tắt'),
+    description: L('Skimmable summaries for quick recall', 'Bảng tóm tắt ngắn gọn để nhớ nhanh'),
+    icon: NotebookText,
+  },
+  {
+    to: '/resources',
+    label: L('Resources', 'Tài liệu'),
+    description: L('Hand-picked sites for learning Japanese', 'Các trang web chọn lọc để học tiếng Nhật'),
+    icon: Globe,
+  },
 ]
 
 function CardGrid({ title, entries }: { title: string; entries: Entry[] }) {
@@ -112,9 +168,9 @@ function CardGrid({ title, entries }: { title: string; entries: Entry[] }) {
 export function QuickAccess() {
   return (
     <div className="space-y-8">
-      <CardGrid title="Essentials" entries={ESSENTIALS} />
-      <CardGrid title="Tools" entries={TOOLS} />
-      <CardGrid title="Language" entries={LANGUAGE} />
+      <CardGrid title={L('Essentials', 'Cơ bản')} entries={ESSENTIALS} />
+      <CardGrid title={L('Tools', 'Công cụ')} entries={TOOLS} />
+      <CardGrid title={L('Language', 'Ngôn ngữ')} entries={LANGUAGE} />
     </div>
   )
 }

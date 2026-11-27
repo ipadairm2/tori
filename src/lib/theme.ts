@@ -1,3 +1,5 @@
+import { L } from '@/lib/lang'
+
 export type Theme = 'light' | 'dark' | 'system'
 
 const STORAGE_KEY = 'nihongo-mono:theme'
@@ -61,10 +63,10 @@ export type FontSize = 'default' | 'large' | 'xlarge' | 'xxlarge'
 export type FontSizeKind = 'global' | 'ja' | 'furigana'
 
 export const FONT_SIZES: { value: FontSize; label: string }[] = [
-  { value: 'default', label: 'Default' },
-  { value: 'large', label: 'Large' },
-  { value: 'xlarge', label: 'Extra Large' },
-  { value: 'xxlarge', label: 'Largest' },
+  { value: 'default', label: L('Default', 'Mặc định') },
+  { value: 'large', label: L('Large', 'Lớn') },
+  { value: 'xlarge', label: L('Extra Large', 'Rất lớn') },
+  { value: 'xxlarge', label: L('Largest', 'Lớn nhất') },
 ]
 
 const SIZE_KEYS: Record<FontSizeKind, string> = {

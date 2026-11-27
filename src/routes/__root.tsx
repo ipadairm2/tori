@@ -4,6 +4,7 @@ import { Search } from 'lucide-react'
 import { Header } from '@/components/layout/Header'
 import { StatusBar } from '@/components/layout/StatusBar'
 import { OPEN_PALETTE_EVENT } from '@/components/search/CommandPalette'
+import { L } from '@/lib/lang'
 import { ProgressProvider } from '@/lib/progress/context'
 import { initSyncOnLoad } from '@/lib/sync/bootstrap'
 
@@ -34,7 +35,7 @@ function RootShell() {
       <button
         type="button"
         onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
-        aria-label="Search"
+        aria-label={L('Search', 'Tìm kiếm')}
         className="fixed right-6 bottom-6 z-40 flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-100 active:scale-95 sm:hidden"
       >
         <Search className="size-5" />
@@ -50,9 +51,11 @@ function NotFound() {
       <p lang="ja" className="text-4xl">
         見つかりません
       </p>
-      <p className="mt-2 text-muted-foreground">This page does not exist.</p>
+      <p className="mt-2 text-muted-foreground">
+        {L('This page does not exist.', 'Trang này không tồn tại.')}
+      </p>
       <Link to="/" className="mt-4 inline-block text-primary underline-offset-2 hover:underline">
-        Back home
+        {L('Back home', 'Về trang chủ')}
       </Link>
     </div>
   )

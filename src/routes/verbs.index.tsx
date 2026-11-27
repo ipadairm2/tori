@@ -8,6 +8,7 @@ import { searchVerbRows } from '@/lib/data/ext-search'
 import { loadVerbExtIndex, loadVerbLevels } from '@/lib/data/loader'
 import { filterVerbs, searchWords } from '@/lib/data/search'
 import type { JlptLevel, VerbEntry, VerbIndexRow, WordLevel } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 
 interface VerbsSearch {
   q?: string
@@ -146,10 +147,13 @@ function VerbListPage() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Verb Vocabulary</h1>
+        <h1 className="text-2xl font-semibold">{L('Verb Vocabulary', 'Động từ')}</h1>
         {results && (
           <span className="text-xs text-muted-foreground">
-            {results.total.toLocaleString()} verb{results.total === 1 ? '' : 's'}
+            {L(
+              `${results.total.toLocaleString()} verb${results.total === 1 ? '' : 's'}`,
+              `${results.total.toLocaleString()} động từ`,
+            )}
           </span>
         )}
       </div>
@@ -159,18 +163,23 @@ function VerbListPage() {
       />
       <VerbFilters filters={filters} onChange={setFilters} />
       {results === null ? (
-        <div className="py-12 text-center text-sm text-muted-foreground">Loading…</div>
+        <div className="py-12 text-center text-sm text-muted-foreground">{L('Loading…', 'Đang tải…')}</div>
       ) : (
         <>
           {results.extLoading && (
             <p className="text-xs text-muted-foreground">
-              Loading the full dictionary… (a one-time download, cached afterwards)
+              {L(
+                'Loading the full dictionary… (a one-time download, cached afterwards)',
+                'Đang tải từ điển đầy đủ… (chỉ tải một lần, sau đó lưu đệm)',
+              )}
             </p>
           )}
           {!results.extLoading && beyond && results.total > results.entries.length && (
             <p className="text-xs text-muted-foreground">
-              Showing the {EXT_LIMIT.toLocaleString()} best beyond-JLPT matches —
-              search to narrow the rest down.
+              {L(
+                `Showing the ${EXT_LIMIT.toLocaleString()} best beyond-JLPT matches — search to narrow the rest down.`,
+                `Đang hiện ${EXT_LIMIT.toLocaleString()} kết quả mở rộng phù hợp nhất. Nhập từ khóa để thu hẹp.`,
+              )}
             </p>
           )}
           <VerbTable verbs={results.entries} />

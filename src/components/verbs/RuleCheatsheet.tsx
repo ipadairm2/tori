@@ -1,4 +1,5 @@
 import { FORM_LABELS, getRule, type ConjugationForm, type VerbClass } from '@/lib/conjugation'
+import { L } from '@/lib/lang'
 
 export function RuleCheatsheet({
   form,
@@ -23,17 +24,20 @@ export function RuleCheatsheet({
       {showUsage && (
         <p className="mt-3 leading-relaxed">
           <span className="font-medium">{meta.hint}</span>
-          <span className="text-muted-foreground"> — {meta.usage}</span>
+          <span className="text-muted-foreground">
+            {L(' — ', ': ')}
+            {meta.usage}
+          </span>
         </p>
       )}
       <div className="mt-4 border-t border-border/60 pt-3">
         <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          How to form it
+          {L('How to form it', 'Cách chia')}
         </p>
         <p className="mt-1.5 leading-relaxed text-muted-foreground">{rule.explanation}</p>
         {rule.exceptions && (
           <p className="mt-2.5 leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">Watch out: </span>
+            <span className="font-medium text-foreground">{L('Watch out: ', 'Lưu ý: ')}</span>
             {rule.exceptions}
           </p>
         )}

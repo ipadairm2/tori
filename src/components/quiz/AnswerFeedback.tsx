@@ -10,6 +10,7 @@ import { RuleCheatsheet } from '@/components/verbs/RuleCheatsheet'
 import { CONJUGATION_FORMS, conjugate, FORM_LABELS } from '@/lib/conjugation'
 import { pairFurigana } from '@/lib/data/furigana'
 import type { ParsedWord } from '@/lib/data/parse-sentence'
+import { L } from '@/lib/lang'
 import type { Question } from '@/lib/quiz/engine'
 import { cn } from '@/lib/utils'
 
@@ -51,24 +52,34 @@ export function AnswerFeedback({
         )}
       >
         {correct ? <Check className="size-4" /> : <X className="size-4" />}
-        {correct ? 'Correct!' : (
+        {correct ? L('Correct!', 'Chính xác!') : (
           <span>
-            Not quite — you answered{' '}
-            <span className="font-semibold">
-              {given ? <JaText text={given} /> : '(nothing)'}
-            </span>
+            {L(
+              <>
+                Not quite — you answered{' '}
+                <span className="font-semibold">
+                  {given ? <JaText text={given} /> : '(nothing)'}
+                </span>
+              </>,
+              <>
+                Chưa đúng, bạn đã trả lời{' '}
+                <span className="font-semibold">
+                  {given ? <JaText text={given} /> : '(trống)'}
+                </span>
+              </>,
+            )}
           </span>
         )}
       </div>
 
       <div className="rounded-md border p-3">
         <div className="text-xs text-muted-foreground">
-          {FORM_LABELS[question.form].label} of{' '}
+          {FORM_LABELS[question.form].label} {L('of', 'của')}{' '}
           <button
             type="button"
             lang="ja"
             className="cursor-pointer text-primary underline-offset-2 hover:underline"
-            title="Word summary"
+            title={L('Word summary', 'Tóm tắt từ')}
             onClick={() =>
               setSummary({
                 entry: question.verb,
@@ -83,7 +94,7 @@ export function AnswerFeedback({
           {question.shownForm !== 'non-past' && (
             <>
               {' '}
-              · shown as{' '}
+              · {L('shown as', 'hiển thị')}{' '}
               <span lang="ja" className="text-foreground">
                 {question.shown.kanji}
               </span>{' '}
@@ -113,7 +124,7 @@ export function AnswerFeedback({
       )}
 
       {question.choices && question.choices.length > 1 && (
-        <FeedbackAccordion title="The Other Options">
+        <FeedbackAccordion title={L('The Other Options', 'Các lựa chọn khác')}>
           <OtherConjugationOptions question={question} given={given} onShowWord={setSummary} />
         </FeedbackAccordion>
       )}
@@ -121,7 +132,8 @@ export function AnswerFeedback({
       <RuleCheatsheet form={question.form} verbClass={question.verb.class} />
 
       <Button onClick={onNext} size="lg" className="w-full">
-        {isLast ? 'Finish' : 'Next'} <span className="ml-1 text-xs opacity-70">(Enter)</span>
+        {isLast ? L('Finish', 'Hoàn thành') : L('Next', 'Tiếp')}{' '}
+        <span className="ml-1 text-xs opacity-70">(Enter)</span>
       </Button>
 
       <WordSummaryDialog word={summary} onClose={() => setSummary(null)} />
@@ -130,10 +142,14 @@ export function AnswerFeedback({
 }
 
 const TE_NEGATIVE_DESC = {
-  'te-negative':
+  'te-negative': L(
     '"not doing so" — links the negative clause as a cause or contrast (〜なくて、…).',
-  'te-negative-naide':
+    '"không làm nên..." nối mệnh đề phủ định chỉ nguyên nhân hoặc tương phản (〜なくて、…).',
+  ),
+  'te-negative-naide': L(
     '"without doing so" — the skipped action accompanies the main verb (〜ないで…); also negative requests (〜ないでください).',
+    '"mà không làm" chỉ hành động bỏ qua đi kèm động từ chính (〜ないで…), cũng dùng cho yêu cầu đừng làm (〜ないでください).',
+  ),
 } as const
 
 /**
@@ -156,7 +172,7 @@ function SimilarTeNegative({
   return (
     <div className="rounded-md border border-dashed p-3 text-sm">
       <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-        Similar form — don&apos;t confuse
+        {L("Similar form — don't confuse", 'Dạng dễ nhầm lẫn')}
       </p>
       <p className="mt-1.5 text-muted-foreground">
         <span lang="ja" className="font-medium text-foreground">
@@ -196,24 +212,26 @@ function OtherConjugationOptions({
           <li key={c.kana} className="flex flex-wrap items-baseline gap-x-2 border-b border-border/60 py-1 last:border-b-0">
             <Furigana segments={pairFurigana(c.kanji, c.kana)} className="text-lg" />
             <span className="text-muted-foreground">
-              {labels.length > 0 ? labels.join(' / ') : 'another form'} of{' '}
+              {labels.length > 0 ? labels.join(' / ') : L('another form', 'dạng khác')} {L('of', 'của')}{' '}
               <span lang="ja">{question.verb.kanji}</span>
             </span>
-            {picked && <span className="text-xs font-semibold underline">your answer</span>}
+            {picked && (
+              <span className="text-xs font-semibold underline">{L('your answer', 'bạn đã chọn')}</span>
+            )}
             <button
               type="button"
-              title="Word summary"
+              title={L('Word summary', 'Tóm tắt từ')}
               className="ml-auto cursor-pointer text-xs text-primary underline-offset-2 hover:underline"
               onClick={() =>
                 onShowWord({
                   entry: question.verb,
                   isVerb: true,
                   surface: c.kanji,
-                  formLabel: labels.length > 0 ? labels.join(' / ') : 'Conjugated',
+                  formLabel: labels.length > 0 ? labels.join(' / ') : L('Conjugated', 'Đã chia'),
                 })
               }
             >
-              Details
+              {L('Details', 'Chi tiết')}
             </button>
           </li>
         )

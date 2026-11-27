@@ -13,6 +13,7 @@ import { SearchBox } from '@/components/verbs/SearchBox'
 import { FORM_LABELS } from '@/lib/conjugation'
 import { loadVerbLevels, loadVocabLevels } from '@/lib/data/loader'
 import type { VerbEntry, VocabEntry } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { accuracyOf, formBreakdown, wordStatus, type WordStatus } from '@/lib/progress/analytics'
 import { useProgress } from '@/lib/progress/context'
 import type { VerbStat } from '@/lib/progress/store'
@@ -200,18 +201,19 @@ function ProgressPage() {
   if (!hasStats) {
     return (
       <div className="mx-auto max-w-xl py-16 text-center">
-        <h1 className="text-2xl font-semibold">Progress</h1>
+        <h1 className="text-2xl font-semibold">{L('Progress', 'Tiến độ')}</h1>
         <p className="mt-3 text-muted-foreground">
-          Nothing to show yet — finish a quiz and every word you answer will be
-          tracked here: how often you met it, how often you got it right, and
-          where you're weakest.
+          {L(
+            "Nothing to show yet — finish a quiz and every word you answer will be tracked here: how often you met it, how often you got it right, and where you're weakest.",
+            'Chưa có dữ liệu. Hãy làm xong một bài luyện tập để theo dõi số lần gặp, tỉ lệ đúng và các từ bạn còn yếu.',
+          )}
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Button asChild>
-            <Link to="/quiz">Conjugation Quiz</Link>
+            <Link to="/quiz">{L('Conjugation Quiz', 'Luyện chia động từ')}</Link>
           </Button>
           <Button variant="outline" asChild>
-            <Link to="/quiz/vocab">Vocabulary Quiz</Link>
+            <Link to="/quiz/vocab">{L('Vocabulary Quiz', 'Luyện từ vựng')}</Link>
           </Button>
         </div>
         {/* linked but empty here (fresh browser): surface the Drive state —
@@ -225,10 +227,12 @@ function ProgressPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">Progress</h1>
+          <h1 className="text-2xl font-semibold">{L('Progress', 'Tiến độ')}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Every quizzed word, tracked in this browser. Weakest first — that's
-            what to review next.
+            {L(
+              "Every quizzed word, tracked in this browser. Weakest first — that's what to review next.",
+              'Mọi từ đã luyện được lưu trên trình duyệt này, xếp từ yếu nhất trước để bạn ôn tiếp.',
+            )}
           </p>
         </div>
         {/* phones: full-width stacked buttons, status centered under them;
@@ -237,7 +241,7 @@ function ProgressPage() {
           <div className="flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:items-center">
             <SyncNowButton size="default" className="w-full sm:w-auto" />
             <Button asChild className="w-full sm:w-auto">
-              <Link to="/quiz">Start a Quiz</Link>
+              <Link to="/quiz">{L('Start a Quiz', 'Bắt đầu luyện tập')}</Link>
             </Button>
           </div>
           <SyncStatusInline className="self-center sm:self-end" />
@@ -245,19 +249,27 @@ function ProgressPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
-        <SummaryCard label="Words practiced" value={String(totals.words)} />
+        <SummaryCard label={L('Words practiced', 'Từ đã luyện')} value={String(totals.words)} />
         <SummaryCard
-          label="Answer accuracy"
+          label={L('Answer accuracy', 'Độ chính xác')}
           value={totals.seen > 0 ? `${Math.round((totals.correct / totals.seen) * 100)}%` : '—'}
-          sub={`${totals.correct}/${totals.seen} answers`}
+          sub={L(`${totals.correct}/${totals.seen} answers`, `${totals.correct}/${totals.seen} câu`)}
         />
-        <SummaryCard label="Weak words" value={String(totals.weak)} sub="review these" />
-        <SummaryCard label="Solid words" value={String(totals.solid)} sub="keep it up" />
+        <SummaryCard
+          label={L('Weak words', 'Từ yếu')}
+          value={String(totals.weak)}
+          sub={L('review these', 'cần ôn lại')}
+        />
+        <SummaryCard
+          label={L('Solid words', 'Từ vững')}
+          value={String(totals.solid)}
+          sub={L('keep it up', 'phát huy nhé')}
+        />
       </div>
 
       {trend.length > 1 && (
         <section id="sessions" className="scroll-mt-16">
-          <h2 className="mb-2 text-lg font-semibold">Recent Sessions</h2>
+          <h2 className="mb-2 text-lg font-semibold">{L('Recent Sessions', 'Các phiên gần đây')}</h2>
           <div className="flex h-20 items-end gap-1 rounded-lg border p-3">
             {trend.map((s, i) => {
               const acc = s.total > 0 ? s.correct / s.total : 0
@@ -269,22 +281,31 @@ function ProgressPage() {
                     acc < 0.6 ? 'bar-weak' : 'bg-primary/70',
                   )}
                   style={{ height: `${Math.max(8, Math.round(acc * 100))}%` }}
-                  title={`${s.date} · ${s.kind ?? 'verb'} quiz · ${s.correct}/${s.total}`}
+                  title={L(
+                    `${s.date} · ${s.kind ?? 'verb'} quiz · ${s.correct}/${s.total}`,
+                    `${s.date} · ${s.kind === 'vocab' ? 'từ vựng' : 'chia động từ'} · ${s.correct}/${s.total}`,
+                  )}
                 />
               )
             })}
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            Accuracy per session, oldest to newest (last {trend.length} sessions).
+            {L(
+              `Accuracy per session, oldest to newest (last ${trend.length} sessions).`,
+              `Độ chính xác từng phiên từ cũ đến mới (${trend.length} phiên gần nhất).`,
+            )}
           </p>
         </section>
       )}
 
       {forms.length > 0 && (
         <section>
-          <h2 className="mb-2 text-lg font-semibold">Conjugation Forms</h2>
+          <h2 className="mb-2 text-lg font-semibold">{L('Conjugation Forms', 'Các thể chia')}</h2>
           <p className="mb-3 text-xs text-muted-foreground">
-            Accuracy per asked form in the conjugation quiz, weakest first.
+            {L(
+              'Accuracy per asked form in the conjugation quiz, weakest first.',
+              'Độ chính xác theo từng thể trong bài chia động từ, yếu nhất xếp trước.',
+            )}
           </p>
           <div className="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2">
             {forms.map((row) => (
@@ -308,48 +329,52 @@ function ProgressPage() {
       )}
 
       <section id="words" className="scroll-mt-16 space-y-3">
-        <h2 className="text-lg font-semibold">Words</h2>
-        <SearchBox value={q} onChange={setQ} placeholder="Search your practiced words…" />
+        <h2 className="text-lg font-semibold">{L('Words', 'Từ vựng')}</h2>
+        <SearchBox
+          value={q}
+          onChange={setQ}
+          placeholder={L('Search your practiced words…', 'Tìm trong các từ đã luyện…')}
+        />
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <ChipGroup label="Sort">
+          <ChipGroup label={L('Sort', 'Sắp xếp')}>
             <Chip active={sort === 'weakest'} onClick={() => setSort('weakest')}>
-              Weakest
+              {L('Weakest', 'Yếu nhất')}
             </Chip>
             <Chip active={sort === 'practiced'} onClick={() => setSort('practiced')}>
-              Most Practiced
+              {L('Most Practiced', 'Luyện nhiều nhất')}
             </Chip>
             <Chip active={sort === 'recent'} onClick={() => setSort('recent')}>
-              Recent
+              {L('Recent', 'Gần đây')}
             </Chip>
           </ChipGroup>
           <ChipGroup
-            label="Type"
+            label={L('Type', 'Loại từ')}
             onLabelClick={() =>
               setKinds(kinds.length === 2 ? [] : ['verb', 'vocab'])
             }
-            labelTitle="select/deselect both types"
+            labelTitle={L('select/deselect both types', 'chọn/bỏ chọn cả hai')}
           >
             <Chip
               active={kinds.includes('verb')}
               onClick={() => setKinds(toggleIn(kinds, 'verb'))}
             >
-              Verbs
+              {L('Verbs', 'Động từ')}
             </Chip>
             <Chip
               active={kinds.includes('vocab')}
               onClick={() => setKinds(toggleIn(kinds, 'vocab'))}
             >
-              Vocabulary
+              {L('Vocabulary', 'Từ vựng')}
             </Chip>
           </ChipGroup>
           <ChipGroup
-            label="Status"
+            label={L('Status', 'Trạng thái')}
             onLabelClick={() =>
               setStatuses(
                 statuses.length === 4 ? [] : ['weak', 'learning', 'solid', 'new'],
               )
             }
-            labelTitle="select/deselect all statuses"
+            labelTitle={L('select/deselect all statuses', 'chọn/bỏ chọn tất cả')}
           >
             {(['weak', 'learning', 'solid', 'new'] as const).map((s) => (
               <Chip key={s} active={statuses.includes(s)} onClick={() => setStatuses(toggleIn(statuses, s))}>
@@ -360,22 +385,24 @@ function ProgressPage() {
         </div>
 
         {filtered === null ? (
-          <div className="py-12 text-center text-sm text-muted-foreground">Loading…</div>
+          <div className="py-12 text-center text-sm text-muted-foreground">
+            {L('Loading…', 'Đang tải…')}
+          </div>
         ) : filtered.length === 0 ? (
           <div className="rounded-lg border border-dashed py-12 text-center text-sm text-muted-foreground">
-            No practiced words match these filters.
+            {L('No practiced words match these filters.', 'Không có từ nào khớp bộ lọc.')}
           </div>
         ) : (
           <div>
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="sticky top-12 z-10 border-b bg-background text-left text-xs text-muted-foreground">
-                  <th className="py-1.5 pr-2 font-medium">Word</th>
-                  <th className="hidden py-1.5 pr-2 font-medium sm:table-cell">Meaning</th>
-                  <th className="py-1.5 pr-2 text-right font-medium">Seen</th>
-                  <th className="py-1.5 pr-2 font-medium">Accuracy</th>
-                  <th className="py-1.5 pr-2 font-medium">Status</th>
-                  <th className="hidden py-1.5 font-medium md:table-cell">Last Seen</th>
+                  <th className="py-1.5 pr-2 font-medium">{L('Word', 'Từ')}</th>
+                  <th className="hidden py-1.5 pr-2 font-medium sm:table-cell">{L('Meaning', 'Nghĩa')}</th>
+                  <th className="py-1.5 pr-2 text-right font-medium">{L('Seen', 'Số lần')}</th>
+                  <th className="py-1.5 pr-2 font-medium">{L('Accuracy', 'Độ chính xác')}</th>
+                  <th className="py-1.5 pr-2 font-medium">{L('Status', 'Trạng thái')}</th>
+                  <th className="hidden py-1.5 font-medium md:table-cell">{L('Last Seen', 'Lần cuối')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -417,7 +444,10 @@ function ProgressPage() {
                     <td className="py-1.5 pr-2">
                       <div
                         className="flex items-center gap-2"
-                        title={`${row.stat.correct} correct, ${row.stat.wrong} wrong`}
+                        title={L(
+                          `${row.stat.correct} correct, ${row.stat.wrong} wrong`,
+                          `${row.stat.correct} đúng, ${row.stat.wrong} sai`,
+                        )}
                       >
                         <span className="w-9 text-right text-muted-foreground tabular-nums">
                           {Math.round(row.accuracy * 100)}%
@@ -437,19 +467,23 @@ function ProgressPage() {
             </table>
             <div className="flex items-center justify-between py-3 text-xs text-muted-foreground">
               <span>
-                {Math.min(visible, filtered.length)} of {filtered.length} words
+                {L(
+                  `${Math.min(visible, filtered.length)} of ${filtered.length} words`,
+                  `${Math.min(visible, filtered.length)}/${filtered.length} từ`,
+                )}
               </span>
               {filtered.length > visible && (
                 <Button variant="outline" size="sm" onClick={() => setVisible((v) => v + PAGE)}>
-                  Show More
+                  {L('Show More', 'Xem thêm')}
                 </Button>
               )}
             </div>
             {resolved && resolved.unresolved > 0 && (
               <p className="text-xs text-muted-foreground">
-                {resolved.unresolved} practiced word
-                {resolved.unresolved === 1 ? ' is' : 's are'} no longer in the current dataset
-                and can't be shown.
+                {L(
+                  `${resolved.unresolved} practiced word${resolved.unresolved === 1 ? ' is' : 's are'} no longer in the current dataset and can't be shown.`,
+                  `${resolved.unresolved} từ đã luyện không còn trong bộ dữ liệu hiện tại nên không thể hiển thị.`,
+                )}
               </p>
             )}
           </div>

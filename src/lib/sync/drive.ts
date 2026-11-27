@@ -8,6 +8,7 @@
  * created itself. Names are fixed constants and still escaped before
  * being interpolated into a `q` query — user input never reaches one.
  */
+import { L } from '@/lib/lang'
 import { FOLDER_NAME, FILE_NAME } from './constants'
 import { MAX_REMOTE_BYTES } from './remote'
 
@@ -85,13 +86,13 @@ async function driveCall(
     })
   } catch {
     // fetch itself rejecting is a network problem, not an API answer
-    throw new DriveError('offline', 'Network request to Google Drive failed.')
+    throw new DriveError('offline', L('Network request to Google Drive failed.', 'Kết nối tới Google Drive thất bại.'))
   }
   if (!res.ok) {
     const body = await res.json().catch(() => null)
     throw new DriveError(
       classifyDriveError(res.status, body),
-      `Drive request failed (${res.status}).`,
+      L(`Drive request failed (${res.status}).`, `Yêu cầu Drive thất bại (${res.status}).`),
     )
   }
   return res
@@ -197,7 +198,7 @@ export async function downloadFile(
   )
   const blob = await res.blob()
   if (blob.size > MAX_REMOTE_BYTES) {
-    throw new DriveError('too-large', 'Drive copy is too large to be a progress file.')
+    throw new DriveError('too-large', L('Drive copy is too large to be a progress file.', 'Bản sao trên Drive quá lớn, không phải tệp tiến độ.'))
   }
   return blob.text()
 }

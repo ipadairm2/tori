@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
+import { L } from '@/lib/lang'
 import { daysToExam } from '@/lib/tori/exam'
 import { useGloss } from '@/lib/tori/gloss'
 
@@ -21,13 +22,15 @@ export function StatusBar() {
           <span lang="ja">鳥</span> Tori
         </span>
         <span className="max-w-48 truncate">~{pathname}</span>
-        {days !== null && <span className="whitespace-nowrap">N4 T−{days}</span>}
+        {days !== null && (
+          <span className="whitespace-nowrap">{L(`N4 T−${days}`, `N4 còn ${days} ngày`)}</span>
+        )}
         <time className="tabular-nums">
           {now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}
         </time>
         <span>{gloss === 'vi' ? 'VI' : 'EN'}</span>
         <Link to="/about" className="underline-offset-2 hover:underline sm:ml-auto">
-          About & Licences
+          {L('About & Licences', 'Giới thiệu & Bản quyền')}
         </Link>
       </div>
     </footer>

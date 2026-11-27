@@ -1,3 +1,4 @@
+import { L } from '@/lib/lang'
 import { useEffect, useState } from 'react'
 import { findStrokes } from '@/lib/data/loader'
 import { cn } from '@/lib/utils'
@@ -37,7 +38,7 @@ export function StrokeOrder({
   if (!paths || paths.length === 0) return null
 
   const strip = (
-    <div className="flex flex-wrap gap-1" role="img" aria-label={`stroke order of ${char}`}>
+    <div className="flex flex-wrap gap-1" role="img" aria-label={L(`stroke order of ${char}`, `thứ tự nét của ${char}`)}>
       {paths.map((_, frame) => (
         <svg
           key={frame}
@@ -66,8 +67,10 @@ export function StrokeOrder({
     <section>
       <h2 className="mb-2 text-lg font-semibold">{heading}</h2>
       <p className="mb-3 text-xs text-muted-foreground">
-        {paths.length} strokes, one frame per stroke — the highlighted stroke is drawn
-        next, starting at the dot. Data from KanjiVG.
+        {L(
+          `${paths.length} strokes, one frame per stroke — the highlighted stroke is drawn next, starting at the dot. Data from KanjiVG.`,
+          `${paths.length} nét, mỗi khung một nét: nét được tô đậm là nét viết tiếp theo, bắt đầu từ dấu chấm. Dữ liệu từ KanjiVG.`,
+        )}
       </p>
       {strip}
     </section>

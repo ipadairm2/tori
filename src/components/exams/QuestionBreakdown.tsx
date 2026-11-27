@@ -1,4 +1,5 @@
 import type { ExamFuriganaMap, ExamQuestion } from '@/lib/tori/exam-types'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import { Badge } from '@/components/ui/badge'
 import { ExamText } from './ExamText'
@@ -30,10 +31,10 @@ export function QuestionBreakdown({
     >
       <Badge variant="outline">
         {selectedIndex === undefined
-          ? 'Answer'
+          ? L('Answer', 'Đáp án')
           : selectedIndex === q.answerIndex
-            ? 'Correct'
-            : 'Incorrect'}{' '}
+            ? L('Correct', 'Đúng')
+            : L('Incorrect', 'Sai')}{' '}
         · {q.answerIndex + 1}
       </Badge>
       <p>{t(s.translation)}</p>
@@ -81,7 +82,7 @@ export function QuestionBreakdown({
       ))}
       {s.grammarIds?.length ? (
         <p className="text-xs text-muted-foreground">
-          Grammar: {s.grammarIds.join(' · ')}
+          {L('Grammar:', 'Ngữ pháp:')} {s.grammarIds.join(' · ')}
         </p>
       ) : null}
     </div>

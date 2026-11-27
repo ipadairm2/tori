@@ -25,6 +25,7 @@ import {
   type QuizMode,
 } from '@/lib/quiz/config'
 import type { JlptLevel } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 
 export const Route = createFileRoute('/quiz/')({
   validateSearch: (search: Record<string, unknown>): { chapters?: string } => ({ chapters: parseChapters(search.chapters).join(',') || undefined }),
@@ -60,9 +61,12 @@ function QuizSetupPage() {
     <div className="max-w-2xl space-y-6">
       <QuizTabs active="/quiz" />
       <div>
-        <h1 className="text-2xl font-semibold">Conjugation quiz</h1>
+        <h1 className="text-2xl font-semibold">{L('Conjugation quiz', 'Luyện chia động từ')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          A verb appears in dictionary form — type or pick the requested conjugation.
+          {L(
+            'A verb appears in dictionary form — type or pick the requested conjugation.',
+            'Đề cho động từ ở thể từ điển, bạn hãy gõ hoặc chọn thể chia đúng.',
+          )}
         </p>
       </div>
 
@@ -74,7 +78,7 @@ function QuizSetupPage() {
             setConfig({ ...config, levels: toggleAll(config.levels, [5, 4, 3, 2, 1]) })
           }
         >
-          JLPT level
+          {L('JLPT level', 'Cấp độ JLPT')}
         </ToggleAllHeading>
         <ChipGroup label="">
           {([5, 4, 3, 2, 1] as JlptLevel[]).map((level) => (
@@ -93,7 +97,7 @@ function QuizSetupPage() {
         <ToggleAllHeading
           onClick={() => setConfig({ ...config, groups: toggleAll(config.groups, ALL_GROUPS) })}
         >
-          Verb type
+          {L('Verb type', 'Nhóm động từ')}
         </ToggleAllHeading>
         <ChipGroup label="">
           {ALL_GROUPS.map((group) => (
@@ -113,14 +117,14 @@ function QuizSetupPage() {
           <ToggleAllHeading
             onClick={() => setForms(toggleAll(config.forms, CONJUGATION_FORMS))}
           >
-            Conjugations
+            {L('Conjugations', 'Các thể chia')}
           </ToggleAllHeading>
           <div className="flex gap-1">
             <Chip
               active={config.forms.length === CONJUGATION_FORMS.length}
               onClick={() => setForms([...CONJUGATION_FORMS])}
             >
-              Select All
+              {L('Select All', 'Chọn tất cả')}
             </Chip>
             <Chip
               active={
@@ -129,7 +133,7 @@ function QuizSetupPage() {
               }
               onClick={() => setForms([...DEFAULT_FORMS])}
             >
-              Basic Only
+              {L('Basic Only', 'Chỉ cơ bản')}
             </Chip>
           </div>
         </div>
@@ -150,7 +154,7 @@ function QuizSetupPage() {
                         : [...new Set([...config.forms, ...group.forms])],
                     )
                   }
-                  title={allSelected ? 'Deselect group' : 'Select group'}
+                  title={allSelected ? L('Deselect group', 'Bỏ chọn nhóm') : L('Select group', 'Chọn nhóm')}
                 >
                   {group.label}
                 </button>
@@ -181,13 +185,13 @@ function QuizSetupPage() {
             })
           }
         >
-          Answer mode
+          {L('Answer mode', 'Cách trả lời')}
         </ToggleAllHeading>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {(
             [
-              ['input', 'Type the answer (romaji auto-converts to kana)'],
-              ['choice', 'Multiple choice'],
+              ['input', L('Type the answer (romaji auto-converts to kana)', 'Gõ đáp án (romaji tự chuyển sang kana)')],
+              ['choice', L('Multiple choice', 'Trắc nghiệm')],
             ] as [QuizMode, string][]
           ).map(([mode, label]) => (
             <label key={mode} className="flex cursor-pointer items-center gap-2">
@@ -203,13 +207,16 @@ function QuizSetupPage() {
         </div>
         {config.modes.length === 2 && (
           <p className="text-xs text-muted-foreground">
-            Both selected — the mode is picked at random per question.
+            {L(
+              'Both selected — the mode is picked at random per question.',
+              'Đã chọn cả hai, mỗi câu sẽ chọn ngẫu nhiên một cách.',
+            )}
           </p>
         )}
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-sm font-medium">Shown verb</h2>
+        <h2 className="text-sm font-medium">{L('Shown verb', 'Động từ hiển thị')}</h2>
         <label className="flex cursor-pointer items-start gap-2 text-sm">
           <Checkbox
             className="mt-0.5"
@@ -219,15 +226,24 @@ function QuizSetupPage() {
             }
           />
           <span>
-            Randomize the shown form — the verb may appear conjugated (
-            <span lang="ja">食べた</span>) instead of in dictionary form (
-            <span lang="ja">食べる</span>), drawn from your selected conjugations
+            {L(
+              <>
+                Randomize the shown form — the verb may appear conjugated (
+                <span lang="ja">食べた</span>) instead of in dictionary form (
+                <span lang="ja">食べる</span>), drawn from your selected conjugations
+              </>,
+              <>
+                Đổi ngẫu nhiên thể hiển thị: động từ có thể hiện ở dạng đã chia (
+                <span lang="ja">食べた</span>) thay vì thể từ điển (
+                <span lang="ja">食べる</span>), lấy trong các thể bạn đã chọn
+              </>,
+            )}
           </span>
         </label>
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-sm font-medium">Questions</h2>
+        <h2 className="text-sm font-medium">{L('Questions', 'Số câu')}</h2>
         <ChipGroup label="">
           {QUIZ_LENGTHS.map((n) => (
             <Chip
@@ -251,7 +267,7 @@ function QuizSetupPage() {
           config.modes.length === 0
         }
       >
-        Start Quiz
+        {L('Start Quiz', 'Bắt đầu')}
       </Button>
     </div>
   )

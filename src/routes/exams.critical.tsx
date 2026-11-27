@@ -4,6 +4,7 @@ import type {
   CriticalPillar,
   CriticalRevisionData,
 } from '@/lib/tori/exam-types'
+import { L } from '@/lib/lang'
 import { ExamShell } from '@/components/exams/ExamShell'
 import { CriticalRevisionView } from '@/components/exams/CriticalRevisionView'
 
@@ -23,7 +24,7 @@ function CriticalPage() {
     { tab, sub } = Route.useSearch(),
     navigate = Route.useNavigate()
   return (
-    <ExamShell title="Critical Revision">
+    <ExamShell title={L('Critical Revision', 'Ôn trọng tâm')}>
       <CriticalRevisionView
         data={data}
         tab={tab}

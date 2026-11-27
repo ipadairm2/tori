@@ -62,6 +62,9 @@ bun run data:build   # full dataset regen (needs scripts/.cache/)
   `src/lib/data/loader.ts` (verbs/vocab ext 128/512, kanji ext 16,
   kanji-words 64, strokes 256). Changing one = regenerate + commit
   `public/data/`.
+- Interface text is bilingual: every user-visible string goes through
+  `L('English', 'Tiếng Việt')` (`src/lib/lang.ts`); Title Case applies to the
+  English only.
 - Filters: multi-select everywhere; empty = no constraint (Level excepted:
   empty = nothing, URL sentinel `levels=none`); labels toggle all; state in
   csv URL params. TanStack Router JSON-parses search params (`?levels=5`

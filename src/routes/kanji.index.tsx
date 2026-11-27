@@ -9,6 +9,7 @@ import { LevelBadge } from '@/components/verbs/VerbBadges'
 import { loadKanjiCore, loadKanjiExt } from '@/lib/data/loader'
 import { foldVi, meaningScore } from '@/lib/data/search'
 import type { KanjiEntry, WordLevel } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { rowClickGuard } from '@/lib/row-click'
 
 interface KanjiSearch {
@@ -68,8 +69,7 @@ function scoreKanji(entry: KanjiEntry, q: string, hira: string, kata: string): n
   }
   if (entry.vi) {
     const score = meaningScore([entry.vi], lower, 'vi')
-    if (score === 1) return 3
-    if (score > 0) return 5
+    if (score > 0) return score < 3 ? 3 : 5
   }
   for (const m of entry.meanings) {
     const ml = m.toLowerCase()
@@ -174,30 +174,33 @@ function KanjiListPage() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Kanji</h1>
+        <h1 className="text-2xl font-semibold">{L('Kanji', 'Kanji')}</h1>
         {results && (
           <span className="text-xs text-muted-foreground">
-            {results.length.toLocaleString()} kanji
+            {L(`${results.length.toLocaleString()} kanji`, `${results.length.toLocaleString()} Kanji`)}
           </span>
         )}
       </div>
       <SearchBox
         value={search.q ?? ''}
         onChange={(q) => setSearch({ q: q || undefined })}
-        placeholder="Search a kanji, reading, or meaning…"
+        placeholder={L('Search a kanji, reading, or meaning…', 'Tìm Kanji, cách đọc hoặc nghĩa…')}
       />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <ChipGroup
-          label="Level"
+          label={L('Level', 'Cấp độ')}
           onLabelClick={toggleAllLevels}
-          labelTitle="select/deselect all JLPT levels"
+          labelTitle={L('select/deselect all JLPT levels', 'chọn/bỏ chọn tất cả cấp độ JLPT')}
         >
           {([5, 4, 3, 2, 1] as const).map((level) => (
             <Chip
               key={level}
               active={levels.includes(level)}
               onClick={() => toggleLevel(level)}
-              title="community JLPT kanji lists (post-2010 five-level scale)"
+              title={L(
+                'community JLPT kanji lists (post-2010 five-level scale)',
+                'danh sách Kanji JLPT cộng đồng (thang 5 cấp sau 2010)',
+              )}
             >
               N{level}
             </Chip>
@@ -205,36 +208,50 @@ function KanjiListPage() {
           <Chip
             active={levels.includes(0)}
             onClick={() => toggleLevel(0)}
-            title="every other KANJIDIC2 character, beyond the JLPT lists"
+            title={L(
+              'every other KANJIDIC2 character, beyond the JLPT lists',
+              'mọi chữ KANJIDIC2 khác, ngoài danh sách JLPT',
+            )}
           >
-            Beyond
+            {L('Beyond', 'Mở rộng')}
           </Chip>
         </ChipGroup>
       </div>
       {extLoading && (
         <p className="text-xs text-muted-foreground">
-          Loading the rare kanji… (a one-time download, cached afterwards)
+          {L(
+            'Loading the rare kanji… (a one-time download, cached afterwards)',
+            'Đang tải Kanji ít gặp… (chỉ tải một lần, sau đó lưu đệm)',
+          )}
         </p>
       )}
       {results === null ? (
-        <div className="py-12 text-center text-sm text-muted-foreground">Loading…</div>
+        <div className="py-12 text-center text-sm text-muted-foreground">{L('Loading…', 'Đang tải…')}</div>
       ) : results.length === 0 ? (
         <div className="rounded-lg border border-dashed py-12 text-center text-sm text-muted-foreground">
-          No kanji match — try widening the level filter or changing the search.
+          {L(
+            'No kanji match — try widening the level filter or changing the search.',
+            'Không có Kanji nào khớp. Thử mở rộng cấp độ hoặc đổi từ khóa.',
+          )}
         </div>
       ) : (
         <div>
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="sticky top-12 z-10 border-b bg-background text-left text-xs text-muted-foreground">
-                <th className="py-1.5 pr-2 font-medium">Kanji</th>
-                <th className="py-1.5 pr-2 font-medium">Meaning</th>
+                <th className="py-1.5 pr-2 font-medium">{L('Kanji', 'Kanji')}</th>
+                <th className="py-1.5 pr-2 font-medium">{L('Meaning', 'Nghĩa')}</th>
                 <th className="hidden py-1.5 pr-2 font-medium md:table-cell">On</th>
                 <th className="hidden py-1.5 pr-2 font-medium md:table-cell">Kun</th>
-                <th className="hidden py-1.5 pr-2 text-right font-medium sm:table-cell">Strokes</th>
-                <th className="py-1.5 pr-2 font-medium">Level</th>
-                <th className="py-1.5 font-medium" title="frequency-ranked in newspapers">
-                  <span className="sr-only">Common</span>
+                <th className="hidden py-1.5 pr-2 text-right font-medium sm:table-cell">
+                  {L('Strokes', 'Số nét')}
+                </th>
+                <th className="py-1.5 pr-2 font-medium">{L('Level', 'Cấp độ')}</th>
+                <th
+                  className="py-1.5 font-medium"
+                  title={L('frequency-ranked in newspapers', 'xếp hạng tần suất trên báo chí')}
+                >
+                  <span className="sr-only">{L('Common', 'Thông dụng')}</span>
                 </th>
               </tr>
             </thead>
@@ -277,7 +294,10 @@ function KanjiListPage() {
                     {entry.freq !== null && (
                       <span
                         className="block size-1.5 rounded-full bg-primary/60"
-                        title={`common — frequency rank #${entry.freq} of 2,501`}
+                        title={L(
+                          `common — frequency rank #${entry.freq} of 2,501`,
+                          `thông dụng, hạng tần suất #${entry.freq} / 2.501`,
+                        )}
                       />
                     )}
                   </td>
@@ -287,11 +307,14 @@ function KanjiListPage() {
           </table>
           <div className="flex items-center justify-between py-3 text-xs text-muted-foreground">
             <span>
-              {Math.min(visible, results.length)} of {results.length.toLocaleString()} kanji
+              {L(
+                `${Math.min(visible, results.length)} of ${results.length.toLocaleString()} kanji`,
+                `${Math.min(visible, results.length)} / ${results.length.toLocaleString()} Kanji`,
+              )}
             </span>
             {results.length > visible && (
               <Button variant="outline" size="sm" onClick={() => setVisible((v) => v + PAGE)}>
-                Show More
+                {L('Show More', 'Xem thêm')}
               </Button>
             )}
           </div>

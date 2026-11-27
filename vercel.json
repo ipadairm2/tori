@@ -11,7 +11,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "script-src 'self' 'wasm-unsafe-eval' 'sha256-msPs0EQf7SEvCu/siPX8AwM/+VzGAO6dLSUxVG11NGo=' https://accounts.google.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://translate.googleapis.com https://api.mymemory.translated.net; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+          "value": "script-src 'self' 'wasm-unsafe-eval' 'sha256-YuILD43x5otunoHOsx/aJh4wZKNzgSg8PqK0enOg04s=' https://accounts.google.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://translate.googleapis.com https://api.mymemory.translated.net; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
         }
       ]
     }

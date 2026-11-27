@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { bind, unbind, toKana } from 'wanakana'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { L } from '@/lib/lang'
 
 /**
  * Uncontrolled text input with wanakana IME binding: latin typing converts
@@ -40,7 +41,7 @@ export function KanaInput({ onSubmit }: { onSubmit: (raw: string) => void }) {
         className="h-11 text-lg"
       />
       <Button type="submit" size="lg" className="h-11">
-        Answer
+        {L('Answer', 'Trả lời')}
       </Button>
     </form>
   )

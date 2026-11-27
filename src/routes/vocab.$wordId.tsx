@@ -14,6 +14,7 @@ import { PosBadge } from '@/components/vocab/PosBadge'
 import { RelatedWords } from '@/components/vocab/RelatedWords'
 import { findVocab } from '@/lib/data/loader'
 import type { VocabEntry } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 
 async function resolveIds(ids: string[] | undefined): Promise<VocabEntry[]> {
   if (!ids || ids.length === 0) return []
@@ -34,12 +35,14 @@ export const Route = createFileRoute('/vocab/$wordId')({
   component: VocabDetailPage,
   notFoundComponent: () => (
     <div className="py-16 text-center">
-      <p className="text-muted-foreground">This word doesn&apos;t exist.</p>
+      <p className="text-muted-foreground">
+        {L("This word doesn't exist.", 'Từ này không tồn tại.')}
+      </p>
       <Link
         to="/vocab"
         className="mt-3 inline-block text-primary underline-offset-2 hover:underline"
       >
-        Back to the vocabulary list
+        {L('Back to the vocabulary list', 'Về danh sách từ vựng')}
       </Link>
     </div>
   ),
@@ -52,7 +55,7 @@ function VocabDetailPage() {
     <div className="space-y-8">
       <header>
         <div className="mb-2">
-          <BackButton fallback="/vocab" label="Non-Verb Vocabulary" />
+          <BackButton fallback="/vocab" label={L('Non-Verb Vocabulary', 'Từ vựng')} />
         </div>
         <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
           <Furigana segments={word.furigana} className="text-4xl leading-tight" />
@@ -65,7 +68,11 @@ function VocabDetailPage() {
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <LevelBadge level={word.jlpt} />
           <PosBadge pos={word.pos} />
-          {word.common && <span className="text-xs text-muted-foreground">· common word</span>}
+          {word.common && (
+            <span className="text-xs text-muted-foreground">
+              {L('· common word', '· từ thông dụng')}
+            </span>
+          )}
         </div>
         <CourseWordLinks word={word} />
         <WordPractice id={word.id} />
@@ -75,7 +82,7 @@ function VocabDetailPage() {
 
       {word.examples.length > 0 && (
         <section>
-          <h2 className="mb-2 text-lg font-semibold">Example Sentences</h2>
+          <h2 className="mb-2 text-lg font-semibold">{L('Example Sentences', 'Câu ví dụ')}</h2>
           <ExampleSentences examples={word.examples} />
         </section>
       )}
@@ -84,12 +91,12 @@ function VocabDetailPage() {
 
       <AdjectiveInflectionTable word={word} />
 
-      <RelatedWords title="Antonyms" words={antonyms} />
-      <RelatedWords title="See also" words={synonyms} />
+      <RelatedWords title={L('Antonyms', 'Từ trái nghĩa')} words={antonyms} />
+      <RelatedWords title={L('See also', 'Xem thêm')} words={synonyms} />
 
       {word.kanjiChars.length > 0 && (
         <section>
-          <h2 className="mb-2 text-lg font-semibold">Kanji</h2>
+          <h2 className="mb-2 text-lg font-semibold">{L('Kanji', 'Kanji')}</h2>
           <KanjiBreakdown chars={word.kanjiChars} />
         </section>
       )}

@@ -167,7 +167,8 @@ function loadKanjiShard(n: number): Promise<Record<string, KanjiEntry>> {
     shard = Promise.all([
       fetchJsonGz<Record<string, KanjiEntry>>(`kanji-ext/words-${n}.json.gz`),
       loadLexicon(),
-    ]).then(([map, lex]) => applyViKanji(applyKanji(map, lex), null))
+      loadVi<Record<string, string>>('kanji.json.gz'), // rare components live in these shards
+    ]).then(([map, lex, vi]) => applyViKanji(applyKanji(map, lex), vi))
     shard.catch(() => kanjiShardCache.delete(n)) // don't cache a failed fetch
     kanjiShardCache.set(n, shard)
   }

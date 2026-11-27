@@ -6,6 +6,7 @@ import {
   type AdjectiveForm,
 } from '@/lib/conjugation/adjective'
 import type { VocabEntry } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 
 const POLITE: ReadonlySet<AdjectiveForm> = new Set([
   'non-past-polite',
@@ -26,11 +27,17 @@ export function AdjectiveInflectionTable({ word }: { word: VocabEntry }) {
 
   return (
     <section>
-      <h2 className="mb-2 text-lg font-semibold">Inflections</h2>
+      <h2 className="mb-2 text-lg font-semibold">{L('Inflections', 'Cách chia')}</h2>
       <p className="mb-3 text-xs text-muted-foreground">
         {word.pos === 'adj-i'
-          ? 'い-adjectives inflect on their own — no copula needed.'
-          : 'な-adjectives inflect with the copula (だ・です).'}
+          ? L(
+              'い-adjectives inflect on their own — no copula needed.',
+              'Tính từ đuôi い tự biến đổi, không cần trợ động từ.',
+            )
+          : L(
+              'な-adjectives inflect with the copula (だ・です).',
+              'Tính từ đuôi な chia kèm だ・です.',
+            )}
       </p>
       <table className="w-full border-collapse text-sm">
         <tbody>
@@ -44,10 +51,16 @@ export function AdjectiveInflectionTable({ word }: { word: VocabEntry }) {
                   <span className="inline-flex items-center gap-1.5">
                     {ADJECTIVE_FORM_LABELS[form].label}
                     {POLITE.has(form) && (
-                      <Sparkles className="size-3 shrink-0 text-muted-foreground/70" aria-label="polite" />
+                      <Sparkles
+                        className="size-3 shrink-0 text-muted-foreground/70"
+                        aria-label={L('polite', 'lịch sự')}
+                      />
                     )}
                     {NEGATIVE.has(form) && (
-                      <Ban className="size-3 shrink-0 text-muted-foreground/70" aria-label="negative" />
+                      <Ban
+                        className="size-3 shrink-0 text-muted-foreground/70"
+                        aria-label={L('negative', 'phủ định')}
+                      />
                     )}
                   </span>
                   <div className="text-xs font-normal text-muted-foreground">

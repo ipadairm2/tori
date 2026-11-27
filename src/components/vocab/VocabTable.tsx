@@ -4,6 +4,7 @@ import { Link, useNavigate } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
 import { Furigana } from '@/components/verbs/Furigana'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
+import { L } from '@/lib/lang'
 import { rowClickGuard } from '@/lib/row-click'
 import type { VocabEntry } from '@/lib/data/types'
 import { PosBadge } from './PosBadge'
@@ -21,7 +22,10 @@ export function VocabTable({ words }: { words: VocabEntry[] }) {
   if (words.length === 0) {
     return (
       <div className="rounded-lg border border-dashed py-12 text-center text-sm text-muted-foreground">
-        No words match — try widening the level filter or changing the search.
+        {L(
+          'No words match — try widening the level filter or changing the search.',
+          'Không có từ nào khớp. Thử mở rộng cấp độ hoặc đổi từ khóa.',
+        )}
       </div>
     )
   }
@@ -32,13 +36,13 @@ export function VocabTable({ words }: { words: VocabEntry[] }) {
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="sticky top-12 z-10 border-b bg-background text-left text-xs text-muted-foreground">
-            <th className="py-1.5 pr-2 font-medium">Word</th>
-            <th className="hidden py-1.5 pr-2 font-medium sm:table-cell">Reading</th>
-            <th className="py-1.5 pr-2 font-medium">Meaning</th>
-            <th className="hidden py-1.5 pr-2 font-medium md:table-cell">Type</th>
-            <th className="py-1.5 pr-2 font-medium">Level</th>
-            <th className="py-1.5 font-medium" title="common word">
-              <span className="sr-only">Common</span>
+            <th className="py-1.5 pr-2 font-medium">{L('Word', 'Từ')}</th>
+            <th className="hidden py-1.5 pr-2 font-medium sm:table-cell">{L('Reading', 'Cách đọc')}</th>
+            <th className="py-1.5 pr-2 font-medium">{L('Meaning', 'Nghĩa')}</th>
+            <th className="hidden py-1.5 pr-2 font-medium md:table-cell">{L('Type', 'Loại')}</th>
+            <th className="py-1.5 pr-2 font-medium">{L('Level', 'Cấp độ')}</th>
+            <th className="py-1.5 font-medium" title={L('common word', 'từ thông dụng')}>
+              <span className="sr-only">{L('Common', 'Thông dụng')}</span>
             </th>
           </tr>
         </thead>
@@ -77,7 +81,7 @@ export function VocabTable({ words }: { words: VocabEntry[] }) {
                 {word.common && (
                   <span
                     className="block size-1.5 rounded-full bg-primary/60"
-                    title="common word"
+                    title={L('common word', 'từ thông dụng')}
                   />
                 )}
               </td>
@@ -87,11 +91,14 @@ export function VocabTable({ words }: { words: VocabEntry[] }) {
       </table>
       <div className="flex items-center justify-between py-3 text-xs text-muted-foreground">
         <span>
-          {Math.min(visible, words.length)} of {words.length} words
+          {L(
+            `${Math.min(visible, words.length)} of ${words.length} words`,
+            `${Math.min(visible, words.length)} / ${words.length} từ`,
+          )}
         </span>
         {words.length > visible && (
           <Button variant="outline" size="sm" onClick={() => setVisible((v) => v + PAGE)}>
-            Show More
+            {L('Show More', 'Xem thêm')}
           </Button>
         )}
       </div>

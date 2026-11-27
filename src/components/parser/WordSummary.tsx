@@ -17,6 +17,7 @@ import { PosBadge } from '@/components/vocab/PosBadge'
 import { findKanjiChars } from '@/lib/data/loader'
 import type { ParsedWord } from '@/lib/data/parse-sentence'
 import type { KanjiEntry, VocabEntry } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 
 /**
  * Clicking a parsed word opens this summary instead of navigating away —
@@ -57,7 +58,9 @@ export function WordSummaryDialog({
   }, [entry])
 
   const formLabel =
-    active?.formLabel === 'Conjugated' ? 'Conjugated form' : (active?.formLabel ?? null)
+    active?.formLabel === 'Conjugated'
+      ? L('Conjugated form', 'Dạng đã chia')
+      : (active?.formLabel ?? null)
 
   return (
     <Dialog
@@ -76,8 +79,15 @@ export function WordSummaryDialog({
                   onClick={() => setShown(null)}
                   className="flex items-center gap-1 self-start text-xs text-muted-foreground transition-colors duration-100 hover:text-foreground"
                 >
-                  <ArrowLeft className="size-3.5" /> Back to{' '}
-                  <span lang="ja">{word.entry.kanji}</span>
+                  <ArrowLeft className="size-3.5" />{' '}
+                  {L(
+                    <>
+                      Back to <span lang="ja">{word.entry.kanji}</span>
+                    </>,
+                    <>
+                      Quay lại <span lang="ja">{word.entry.kanji}</span>
+                    </>,
+                  )}
                 </button>
               )}
               <DialogTitle className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-left">
@@ -99,7 +109,7 @@ export function WordSummaryDialog({
               <div className="flex flex-wrap items-center gap-1.5">
                 {active.counterUse && (
                   <Badge variant="outline" className="px-1.5 font-normal text-primary">
-                    Counter here
+                    {L('Counter here', 'Dùng làm lượng từ')}
                   </Badge>
                 )}
                 {formLabel && (
@@ -109,7 +119,7 @@ export function WordSummaryDialog({
                 )}
                 {active.isVerb ? (
                   <Badge variant="outline" className="px-1.5 font-normal text-muted-foreground">
-                    Verb
+                    {L('Verb', 'Động từ')}
                   </Badge>
                 ) : (
                   <PosBadge pos={(entry as VocabEntry).pos} />
@@ -121,15 +131,30 @@ export function WordSummaryDialog({
                 <p className="text-muted-foreground">
                   {/* "Here", not "in this sentence" — the popup also serves
                       quiz-feedback option rows */}
-                  Here it appears as{' '}
-                  <span lang="ja" className="text-foreground">
-                    {active.surface}
-                  </span>{' '}
-                  — the {formLabel.toLowerCase()} of the dictionary form{' '}
-                  <span lang="ja" className="text-foreground">
-                    {entry.kanji}
-                  </span>
-                  .
+                  {L(
+                    <>
+                      Here it appears as{' '}
+                      <span lang="ja" className="text-foreground">
+                        {active.surface}
+                      </span>{' '}
+                      — the {formLabel.toLowerCase()} of the dictionary form{' '}
+                      <span lang="ja" className="text-foreground">
+                        {entry.kanji}
+                      </span>
+                      .
+                    </>,
+                    <>
+                      Ở đây từ xuất hiện dưới dạng{' '}
+                      <span lang="ja" className="text-foreground">
+                        {active.surface}
+                      </span>
+                      , tức {formLabel.toLowerCase()} của dạng từ điển{' '}
+                      <span lang="ja" className="text-foreground">
+                        {entry.kanji}
+                      </span>
+                      .
+                    </>,
+                  )}
                 </p>
               )}
 
@@ -138,19 +163,32 @@ export function WordSummaryDialog({
                   inside the same JMdict entry as "book") */}
               {active.counterUse && (
                 <p className="text-muted-foreground">
-                  Here{' '}
-                  <span lang="ja" className="text-foreground">
-                    {active.surface}
-                  </span>{' '}
-                  comes right after a number, so it works as a{' '}
-                  <span className="text-foreground">counter</span> — the meanings
-                  below describe the standalone word.
+                  {L(
+                    <>
+                      Here{' '}
+                      <span lang="ja" className="text-foreground">
+                        {active.surface}
+                      </span>{' '}
+                      comes right after a number, so it works as a{' '}
+                      <span className="text-foreground">counter</span> — the meanings
+                      below describe the standalone word.
+                    </>,
+                    <>
+                      Ở đây{' '}
+                      <span lang="ja" className="text-foreground">
+                        {active.surface}
+                      </span>{' '}
+                      đứng ngay sau số nên đóng vai trò{' '}
+                      <span className="text-foreground">lượng từ</span>, còn các nghĩa bên
+                      dưới là của từ đứng độc lập.
+                    </>,
+                  )}
                 </p>
               )}
 
               <div>
                 <h3 className="mb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                  Meaning
+                  {L('Meaning', 'Nghĩa')}
                 </h3>
                 <ul className="list-disc space-y-0.5 pl-4">
                   <li>{meaning(entry)}</li>
@@ -163,11 +201,13 @@ export function WordSummaryDialog({
               {active.alternatives && active.alternatives.length > 0 && (
                 <div>
                   <h3 className="mb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                    Could Also Be
+                    {L('Could Also Be', 'Có thể là')}
                   </h3>
                   <p className="mb-1.5 text-xs text-muted-foreground">
-                    Written the same way — if the meaning above doesn't fit the
-                    sentence, one of these may be the real match.
+                    {L(
+                      "Written the same way — if the meaning above doesn't fit the sentence, one of these may be the real match.",
+                      'Viết giống nhau, nếu nghĩa trên không hợp câu thì có thể là một trong các từ này.',
+                    )}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {active.alternatives.map((alt) => (
@@ -199,7 +239,7 @@ export function WordSummaryDialog({
               {active.parts && active.parts.length > 0 && (
                 <div>
                   <h3 className="mb-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                    Parts
+                    {L('Parts', 'Thành phần')}
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {active.parts.map((part, i) =>
@@ -236,7 +276,7 @@ export function WordSummaryDialog({
                             </span>
                           )}
                           <span className="text-xs text-muted-foreground">
-                            not in the dictionary
+                            {L('not in the dictionary', 'không có trong từ điển')}
                           </span>
                         </span>
                       ),
@@ -248,7 +288,7 @@ export function WordSummaryDialog({
               {kanji && kanji.length > 0 && (
                 <div>
                   <h3 className="mb-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                    Kanji Used
+                    {L('Kanji Used', 'Kanji trong từ')}
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {kanji.map((k) => (
@@ -275,7 +315,7 @@ export function WordSummaryDialog({
 
             <DialogFooter>
               <Button variant="outline" onClick={onClose}>
-                Close
+                {L('Close', 'Đóng')}
               </Button>
               <Button asChild>
                 {active.isVerb ? (
@@ -285,7 +325,7 @@ export function WordSummaryDialog({
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Open Detail Page <ExternalLink className="size-3.5" />
+                    {L('Open Detail Page', 'Mở trang chi tiết')} <ExternalLink className="size-3.5" />
                   </Link>
                 ) : (
                   <Link
@@ -294,7 +334,7 @@ export function WordSummaryDialog({
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Open Detail Page <ExternalLink className="size-3.5" />
+                    {L('Open Detail Page', 'Mở trang chi tiết')} <ExternalLink className="size-3.5" />
                   </Link>
                 )}
               </Button>

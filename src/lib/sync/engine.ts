@@ -8,6 +8,7 @@
  * clock, timers, online events) is injected: unit tests and Playwright
  * runs swap in fakes, and real Google OAuth stays a manual-only test.
  */
+import { L } from '@/lib/lang'
 import {
   loadProgress,
   mergeProgress,
@@ -320,7 +321,7 @@ export function createSyncEngine(deps: EngineDeps) {
   /** Summary for re-opening the decision dialog after a reload. */
   async function remoteSummary(): Promise<RemoteSummary> {
     const meta = loadSyncMeta()
-    if (!meta) throw new Error('Not connected.')
+    if (!meta) throw new Error(L('Not connected.', 'Chưa kết nối.'))
     if (!pendingRemote) {
       const token = await deps.gis.getToken({ interactive: true })
       const text = await withRetry(() => downloadFile(deps.fetch, token, meta.fileId))

@@ -54,7 +54,8 @@ export function foldVi(s: string): string {
 }
 
 /**
- * Meaning-tier score: 1 = a whole listed meaning, 3 = found inside one, -1 = no.
+ * Meaning-tier score: 1 = a whole listed meaning (1.5 only once tone marks are
+ * ignored), 3 = found inside one, -1 = no.
  * Vietnamese matches from a syllable start (a bare "an" must not hit "bàn") and
  * ignores tone marks only when the query has none.
  */
@@ -68,13 +69,18 @@ export function meaningScore(meanings: string[], q: string, mode: Gloss = getGlo
     return -1
   }
   const bare = foldVi(q) === q
-  let best = -1
+  // a note in parentheses is not a meaning: "đến (mùa)" must not count as "mùa"
+  const listed = (s: string) => s.replace(/\([^)]*\)/g, '').split(/[,;/]/).some((p) => p.trim() === q)
+  let best = Infinity
   for (const m of meanings) {
-    const text = bare ? foldVi(m) : m.toLowerCase().normalize('NFC')
-    if (text.split(/[,;/()]/).some((part) => part.trim() === q)) return 1
-    if (` ${text.replace(/[,;/().]+/g, ' ')}`.includes(` ${q}`)) best = 3
+    const exact = m.toLowerCase().normalize('NFC')
+    if (listed(exact)) return 1
+    const text = bare ? foldVi(m) : exact
+    // typed without marks: "mua" (buy) stays above "mùa" and "mưa"
+    if (bare && listed(text)) best = 1.5
+    else if (` ${text.replace(/[,;/().]+/g, ' ')}`.includes(` ${q}`)) best = Math.min(best, 3)
   }
-  return best
+  return best === Infinity ? -1 : best
 }
 
 export function filterVerbs(verbs: VerbEntry[], f: VerbFilterState): VerbEntry[] {

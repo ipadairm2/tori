@@ -6,11 +6,17 @@ import { ReadingTab } from '@/components/course/ReadingTab'
 import { VocabTab } from '@/components/course/VocabTab'
 import { BackButton } from '@/components/layout/BackButton'
 import { SegmentedTab, SegmentedTabs } from '@/components/ui/segmented-tabs'
+import { L } from '@/lib/lang'
 import { CHAPTER_COUNT, isChapter, loadChapter } from '@/lib/tori/loader'
 
 const TABS = ['vocab', 'grammar', 'kanji', 'reading'] as const
 type Tab = (typeof TABS)[number]
-const TAB_LABEL: Record<Tab, string> = { vocab: 'Vocabulary', grammar: 'Grammar', kanji: 'Kanji', reading: 'Reading' }
+const TAB_LABEL: Record<Tab, string> = {
+  vocab: L('Vocabulary', 'Từ vựng'),
+  grammar: L('Grammar', 'Ngữ pháp'),
+  kanji: 'Kanji',
+  reading: L('Reading', 'Đọc hiểu'),
+}
 
 interface ChapterSearch {
   tab?: Tab
@@ -33,9 +39,11 @@ export const Route = createFileRoute('/course/$chapter')({
   component: ChapterPage,
   notFoundComponent: () => (
     <div className="py-16 text-center">
-      <p className="text-muted-foreground">There is no such chapter.</p>
+      <p className="text-muted-foreground">
+        {L('There is no such chapter.', 'Không tìm thấy bài học này.')}
+      </p>
       <Link to="/course" className="mt-3 inline-block text-primary underline-offset-2 hover:underline">
-        Back to the course
+        {L('Back to the course', 'Về giáo trình')}
       </Link>
     </div>
   ),
@@ -59,12 +67,12 @@ function ChapterPage() {
   return (
     <div className="space-y-4">
       <header className="space-y-2">
-        <BackButton fallback="/course" label="Course" />
+        <BackButton fallback="/course" label={L('Course', 'Giáo trình')} />
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h1 className="text-2xl font-semibold">
             <span lang="ja">第{ch}課</span>
             <span className="ml-2 text-base font-normal text-muted-foreground">
-              Chapter {ch} · {shard.level}
+              {L(`Chapter ${ch}`, `Bài ${ch}`)} · {shard.level}
             </span>
           </h1>
           <div className="flex items-center gap-1">
@@ -74,7 +82,7 @@ function ChapterPage() {
                 params={{ chapter: String(ch - 1) }}
                 search={{ tab: search.tab }}
                 className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
-                aria-label="Previous chapter"
+                aria-label={L('Previous chapter', 'Bài trước')}
               >
                 <ChevronLeft className="size-4" />
               </Link>
@@ -85,7 +93,7 @@ function ChapterPage() {
                 params={{ chapter: String(ch + 1) }}
                 search={{ tab: search.tab }}
                 className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
-                aria-label="Next chapter"
+                aria-label={L('Next chapter', 'Bài sau')}
               >
                 <ChevronRight className="size-4" />
               </Link>
@@ -93,7 +101,7 @@ function ChapterPage() {
           </div>
         </div>
         <div className="overflow-x-auto">
-          <SegmentedTabs aria-label="Chapter sections">
+          <SegmentedTabs aria-label={L('Chapter sections', 'Các phần của bài')}>
             {tabs.map((t) => (
               <SegmentedTab
                 key={t}

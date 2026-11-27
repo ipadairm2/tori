@@ -6,10 +6,13 @@ Kotodori study content.
 
 **Added on top of nihongo mono**
 
+- **English or Vietnamese** — the header's EN/VI switch changes the whole app:
+  interface, dictionary meanings and examples, grammar articles, kanji
+  meanings, search (with or without tone marks) and the parser's translation.
+  The Vietnamese for the dictionary and grammar is machine translated.
 - **Course** (`/course`) — 33 textbook chapters (N5 1–14, N4 15–33), each with
   Vocabulary, Grammar (formation, usage, pitfalls, furigana examples), Kanji and
-  Reading tabs. Every gloss is authored in English and Vietnamese; an EN/VI
-  toggle switches them.
+  Reading tabs.
 - **Exams** (`/exams`) — JLPT N4 past papers and mocks with scoring and
   per-question breakdowns, the Dec 2026 critical-revision hub, study plan, and a
   mistake notebook.

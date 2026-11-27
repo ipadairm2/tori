@@ -1891,6 +1891,33 @@ feedback on many of these — treat them as requirements, not suggestions.
       also the furigana and breakdown key, so all three would need hand edits).
     - Replaced example sentences may show some kanji without furigana.
 
+87. **Vietnamese is a whole app language, not a meaning toggle** (owner,
+    2026-11-27). One header switch (key `nihongo-mono:gloss`, kept for stored
+    choices) sets interface text, meanings, search and parser translation.
+    - **Switching reloads the page.** The language is read once
+      (`src/lib/lang.ts`), so `L('English', 'Tiếng Việt')` works anywhere,
+      module-level constants included, and no loader cache can mix languages.
+      Exam answers are stored, quizzes keep their leave guard.
+    - **The loader swaps meanings** (`src/lib/data/vi.ts`): rows come out with
+      Vietnamese in `gloss` / `meanings` / grammar prose, so tables, quizzes,
+      palette and parser needed no changes. English mode downloads none of the
+      overlays.
+    - **Search** strips tone marks only when the query has none, and matches from
+      a syllable start. Never move that folding into `normalizeQuery`: it would
+      also have to be proven harmless for kana everywhere.
+    - **The translations are machine output** (Antigravity / Gemini), structure-
+      checked by script and spot-checked by Claude, not proofread. A
+      teacher-written course meaning always outranks them.
+    - Not translated: the Beyond tier and proper names (no source, 200k+ rows),
+      and Hán Việt readings the course did not provide (factual data, not to be
+      generated).
+    - **Gap at first release**: 79 of the 267 N1 grammar points and most N1
+      example sentences are still English (translation quota ran out).
+    - Measured cost in Vietnamese mode (gzipped, words + grammar): N5 +116 KB
+      on 215 KB, N4 +145 KB on 254 KB; kanji +23 KB. English mode: nothing.
+    - A course meaning joins by dictionary id, which a noun shares with its する
+      verb, so those verbs show the translated verb sense instead.
+
 ## Planned / discussed but not built
 
 - **Jreibun example sentences** once their dataset is published.

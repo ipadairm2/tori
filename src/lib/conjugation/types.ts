@@ -2,6 +2,8 @@
  * Verb classes, matching JMdict part-of-speech tags verbatim so the data
  * pipeline needs no mapping table.
  */
+import { L } from '../lang'
+
 export type GodanClass =
   | 'v5u' // 買う
   | 'v5u-s' // 問う・請う (te/ta: 問うて・問うた)
@@ -109,164 +111,209 @@ export interface FormLabel {
 
 export const FORM_LABELS: Record<ConjugationForm, FormLabel> = {
   'non-past': {
-    label: 'Non-past',
+    label: L('Non-past', 'Hiện tại'),
     ja: '辞書形',
-    hint: 'do / will do',
-    usage:
+    hint: L('do / will do', 'làm / sẽ làm'),
+    usage: L(
       'The plain present/future tense — "I eat", "I will eat". Also the form found in dictionaries and used before nouns (食べる人).',
+      'Thì hiện tại/tương lai thông thường ("tôi ăn", "tôi sẽ ăn"). Đây cũng là dạng tra từ điển và đứng trước danh từ (食べる人).',
+    ),
   },
   'non-past-polite': {
-    label: 'Non-past polite',
+    label: L('Non-past polite', 'Hiện tại lịch sự'),
     ja: 'ます形',
-    hint: 'do (polite)',
-    usage:
+    hint: L('do (polite)', 'làm (lịch sự)'),
+    usage: L(
       'The standard polite present/future, used with strangers, colleagues, and in most everyday adult conversation.',
+      'Dạng hiện tại/tương lai lịch sự chuẩn, dùng với người lạ, đồng nghiệp và trong giao tiếp hàng ngày.',
+    ),
   },
   negative: {
-    label: 'Negative',
+    label: L('Negative', 'Phủ định'),
     ja: 'ない形',
-    hint: "don't / won't",
-    usage:
+    hint: L("don't / won't", 'không làm'),
+    usage: L(
       'Plain "don\'t / won\'t" for casual speech. Also the base for many patterns such as 〜ないで and 〜なければならない.',
+      'Dạng "không làm" thông thường trong văn nói. Cũng là gốc của nhiều mẫu câu như 〜ないで và 〜なければならない.',
+    ),
   },
   'negative-polite': {
-    label: 'Negative polite',
+    label: L('Negative polite', 'Phủ định lịch sự'),
     ja: 'ません',
-    hint: "don't (polite)",
-    usage: 'Polite "don\'t / won\'t" — the ます-form counterpart of ない.',
+    hint: L("don't (polite)", 'không làm (lịch sự)'),
+    usage: L(
+      'Polite "don\'t / won\'t" — the ます-form counterpart of ない.',
+      'Dạng "không làm" lịch sự, tương ứng thể ます của ない.',
+    ),
   },
   past: {
-    label: 'Past',
+    label: L('Past', 'Quá khứ'),
     ja: 'た形',
-    hint: 'did',
-    usage:
+    hint: L('did', 'đã làm'),
+    usage: L(
       'Plain past — "ate", "went". Casual speech, and the base for たら conditionals and 〜たことがある (have done before).',
+      'Quá khứ thông thường ("đã ăn", "đã đi"). Dùng trong văn nói thân mật và làm gốc cho điều kiện たら hoặc 〜たことがある (từng làm).',
+    ),
   },
   'past-polite': {
-    label: 'Past polite',
+    label: L('Past polite', 'Quá khứ lịch sự'),
     ja: 'ました',
-    hint: 'did (polite)',
-    usage: 'Polite past for everyday adult conversation.',
+    hint: L('did (polite)', 'đã làm (lịch sự)'),
+    usage: L('Polite past for everyday adult conversation.', 'Quá khứ lịch sự dùng trong giao tiếp hàng ngày.'),
   },
   'past-negative': {
-    label: 'Past negative',
+    label: L('Past negative', 'Quá khứ phủ định'),
     ja: 'なかった',
-    hint: "didn't",
-    usage: 'Plain "didn\'t". Conjugates like an い-adjective in the past (〜なかった).',
+    hint: L("didn't", 'đã không làm'),
+    usage: L(
+      'Plain "didn\'t". Conjugates like an い-adjective in the past (〜なかった).',
+      'Dạng "đã không làm" thông thường. Chia tiếp như tính từ đuôi い ở quá khứ (〜なかった).',
+    ),
   },
   'past-negative-polite': {
-    label: 'Past negative polite',
+    label: L('Past negative polite', 'Quá khứ phủ định lịch sự'),
     ja: 'ませんでした',
-    hint: "didn't (polite)",
-    usage: 'Polite "didn\'t" — ません plus でした.',
+    hint: L("didn't (polite)", 'đã không làm (lịch sự)'),
+    usage: L('Polite "didn\'t" — ません plus でした.', 'Dạng "đã không làm" lịch sự (ません ghép với でした).'),
   },
   te: {
-    label: 'Te form',
+    label: L('Te form', 'Thể て'),
     ja: 'て形',
-    hint: 'doing / and…',
-    usage:
+    hint: L('doing / and…', 'đang làm / rồi…'),
+    usage: L(
       'The connector form: linking actions (食べて行く), requests (〜てください), ongoing states (〜ている), and permission (〜てもいい). Probably the most useful form to master.',
+      'Dạng nối đa năng: nối hành động (食べて行く), nhờ vả (〜てください), trạng thái tiếp diễn (〜ている), xin phép (〜てもいい). Đây là dạng quan trọng nhất cần nắm vững.',
+    ),
   },
   // The two negative te connectors are separate forms so the whole app —
   // detail tables, cheatsheets, quiz — teaches the なくて/ないで split the
   // same way. The id 'te-negative' keeps meaning なくて: stored progress
   // and shared quiz URLs predate the split and must stay valid.
   'te-negative': {
-    label: 'Negative te なくて',
+    label: L('Negative te なくて', 'Thể て phủ định なくて'),
     ja: 'なくて',
-    hint: 'not doing, so…',
-    usage:
+    hint: L('not doing, so…', 'không làm nên…'),
+    usage: L(
       '"Not doing so, (so)…" — links a negative clause as a cause or contrast: 朝ご飯を食べなくて、お腹が空いた ("didn\'t eat, so I\'m hungry"). For "without doing so", use the ないで form.',
+      '"Vì không làm nên…": nối mệnh đề phủ định chỉ nguyên nhân hoặc tương phản, như 朝ご飯を食べなくて、お腹が空いた ("không ăn sáng nên đói"). Để nói "mà không làm", hãy dùng ないで.',
+    ),
   },
   'te-negative-naide': {
-    label: 'Negative te ないで',
+    label: L('Negative te ないで', 'Thể て phủ định ないで'),
     ja: 'ないで',
-    hint: 'without doing so',
-    usage:
+    hint: L('without doing so', 'mà không làm'),
+    usage: L(
       '"Without doing so" — the skipped action accompanies the main verb: 朝ご飯を食べないで出かけた ("went out without eating"). Also the base of negative requests (〜ないでください). For a cause or contrast, use なくて.',
+      '"Mà không làm": hành động bị bỏ qua đi kèm động từ chính, như 朝ご飯を食べないで出かけた ("ra ngoài mà không ăn sáng"). Cũng là gốc câu đề nghị đừng làm (〜ないでください). Để chỉ nguyên nhân hay tương phản, hãy dùng なくて.',
+    ),
   },
   stem: {
-    label: 'Stem',
+    label: L('Stem', 'Gốc động từ'),
     ja: '連用形',
-    hint: 'masu stem',
-    usage:
+    hint: L('masu stem', 'gốc ます'),
+    usage: L(
       'The base that ます attaches to. Also combines with other verbs (食べに行く, 書き始める) and stands alone in formal writing.',
+      'Phần gốc để ghép với ます. Cũng ghép với động từ khác (食べに行く, 書き始める) hoặc đứng độc lập trong văn viết trang trọng.',
+    ),
   },
   potential: {
-    label: 'Potential',
+    label: L('Potential', 'Thể khả năng'),
     ja: '可能形',
-    hint: 'can do',
-    usage:
+    hint: L('can do', 'có thể làm'),
+    usage: L(
       'Expresses ability or possibility — "can eat", "can go". The object usually takes が rather than を (寿司が食べられる).',
+      'Diễn tả năng lực hoặc khả năng ("có thể ăn", "có thể đi"). Tân ngữ thường đi với が thay vì を (寿司が食べられる).',
+    ),
   },
   passive: {
-    label: 'Passive',
+    label: L('Passive', 'Thể bị động'),
     ja: '受身形',
-    hint: 'is done (to me)',
-    usage:
+    hint: L('is done (to me)', 'bị / được làm'),
+    usage: L(
       '"Was done (to someone)" — often with a nuance of being affected (雨に降られた). The same shape is also used as respectful language.',
+      'Diễn tả việc "bị/được làm", thường mang sắc thái bị tác động (雨に降られた). Dạng này cũng dùng làm tôn kính ngữ.',
+    ),
   },
   causative: {
-    label: 'Causative',
+    label: L('Causative', 'Thể sai khiến'),
     ja: '使役形',
-    hint: 'make / let do',
-    usage:
+    hint: L('make / let do', 'bắt / cho phép làm'),
+    usage: L(
       '"Make or let someone do" — 食べさせる can mean forcing or permitting; context and particles (に/を) decide.',
+      '"Bắt hoặc cho phép ai làm": 食べさせる có thể mang nghĩa ép buộc hoặc cho phép tùy ngữ cảnh và trợ từ (に/を).',
+    ),
   },
   'causative-passive': {
-    label: 'Causative-passive',
+    label: L('Causative-passive', 'Sai khiến bị động'),
     ja: '使役受身形',
-    hint: 'is made to do',
-    usage:
+    hint: L('is made to do', 'bị bắt làm'),
+    usage: L(
       '"Was made to do" — being forced against one\'s will: 野菜を食べさせられた "I was made to eat vegetables".',
+      '"Bị bắt phải làm", diễn tả sự ép buộc trái ý muốn: 野菜を食べさせられた ("tôi bị bắt ăn rau").',
+    ),
   },
   volitional: {
-    label: 'Volitional',
+    label: L('Volitional', 'Thể ý hướng'),
     ja: '意向形',
-    hint: "let's / shall",
-    usage:
+    hint: L("let's / shall", 'hãy / định làm'),
+    usage: L(
       '"Let\'s…" in casual speech (行こう), or intention when paired with と思う (行こうと思う "I think I\'ll go").',
+      'Rủ rê "cùng làm…" trong văn nói (行こう), hoặc nêu dự định khi đi với と思う (行こうと思う "tôi định đi").',
+    ),
   },
   'volitional-polite': {
-    label: 'Volitional polite',
+    label: L('Volitional polite', 'Ý hướng lịch sự'),
     ja: 'ましょう',
-    hint: "let's (polite)",
-    usage: 'The polite "let\'s…" — 行きましょう. Also offers help: 手伝いましょうか.',
+    hint: L("let's (polite)", 'cùng làm (lịch sự)'),
+    usage: L(
+      'The polite "let\'s…" — 行きましょう. Also offers help: 手伝いましょうか.',
+      'Dạng rủ rê lịch sự "cùng làm…" (行きましょう), hoặc đề nghị giúp đỡ: 手伝いましょうか.',
+    ),
   },
   imperative: {
-    label: 'Imperative',
+    label: L('Imperative', 'Thể mệnh lệnh'),
     ja: '命令形',
-    hint: 'do it!',
-    usage:
+    hint: L('do it!', 'làm đi!'),
+    usage: L(
       'For blunt, direct commands — sports coaching (頑張れ), drill sergeants, warning signs, or shouted in anger. Too abrupt for daily use; for polite requests, use 〜てください (built from the te-form) instead.',
+      'Dùng cho mệnh lệnh trực diện: cổ vũ thể thao (頑張れ), biển cảnh báo hoặc quát tháo. Quá sỗ sàng cho giao tiếp thường ngày; để nhờ vả lịch sự, hãy dùng 〜てください (từ thể て).',
+    ),
   },
   prohibitive: {
-    label: 'Prohibitive',
+    label: L('Prohibitive', 'Thể cấm chỉ'),
     ja: '禁止形',
-    hint: "don't do it!",
-    usage:
+    hint: L("don't do it!", 'cấm làm!'),
+    usage: L(
       'A blunt "don\'t do that!" — 行くな. Strong language, mostly heard in fiction, from angry speakers, or on warning signs.',
+      'Lệnh cấm gay gắt "đừng có làm!" (行くな). Sắc thái rất mạnh, thường gặp trên biển cảnh báo hoặc trong phim truyện.',
+    ),
   },
   'conditional-ba': {
-    label: 'Conditional ば',
+    label: L('Conditional ば', 'Điều kiện ば'),
     ja: 'ば形',
-    hint: 'if one does',
-    usage:
+    hint: L('if one does', 'nếu làm'),
+    usage: L(
       '"If X, then Y" — a neutral, logical condition: 食べれば "if (you) eat". Common in proverbs and general truths.',
+      '"Nếu X thì Y", điều kiện mang tính logic hoặc giả định: 食べれば ("nếu ăn"). Thường gặp trong tục ngữ và quy luật chung.',
+    ),
   },
   'conditional-tara': {
-    label: 'Conditional たら',
+    label: L('Conditional たら', 'Điều kiện たら'),
     ja: 'たら形',
-    hint: 'if/when one does',
-    usage:
+    hint: L('if/when one does', 'nếu / khi làm'),
+    usage: L(
       'The most conversational "if/when": 食べたら "if/when (you) eat". Also sequences events — "after doing X".',
+      'Cách nói "nếu / khi" thông dụng nhất trong hội thoại: 食べたら ("nếu/khi ăn"). Cũng dùng để nối thứ tự "sau khi làm X".',
+    ),
   },
   tai: {
-    label: 'Desire',
+    label: L('Desire', 'Thể mong muốn'),
     ja: 'たい形',
-    hint: 'want to do',
-    usage:
+    hint: L('want to do', 'muốn làm'),
+    usage: L(
       '"Want to do" — 食べたい. Conjugates like an い-adjective; for someone else\'s desires use 〜たがる.',
+      '"Muốn làm" (食べたい). Chia tiếp như tính từ đuôi い; khi nói về mong muốn của người khác thì dùng 〜たがる.',
+    ),
   },
 }
 
@@ -291,18 +338,18 @@ export const NEGATIVE_FORMS: ReadonlySet<ConjugationForm> = new Set([
 
 /** Display grouping used by the detail page's conjugation table and quiz setup. */
 export const FORM_GROUPS: readonly { label: string; forms: readonly ConjugationForm[] }[] = [
-  { label: 'Basic', forms: ['non-past', 'non-past-polite', 'negative', 'negative-polite'] },
-  { label: 'Past', forms: ['past', 'past-polite', 'past-negative', 'past-negative-polite'] },
-  { label: 'Te form & stem', forms: ['te', 'te-negative', 'te-negative-naide', 'stem'] },
+  { label: L('Basic', 'Cơ bản'), forms: ['non-past', 'non-past-polite', 'negative', 'negative-polite'] },
+  { label: L('Past', 'Quá khứ'), forms: ['past', 'past-polite', 'past-negative', 'past-negative-polite'] },
+  { label: L('Te form & stem', 'Thể て & gốc từ'), forms: ['te', 'te-negative', 'te-negative-naide', 'stem'] },
   {
-    label: 'Potential, passive & causative',
+    label: L('Potential, passive & causative', 'Khả năng, bị động & sai khiến'),
     forms: ['potential', 'passive', 'causative', 'causative-passive'],
   },
   {
-    label: 'Volitional & commands',
+    label: L('Volitional & commands', 'Ý hướng & mệnh lệnh'),
     forms: ['volitional', 'volitional-polite', 'imperative', 'prohibitive'],
   },
-  { label: 'Conditional & desire', forms: ['conditional-ba', 'conditional-tara', 'tai'] },
+  { label: L('Conditional & desire', 'Điều kiện & mong muốn'), forms: ['conditional-ba', 'conditional-tara', 'tai'] },
 ] as const
 
 export const CLASS_LABELS: Record<VerbClass, string> = {
@@ -318,9 +365,9 @@ export const CLASS_LABELS: Record<VerbClass, string> = {
   v5m: 'Godan -mu',
   v5r: 'Godan -ru',
   'v5r-i': 'Godan -ru (ある)',
-  v5aru: 'Godan honorific',
+  v5aru: L('Godan honorific', 'Godan kính ngữ'),
   v1: 'Ichidan',
   'v1-s': 'Ichidan (くれる)',
-  vs: 'する verb',
-  vk: '来る verb',
+  vs: L('する verb', 'Động từ する'),
+  vk: L('来る verb', 'Động từ 来る'),
 }

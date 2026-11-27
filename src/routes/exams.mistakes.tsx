@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { loadExamManifest, toriJson } from '@/lib/tori/loader'
 import type { ExamFuriganaMap } from '@/lib/tori/exam-types'
+import { L } from '@/lib/lang'
 import { ExamShell } from '@/components/exams/ExamShell'
 import { MistakeNotebookView } from '@/components/exams/MistakeNotebookView'
 
@@ -26,7 +27,7 @@ function MistakesPage() {
     { section } = Route.useSearch(),
     navigate = Route.useNavigate()
   return (
-    <ExamShell title="Mistake Notebook">
+    <ExamShell title={L('Mistake Notebook', 'Sổ lỗi sai')}>
       <MistakeNotebookView
         manifest={manifest}
         furiganaMap={furiganaMap}

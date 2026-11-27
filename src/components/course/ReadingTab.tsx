@@ -10,6 +10,7 @@ import { ReadingPassage } from '@/components/course/ReadingPassage'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SegmentedTab, SegmentedTabs } from '@/components/ui/segmented-tabs'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import type {
   Bilingual,
@@ -67,7 +68,7 @@ function buildExercises(shard: ChapterShard): ReadingExercise[] {
     items.push({
       key,
       exercise,
-      label: `Exercise ${exercise}`,
+      label: L(`Exercise ${exercise}`, `Bài tập ${exercise}`),
       title: guide?.title,
       context: shard.reading.contexts[key],
       paragraphs,
@@ -81,7 +82,7 @@ function buildExercises(shard: ChapterShard): ReadingExercise[] {
     items.push({
       key: `${ch}-${exercise}`,
       exercise,
-      label: p.kind === 'practice' ? 'Extra Practice' : 'Review Mix',
+      label: p.kind === 'practice' ? L('Extra Practice', 'Luyện thêm') : L('Review Mix', 'Ôn tập tổng hợp'),
       title: p.title,
       context: p.context,
       paragraphs: p.paragraphs,
@@ -126,7 +127,7 @@ export function ReadingTab({
   if (!current) {
     return (
       <div className="py-12 text-center text-sm text-muted-foreground">
-        No reading passages in this chapter.
+        {L('No reading passages in this chapter.', 'Bài này chưa có bài đọc nào.')}
       </div>
     )
   }
@@ -135,7 +136,7 @@ export function ReadingTab({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="max-w-full overflow-x-auto">
-          <SegmentedTabs aria-label="Reading exercises">
+          <SegmentedTabs aria-label={L('Reading exercises', 'Bài tập đọc hiểu')}>
             {exercises.map((ex) => (
               <SegmentedTab
                 key={ex.key}
@@ -155,7 +156,7 @@ export function ReadingTab({
           aria-pressed={showFurigana}
           onClick={() => setReadingFurigana(!showFurigana)}
         >
-          {showFurigana ? 'Furigana: On' : 'Furigana: Off'}
+          {showFurigana ? L('Furigana: On', 'Furigana: Bật') : L('Furigana: Off', 'Furigana: Tắt')}
         </Button>
       </div>
 
@@ -175,11 +176,15 @@ export function ReadingTab({
           {current.context && (
             <dl className="grid gap-3 text-sm leading-relaxed sm:grid-cols-2">
               <div className="min-w-0">
-                <dt className="text-xs font-medium text-muted-foreground uppercase">Situation</dt>
+                <dt className="text-xs font-medium text-muted-foreground uppercase">
+                  {L('Situation', 'Tình huống')}
+                </dt>
                 <dd className="mt-1 break-words">{t(current.context.situation)}</dd>
               </div>
               <div className="min-w-0">
-                <dt className="text-xs font-medium text-muted-foreground uppercase">Read For</dt>
+                <dt className="text-xs font-medium text-muted-foreground uppercase">
+                  {L('Read For', 'Mục tiêu đọc')}
+                </dt>
                 <dd className="mt-1 break-words">{t(current.context.focus)}</dd>
               </div>
             </dl>
@@ -240,11 +245,12 @@ function QuestionCard({
     <section className="space-y-3 rounded-lg border bg-card p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-semibold">
-          Check Your Understanding{number !== undefined ? ` · Question ${number}` : ''}
+          {L('Check Your Understanding', 'Kiểm tra đọc hiểu')}
+          {number !== undefined ? L(` · Question ${number}`, ` · Câu ${number}`) : ''}
         </h3>
         {!showAnswer && (
           <Button variant="outline" size="xs" onClick={() => setRevealed(true)}>
-            Reveal Answer
+            {L('Reveal Answer', 'Xem đáp án')}
           </Button>
         )}
       </div>
@@ -289,15 +295,21 @@ function QuestionCard({
           {choice !== null && (
             <p className="font-medium">
               {isCorrect
-                ? 'Correct.'
-                : 'Not quite. Recheck the clues in the passage, or reveal the answer.'}
+                ? L('Correct.', 'Chính xác.')
+                : L(
+                    'Not quite. Recheck the clues in the passage, or reveal the answer.',
+                    'Chưa đúng. Hãy xem lại gợi ý trong bài hoặc mở đáp án.',
+                  )}
             </p>
           )}
           {showAnswer && (
             <>
               {choice === null && (
                 <p className="font-medium">
-                  Answer: {String.fromCharCode(96 + question.answer)}.
+                  {L(
+                    `Answer: ${String.fromCharCode(96 + question.answer)}.`,
+                    `Đáp án: ${String.fromCharCode(96 + question.answer)}.`,
+                  )}
                 </p>
               )}
               <p className="text-muted-foreground">{t(question.explanation)}</p>

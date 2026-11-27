@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { loadExamManifest, loadExamPaper, toriJson } from '@/lib/tori/loader'
 import type { ExamFuriganaMap, ExamSectionCode } from '@/lib/tori/exam-types'
+import { L } from '@/lib/lang'
 import { ExamShell } from '@/components/exams/ExamShell'
 import { ExamRunner } from '@/components/exams/ExamRunner'
 
@@ -29,7 +30,7 @@ function PaperPage() {
     paper.sectionMeta[0]?.code ??
     'vocab'
   return (
-    <ExamShell title="Exam Paper">
+    <ExamShell title={L('Exam Paper', 'Đề thi')}>
       <ExamRunner
         key={`${paper.id}:${section}:${drill}`}
         paper={paper}

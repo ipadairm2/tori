@@ -4,6 +4,7 @@ import { ExamCountdown } from '@/components/home/ExamCountdown'
 import { QuickAccess } from '@/components/home/QuickAccess'
 import { SyncNowButton } from '@/components/sync/SyncNowButton'
 import { Button } from '@/components/ui/button'
+import { L } from '@/lib/lang'
 import { useProgress } from '@/lib/progress/context'
 import { streakAtRisk, streakBroken } from '@/lib/progress/streak'
 import { cn } from '@/lib/utils'
@@ -47,7 +48,7 @@ function StatCard({
     <Link
       to="/progress"
       hash={hash || undefined}
-      title="open the progress page"
+      title={L('open the progress page', 'mở trang tiến độ')}
       className="fx block rounded-lg border p-4"
     >
       {inner}
@@ -78,7 +79,10 @@ function Dashboard() {
           <span className="cursor-block" aria-hidden />
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          A textbook course, JLPT exam prep, and a full dictionary.
+          {L(
+            'A textbook course, JLPT exam prep, and a full dictionary.',
+            'Giáo trình bài bản, luyện đề JLPT và từ điển đầy đủ.',
+          )}
         </p>
       </div>
 
@@ -88,33 +92,37 @@ function Dashboard() {
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
           <StatCard
             icon={Flame}
-            label="Day streak"
+            label={L('Day streak', 'Chuỗi ngày')}
             value={String(shownStreak)}
             sub={
               atRisk
-                ? 'at risk — study today!'
+                ? L('at risk — study today!', 'sắp mất chuỗi, hãy học hôm nay!')
                 : progress.streak.best > 0
-                  ? `best: ${progress.streak.best}`
-                  : 'do a quiz to start one'
+                  ? L(`best: ${progress.streak.best}`, `kỷ lục: ${progress.streak.best}`)
+                  : L('do a quiz to start one', 'làm bài luyện tập để bắt đầu')
             }
             highlight={shownStreak > 0 && !atRisk}
           />
           <StatCard
             icon={Target}
-            label="Accuracy"
+            label={L('Accuracy', 'Độ chính xác')}
             value={accuracy === null ? '—' : `${accuracy}%`}
-            sub={totalAnswers > 0 ? `${totalCorrect}/${totalAnswers} answers` : undefined}
+            sub={
+              totalAnswers > 0
+                ? L(`${totalCorrect}/${totalAnswers} answers`, `${totalCorrect}/${totalAnswers} câu`)
+                : undefined
+            }
             hash=""
           />
           <StatCard
             icon={BookOpen}
-            label="Words practiced"
+            label={L('Words practiced', 'Từ đã luyện')}
             value={String(verbsSeen)}
             hash="words"
           />
           <StatCard
             icon={ListChecks}
-            label="Sessions"
+            label={L('Sessions', 'Phiên học')}
             value={String(progress.sessions.length)}
             hash="sessions"
           />
@@ -126,13 +134,13 @@ function Dashboard() {
       {/* phones: full-width stacked; sm+: inline row */}
       <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
         <Button size="lg" asChild className="w-full sm:w-auto">
-          <Link to="/quiz">Start a Quiz</Link>
+          <Link to="/quiz">{L('Start a Quiz', 'Bắt đầu luyện tập')}</Link>
         </Button>
         <Button size="lg" variant="outline" asChild className="w-full sm:w-auto">
-          <Link to="/dictionary">Browse Dictionary</Link>
+          <Link to="/dictionary">{L('Browse Dictionary', 'Mở từ điển')}</Link>
         </Button>
         <Button size="lg" variant="outline" asChild className="w-full sm:w-auto">
-          <Link to="/progress">View Progress</Link>
+          <Link to="/progress">{L('View Progress', 'Xem tiến độ')}</Link>
         </Button>
       </div>
 

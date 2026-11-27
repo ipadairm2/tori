@@ -19,6 +19,7 @@ import { FORM_LABELS, type ConjugatedForm } from '@/lib/conjugation'
 import { pairFurigana } from '@/lib/data/furigana'
 import { loadVerbLevels } from '@/lib/data/loader'
 import type { VerbEntry } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { useProgress } from '@/lib/progress/context'
 import { requestAutoSync } from '@/lib/sync/bootstrap'
 import { parseConfig, sanitizeSearch } from '@/lib/quiz/config'
@@ -129,20 +130,27 @@ function QuizSessionPage() {
   const onNext = useCallback(() => dispatch({ type: 'next' }), [])
 
   if (state.phase === 'loading') {
-    return <div className="py-12 text-center text-sm text-muted-foreground">Loading…</div>
+    return (
+      <div className="py-12 text-center text-sm text-muted-foreground">
+        {L('Loading…', 'Đang tải…')}
+      </div>
+    )
   }
 
   if (state.questions.length === 0) {
     return (
       <div className="py-16 text-center">
         <p className="text-muted-foreground">
-          No verbs match this quiz setup — try different levels or verb types.
+          {L(
+            'No verbs match this quiz setup — try different levels or verb types.',
+            'Không có động từ nào khớp cài đặt này. Hãy thử cấp độ hoặc nhóm khác.',
+          )}
         </p>
         <Link
           to="/quiz"
           className="mt-3 inline-block text-primary underline-offset-2 hover:underline"
         >
-          Back to quiz setup
+          {L('Back to quiz setup', 'Quay lại cài đặt')}
         </Link>
       </div>
     )
@@ -167,9 +175,17 @@ function QuizSessionPage() {
       <div>
         <div className="flex justify-between text-xs text-muted-foreground">
           <span>
-            Question {state.index + 1} / {state.questions.length}
+            {L(
+              `Question ${state.index + 1} / ${state.questions.length}`,
+              `Câu ${state.index + 1} / ${state.questions.length}`,
+            )}
           </span>
-          <span>{state.results.filter((r) => r.correct).length} correct</span>
+          <span>
+            {L(
+              `${state.results.filter((r) => r.correct).length} correct`,
+              `Đúng ${state.results.filter((r) => r.correct).length}`,
+            )}
+          </span>
         </div>
         <div className="mt-1 h-1 overflow-hidden rounded-full bg-muted">
           {/* scaleX, not width: transform stays off the layout/paint path */}
@@ -183,9 +199,9 @@ function QuizSessionPage() {
           <Link
             to="/quiz"
             className="flex items-center gap-1 rounded-md px-1.5 py-1 text-xs text-muted-foreground transition-colors duration-100 hover:text-foreground"
-            title="Exit this quiz"
+            title={L('Exit this quiz', 'Thoát bài luyện tập')}
           >
-            <LogOut className="size-3.5 rotate-180" /> Exit
+            <LogOut className="size-3.5 rotate-180" /> {L('Exit', 'Thoát')}
           </Link>
           <QuizDisplayToggles display={display} onChange={setDisplay} />
         </div>

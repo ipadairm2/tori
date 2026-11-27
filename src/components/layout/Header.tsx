@@ -10,16 +10,17 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { CommandPalette } from '@/components/search/CommandPalette'
+import { L } from '@/lib/lang'
 import { cn } from '@/lib/utils'
 import { MobileNav } from './MobileNav'
 import { ThemeToggle } from './ThemeToggle'
 
 const NAV = [
-  { to: '/', label: 'Home', exact: true },
-  { to: '/course', label: 'Course' },
-  { to: '/reading', label: 'Reading' },
-  { to: '/exams', label: 'Exams' },
-  { to: '/dictionary', label: 'Dictionary' },
+  { to: '/', label: L('Home', 'Trang chủ'), exact: true },
+  { to: '/course', label: L('Course', 'Giáo trình') },
+  { to: '/reading', label: L('Reading', 'Đọc hiểu') },
+  { to: '/exams', label: L('Exams', 'Đề thi') },
+  { to: '/dictionary', label: L('Dictionary', 'Từ điển') },
   { to: '/kanji', label: 'Kanji' },
 ] as const
 
@@ -31,20 +32,20 @@ interface MenuEntry {
 
 /** Grouped nav dropdowns (Linear-style: name above, value line bold below). */
 const LANGUAGE_ITEMS: MenuEntry[] = [
-  { to: '/verbs', label: 'Verb Vocabulary', description: 'Every conjugation of every JLPT verb' },
-  { to: '/vocab', label: 'Non-Verb Vocabulary', description: 'Nouns, adjectives, adverbs, and more' },
-  { to: '/vocab/antonyms', label: 'Antonyms', description: 'Adjectives learned in opposite pairs' },
-  { to: '/grammar', label: 'Grammar Points', description: 'Every JLPT grammar pattern explained' },
-  { to: '/names', label: 'Proper Names', description: 'Search 743k names and places' },
-  { to: '/reference', label: 'Reference', description: 'Transitivity pairs, usage, homophones' },
-  { to: '/cheatsheet', label: 'Cheatsheet', description: 'Skimmable summaries for quick recall' },
-  { to: '/resources', label: 'Resources', description: 'Hand-picked sites for learning Japanese' },
+  { to: '/verbs', label: L('Verb Vocabulary', 'Từ vựng động từ'), description: L('Every conjugation of every JLPT verb', 'Các thể chia của mọi động từ JLPT') },
+  { to: '/vocab', label: L('Non-Verb Vocabulary', 'Từ vựng khác'), description: L('Nouns, adjectives, adverbs, and more', 'Danh từ, tính từ, trạng từ và nhiều loại khác') },
+  { to: '/vocab/antonyms', label: L('Antonyms', 'Từ trái nghĩa'), description: L('Adjectives learned in opposite pairs', 'Học tính từ theo cặp trái nghĩa') },
+  { to: '/grammar', label: L('Grammar Points', 'Ngữ pháp'), description: L('Every JLPT grammar pattern explained', 'Giải thích các mẫu ngữ pháp JLPT') },
+  { to: '/names', label: L('Proper Names', 'Tên riêng'), description: L('Search 743k names and places', 'Tìm 743k tên người và địa danh') },
+  { to: '/reference', label: L('Reference', 'Tra cứu'), description: L('Transitivity pairs, usage, homophones', 'Cặp tha/tự động từ, cách dùng, từ đồng âm') },
+  { to: '/cheatsheet', label: L('Cheatsheet', 'Tóm tắt'), description: L('Skimmable summaries for quick recall', 'Bảng tóm tắt ngắn gọn để nhớ nhanh') },
+  { to: '/resources', label: L('Resources', 'Tài liệu'), description: L('Hand-picked sites for learning Japanese', 'Các trang web chọn lọc để học tiếng Nhật') },
 ]
 
 const TOOLS_ITEMS: MenuEntry[] = [
-  { to: '/parser', label: 'Sentence Parser', description: 'Break down and translate a sentence' },
-  { to: '/quiz', label: 'Quiz', description: 'Practice conjugations and vocabulary' },
-  { to: '/progress', label: 'Progress', description: 'Streaks, accuracy, and weak spots' },
+  { to: '/parser', label: L('Sentence Parser', 'Phân tích câu'), description: L('Break down and translate a sentence', 'Tách từ và dịch câu tiếng Nhật') },
+  { to: '/quiz', label: L('Quiz', 'Luyện tập'), description: L('Practice conjugations and vocabulary', 'Luyện chia động từ và từ vựng') },
+  { to: '/progress', label: L('Progress', 'Tiến độ'), description: L('Streaks, accuracy, and weak spots', 'Chuỗi ngày, độ chính xác và điểm yếu') },
 ]
 
 const linkClass =
@@ -156,21 +157,24 @@ export function Header() {
             <NavLink key={item.to} {...item} />
           ))}
           <NavDropdown
-            label="Language"
+            label={L('Language', 'Ngôn ngữ')}
             items={LANGUAGE_ITEMS}
             activePrefixes={['/verbs', '/vocab', '/grammar', '/names', '/reference', '/cheatsheet', '/resources']}
           />
           <NavDropdown
-            label="Tools"
+            label={L('Tools', 'Công cụ')}
             items={TOOLS_ITEMS}
             activePrefixes={['/parser', '/quiz', '/progress']}
           />
         </nav>
         <div className="ml-auto flex items-center gap-0.5">
           <CommandPalette />
-          <GlossToggle />
+          {/* phones: the switch sits in the menu drawer; the header row has no room for it */}
+          <span className="hidden sm:contents">
+            <GlossToggle />
+          </span>
           <ThemeToggle />
-          <Button variant="ghost" size="icon" asChild title="Settings" aria-label="Settings">
+          <Button variant="ghost" size="icon" asChild title={L('Settings', 'Cài đặt')} aria-label={L('Settings', 'Cài đặt')}>
             <Link to="/settings" activeProps={{ className: 'bg-secondary' }}>
               <Settings className="size-4" />
             </Link>

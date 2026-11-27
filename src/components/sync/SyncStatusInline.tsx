@@ -5,6 +5,7 @@
  */
 import { Link } from '@tanstack/react-router'
 import { AlertTriangle, Cloud, RefreshCw } from 'lucide-react'
+import { L } from '@/lib/lang'
 import { useSyncStatus } from '@/lib/sync/status-store'
 import { cn } from '@/lib/utils'
 
@@ -18,13 +19,13 @@ export function SyncStatusInline({ className }: { className?: string }) {
     case 'connecting':
       return (
         <span className={cn(base, 'text-muted-foreground')}>
-          <RefreshCw className="size-3.5 motion-safe:animate-spin" /> Syncing to Drive…
+          <RefreshCw className="size-3.5 motion-safe:animate-spin" /> {L('Syncing to Drive…', 'Đang đồng bộ Drive…')}
         </span>
       )
     case 'synced':
       return (
         <span className={cn(base, 'text-muted-foreground')}>
-          <Cloud className="size-3.5" /> Synced to Drive
+          <Cloud className="size-3.5" /> {L('Synced to Drive', 'Đã đồng bộ Drive')}
         </span>
       )
     case 'pending-decision':
@@ -33,19 +34,19 @@ export function SyncStatusInline({ className }: { className?: string }) {
           to="/settings"
           className={cn(base, 'text-muted-foreground underline-offset-2 hover:underline')}
         >
-          <AlertTriangle className="size-3.5" /> Drive sync — decision needed
+          <AlertTriangle className="size-3.5" /> {L('Drive sync — decision needed', 'Đồng bộ Drive: cần xác nhận')}
         </Link>
       )
     case 'needs-reauth':
       return (
         <Link to="/settings" className={cn(base, 'text-muted-foreground underline-offset-2 hover:underline')}>
-          <AlertTriangle className="size-3.5" /> Drive sync — sign-in needed
+          <AlertTriangle className="size-3.5" /> {L('Drive sync — sign-in needed', 'Đồng bộ Drive: cần đăng nhập')}
         </Link>
       )
     case 'error':
       return (
         <Link to="/settings" className={cn(base, 'text-muted-foreground underline-offset-2 hover:underline')}>
-          <AlertTriangle className="size-3.5" /> Drive sync paused
+          <AlertTriangle className="size-3.5" /> {L('Drive sync paused', 'Đồng bộ Drive tạm dừng')}
         </Link>
       )
   }

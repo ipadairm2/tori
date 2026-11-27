@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { StrokeOrder } from '@/components/kanji/StrokeOrder'
 import { findKanjiChars } from '@/lib/data/loader'
 import type { KanjiEntry } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { LevelBadge } from './VerbBadges'
 
 export function KanjiBreakdown({ chars }: { chars: string[] }) {
@@ -19,7 +20,7 @@ export function KanjiBreakdown({ chars }: { chars: string[] }) {
 
   if (chars.length === 0) return null
   if (!kanji) {
-    return <div className="py-4 text-sm text-muted-foreground">Loading kanji…</div>
+    return <div className="py-4 text-sm text-muted-foreground">{L('Loading kanji…', 'Đang tải Kanji…')}</div>
   }
 
   const entries = chars.map((c) => kanji[c]).filter(Boolean)
@@ -58,10 +59,13 @@ export function KanjiBreakdown({ chars }: { chars: string[] }) {
                 )}
               </dl>
               <div className="mt-1.5 text-sm text-muted-foreground">
-                {entry.strokes} strokes
-                {entry.freq ? ` · freq #${entry.freq}` : ''}
+                {L(`${entry.strokes} strokes`, `${entry.strokes} nét`)}
+                {entry.freq ? L(` · freq #${entry.freq}`, ` · tần suất #${entry.freq}`) : ''}
                 {entry.components && entry.components.length > 1 && (
-                  <span lang="ja"> · parts: {entry.components.join(' ')}</span>
+                  <span lang="ja">
+                    {L(' · parts: ', ' · bộ: ')}
+                    {entry.components.join(' ')}
+                  </span>
                 )}
               </div>
             </div>

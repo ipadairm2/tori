@@ -55,6 +55,7 @@ import {
 } from '@/lib/ocr/preprocess'
 import { getOcrScanPlan, shouldTrimLightMargins } from '@/lib/ocr/scan-plan'
 import type { OcrDirection, OcrLayout, OcrModel } from '@/lib/ocr/types'
+import { L } from '@/lib/lang'
 import { cn } from '@/lib/utils'
 
 type OcrStatus =
@@ -132,8 +133,8 @@ export default function OcrPanel({
   const model: OcrModel =
     dir === 'en' ? 'eng' : effectiveDirection === 'vertical' ? 'jpn_vert' : 'jpn'
   const maxLen = dir === 'en' ? MAX_EN_SENTENCE_LEN : MAX_SENTENCE_LEN
-  const langLabel = dir === 'en' ? 'English' : 'Japanese'
-  const modelLabel = model === 'jpn_vert' ? 'Vertical Japanese' : langLabel
+  const langLabel = dir === 'en' ? L('English', 'tiếng Anh') : L('Japanese', 'tiếng Nhật')
+  const modelLabel = model === 'jpn_vert' ? L('Vertical Japanese', 'tiếng Nhật dọc') : langLabel
 
   const [status, setStatus] = useState<OcrStatus>({ phase: 'idle' })
   const [scanning, setScanning] = useState(false)
@@ -405,9 +406,19 @@ export default function OcrPanel({
           return
         }
       }
-      setPasteHint('No image on the clipboard — copy one first.')
+      setPasteHint(
+        L(
+          'No image on the clipboard — copy one first.',
+          'Bộ nhớ tạm chưa có ảnh, hãy sao chép ảnh trước.',
+        ),
+      )
     } catch {
-      setPasteHint('Clipboard access was denied — press Ctrl+V instead.')
+      setPasteHint(
+        L(
+          'Clipboard access was denied — press Ctrl+V instead.',
+          'Không truy cập được bộ nhớ tạm, hãy nhấn Ctrl+V.',
+        ),
+      )
     }
   }
 
@@ -448,8 +459,11 @@ export default function OcrPanel({
           variant="ghost"
           size="icon-xs"
           onClick={onClose}
-          aria-label="Back to Text"
-          title="Back to typing (the scanned image is kept)"
+          aria-label={L('Back to Text', 'Quay lại nhập chữ')}
+          title={L(
+            'Back to typing (the scanned image is kept)',
+            'Quay lại gõ chữ (ảnh đã quét vẫn được giữ)',
+          )}
           className="size-12 text-muted-foreground sm:size-6"
         >
           <ArrowLeft />
@@ -467,33 +481,36 @@ export default function OcrPanel({
             variant="outline"
             size="xs"
             onClick={pasteFromClipboard}
-            aria-label="Paste Image"
+            aria-label={L('Paste Image', 'Dán ảnh')}
             disabled={scanning || !CAN_READ_CLIPBOARD}
             className="h-7 w-full sm:w-auto"
             title={
               CAN_READ_CLIPBOARD
-                ? 'read an image from the clipboard'
-                : "this browser doesn't allow reading images from a script — press Ctrl+V instead"
+                ? L('read an image from the clipboard', 'đọc ảnh từ bộ nhớ tạm')
+                : L(
+                    "this browser doesn't allow reading images from a script — press Ctrl+V instead",
+                    'trình duyệt không cho đọc ảnh tự động, hãy nhấn Ctrl+V',
+                  )
             }
           >
-            <ClipboardPaste /> Paste Image
+            <ClipboardPaste /> {L('Paste Image', 'Dán ảnh')}
           </Button>
           <Button
             variant="outline"
             size="xs"
             onClick={openCamera}
-            aria-label="Open Camera"
+            aria-label={L('Open Camera', 'Mở máy ảnh')}
             disabled={scanning || CAMERA === 'none'}
             className="h-7 w-full sm:w-auto"
             title={
               CAMERA !== 'none'
-                ? 'take a photo of the text'
+                ? L('take a photo of the text', 'chụp ảnh đoạn chữ')
                 : typeof window !== 'undefined' && !window.isSecureContext
-                  ? 'the camera needs a secure (https) connection'
-                  : 'no camera access available in this browser'
+                  ? L('the camera needs a secure (https) connection', 'máy ảnh cần kết nối bảo mật (https)')
+                  : L('no camera access available in this browser', 'trình duyệt này không hỗ trợ máy ảnh')
             }
           >
-            <Camera /> Open Camera
+            <Camera /> {L('Open Camera', 'Mở máy ảnh')}
           </Button>
         </div>
       </div>
@@ -519,10 +536,10 @@ export default function OcrPanel({
           <span className="flex flex-col items-center gap-2 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-150 motion-safe:ease-snap">
             <CheckCircle2 className="size-8 text-success" />
             <span className="text-sm font-medium">
-              Scanned — {status.chars} characters added
+              {L(`Scanned — ${status.chars} characters added`, `Đã quét, thêm ${status.chars} ký tự`)}
             </span>
             <span className="text-xs text-muted-foreground">
-              breaking the sentence down below
+              {L('breaking the sentence down below', 'đang phân tích câu ở bên dưới')}
             </span>
           </span>
         ) : (
@@ -534,10 +551,13 @@ export default function OcrPanel({
               )}
             />
             <span className="text-sm font-medium">
-              {dragOver ? 'Drop to scan' : 'Drop an image here'}
+              {dragOver ? L('Drop to scan', 'Thả để quét') : L('Drop an image here', 'Thả ảnh vào đây')}
             </span>
             <span className="text-xs text-pretty text-muted-foreground">
-              Click to browse · Ctrl+V pastes · {langLabel} text only
+              {L(
+                `Click to browse · Ctrl+V pastes · ${langLabel} text only`,
+                `Nhấn để chọn ảnh · Ctrl+V để dán · chỉ chữ ${langLabel}`,
+              )}
             </span>
           </>
         )}
@@ -545,11 +565,14 @@ export default function OcrPanel({
 
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
         <p className="text-xs text-pretty text-muted-foreground">
-          Best on clear printed text. Furigana should be excluded.
+          {L(
+            'Best on clear printed text. Furigana should be excluded.',
+            'Hiệu quả nhất với chữ in rõ nét. Nên cắt bỏ phần furigana.',
+          )}
         </p>
         <label className="flex shrink-0 cursor-pointer items-center gap-1.5 text-xs text-muted-foreground">
           <Checkbox checked={cropFirst} onCheckedChange={toggleCropFirst} />
-          Crop Confirmation
+          {L('Crop Confirmation', 'Xác nhận vùng cắt')}
         </label>
       </div>
 
@@ -558,41 +581,67 @@ export default function OcrPanel({
       {status.phase === 'engine' && (
         <StatusRow>
           <IndeterminateBar />
-          Preparing the recognizer… (one-time, cached afterwards)
+          {L(
+            'Preparing the recognizer… (one-time, cached afterwards)',
+            'Đang chuẩn bị bộ nhận dạng… (chỉ một lần, sau đó được lưu đệm)',
+          )}
         </StatusRow>
       )}
       {status.phase === 'model' && (
         <StatusRow>
           {status.total > 0 ? <ProgressBar value={status.done / status.total} /> : <IndeterminateBar />}
-          Downloading the {modelLabel} model…
-          {status.total > 0 && ` ${MB(status.done)}/${MB(status.total)} MB`} (one-time, cached
-          afterwards)
+          {L(
+            <>
+              Downloading the {modelLabel} model…
+              {status.total > 0 && ` ${MB(status.done)}/${MB(status.total)} MB`} (one-time, cached
+              afterwards)
+            </>,
+            <>
+              Đang tải mô hình {modelLabel}…
+              {status.total > 0 && ` ${MB(status.done)}/${MB(status.total)} MB`} (chỉ một lần, sau
+              đó được lưu đệm)
+            </>,
+          )}
         </StatusRow>
       )}
       {status.phase === 'recognizing' && (
         <StatusRow thumb={preview}>
           <ProgressBar value={status.progress / 100} />
-          Reading text… {status.progress}%
+          {L(`Reading text… ${status.progress}%`, `Đang đọc chữ… ${status.progress}%`)}
         </StatusRow>
       )}
       {status.phase === 'empty' && (
-        <StatusRow thumb={preview}>No {langLabel} text was found in the image.</StatusRow>
+        <StatusRow thumb={preview}>
+          {L(`No ${langLabel} text was found in the image.`, `Không tìm thấy chữ ${langLabel} trong ảnh.`)}
+        </StatusRow>
       )}
       {status.phase === 'over-limit' && (
         <StatusRow thumb={preview}>
           <span className="text-destructive">
-            Found {status.length} characters — over the {maxLen} limit. Go
-            Back to Text to trim it, then Break Down.
+            {L(
+              `Found ${status.length} characters — over the ${maxLen} limit. Go Back to Text to trim it, then Break Down.`,
+              `Tìm thấy ${status.length} ký tự, vượt giới hạn ${maxLen}. Hãy quay lại phần nhập chữ để rút gọn rồi phân tích.`,
+            )}
           </span>
         </StatusRow>
       )}
       {status.phase === 'error' && (
         <p className="text-xs text-destructive">
           {status.kind === 'engine' &&
-            'The recognizer couldn’t be downloaded — check your connection and try again.'}
+            L(
+              'The recognizer couldn’t be downloaded — check your connection and try again.',
+              'Không tải được bộ nhận dạng, hãy kiểm tra kết nối và thử lại.',
+            )}
           {status.kind === 'decode' &&
-            'This image format couldn’t be read — try a JPEG or PNG (iPhone HEIC photos may need converting).'}
-          {status.kind === 'recognize' && 'Text recognition failed — try another image.'}
+            L(
+              'This image format couldn’t be read — try a JPEG or PNG (iPhone HEIC photos may need converting).',
+              'Không đọc được định dạng ảnh này, hãy thử JPEG hoặc PNG (ảnh HEIC trên iPhone có thể cần chuyển đổi).',
+            )}
+          {status.kind === 'recognize' &&
+            L(
+              'Text recognition failed — try another image.',
+              'Nhận dạng chữ thất bại, hãy thử ảnh khác.',
+            )}
         </p>
       )}
 
@@ -607,13 +656,13 @@ export default function OcrPanel({
             <ChevronDown
               className={cn('size-3.5 transition-transform duration-100', reviewOpen && 'rotate-180')}
             />
-            Review last scan
+            {L('Review last scan', 'Xem lại lần quét trước')}
           </button>
           {reviewOpen && (
             <div className="mt-2 space-y-2 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-100">
               <img
                 src={lastScan.url}
-                alt="The scanned image"
+                alt={L('The scanned image', 'Ảnh đã quét')}
                 className="max-h-56 w-auto max-w-full rounded-md border object-contain"
               />
               {/* one row for both actions — splitting them (rescan under the
@@ -631,9 +680,12 @@ export default function OcrPanel({
                       layout: lastScan.options.layout,
                     })
                   }
-                  title="crop this image further and scan it again"
+                  title={L(
+                    'crop this image further and scan it again',
+                    'cắt lại ảnh này và quét lại',
+                  )}
                 >
-                  <CropIcon className="size-3.5" /> Crop &amp; Rescan
+                  <CropIcon className="size-3.5" /> {L('Crop & Rescan', 'Cắt & quét lại')}
                 </Button>
                 {lastScan.raw.trim() !== '' && (
                   <Button
@@ -641,19 +693,28 @@ export default function OcrPanel({
                     size="sm"
                     className="h-6 px-2 text-xs"
                     onClick={() => onUseRaw(lastScan.raw)}
-                    title="put this raw text into the input box for editing"
+                    title={L(
+                      'put this raw text into the input box for editing',
+                      'đưa văn bản thô này vào ô nhập để chỉnh sửa',
+                    )}
                   >
-                    <TextCursorInput className="size-3.5" /> Use as Input
+                    <TextCursorInput className="size-3.5" /> {L('Use as Input', 'Dùng làm đầu vào')}
                   </Button>
                 )}
               </div>
               <div>
                 <div className="flex items-center gap-1">
                   <p className="text-xs text-muted-foreground">
-                    Raw detected text (before filtering):
+                    {L(
+                      'Raw detected text (before filtering):',
+                      'Văn bản thô nhận dạng được (trước khi lọc):',
+                    )}
                   </p>
                   {lastScan.raw.trim() !== '' && (
-                    <CopyButton text={lastScan.raw} label="Copy the raw detected text" />
+                    <CopyButton
+                      text={lastScan.raw}
+                      label={L('Copy the raw detected text', 'Sao chép văn bản thô')}
+                    />
                   )}
                 </div>
                 {lastScan.raw.trim() ? (
@@ -664,7 +725,9 @@ export default function OcrPanel({
                     {lastScan.raw}
                   </p>
                 ) : (
-                  <p className="mt-2 text-xs text-muted-foreground">(nothing was detected)</p>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {L('(nothing was detected)', '(không nhận dạng được gì)')}
+                  </p>
                 )}
               </div>
             </div>
@@ -718,25 +781,33 @@ export default function OcrPanel({
       <Dialog open={verticalConfirmOpen} onOpenChange={setVerticalConfirmOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Enable Vertical Scanning?</DialogTitle>
+            <DialogTitle>{L('Enable Vertical Scanning?', 'Bật quét chữ dọc?')}</DialogTitle>
             <DialogDescription className="text-pretty">
-              Vertical Japanese uses a separate on-device recognition model.
-              It downloads only after you enable this direction.
+              {L(
+                'Vertical Japanese uses a separate on-device recognition model. It downloads only after you enable this direction.',
+                'Chữ Nhật viết dọc dùng một mô hình nhận dạng riêng trên thiết bị. Mô hình chỉ được tải khi bạn bật hướng này.',
+              )}
             </DialogDescription>
           </DialogHeader>
           <div className="rounded-md border bg-muted/30 p-3">
             <p className="text-sm font-medium">
-              One-time download: {MB(VERTICAL_MODEL_BYTES)}&nbsp;MB
+              {L(
+                <>One-time download: {MB(VERTICAL_MODEL_BYTES)}&nbsp;MB</>,
+                <>Tải một lần: {MB(VERTICAL_MODEL_BYTES)}&nbsp;MB</>,
+              )}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Cached by your browser for later scans. Images remain on this device.
+              {L(
+                'Cached by your browser for later scans. Images remain on this device.',
+                'Trình duyệt sẽ lưu đệm cho các lần sau. Ảnh luôn ở lại trên thiết bị của bạn.',
+              )}
             </p>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setVerticalConfirmOpen(false)}>
-              Cancel
+              {L('Cancel', 'Hủy')}
             </Button>
-            <Button onClick={confirmVertical}>Download &amp; Enable</Button>
+            <Button onClick={confirmVertical}>{L('Download & Enable', 'Tải & bật')}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -756,7 +827,7 @@ function DirectionControl({
   className?: string
 }) {
   return (
-    <SegmentedTabs aria-label="Text direction" size="compact" className={className}>
+    <SegmentedTabs aria-label={L('Text direction', 'Hướng chữ')} size="compact" className={className}>
       {(['horizontal', 'vertical'] as const).map((option) => (
         <SegmentedTab
           key={option}
@@ -765,7 +836,9 @@ function DirectionControl({
           onClick={() => onChange(option)}
           className="flex-1"
         >
-          {option === 'horizontal' ? 'Horizontal Text' : 'Vertical Text'}
+          {option === 'horizontal'
+            ? L('Horizontal Text', 'Chữ ngang')
+            : L('Vertical Text', 'Chữ dọc')}
         </SegmentedTab>
       ))}
     </SegmentedTabs>
@@ -882,10 +955,15 @@ function OcrCropDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <CropIcon className="size-4 text-primary" />{' '}
-            {pending?.rescan ? 'Crop Before Rescan' : 'Crop Before Scanning'}
+            {pending?.rescan
+              ? L('Crop Before Rescan', 'Cắt trước khi quét lại')
+              : L('Crop Before Scanning', 'Cắt trước khi quét')}
           </DialogTitle>
           <DialogDescription className="text-pretty">
-            Drag the corners to crop. Rotate sideways photos upright first.
+            {L(
+              'Drag the corners to crop. Rotate sideways photos upright first.',
+              'Kéo các góc để cắt. Xoay thẳng ảnh bị nghiêng trước khi quét.',
+            )}
           </DialogDescription>
         </DialogHeader>
         {/* the height cap lives on ReactCrop's root: its stylesheet gives
@@ -894,7 +972,7 @@ function OcrCropDialog({
         {pending && (
           <div className="flex min-h-24 items-center justify-center">
             {rotating ? (
-              <p className="text-xs text-muted-foreground">Rotating…</p>
+              <p className="text-xs text-muted-foreground">{L('Rotating…', 'Đang xoay…')}</p>
             ) : (
               <ReactCrop
                 crop={crop}
@@ -904,7 +982,7 @@ function OcrCropDialog({
               >
                 <img
                   src={rotatedUrl ?? pending.url}
-                  alt="The image about to be scanned"
+                  alt={L('The image about to be scanned', 'Ảnh sắp quét')}
                   className="w-auto max-w-full rounded-md"
                   onError={onDecodeError}
                 />
@@ -923,9 +1001,9 @@ function OcrCropDialog({
                 setCrop(FULL_CROP) // axes swap — the old selection is meaningless
               }}
               className="h-7"
-              title="rotate the image 90° clockwise"
+              title={L('rotate the image 90° clockwise', 'xoay ảnh 90° theo chiều kim đồng hồ')}
             >
-              <RotateCw /> Rotate
+              <RotateCw /> {L('Rotate', 'Xoay')}
             </Button>
             {showDirection && (
               <DirectionControl
@@ -937,11 +1015,13 @@ function OcrCropDialog({
             )}
           </div>
           {turns !== 0 && (
-            <span className="text-xs text-muted-foreground">rotated {turns * 90}°</span>
+            <span className="text-xs text-muted-foreground">
+              {L(`rotated ${turns * 90}°`, `đã xoay ${turns * 90}°`)}
+            </span>
           )}
           {pending?.rescan && (
             <span className="text-xs text-pretty text-muted-foreground">
-              Replaces the stored scan.
+              {L('Replaces the stored scan.', 'Sẽ thay thế bản quét đang lưu.')}
             </span>
           )}
         </div>
@@ -953,7 +1033,7 @@ function OcrCropDialog({
             onClick={() => setAdvancedOpen((open) => !open)}
             className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 text-left text-sm font-medium transition-colors duration-100 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Advanced Settings
+            {L('Advanced Settings', 'Cài đặt nâng cao')}
             <ChevronDown
               className={cn(
                 'size-4 text-muted-foreground transition-transform duration-100',
@@ -963,19 +1043,23 @@ function OcrCropDialog({
           </button>
           {advancedOpen && (
             <fieldset id="ocr-advanced-settings" className="space-y-2 border-t p-3">
-              <legend className="sr-only">Advanced OCR settings</legend>
-              <p className="text-sm font-medium">Layout Analysis</p>
-              <div role="radiogroup" aria-label="Layout analysis" className="grid gap-2 sm:grid-cols-2">
+              <legend className="sr-only">{L('Advanced OCR settings', 'Cài đặt OCR nâng cao')}</legend>
+              <p className="text-sm font-medium">{L('Layout Analysis', 'Phân tích bố cục')}</p>
+              <div
+                role="radiogroup"
+                aria-label={L('Layout analysis', 'Phân tích bố cục')}
+                className="grid gap-2 sm:grid-cols-2"
+              >
                 <LayoutOption
                   checked={layout === 'block'}
-                  title="Cropped Text Block"
-                  description="Recommended for one text box."
+                  title={L('Cropped Text Block', 'Khối chữ đã cắt')}
+                  description={L('Recommended for one text box.', 'Khuyên dùng cho một vùng chữ.')}
                   onSelect={() => setLayout('block')}
                 />
                 <LayoutOption
                   checked={layout === 'auto'}
-                  title="Automatic"
-                  description="Lets the recognizer infer the layout."
+                  title={L('Automatic', 'Tự động')}
+                  description={L('Lets the recognizer infer the layout.', 'Để bộ nhận dạng tự suy đoán bố cục.')}
                   onSelect={() => setLayout('auto')}
                 />
               </div>
@@ -984,10 +1068,10 @@ function OcrCropDialog({
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={onCancel}>
-            Cancel
+            {L('Cancel', 'Hủy')}
           </Button>
           <Button disabled={rotating} onClick={() => onConfirm(crop, turns, layout)}>
-            <ScanText /> Scan
+            <ScanText /> {L('Scan', 'Quét')}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -1107,15 +1191,19 @@ function OcrCameraDialog({
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Take a Photo</DialogTitle>
+          <DialogTitle>{L('Take a Photo', 'Chụp ảnh')}</DialogTitle>
           <DialogDescription>
-            Fill the frame with the text, then capture. The photo is scanned on
-            this device and never uploaded.
+            {L(
+              'Fill the frame with the text, then capture. The photo is scanned on this device and never uploaded.',
+              'Canh chữ gọn trong khung hình rồi chụp. Ảnh được quét ngay trên thiết bị, không tải lên máy chủ.',
+            )}
           </DialogDescription>
         </DialogHeader>
 
         {phase === 'starting' && (
-          <p className="text-sm text-muted-foreground">Waiting for camera permission…</p>
+          <p className="text-sm text-muted-foreground">
+            {L('Waiting for camera permission…', 'Đang chờ quyền truy cập máy ảnh…')}
+          </p>
         )}
         {phase === 'streaming' && (
           // playsInline is mandatory on iOS — without it the stream
@@ -1132,29 +1220,42 @@ function OcrCameraDialog({
         )}
         {phase === 'denied' && (
           <p className="text-sm text-destructive">
-            Camera permission was denied — allow it in your browser&apos;s site
-            settings, or upload a photo instead.
+            {L(
+              <>
+                Camera permission was denied — allow it in your browser&apos;s site
+                settings, or upload a photo instead.
+              </>,
+              <>
+                Quyền máy ảnh bị từ chối, hãy bật lại trong cài đặt trang của trình duyệt
+                hoặc tải ảnh lên.
+              </>,
+            )}
           </p>
         )}
         {phase === 'no-device' && (
           <p className="text-sm text-muted-foreground">
-            No camera was found on this device.
+            {L('No camera was found on this device.', 'Không tìm thấy máy ảnh trên thiết bị này.')}
           </p>
         )}
         {phase === 'failed' && (
-          <p className="text-sm text-destructive">The camera couldn&apos;t be started.</p>
+          <p className="text-sm text-destructive">
+            {L(
+              <>The camera couldn&apos;t be started.</>,
+              <>Không thể bật máy ảnh.</>,
+            )}
+          </p>
         )}
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            Cancel
+            {L('Cancel', 'Hủy')}
           </Button>
-          {phase === 'streaming' && <Button onClick={capture}>Capture</Button>}
+          {phase === 'streaming' && <Button onClick={capture}>{L('Capture', 'Chụp')}</Button>}
           {(phase === 'denied' || phase === 'no-device') && (
-            <Button onClick={onUploadInstead}>Upload Instead</Button>
+            <Button onClick={onUploadInstead}>{L('Upload Instead', 'Tải ảnh lên')}</Button>
           )}
           {phase === 'failed' && (
-            <Button onClick={() => setAttempt((a) => a + 1)}>Try Again</Button>
+            <Button onClick={() => setAttempt((a) => a + 1)}>{L('Try Again', 'Thử lại')}</Button>
           )}
         </DialogFooter>
       </DialogContent>

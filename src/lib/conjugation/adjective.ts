@@ -1,5 +1,7 @@
 /** Inflection of い- and な-adjectives (past, negative, te, adverbial…). */
 
+import { L } from '../lang'
+
 export type AdjectiveForm =
   | 'non-past'
   | 'non-past-polite'
@@ -35,18 +37,30 @@ export interface AdjectiveFormLabel {
 }
 
 export const ADJECTIVE_FORM_LABELS: Record<AdjectiveForm, AdjectiveFormLabel> = {
-  'non-past': { label: 'Non-past', hint: 'is …' },
-  'non-past-polite': { label: 'Non-past polite', hint: 'is … (polite)' },
-  negative: { label: 'Negative', hint: 'is not …' },
-  'negative-polite': { label: 'Negative polite', hint: 'is not … (polite)' },
-  past: { label: 'Past', hint: 'was …' },
-  'past-polite': { label: 'Past polite', hint: 'was … (polite)' },
-  'past-negative': { label: 'Past negative', hint: 'was not …' },
-  'past-negative-polite': { label: 'Past negative polite', hint: 'was not … (polite)' },
-  te: { label: 'Te form', hint: '… and…' },
-  adverbial: { label: 'Adverbial', hint: '…ly' },
-  'conditional-ba': { label: 'Conditional', hint: 'if …' },
-  attributive: { label: 'Before a noun', hint: '… + noun' },
+  'non-past': { label: L('Non-past', 'Hiện tại'), hint: L('is …', 'là …') },
+  'non-past-polite': {
+    label: L('Non-past polite', 'Hiện tại lịch sự'),
+    hint: L('is … (polite)', 'là … (lịch sự)'),
+  },
+  negative: { label: L('Negative', 'Phủ định'), hint: L('is not …', 'không …') },
+  'negative-polite': {
+    label: L('Negative polite', 'Phủ định lịch sự'),
+    hint: L('is not … (polite)', 'không … (lịch sự)'),
+  },
+  past: { label: L('Past', 'Quá khứ'), hint: L('was …', 'đã …') },
+  'past-polite': {
+    label: L('Past polite', 'Quá khứ lịch sự'),
+    hint: L('was … (polite)', 'đã … (lịch sự)'),
+  },
+  'past-negative': { label: L('Past negative', 'Quá khứ phủ định'), hint: L('was not …', 'đã không …') },
+  'past-negative-polite': {
+    label: L('Past negative polite', 'Quá khứ phủ định lịch sự'),
+    hint: L('was not … (polite)', 'đã không … (lịch sự)'),
+  },
+  te: { label: L('Te form', 'Thể て'), hint: L('… and…', '… và…') },
+  adverbial: { label: L('Adverbial', 'Trạng từ'), hint: L('…ly', 'một cách …') },
+  'conditional-ba': { label: L('Conditional', 'Điều kiện'), hint: L('if …', 'nếu …') },
+  attributive: { label: L('Before a noun', 'Bổ nghĩa danh từ'), hint: L('… + noun', '… + danh từ') },
 }
 
 interface AdjectiveSurfaces {

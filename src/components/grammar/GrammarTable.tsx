@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
+import { L } from '@/lib/lang'
 import { rowClickGuard } from '@/lib/row-click'
 import type { GrammarEntry } from '@/lib/data/types'
 
@@ -17,7 +18,10 @@ export function GrammarTable({ entries }: { entries: GrammarEntry[] }) {
   if (entries.length === 0) {
     return (
       <div className="rounded-lg border border-dashed py-12 text-center text-sm text-muted-foreground">
-        No grammar points match — try widening the level filter or changing the search.
+        {L(
+          'No grammar points match — try widening the level filter or changing the search.',
+          'Không có mẫu ngữ pháp nào khớp. Thử mở rộng cấp độ hoặc đổi từ khóa.',
+        )}
       </div>
     )
   }
@@ -28,10 +32,10 @@ export function GrammarTable({ entries }: { entries: GrammarEntry[] }) {
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="sticky top-12 z-10 border-b bg-background text-left text-xs text-muted-foreground">
-            <th className="py-1.5 pr-2 font-medium">Grammar</th>
+            <th className="py-1.5 pr-2 font-medium">{L('Grammar', 'Ngữ pháp')}</th>
             <th className="hidden py-1.5 pr-2 font-medium sm:table-cell">Romaji</th>
-            <th className="py-1.5 pr-2 font-medium">Meaning</th>
-            <th className="py-1.5 font-medium">Level</th>
+            <th className="py-1.5 pr-2 font-medium">{L('Meaning', 'Nghĩa')}</th>
+            <th className="py-1.5 font-medium">{L('Level', 'Cấp độ')}</th>
           </tr>
         </thead>
         <tbody>
@@ -69,11 +73,14 @@ export function GrammarTable({ entries }: { entries: GrammarEntry[] }) {
       </table>
       <div className="flex items-center justify-between py-3 text-xs text-muted-foreground">
         <span>
-          {Math.min(visible, entries.length)} of {entries.length} grammar points
+          {L(
+            `${Math.min(visible, entries.length)} of ${entries.length} grammar points`,
+            `${Math.min(visible, entries.length)} / ${entries.length} mẫu ngữ pháp`,
+          )}
         </span>
         {entries.length > visible && (
           <Button variant="outline" size="sm" onClick={() => setVisible((v) => v + PAGE)}>
-            Show More
+            {L('Show More', 'Xem thêm')}
           </Button>
         )}
       </div>

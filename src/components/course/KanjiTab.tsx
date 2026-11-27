@@ -4,6 +4,7 @@ import { RubyPair } from '@/components/course/ReadingFurigana'
 import { Badge } from '@/components/ui/badge'
 import { SearchBox } from '@/components/verbs/SearchBox'
 import { foldVi, normalizeQuery } from '@/lib/data/search'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import type { ChapterShard, KanjiGroup } from '@/lib/tori/types'
 
@@ -56,7 +57,7 @@ export function KanjiTab({
   if (shard.kanji.length === 0) {
     return (
       <div className="py-12 text-center text-sm text-muted-foreground">
-        No kanji groups in this chapter.
+        {L('No kanji groups in this chapter.', 'Bài này chưa có nhóm Kanji nào.')}
       </div>
     )
   }
@@ -68,19 +69,31 @@ export function KanjiTab({
           <SearchBox
             value={search}
             onChange={setSearch}
-            placeholder="Filter kanji, readings, Han Viet, or meaning…"
+            placeholder={L(
+              'Filter kanji, readings, Han Viet, or meaning…',
+              'Lọc Kanji, âm đọc, Hán Việt hoặc nghĩa…',
+            )}
           />
         </div>
         <p className="text-xs text-muted-foreground">
           {filtered.length === shard.kanji.length
-            ? `${shard.kanji.length} kanji · ${totalWords} words`
-            : `${filtered.length} of ${shard.kanji.length} kanji`}
+            ? L(
+                `${shard.kanji.length} kanji · ${totalWords} words`,
+                `${shard.kanji.length} Kanji · ${totalWords} từ`,
+              )
+            : L(
+                `${filtered.length} of ${shard.kanji.length} kanji`,
+                `${filtered.length}/${shard.kanji.length} Kanji`,
+              )}
         </p>
       </div>
 
       {filtered.length === 0 ? (
         <div className="rounded-lg border py-10 text-center text-sm text-muted-foreground">
-          No matching kanji in Chapter {shard.chapter}.
+          {L(
+            `No matching kanji in Chapter ${shard.chapter}.`,
+            `Không có Kanji phù hợp ở Bài ${shard.chapter}.`,
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -104,7 +117,10 @@ const KanjiGroupCard = memo(function KanjiGroupCard({ group }: { group: KanjiGro
         <Link
           to="/kanji/$char"
           params={{ char: group.anchor }}
-          title={`View details and stroke order for ${group.anchor}`}
+          title={L(
+            `View details and stroke order for ${group.anchor}`,
+            `Xem chi tiết và thứ tự nét của ${group.anchor}`,
+          )}
           className="fx flex size-12 shrink-0 items-center justify-center rounded-md border bg-muted text-3xl font-medium"
         >
           <span lang="ja">{group.anchor}</span>
@@ -168,7 +184,7 @@ const KanjiGroupCard = memo(function KanjiGroupCard({ group }: { group: KanjiGro
             )}
 
             {on.shown.length === 0 && kun.shown.length === 0 && (
-              <span className="text-muted-foreground italic">No readings listed</span>
+              <span className="text-muted-foreground italic">{L('No readings listed', 'Chưa có âm đọc')}</span>
             )}
           </div>
         </div>

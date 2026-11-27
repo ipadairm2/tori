@@ -8,6 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { L } from '@/lib/lang'
 
 /**
  * Blocks in-app navigation while a quiz session is running and asks for
@@ -32,17 +33,20 @@ export function QuizLeaveGuard({ active }: { active: boolean }) {
     >
       <DialogContent className="max-w-sm" showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>Leave This Quiz?</DialogTitle>
+          <DialogTitle>{L('Leave This Quiz?', 'Rời khỏi bài luyện tập?')}</DialogTitle>
           <DialogDescription>
-            The session isn&apos;t finished — your progress so far will be lost.
+            {L(
+              "The session isn't finished — your progress so far will be lost.",
+              'Phiên luyện tập chưa xong, kết quả hiện tại sẽ bị mất.',
+            )}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => blocker.reset?.()}>
-            Keep Practicing
+            {L('Keep Practicing', 'Học tiếp')}
           </Button>
           <Button variant="destructive" onClick={() => blocker.proceed?.()}>
-            Leave Quiz
+            {L('Leave Quiz', 'Rời khỏi')}
           </Button>
         </DialogFooter>
       </DialogContent>

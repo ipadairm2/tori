@@ -5,24 +5,35 @@ import { Chip, ChipGroup } from '@/components/ui/chip'
 import { ParseSentenceLink } from '@/components/verbs/ExampleSentences'
 import { SearchBox } from '@/components/verbs/SearchBox'
 import { foldVi, normalizeQuery } from '@/lib/data/search'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import type { ChapterShard, VocabEntry } from '@/lib/tori/types'
 import { cn } from '@/lib/utils'
 
 /** Kotodori's fine-grained pos tags folded into the filter chips. */
 const POS_GROUPS = [
-  { id: 'verb', label: 'Verb', match: (p: string) => p.startsWith('verb') },
-  { id: 'noun', label: 'Noun', match: (p: string) => p === 'noun' || p === 'pronoun' },
-  { id: 'adj', label: 'Adjective', match: (p: string) => p.startsWith('adj') },
-  { id: 'adv', label: 'Adverb', match: (p: string) => p === 'adverb' },
-  { id: 'other', label: 'Other', match: (p: string) => !/^(verb|noun|pronoun|adj|adverb)/.test(p) },
+  { id: 'verb', label: L('Verb', 'Động từ'), match: (p: string) => p.startsWith('verb') },
+  { id: 'noun', label: L('Noun', 'Danh từ'), match: (p: string) => p === 'noun' || p === 'pronoun' },
+  { id: 'adj', label: L('Adjective', 'Tính từ'), match: (p: string) => p.startsWith('adj') },
+  { id: 'adv', label: L('Adverb', 'Trạng từ'), match: (p: string) => p === 'adverb' },
+  { id: 'other', label: L('Other', 'Khác'), match: (p: string) => !/^(verb|noun|pronoun|adj|adverb)/.test(p) },
 ] as const
 
 const POS_LABEL: Record<string, string> = {
-  'verb-group1': 'Godan', 'verb-group2': 'Ichidan', 'verb-group3': 'Irregular',
-  'adj-i': 'い-adj', 'adj-na': 'な-adj', noun: 'Noun', pronoun: 'Pronoun', adverb: 'Adverb',
-  expression: 'Expression', suffix: 'Suffix', conjunction: 'Conjunction',
-  interjection: 'Interjection', determiner: 'Determiner', unknown: '',
+  'verb-group1': 'Godan',
+  'verb-group2': 'Ichidan',
+  'verb-group3': L('Irregular', 'Bất quy tắc'),
+  'adj-i': L('い-adj', 'Tính từ い'),
+  'adj-na': L('な-adj', 'Tính từ な'),
+  noun: L('Noun', 'Danh từ'),
+  pronoun: L('Pronoun', 'Đại từ'),
+  adverb: L('Adverb', 'Trạng từ'),
+  expression: L('Expression', 'Cụm từ'),
+  suffix: L('Suffix', 'Hậu tố'),
+  conjunction: L('Conjunction', 'Liên từ'),
+  interjection: L('Interjection', 'Thán từ'),
+  determiner: L('Determiner', 'Hạn định từ'),
+  unknown: '',
 }
 
 function matches(v: VocabEntry, q: string): boolean {
@@ -46,8 +57,19 @@ export function VocabTab({ shard }: { shard: ChapterShard }) {
 
   return (
     <div className="space-y-3">
-      <SearchBox value={q} onChange={setQ} placeholder="Search this chapter's words, kana, or meaning…" />
-      <ChipGroup label="Type" onLabelClick={() => setPos([])} labelTitle="clear the type filter">
+      <SearchBox
+        value={q}
+        onChange={setQ}
+        placeholder={L(
+          "Search this chapter's words, kana, or meaning…",
+          'Tìm từ, kana hoặc nghĩa trong bài này…',
+        )}
+      />
+      <ChipGroup
+        label={L('Type', 'Loại từ')}
+        onLabelClick={() => setPos([])}
+        labelTitle={L('clear the type filter', 'xóa bộ lọc loại từ')}
+      >
         {POS_GROUPS.map((g) => (
           <Chip key={g.id} active={pos.includes(g.id)} onClick={() => toggle(g.id)}>
             {g.label}
@@ -56,17 +78,17 @@ export function VocabTab({ shard }: { shard: ChapterShard }) {
       </ChipGroup>
       {rows.length === 0 ? (
         <div className="rounded-lg border border-dashed py-12 text-center text-sm text-muted-foreground">
-          No words match.
+          {L('No words match.', 'Không có từ nào khớp.')}
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b text-left text-xs text-muted-foreground">
-                <th className="py-1.5 pr-2 font-medium">Word</th>
-                <th className="py-1.5 pr-2 font-medium">Reading</th>
-                <th className="py-1.5 pr-2 font-medium">Meaning</th>
-                <th className="hidden py-1.5 pr-2 font-medium sm:table-cell">Type</th>
+                <th className="py-1.5 pr-2 font-medium">{L('Word', 'Từ')}</th>
+                <th className="py-1.5 pr-2 font-medium">{L('Reading', 'Cách đọc')}</th>
+                <th className="py-1.5 pr-2 font-medium">{L('Meaning', 'Nghĩa')}</th>
+                <th className="hidden py-1.5 pr-2 font-medium sm:table-cell">{L('Type', 'Loại')}</th>
                 <th className="w-6" />
               </tr>
             </thead>
@@ -129,7 +151,7 @@ export function VocabTab({ shard }: { shard: ChapterShard }) {
         </div>
       )}
       <p className="text-xs text-muted-foreground">
-        {rows.length} of {shard.vocab.length} words
+        {L(`${rows.length} of ${shard.vocab.length} words`, `${rows.length}/${shard.vocab.length} từ`)}
       </p>
     </div>
   )

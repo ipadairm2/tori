@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SearchBox } from '@/components/verbs/SearchBox'
 import { foldVi, normalizeQuery } from '@/lib/data/search'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import type { TransitivityPattern, VerbTransitivityPair } from '@/lib/tori/types'
 import { cn } from '@/lib/utils'
@@ -73,14 +74,17 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <BackButton fallback="/reference" label="Reference" />
+        <BackButton fallback="/reference" label={L('Reference', 'Tra cứu')} />
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h1 className="text-2xl font-semibold">
               <RubyPair kanji="自動詞と他動詞" kana="じどうしとたどうし" />
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Transitive and intransitive verb pairs — ending patterns, particles, and examples.
+              {L(
+                'Transitive and intransitive verb pairs — ending patterns, particles, and examples.',
+                'Cặp tha động từ và tự động từ: quy tắc đuôi từ, trợ từ và ví dụ.',
+              )}
             </p>
           </div>
           <GlossToggle />
@@ -94,16 +98,19 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
               他動詞
             </span>
             <Badge variant="outline" className="rounded-md font-mono text-xs">
-              Transitive · <span lang="ja">を</span>
+              {L('Transitive', 'Tha động từ')} · <span lang="ja">を</span>
             </Badge>
           </div>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Someone performs an action on a direct object, marked with <span lang="ja">を</span>.
+            {L(
+              <>Someone performs an action on a direct object, marked with <span lang="ja">を</span>.</>,
+              <>Ai đó tác động lên đối tượng trực tiếp, đi với <span lang="ja">を</span>.</>,
+            )}
           </p>
           <div className="rounded-md border bg-muted/30 px-3 py-2 text-sm">
             <RubyPair kanji="誰かが窓を開けました。" kana="だれかがまどをあけました。" className="font-medium" />
             <div className="mt-0.5 text-xs text-muted-foreground">
-              Someone opened the window.
+              {L('Someone opened the window.', 'Ai đó đã mở cửa sổ.')}
             </div>
           </div>
         </div>
@@ -114,16 +121,26 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
               自動詞
             </span>
             <Badge variant="outline" className="rounded-md font-mono text-xs">
-              Intransitive · <span lang="ja">が</span>
+              {L('Intransitive', 'Tự động từ')} · <span lang="ja">が</span>
             </Badge>
           </div>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Describes a state or change happening on its own; the subject is marked with{' '}
-            <span lang="ja">が</span>.
+            {L(
+              <>
+                Describes a state or change happening on its own; the subject is marked with{' '}
+                <span lang="ja">が</span>.
+              </>,
+              <>
+                Diễn tả trạng thái hoặc biến đổi tự diễn ra; chủ thể đi với{' '}
+                <span lang="ja">が</span>.
+              </>,
+            )}
           </p>
           <div className="rounded-md border bg-muted/30 px-3 py-2 text-sm">
             <RubyPair kanji="窓が開いています。" kana="まどがあいています。" className="font-medium" />
-            <div className="mt-0.5 text-xs text-muted-foreground">The window is open.</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">
+              {L('The window is open.', 'Cửa sổ đang mở.')}
+            </div>
           </div>
         </div>
       </section>
@@ -131,8 +148,16 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
       <section className="space-y-3 rounded-lg border bg-muted/20 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold">
-            Chapter 19 Tie-In · <span lang="ja">てある</span> vs <span lang="ja">ている</span> vs{' '}
-            <span lang="ja">ておく</span>
+            {L(
+              <>
+                Chapter 19 Tie-In · <span lang="ja">てある</span> vs <span lang="ja">ている</span> vs{' '}
+                <span lang="ja">ておく</span>
+              </>,
+              <>
+                Liên hệ Bài 19 · <span lang="ja">てある</span> vs <span lang="ja">ている</span> vs{' '}
+                <span lang="ja">ておく</span>
+              </>,
+            )}
           </h2>
           <Link
             to="/course/$chapter"
@@ -140,7 +165,7 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
             search={{ tab: 'grammar' }}
             className="text-xs text-primary underline-offset-2 hover:underline"
           >
-            Open Chapter 19 Grammar →
+            {L('Open Chapter 19 Grammar →', 'Mở ngữ pháp Bài 19 →')}
           </Link>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -150,7 +175,7 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
             </div>
             <RubyPair kanji="窓が開けてあります。" kana="まどがあけてあります。" />
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Resulting state left intentionally by someone.
+              {L('Resulting state left intentionally by someone.', 'Trạng thái kết quả do ai đó chủ ý để lại.')}
             </p>
           </div>
           <div className="space-y-1 rounded-md border bg-card p-3 text-sm">
@@ -159,7 +184,10 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
             </div>
             <RubyPair kanji="窓が開いています。" kana="まどがあいています。" />
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Current state observed without focusing on who did it.
+              {L(
+                'Current state observed without focusing on who did it.',
+                'Trạng thái hiện tại được quan sát, không nhấn mạnh ai làm.',
+              )}
             </p>
           </div>
           <div className="space-y-1 rounded-md border bg-card p-3 text-sm">
@@ -168,7 +196,10 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
             </div>
             <RubyPair kanji="窓を開けておきます。" kana="まどをあけておきます。" />
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Done in advance or kept that way for a later purpose.
+              {L(
+                'Done in advance or kept that way for a later purpose.',
+                'Làm trước hoặc giữ sẵn như vậy cho mục đích sau này.',
+              )}
             </p>
           </div>
         </div>
@@ -176,10 +207,10 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-semibold">Ending Patterns</h2>
+          <h2 className="text-base font-semibold">{L('Ending Patterns', 'Mẫu đuôi từ')}</h2>
           {activePattern && (
             <Button variant="ghost" size="xs" onClick={() => setActivePattern(null)}>
-              Clear Filter
+              {L('Clear Filter', 'Xóa bộ lọc')}
             </Button>
           )}
         </div>
@@ -203,13 +234,16 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-mono text-sm font-semibold">
-                    {isIrregular ? 'Irregular' : pt.label}
+                    {isIrregular ? L('Irregular', 'Bất quy tắc') : pt.label}
                   </span>
                   <span className="text-xs text-muted-foreground">{count}</span>
                 </div>
                 {!isIrregular && (
                   <div className="text-[11px] text-muted-foreground">
-                    Intrans. {pt.intransitiveEnding} ⇄ Trans. {pt.transitiveEnding}
+                    {L(
+                      <>Intrans. {pt.intransitiveEnding} ⇄ Trans. {pt.transitiveEnding}</>,
+                      <>Tự đt. {pt.intransitiveEnding} ⇄ Tha đt. {pt.transitiveEnding}</>,
+                    )}
                   </div>
                 )}
                 <p className="text-xs leading-relaxed text-muted-foreground">
@@ -226,17 +260,17 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
           <SearchBox
             value={search}
             onChange={setSearch}
-            placeholder="Search kanji, kana, or meaning…"
+            placeholder={L('Search kanji, kana, or meaning…', 'Tìm kanji, kana hoặc nghĩa…')}
           />
         </div>
         <p className="text-xs text-muted-foreground">
-          {shownCount} {shownCount === 1 ? 'pair' : 'pairs'}
+          {L(`${shownCount} ${shownCount === 1 ? 'pair' : 'pairs'}`, `${shownCount} cặp`)}
         </p>
       </div>
 
       {shownCount === 0 ? (
         <div className="rounded-lg border py-10 text-center text-sm text-muted-foreground">
-          No matching verb pairs.
+          {L('No matching verb pairs.', 'Không có cặp động từ phù hợp.')}
         </div>
       ) : (
         <div className="space-y-6">
@@ -248,10 +282,10 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
               <section key={pt.id} className="space-y-3">
                 <div className="flex items-baseline justify-between gap-2 border-b pb-1.5">
                   <h3 className="font-mono text-sm font-semibold">
-                    {isIrregular ? 'Irregular Pairs' : pt.label}
+                    {isIrregular ? L('Irregular Pairs', 'Cặp bất quy tắc') : pt.label}
                   </h3>
                   <span className="text-xs text-muted-foreground">
-                    {pairs.length} {pairs.length === 1 ? 'pair' : 'pairs'}
+                    {L(`${pairs.length} ${pairs.length === 1 ? 'pair' : 'pairs'}`, `${pairs.length} cặp`)}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -272,12 +306,12 @@ const VerbPairCard = memo(function VerbPairCard({ pair }: { pair: VerbTransitivi
   const t = useT()
   return (
     <article className="flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card">
-      <VerbHalfRow half={pair.transitive} tag="Transitive" particle="を" />
+      <VerbHalfRow half={pair.transitive} tag={L('Transitive', 'Tha động từ')} particle="を" />
       <div className="border-t border-dashed" />
-      <VerbHalfRow half={pair.intransitive} tag="Intransitive" particle="が" />
+      <VerbHalfRow half={pair.intransitive} tag={L('Intransitive', 'Tự động từ')} particle="が" />
       {pair.note && (
         <div className="border-t bg-muted/30 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
-          <span className="font-semibold text-foreground">Note: </span>
+          <span className="font-semibold text-foreground">{L('Note: ', 'Lưu ý: ')}</span>
           {t(pair.note)}
         </div>
       )}

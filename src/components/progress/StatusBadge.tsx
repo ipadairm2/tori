@@ -1,11 +1,12 @@
+import { L } from '@/lib/lang'
 import type { WordStatus } from '@/lib/progress/analytics'
 import { cn } from '@/lib/utils'
 
 export const STATUS_LABELS: Record<WordStatus, string> = {
-  weak: 'Weak',
-  learning: 'Learning',
-  solid: 'Solid',
-  new: 'New',
+  weak: L('Weak', 'Yếu'),
+  learning: L('Learning', 'Đang học'),
+  solid: L('Solid', 'Vững'),
+  new: L('New', 'Mới'),
 }
 
 const STATUS_STYLES: Record<WordStatus, string> = {

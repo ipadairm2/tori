@@ -1,3 +1,4 @@
+import { L } from '@/lib/lang'
 import { todayLocal } from './streak'
 import type { ProgressData } from './store'
 
@@ -19,7 +20,7 @@ export function readFileText(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => resolve(String(reader.result))
-    reader.onerror = () => reject(new Error('Could not read the file.'))
+    reader.onerror = () => reject(new Error(L('Could not read the file.', 'Không thể đọc tệp.')))
     reader.readAsText(file)
   })
 }

@@ -1,6 +1,7 @@
 import { Badge } from '@/components/ui/badge'
 import { classGroup, type VerbClass } from '@/lib/conjugation'
 import type { VerbEntry, WordLevel } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { cn } from '@/lib/utils'
 
 const LEVEL_STYLES: Record<WordLevel, string> = {
@@ -17,9 +18,9 @@ export function LevelBadge({ level, className }: { level: WordLevel; className?:
     <Badge
       variant="secondary"
       className={cn('px-1.5 font-medium', LEVEL_STYLES[level], className)}
-      title={level === 0 ? 'beyond the JLPT lists' : undefined}
+      title={level === 0 ? L('beyond the JLPT lists', 'ngoài danh sách JLPT') : undefined}
     >
-      {level === 0 ? 'Beyond' : `N${level}`}
+      {level === 0 ? L('Beyond', 'Mở rộng') : `N${level}`}
     </Badge>
   )
 }
@@ -53,13 +54,15 @@ export function TransBadge({
       className={cn('px-1.5 font-normal text-muted-foreground', className)}
       title={
         trans === 'both'
-          ? 'transitive & intransitive'
+          ? L('transitive & intransitive', 'tha & tự động từ')
           : trans === 'vt'
-            ? 'transitive'
-            : 'intransitive'
+            ? L('transitive', 'tha động từ')
+            : L('intransitive', 'tự động từ')
       }
     >
-      {trans === 'both' ? 'VT·VI' : trans.toUpperCase()}
+      {trans === 'both'
+        ? L('VT·VI', 'Tha·Tự')
+        : L(trans.toUpperCase(), trans === 'vt' ? 'Tha ĐT' : 'Tự ĐT')}
     </Badge>
   )
 }

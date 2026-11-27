@@ -547,6 +547,11 @@ header nav > * {
   text-transform: uppercase;
 }
 /* indices sit in the cell's corner so they cost no width */
+/* Vietnamese labels run longer: tighter cells so all eight still fit */
+html[lang="vi"] header nav > * {
+  padding-inline: 0.375rem;
+  letter-spacing: 0;
+}
 header nav {
   counter-reset: nav;
 }

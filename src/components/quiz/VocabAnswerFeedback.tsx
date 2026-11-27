@@ -10,6 +10,7 @@ import { ExampleJa, ParseSentenceLink } from '@/components/verbs/ExampleSentence
 import { Furigana } from '@/components/verbs/Furigana'
 import { PosBadge } from '@/components/vocab/PosBadge'
 import type { ParsedWord } from '@/lib/data/parse-sentence'
+import { L } from '@/lib/lang'
 import type { VocabQuestion } from '@/lib/quiz/vocab-engine'
 import { cn } from '@/lib/utils'
 
@@ -57,12 +58,22 @@ export function VocabAnswerFeedback({
         )}
       >
         {correct ? <Check className="size-4" /> : <X className="size-4" />}
-        {correct ? 'Correct!' : (
+        {correct ? L('Correct!', 'Chính xác!') : (
           <span>
-            Not quite — you answered{' '}
-            <span className="font-semibold">
-              {givenText ? <JaText text={givenText} /> : '(nothing)'}
-            </span>
+            {L(
+              <>
+                Not quite — you answered{' '}
+                <span className="font-semibold">
+                  {givenText ? <JaText text={givenText} /> : '(nothing)'}
+                </span>
+              </>,
+              <>
+                Chưa đúng, bạn đã trả lời{' '}
+                <span className="font-semibold">
+                  {givenText ? <JaText text={givenText} /> : '(trống)'}
+                </span>
+              </>,
+            )}
           </span>
         )}
       </div>
@@ -72,7 +83,7 @@ export function VocabAnswerFeedback({
           <span className="quiz-info">
             {question.verb ? (
               <Badge variant="outline" className="px-1.5 font-normal text-muted-foreground">
-                Verb
+                {L('Verb', 'Động từ')}
               </Badge>
             ) : (
               <PosBadge pos={word.pos} />
@@ -81,7 +92,7 @@ export function VocabAnswerFeedback({
           <button
             type="button"
             className="cursor-pointer text-primary underline-offset-2 hover:underline"
-            title="Word summary"
+            title={L('Word summary', 'Tóm tắt từ')}
             onClick={() =>
               setSummary({
                 entry: word,
@@ -91,7 +102,7 @@ export function VocabAnswerFeedback({
               })
             }
           >
-            Details
+            {L('Details', 'Chi tiết')}
           </button>
         </div>
         <div className="mt-2 flex flex-wrap items-end gap-x-3">
@@ -118,13 +129,14 @@ export function VocabAnswerFeedback({
       </div>
 
       {(question.kind === 'meaning' || question.kind === 'word') && (
-        <FeedbackAccordion title="The Other Options">
+        <FeedbackAccordion title={L('The Other Options', 'Các lựa chọn khác')}>
           <OtherVocabOptions question={question} given={given} onShowWord={setSummary} />
         </FeedbackAccordion>
       )}
 
       <Button onClick={onNext} size="lg" className="w-full">
-        {isLast ? 'Finish' : 'Next'} <span className="ml-1 text-xs opacity-70">(Enter)</span>
+        {isLast ? L('Finish', 'Hoàn thành') : L('Next', 'Tiếp')}{' '}
+        <span className="ml-1 text-xs opacity-70">(Enter)</span>
       </Button>
 
       <WordSummaryDialog word={summary} onClose={() => setSummary(null)} />
@@ -172,10 +184,12 @@ function OtherVocabOptions({
             </span>
           )}
           <span className="text-muted-foreground">{meaning(word, true)}</span>
-          {picked && <span className="text-xs font-semibold underline">your answer</span>}
+          {picked && (
+            <span className="text-xs font-semibold underline">{L('your answer', 'bạn đã chọn')}</span>
+          )}
           <button
             type="button"
-            title="Word summary"
+            title={L('Word summary', 'Tóm tắt từ')}
             className="ml-auto cursor-pointer text-xs text-primary underline-offset-2 hover:underline"
             onClick={() =>
               onShowWord({
@@ -188,7 +202,7 @@ function OtherVocabOptions({
               })
             }
           >
-            Details
+            {L('Details', 'Chi tiết')}
           </button>
         </li>
       ))}

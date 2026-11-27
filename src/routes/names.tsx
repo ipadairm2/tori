@@ -8,6 +8,7 @@ import {
   searchNames,
   type NameSearchOutcome,
 } from '@/lib/data/names'
+import { L } from '@/lib/lang'
 
 interface NamesSearch {
   q?: string
@@ -64,12 +65,12 @@ function NamesPage() {
   return (
     <div className="space-y-3">
       <div>
-        <h1 className="text-2xl font-semibold">Proper Names</h1>
+        <h1 className="text-2xl font-semibold">{L('Proper Names', 'Tên riêng')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {total !== null && `${total.toLocaleString()} `}Japanese surnames, given
-          names, places, companies, and other proper nouns from JMnedict (the
-          successor of ENAMDICT). Search by the beginning of a name — reading
-          (kana or romaji) or written form.
+          {L(
+            `${total !== null ? `${total.toLocaleString()} ` : ''}Japanese surnames, given names, places, companies, and other proper nouns from JMnedict (the successor of ENAMDICT). Search by the beginning of a name — reading (kana or romaji) or written form.`,
+            `${total !== null ? `${total.toLocaleString()} ` : ''}họ, tên, địa danh, công ty và danh từ riêng tiếng Nhật từ JMnedict. Tìm theo phần đầu của tên: cách đọc (kana, romaji) hoặc chữ viết.`,
+          )}
         </p>
       </div>
       <SearchBox
@@ -81,20 +82,26 @@ function NamesPage() {
       />
       {!q ? (
         <p className="py-12 text-center text-sm text-muted-foreground">
-          Type a name to search.
+          {L('Type a name to search.', 'Nhập tên để tìm.')}
         </p>
       ) : outcome === null || searching ? (
-        <p className="py-12 text-center text-sm text-muted-foreground">Searching…</p>
+        <p className="py-12 text-center text-sm text-muted-foreground">{L('Searching…', 'Đang tìm…')}</p>
       ) : outcome.results.length === 0 ? (
         <p className="py-12 text-center text-sm text-muted-foreground">
-          No names start with “{q}”.
+          {L(`No names start with “${q}”.`, `Không có tên nào bắt đầu bằng “${q}”.`)}
         </p>
       ) : (
         <>
           <p className="text-xs text-muted-foreground">
-            {outcome.total.toLocaleString()} match{outcome.total === 1 ? '' : 'es'}
+            {L(
+              `${outcome.total.toLocaleString()} match${outcome.total === 1 ? '' : 'es'}`,
+              `${outcome.total.toLocaleString()} kết quả`,
+            )}
             {outcome.total > outcome.results.length &&
-              ` (showing the ${outcome.results.length} shortest)`}
+              L(
+                ` (showing the ${outcome.results.length} shortest)`,
+                ` (hiện ${outcome.results.length} tên ngắn nhất)`,
+              )}
           </p>
           <div className="overflow-hidden rounded-lg border">
             {outcome.results.map((name, i) => (

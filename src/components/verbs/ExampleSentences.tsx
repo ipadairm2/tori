@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { ScanText } from 'lucide-react'
 import { parseFurigana } from '@/lib/data/furigana'
 import type { ExampleSentence } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { useExampleGloss } from './word-gloss'
 import { cn } from '@/lib/utils'
 import { Furigana } from './Furigana'
@@ -17,8 +18,14 @@ export function ParseSentenceLink({ ja, className }: { ja: string; className?: s
       search={{ q: ja }}
       target="_blank"
       rel="noopener"
-      title="Break down this sentence in the Sentence Parser (new tab)"
-      aria-label="Break down this sentence in the Sentence Parser"
+      title={L(
+        'Break down this sentence in the Sentence Parser (new tab)',
+        'Phân tích câu này trong trình tách câu (tab mới)',
+      )}
+      aria-label={L(
+        'Break down this sentence in the Sentence Parser',
+        'Phân tích câu này trong trình tách câu',
+      )}
       className={cn(
         'ml-2 inline-flex size-6 shrink-0 items-center justify-center rounded-md align-middle text-muted-foreground transition-colors duration-100 hover:bg-primary/10 hover:text-primary',
         className,

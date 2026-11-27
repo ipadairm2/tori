@@ -7,6 +7,7 @@ import { Chip } from '@/components/ui/chip'
 import { SegmentedTab, SegmentedTabs } from '@/components/ui/segmented-tabs'
 import { SearchBox } from '@/components/verbs/SearchBox'
 import { foldVi, normalizeQuery } from '@/lib/data/search'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import type {
   AuxiliaryVerb,
@@ -78,12 +79,12 @@ const auxiliaryHaystack = (a: AuxiliaryVerb) =>
   haystackOf([a.pattern, a.colloquial, a.meaning.en, a.meaning.vi, a.nuance.en, a.nuance.vi])
 
 function posLabel(pos: string, verbGroup?: number | null): string {
-  if (verbGroup === 1) return 'Group 1 (Godan)'
-  if (verbGroup === 2) return 'Group 2 (Ichidan)'
-  if (verbGroup === 3) return 'Irregular'
-  if (pos === 'verb-group1') return 'Group 1'
-  if (pos === 'verb-group2') return 'Group 2'
-  if (pos === 'verb-group3') return 'Group 3'
+  if (verbGroup === 1) return L('Group 1 (Godan)', 'Nhóm 1 (Godan)')
+  if (verbGroup === 2) return L('Group 2 (Ichidan)', 'Nhóm 2 (Ichidan)')
+  if (verbGroup === 3) return L('Irregular', 'Bất quy tắc')
+  if (pos === 'verb-group1') return L('Group 1', 'Nhóm 1')
+  if (pos === 'verb-group2') return L('Group 2', 'Nhóm 2')
+  if (pos === 'verb-group3') return L('Group 3', 'Nhóm 3')
   return pos
 }
 
@@ -156,18 +157,26 @@ export function UsageView({ data }: { data: UsageData }) {
   return (
     <div className="space-y-5">
       <header className="space-y-2">
-        <BackButton fallback="/reference" label="Reference" />
+        <BackButton fallback="/reference" label={L('Reference', 'Tra cứu')} />
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h1 className="text-2xl font-semibold">
-              Usage &amp; Nuances{' '}
+              {L('Usage & Nuances', 'Cách dùng & sắc thái')}{' '}
               <span lang="ja" className="text-base font-normal text-muted-foreground">
                 使い方
               </span>
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Near-synonyms, fixed verb-particle pairings, and <span lang="ja">〜て</span>{' '}
-              auxiliary verbs.
+              {L(
+                <>
+                  Near-synonyms, fixed verb-particle pairings, and <span lang="ja">〜て</span>{' '}
+                  auxiliary verbs.
+                </>,
+                <>
+                  Từ gần nghĩa, cụm động từ đi với trợ từ cố định và trợ động từ{' '}
+                  <span lang="ja">〜て</span>.
+                </>,
+              )}
             </p>
           </div>
           <GlossToggle />
@@ -175,13 +184,13 @@ export function UsageView({ data }: { data: UsageData }) {
       </header>
 
       <div className="overflow-x-auto">
-        <SegmentedTabs aria-label="Usage topics">
+        <SegmentedTabs aria-label={L('Usage topics', 'Chủ đề cách dùng')}>
           <SegmentedTab
             active={tab === 'synonyms'}
             onClick={() => setTab('synonyms')}
             className="whitespace-nowrap"
           >
-            Similar Words
+            {L('Similar Words', 'Từ gần nghĩa')}
             <span className="ml-1.5 text-xs text-muted-foreground">
               {data.synonymGroups.length}
             </span>
@@ -191,7 +200,7 @@ export function UsageView({ data }: { data: UsageData }) {
             onClick={() => setTab('particles')}
             className="whitespace-nowrap"
           >
-            Verb + Particle
+            {L('Verb + Particle', 'Động từ + trợ từ')}
             <span className="ml-1.5 text-xs text-muted-foreground">
               {data.collocationGroups.length}
             </span>
@@ -201,7 +210,7 @@ export function UsageView({ data }: { data: UsageData }) {
             onClick={() => setTab('auxiliary')}
             className="whitespace-nowrap"
           >
-            Auxiliary Verbs
+            {L('Auxiliary Verbs', 'Trợ động từ')}
             <span className="ml-1.5 text-xs text-muted-foreground">
               {data.auxiliaryVerbs.length}
             </span>
@@ -213,7 +222,10 @@ export function UsageView({ data }: { data: UsageData }) {
         <SearchBox
           value={search}
           onChange={setSearch}
-          placeholder="Search words, particles, patterns, or nuances…"
+          placeholder={L(
+            'Search words, particles, patterns, or nuances…',
+            'Tìm từ, trợ từ, mẫu câu hoặc sắc thái…',
+          )}
         />
       </div>
 
@@ -282,7 +294,7 @@ export function UsageView({ data }: { data: UsageData }) {
 
       {noResults && (
         <div className="rounded-lg border py-10 text-center text-sm text-muted-foreground">
-          No matching usage entries.
+          {L('No matching usage entries.', 'Không có mục cách dùng phù hợp.')}
         </div>
       )}
     </div>
@@ -292,7 +304,7 @@ export function UsageView({ data }: { data: UsageData }) {
 function TrapCallout({ text }: { text: string }) {
   return (
     <div className="border-t bg-destructive/5 px-3.5 py-2.5 text-xs leading-relaxed">
-      <span className="font-semibold text-destructive">Common Trap: </span>
+      <span className="font-semibold text-destructive">{L('Common Trap: ', 'Lỗi hay gặp: ')}</span>
       <span className="text-foreground/90">{text}</span>
     </div>
   )
@@ -303,7 +315,7 @@ function WearQuickPick() {
   return (
     <div className="overflow-hidden rounded-lg border bg-card">
       <div className="border-b bg-muted/40 px-3.5 py-2 text-xs font-semibold text-muted-foreground uppercase">
-        Quick Pick by Body Part
+        {L('Quick Pick by Body Part', 'Chọn nhanh theo vị trí')}
       </div>
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-sm">
@@ -352,12 +364,16 @@ const SynonymGroupBlock = memo(function SynonymGroupBlock({
           </span>
           <span className="text-sm text-muted-foreground">{t(group.title)}</span>
         </div>
-        <span className="text-xs text-muted-foreground">{group.words.length} words</span>
+        <span className="text-xs text-muted-foreground">
+          {L(`${group.words.length} words`, `${group.words.length} từ`)}
+        </span>
       </div>
 
       {group.note && (
         <div className="rounded-lg border bg-muted/30 p-3.5 text-sm leading-relaxed">
-          <div className="text-xs font-semibold text-muted-foreground uppercase">Rule of Thumb</div>
+          <div className="text-xs font-semibold text-muted-foreground uppercase">
+            {L('Rule of Thumb', 'Mẹo nhớ nhanh')}
+          </div>
           <p className="mt-1">{t(group.note)}</p>
         </div>
       )}
@@ -443,7 +459,10 @@ const CollocationGroupBlock = memo(function CollocationGroupBlock({
                     onClick={() => onJumpContrast(entry.contrastId!)}
                     className="self-start text-xs font-medium text-primary underline-offset-2 hover:underline"
                   >
-                    Compare With <span lang="ja">{contrast.pattern}</span>
+                    {L(
+                      <>Compare With <span lang="ja">{contrast.pattern}</span></>,
+                      <>So sánh với <span lang="ja">{contrast.pattern}</span></>,
+                    )}
                   </button>
                 )}
               </div>

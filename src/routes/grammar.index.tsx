@@ -6,6 +6,7 @@ import { SearchBox } from '@/components/verbs/SearchBox'
 import { searchGrammar } from '@/lib/data/grammar-search'
 import { loadGrammarLevels } from '@/lib/data/loader'
 import type { GrammarEntry, JlptLevel } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 
 interface GrammarSearch {
   q?: string
@@ -81,23 +82,29 @@ function GrammarListPage() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Grammar Points</h1>
+        <h1 className="text-2xl font-semibold">{L('Grammar Points', 'Ngữ pháp')}</h1>
         {results && (
           <span className="text-xs text-muted-foreground">
-            {results.length.toLocaleString()} point{results.length === 1 ? '' : 's'}
+            {L(
+              `${results.length.toLocaleString()} point${results.length === 1 ? '' : 's'}`,
+              `${results.length.toLocaleString()} mẫu`,
+            )}
           </span>
         )}
       </div>
       <SearchBox
         value={search.q ?? ''}
         onChange={(q) => setSearch({ q: q || undefined })}
-        placeholder="Search grammar, kana, romaji, or English…"
+        placeholder={L(
+          'Search grammar, kana, romaji, or English…',
+          'Tìm ngữ pháp, kana, romaji hoặc tiếng Việt…',
+        )}
       />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <ChipGroup
-          label="Level"
+          label={L('Level', 'Cấp độ')}
           onLabelClick={toggleAllLevels}
-          labelTitle="select/deselect all JLPT levels"
+          labelTitle={L('select/deselect all JLPT levels', 'chọn/bỏ chọn tất cả cấp độ JLPT')}
         >
           {([5, 4, 3, 2, 1] as const).map((level) => (
             <Chip key={level} active={levels.includes(level)} onClick={() => toggleLevel(level)}>
@@ -107,7 +114,7 @@ function GrammarListPage() {
         </ChipGroup>
       </div>
       {results === null ? (
-        <div className="py-12 text-center text-sm text-muted-foreground">Loading…</div>
+        <div className="py-12 text-center text-sm text-muted-foreground">{L('Loading…', 'Đang tải…')}</div>
       ) : (
         <GrammarTable entries={results} />
       )}

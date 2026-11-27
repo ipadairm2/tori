@@ -6,6 +6,7 @@
  */
 import { RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { L } from '@/lib/lang'
 import { useSyncStatus } from '@/lib/sync/status-store'
 import { cn } from '@/lib/utils'
 import { SyncStatusInline } from './SyncStatusInline'
@@ -38,7 +39,7 @@ export function SyncNowButton({
           .catch(() => undefined) // failures surface via the status pill
       }
     >
-      <RefreshCw className={busy ? 'motion-safe:animate-spin' : undefined} /> Sync Now
+      <RefreshCw className={busy ? 'motion-safe:animate-spin' : undefined} /> {L('Sync Now', 'Đồng bộ ngay')}
     </Button>
   )
   if (!withStatus) return button

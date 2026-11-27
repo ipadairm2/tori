@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { BookOpen, ChevronDown, TriangleAlert } from 'lucide-react'
 import { RubyHtml } from '@/components/course/RubyHtml'
 import { ParseSentenceLink } from '@/components/verbs/ExampleSentences'
+import { L } from '@/lib/lang'
 import { useGloss, useT } from '@/lib/tori/gloss'
 import type { ChapterShard } from '@/lib/tori/types'
 import { cn } from '@/lib/utils'
@@ -22,14 +23,14 @@ function GrammarDetail({ g }: { g: ChapterShard['grammar'][number] }) {
             className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline"
           >
             <BookOpen className="size-3.5" />
-            Full Reference
+            {L('Full Reference', 'Tra cứu đầy đủ')}
           </Link>
         </div>
       )}
 
       {g.formationRules && g.formationRules.length > 0 && (
         <section>
-          <h3 className="mb-1.5 text-sm font-semibold">How to Build It</h3>
+          <h3 className="mb-1.5 text-sm font-semibold">{L('How to Build It', 'Cấu tạo')}</h3>
           <ul className="space-y-1 text-sm">
             {g.formationRules.map((r, i) => (
               <li key={i} className="flex flex-wrap gap-x-3 rounded-md border px-2.5 py-1.5">
@@ -43,7 +44,7 @@ function GrammarDetail({ g }: { g: ChapterShard['grammar'][number] }) {
 
       {g.pragmatics && (g.pragmatics.intent || g.pragmatics.tones.length > 0) && (
         <section className="text-sm">
-          <h3 className="mb-1.5 font-semibold">Usage</h3>
+          <h3 className="mb-1.5 font-semibold">{L('Usage', 'Cách dùng')}</h3>
           {g.pragmatics.tones.length > 0 && (
             <div className="mb-1 flex flex-wrap gap-1">
               {g.pragmatics.tones.map((tone) => (
@@ -63,7 +64,7 @@ function GrammarDetail({ g }: { g: ChapterShard['grammar'][number] }) {
 
       {g.notesAndPitfalls && g.notesAndPitfalls.length > 0 && (
         <section>
-          <h3 className="mb-1.5 text-sm font-semibold">Watch Out</h3>
+          <h3 className="mb-1.5 text-sm font-semibold">{L('Watch Out', 'Lưu ý')}</h3>
           <ul className="space-y-2">
             {g.notesAndPitfalls.map((p, i) => (
               <li key={i} className="flex gap-2.5 rounded-md border p-3 text-sm leading-relaxed">
@@ -87,7 +88,7 @@ function GrammarDetail({ g }: { g: ChapterShard['grammar'][number] }) {
       )}
 
       <section>
-        <h3 className="mb-1.5 text-sm font-semibold">Examples</h3>
+        <h3 className="mb-1.5 text-sm font-semibold">{L('Examples', 'Ví dụ')}</h3>
         <ul className="space-y-2.5">
           {rich.length > 0
             ? rich.map((ex, i) => (
@@ -126,7 +127,7 @@ export function GrammarTab({
   if (shard.grammar.length === 0) {
     return (
       <div className="rounded-lg border border-dashed py-12 text-center text-sm text-muted-foreground">
-        No grammar points in this chapter.
+        {L('No grammar points in this chapter.', 'Bài này chưa có ngữ pháp.')}
       </div>
     )
   }

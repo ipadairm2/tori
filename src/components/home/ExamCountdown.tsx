@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { L } from '@/lib/lang'
 import { daysToExam } from '@/lib/tori/exam'
 
 // 3×5 bitmaps, row by row
@@ -40,12 +41,18 @@ export function ExamCountdown() {
       className="fx flex items-center justify-between gap-4 border p-4"
     >
       <span className="min-w-0">
-        <span className="block text-xs tracking-widest text-muted-foreground uppercase">JLPT N4 · 6 Dec 2026</span>
-        <span className="mt-1 block font-semibold">Critical Revision</span>
+        <span className="block text-xs tracking-widest text-muted-foreground uppercase">
+          {L('JLPT N4 · 6 Dec 2026', 'JLPT N4 · 06/12/2026')}
+        </span>
+        <span className="mt-1 block font-semibold">
+          {L('Critical Revision', 'Ôn tập trọng tâm')}
+        </span>
       </span>
       <span className="flex shrink-0 items-end gap-2">
         <DotNumber value={days} />
-        <span className="text-xs tracking-widest text-muted-foreground uppercase">days left</span>
+        <span className="text-xs tracking-widest text-muted-foreground uppercase">
+          {L('days left', 'ngày nữa')}
+        </span>
       </span>
     </Link>
   )

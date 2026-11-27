@@ -2,27 +2,29 @@ import { useState } from 'react'
 import { Link, type LinkProps } from '@tanstack/react-router'
 import { Menu, X } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
+import { GlossToggle } from '@/components/course/GlossToggle'
 import { Button } from '@/components/ui/button'
+import { L } from '@/lib/lang'
 
 const ITEMS: { to: LinkProps['to']; label: string; exact?: boolean; section?: string }[] = [
-  { to: '/', label: 'Home', exact: true },
-  { to: '/course', label: 'Course', section: 'Essentials' },
-  { to: '/reading', label: 'Reading' },
-  { to: '/exams', label: 'Exams' },
-  { to: '/dictionary', label: 'Dictionary' },
+  { to: '/', label: L('Home', 'Trang chủ'), exact: true },
+  { to: '/course', label: L('Course', 'Giáo trình'), section: L('Essentials', 'Cơ bản') },
+  { to: '/reading', label: L('Reading', 'Đọc hiểu') },
+  { to: '/exams', label: L('Exams', 'Đề thi') },
+  { to: '/dictionary', label: L('Dictionary', 'Từ điển') },
   { to: '/kanji', label: 'Kanji' },
-  { to: '/verbs', label: 'Verb Vocabulary', section: 'Language' },
-  { to: '/vocab', label: 'Non-Verb Vocabulary' },
-  { to: '/vocab/antonyms', label: 'Antonyms' },
-  { to: '/grammar', label: 'Grammar Points' },
-  { to: '/names', label: 'Proper Names' },
-  { to: '/reference', label: 'Reference' },
-  { to: '/cheatsheet', label: 'Cheatsheet' },
-  { to: '/resources', label: 'Resources' },
-  { to: '/parser', label: 'Sentence Parser', section: 'Tools' },
-  { to: '/quiz', label: 'Quiz' },
-  { to: '/progress', label: 'Progress' },
-  { to: '/settings', label: 'Settings' },
+  { to: '/verbs', label: L('Verb Vocabulary', 'Từ vựng động từ'), section: L('Language', 'Ngôn ngữ') },
+  { to: '/vocab', label: L('Non-Verb Vocabulary', 'Từ vựng khác') },
+  { to: '/vocab/antonyms', label: L('Antonyms', 'Từ trái nghĩa') },
+  { to: '/grammar', label: L('Grammar Points', 'Ngữ pháp') },
+  { to: '/names', label: L('Proper Names', 'Tên riêng') },
+  { to: '/reference', label: L('Reference', 'Tra cứu') },
+  { to: '/cheatsheet', label: L('Cheatsheet', 'Tóm tắt') },
+  { to: '/resources', label: L('Resources', 'Tài liệu') },
+  { to: '/parser', label: L('Sentence Parser', 'Phân tích câu'), section: L('Tools', 'Công cụ') },
+  { to: '/quiz', label: L('Quiz', 'Luyện tập') },
+  { to: '/progress', label: L('Progress', 'Tiến độ') },
+  { to: '/settings', label: L('Settings', 'Cài đặt') },
 ]
 
 /** Burger-triggered side drawer; phones only (the button is sm:hidden). */
@@ -31,7 +33,7 @@ export function MobileNav() {
   return (
     <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
       <DialogPrimitive.Trigger asChild>
-        <Button variant="ghost" size="icon" className="sm:hidden" aria-label="Open Menu">
+        <Button variant="ghost" size="icon" className="sm:hidden" aria-label={L('Open Menu', 'Mở menu')}>
           <Menu className="size-5" />
         </Button>
       </DialogPrimitive.Trigger>
@@ -41,7 +43,7 @@ export function MobileNav() {
           aria-describedby={undefined}
           className="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r bg-background px-4 py-4 shadow-lg duration-150 ease-snap outline-none data-[state=closed]:duration-100 data-[state=closed]:animate-out data-[state=closed]:slide-out-to-left data-[state=open]:animate-in data-[state=open]:slide-in-from-left sm:hidden"
         >
-          <DialogPrimitive.Title className="sr-only">Navigation</DialogPrimitive.Title>
+          <DialogPrimitive.Title className="sr-only">{L('Navigation', 'Điều hướng')}</DialogPrimitive.Title>
           {/* link/label padding of 8px + container 16px = 24px from the edge */}
           <div className="mb-3 flex items-center justify-between pl-2">
             <span className="flex items-baseline gap-1.5 font-semibold">
@@ -50,8 +52,11 @@ export function MobileNav() {
               </span>
               <span className="text-sm text-muted-foreground">tori</span>
             </span>
+            <span className="ml-auto mr-1">
+              <GlossToggle />
+            </span>
             <DialogPrimitive.Close asChild>
-              <Button variant="ghost" size="icon" aria-label="Close Menu">
+              <Button variant="ghost" size="icon" aria-label={L('Close Menu', 'Đóng menu')}>
                 <X className="size-4" />
               </Button>
             </DialogPrimitive.Close>

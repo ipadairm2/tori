@@ -3,6 +3,7 @@ import type {
   ExamFuriganaMap,
   ExamSectionCode,
 } from '@/lib/tori/exam-types'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import { useExamStore } from '@/lib/exams/store'
 import { SegmentedTabs, SegmentedTab } from '@/components/ui/segmented-tabs'
@@ -41,12 +42,12 @@ export function Audit202607View({
       <h2 className="text-xl font-semibold">{t(audit.title)}</h2>
       <p className="text-sm text-muted-foreground">{t(audit.disclaimer)}</p>
       <p className="text-xs text-muted-foreground">
-        {audit.examDate} · {audit.totalItems} Items
+        {audit.examDate} · {L(`${audit.totalItems} Items`, `${audit.totalItems} mục`)}
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <SegmentedTabs
           className="flex max-w-full flex-wrap"
-          aria-label="Audit Sections"
+          aria-label={L('Audit Sections', 'Các phần rà soát')}
         >
           {audit.sections.map((s) => (
             <SegmentedTab
@@ -73,7 +74,7 @@ export function Audit202607View({
         title={(item) => (
           <div className="space-y-1">
             <span className="text-xs text-muted-foreground">
-              M{item.mondaiNumber} · Q{item.number}
+              {L(`M${item.mondaiNumber} · Q${item.number}`, `M${item.mondaiNumber} · Câu ${item.number}`)}
             </span>
             {text(item.targetJa)}
             <p className="text-sm text-muted-foreground">
@@ -93,14 +94,14 @@ export function Audit202607View({
             {item.trap && <p className="border-l-2 pl-3">{t(item.trap)}</p>}
             {item.grammarIds?.length ? (
               <p className="text-xs text-muted-foreground">
-                Grammar: {item.grammarIds.join(' · ')}
+                {L('Grammar:', 'Ngữ pháp:')} {item.grammarIds.join(' · ')}
               </p>
             ) : null}
           </>
         )}
       </RevisionList>
       <details>
-        <summary className="cursor-pointer text-sm">Sources</summary>
+        <summary className="cursor-pointer text-sm">{L('Sources', 'Nguồn tham khảo')}</summary>
         <ul className="mt-2 space-y-2 text-sm">
           {audit.sources.map((source, i) => (
             <li key={i}>

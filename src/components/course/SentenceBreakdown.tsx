@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { RubyPair } from '@/components/course/ReadingFurigana'
 import { Badge } from '@/components/ui/badge'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import type { GrammarPoint, SentenceBreakdownData } from '@/lib/tori/types'
 import { cn } from '@/lib/utils'
@@ -67,8 +68,8 @@ export function SentenceBreakdown({
       )}
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-        <span className="font-medium text-foreground">Phrase Breakdown</span>
-        <span>Select a phrase for details.</span>
+        <span className="font-medium text-foreground">{L('Phrase Breakdown', 'Phân tích cụm từ')}</span>
+        <span>{L('Select a phrase for details.', 'Chọn một cụm từ để xem chi tiết.')}</span>
       </div>
 
       <div className="flex flex-wrap items-stretch gap-2">
@@ -107,7 +108,11 @@ export function SentenceBreakdown({
                 {t(chunk.label)}
               </span>
               <span className="mt-0.5 block text-[11px] text-muted-foreground/80">
-                {isGrammar ? 'Grammar' : isVocab ? 'Vocabulary' : 'Structure'}
+                {isGrammar
+                  ? L('Grammar', 'Ngữ pháp')
+                  : isVocab
+                    ? L('Vocabulary', 'Từ vựng')
+                    : L('Structure', 'Cấu trúc')}
               </span>
             </button>
           )
@@ -126,7 +131,9 @@ export function SentenceBreakdown({
 
             {activeChunk.grammarIds && activeChunk.grammarIds.length > 0 && (
               <div className="space-y-1.5 border-l-2 border-primary/50 pl-3">
-                <div className="text-xs font-medium text-muted-foreground">Grammar in This Phrase</div>
+                <div className="text-xs font-medium text-muted-foreground">
+                  {L('Grammar in This Phrase', 'Ngữ pháp trong cụm')}
+                </div>
                 <div className="flex flex-wrap gap-1.5">
                   {activeChunk.grammarIds.map((id) => (
                     <GrammarIdChip
@@ -142,7 +149,9 @@ export function SentenceBreakdown({
 
             {activeChunk.words && activeChunk.words.length > 0 && (
               <div className="space-y-1.5 border-l-2 border-border pl-3">
-                <div className="text-xs font-medium text-muted-foreground">Words in Context</div>
+                <div className="text-xs font-medium text-muted-foreground">
+                  {L('Words in Context', 'Từ vựng trong câu')}
+                </div>
                 <ul className="space-y-1.5">
                   {activeChunk.words.map((word) => (
                     <li key={`${word.text}-${word.kana}`} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -160,7 +169,7 @@ export function SentenceBreakdown({
       {data.together && (
         <details className="text-sm">
           <summary className="py-1 font-medium text-muted-foreground hover:text-foreground">
-            How It Fits Together
+            {L('How It Fits Together', 'Cách ghép câu')}
           </summary>
           <p className="mt-1 leading-relaxed text-muted-foreground">{t(data.together)}</p>
         </details>
@@ -172,7 +181,7 @@ export function SentenceBreakdown({
 export function BreakdownBadge() {
   return (
     <Badge variant="outline" className="rounded-md px-1.5 py-0 text-[10px] font-normal">
-      Breakdown
+      {L('Breakdown', 'Phân tích')}
     </Badge>
   )
 }

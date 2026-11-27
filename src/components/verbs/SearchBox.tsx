@@ -1,6 +1,7 @@
 import { startTransition, useEffect, useRef, useState } from 'react'
 import { Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
+import { L } from '@/lib/lang'
 
 /**
  * Shared search debounce. 150 ms sat below normal typing cadence
@@ -32,7 +33,10 @@ export function SearchBox({
       <Input
         type="search"
         value={text}
-        placeholder={placeholder ?? 'Search kanji, kana, romaji, or English…'}
+        placeholder={
+          placeholder ??
+          L('Search kanji, kana, romaji, or English…', 'Tìm Kanji, kana, romaji hoặc tiếng Việt…')
+        }
         className="pl-8"
         onChange={(e) => {
           const next = e.target.value

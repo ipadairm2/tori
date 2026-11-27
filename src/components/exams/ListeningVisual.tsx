@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { ExamQuestionVisual } from '@/lib/tori/exam-types'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import { Button } from '@/components/ui/button'
 import {
@@ -51,7 +52,7 @@ export function ListeningVisual({
                   type="button"
                   disabled={!onSelectChoice}
                   onClick={() => onSelectChoice?.(i)}
-                  aria-label={`Choice ${i + 1}`}
+                  aria-label={L(`Choice ${i + 1}`, `Lựa chọn ${i + 1}`)}
                   aria-pressed={selectedIndex === i}
                   className={`p-2 text-left focus-visible:outline-2 focus-visible:outline-offset-[-4px] ${selectedIndex === i || (revealed && answerIndex === i) ? 'ring-2 ring-inset ring-neutral-900 bg-neutral-900/10' : ''}`}
                 >
@@ -78,13 +79,13 @@ export function ListeningVisual({
           {t({ en: 'Exam-Sheet Illustration', vi: 'Tranh Minh Họa Đề Nghe' })}
         </span>
         <Button size="sm" variant="outline" onClick={() => setZoom(true)}>
-          Zoom
+          {L('Zoom', 'Phóng to')}
         </Button>
       </div>
       {surface}
       <Dialog open={zoom} onOpenChange={setZoom}>
         <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
-          <DialogTitle>Listening Illustration</DialogTitle>
+          <DialogTitle>{L('Listening Illustration', 'Hình minh họa bài nghe')}</DialogTitle>
           <DialogDescription>{t(visual.alt)}</DialogDescription>
           {surface}
         </DialogContent>

@@ -12,6 +12,7 @@ import {
   loadVocabLevels,
 } from '@/lib/data/loader'
 import { filterVerbs, searchWordsScored, type VerbFilterState } from '@/lib/data/search'
+import { L } from '@/lib/lang'
 import type {
   JlptLevel,
   VerbEntry,
@@ -33,11 +34,11 @@ import type { ClassGroup } from '@/lib/conjugation'
 const TYPES = ['verb', 'noun', 'adjective', 'adverb', 'other'] as const
 type TopType = (typeof TYPES)[number]
 const TYPE_LABELS: Record<TopType, string> = {
-  verb: 'Verb',
-  noun: 'Noun',
-  adjective: 'Adjective',
-  adverb: 'Adverb',
-  other: 'Other',
+  verb: L('Verb', 'Động từ'),
+  noun: L('Noun', 'Danh từ'),
+  adjective: L('Adjective', 'Tính từ'),
+  adverb: L('Adverb', 'Trạng từ'),
+  other: L('Other', 'Khác'),
 }
 
 const GROUPS: ClassGroup[] = ['godan', 'ichidan', 'suru', 'kuru']
@@ -310,10 +311,13 @@ function DictionaryPage() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Dictionary</h1>
+        <h1 className="text-2xl font-semibold">{L('Dictionary', 'Từ điển')}</h1>
         {results && (
           <span className="text-xs text-muted-foreground">
-            {results.total.toLocaleString()} word{results.total === 1 ? '' : 's'}
+            {L(
+              `${results.total.toLocaleString()} word${results.total === 1 ? '' : 's'}`,
+              `${results.total.toLocaleString()} từ`,
+            )}
           </span>
         )}
       </div>
@@ -323,9 +327,9 @@ function DictionaryPage() {
       />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <ChipGroup
-          label="Level"
+          label={L('Level', 'Cấp độ')}
           onLabelClick={toggleAllLevels}
-          labelTitle="select/deselect all JLPT levels"
+          labelTitle={L('select/deselect all JLPT levels', 'chọn/bỏ chọn tất cả cấp độ JLPT')}
         >
           {([5, 4, 3, 2, 1] as const).map((level) => (
             <Chip key={level} active={levels.includes(level)} onClick={() => toggleLevel(level)}>
@@ -335,15 +339,15 @@ function DictionaryPage() {
           <Chip
             active={levels.includes(0)}
             onClick={() => toggleLevel(0)}
-            title="every other JMdict entry, beyond the JLPT lists"
+            title={L('every other JMdict entry, beyond the JLPT lists', 'mọi mục JMdict khác, ngoài danh sách JLPT')}
           >
-            Beyond
+            {L('Beyond', 'Mở rộng')}
           </Chip>
         </ChipGroup>
         <ChipGroup
-          label="Type"
+          label={L('Type', 'Loại')}
           onLabelClick={() => toggleAllCsv('types', types, TYPES)}
-          labelTitle="select/deselect all word types"
+          labelTitle={L('select/deselect all word types', 'chọn/bỏ chọn tất cả loại từ')}
         >
           {TYPES.map((t) => (
             <Chip key={t} active={types.includes(t)} onClick={() => toggleCsv('types', types, t)}>
@@ -352,7 +356,7 @@ function DictionaryPage() {
           ))}
         </ChipGroup>
         <Chip active={showMore} onClick={() => setShowMore((v) => !v)}>
-          More Filters{!showMore && hiddenActive > 0 ? ` (${hiddenActive})` : ''}
+          {L('More Filters', 'Lọc thêm')}{!showMore && hiddenActive > 0 ? ` (${hiddenActive})` : ''}
         </Chip>
       </div>
       {showMore && (
@@ -360,9 +364,9 @@ function DictionaryPage() {
           {types.includes('verb') && (
             <>
               <ChipGroup
-                label="Verb Type"
+                label={L('Verb Type', 'Nhóm ĐT')}
                 onLabelClick={() => toggleAllCsv('group', groups, GROUPS)}
-                labelTitle="select/deselect all verb types"
+                labelTitle={L('select/deselect all verb types', 'chọn/bỏ chọn tất cả nhóm động từ')}
               >
                 {GROUPS.map((g) => (
                   <Chip key={g} active={groups.includes(g)} onClick={() => toggleCsv('group', groups, g)}>
@@ -371,50 +375,58 @@ function DictionaryPage() {
                 ))}
               </ChipGroup>
               <ChipGroup
-                label="Ends"
+                label={L('Ends', 'Đuôi')}
                 onLabelClick={() => toggleAllCsv('ending', endings, ENDINGS)}
-                labelTitle="select/deselect all endings"
+                labelTitle={L('select/deselect all endings', 'chọn/bỏ chọn tất cả đuôi')}
               >
                 <Chip active={endings.includes('ru')} onClick={() => toggleCsv('ending', endings, 'ru')}>
                   〜る
                 </Chip>
                 <Chip active={endings.includes('other')} onClick={() => toggleCsv('ending', endings, 'other')}>
-                  Other
+                  {L('Other', 'Khác')}
                 </Chip>
               </ChipGroup>
               <ChipGroup
-                label="Trans."
+                label={L('Trans.', 'Tha/Tự')}
                 onLabelClick={() => toggleAllCsv('trans', trans, TRANS)}
-                labelTitle="select/deselect both transitivities"
+                labelTitle={L('select/deselect both transitivities', 'chọn/bỏ chọn cả hai')}
               >
-                <Chip active={trans.includes('vt')} onClick={() => toggleCsv('trans', trans, 'vt')} title="transitive">
-                  VT
+                <Chip
+                  active={trans.includes('vt')}
+                  onClick={() => toggleCsv('trans', trans, 'vt')}
+                  title={L('transitive', 'tha động từ')}
+                >
+                  {L('VT', 'Tha ĐT')}
                 </Chip>
-                <Chip active={trans.includes('vi')} onClick={() => toggleCsv('trans', trans, 'vi')} title="intransitive">
-                  VI
+                <Chip
+                  active={trans.includes('vi')}
+                  onClick={() => toggleCsv('trans', trans, 'vi')}
+                  title={L('intransitive', 'tự động từ')}
+                >
+                  {L('VI', 'Tự ĐT')}
                 </Chip>
               </ChipGroup>
             </>
           )}
           {types.includes('adjective') && (
             <ChipGroup
-              label="Adjective"
+              label={L('Adjective', 'Tính từ')}
               onLabelClick={() => toggleAllCsv('adj', adj, ADJ)}
-              labelTitle="select/deselect both adjective kinds"
+              labelTitle={L('select/deselect both adjective kinds', 'chọn/bỏ chọn cả hai loại tính từ')}
             >
               <Chip active={adj.includes('i')} onClick={() => toggleCsv('adj', adj, 'i')}>
-                い-adj
+                {L('い-adj', 'Tính từ い')}
               </Chip>
               <Chip active={adj.includes('na')} onClick={() => toggleCsv('adj', adj, 'na')}>
-                な-adj
+                {L('な-adj', 'Tính từ な')}
               </Chip>
             </ChipGroup>
           )}
           {types.includes('other') && (
             <ChipGroup
-              label="Other Types"
+              label={L('Other Types', 'Loại khác')}
               onLabelClick={() => toggleAllCsv('pos', posSub, OTHER_POS)}
-              labelTitle="select/deselect all other word types"
+              labelTitle={L('select/deselect all other word types', 'chọn/bỏ chọn tất cả loại từ khác')}
             >
               {OTHER_POS.map((p) => (
                 <Chip key={p} active={posSub.includes(p)} onClick={() => toggleCsv('pos', posSub, p)}>
@@ -427,28 +439,36 @@ function DictionaryPage() {
             active={search.common === true}
             onClick={() => setSearch({ common: search.common ? undefined : true })}
           >
-            Common Only
+            {L('Common Only', 'Thông dụng')}
           </Chip>
           {!types.includes('verb') && !types.includes('adjective') && !types.includes('other') && (
             <span className="text-xs text-muted-foreground">
-              Select the Verb, Adjective, or Other type for its specific filters.
+              {L(
+                'Select the Verb, Adjective, or Other type for its specific filters.',
+                'Chọn Động từ, Tính từ hoặc Khác để hiện bộ lọc riêng.',
+              )}
             </span>
           )}
         </div>
       )}
       {results === null ? (
-        <div className="py-12 text-center text-sm text-muted-foreground">Loading…</div>
+        <div className="py-12 text-center text-sm text-muted-foreground">{L('Loading…', 'Đang tải…')}</div>
       ) : (
         <>
           {results.extLoading && (
             <p className="text-xs text-muted-foreground">
-              Loading the full dictionary… (a one-time download, cached afterwards)
+              {L(
+                'Loading the full dictionary… (a one-time download, cached afterwards)',
+                'Đang tải từ điển đầy đủ… (chỉ tải một lần, sau đó lưu đệm)',
+              )}
             </p>
           )}
           {!results.extLoading && beyond && results.total > results.rows.length && (
             <p className="text-xs text-muted-foreground">
-              Showing the {EXT_LIMIT.toLocaleString()} best beyond-JLPT matches per list —
-              search to narrow the rest down.
+              {L(
+                `Showing the ${EXT_LIMIT.toLocaleString()} best beyond-JLPT matches per list — search to narrow the rest down.`,
+                `Đang hiện ${EXT_LIMIT.toLocaleString()} kết quả mở rộng phù hợp nhất mỗi mục. Nhập từ khóa để thu hẹp.`,
+              )}
             </p>
           )}
           <DictionaryTable rows={results.rows} />

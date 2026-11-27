@@ -1,4 +1,5 @@
 import type { StudyPlanData } from '@/lib/tori/exam-types'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import { useExamStore, attemptKey } from '@/lib/exams/store'
 import {
@@ -10,6 +11,39 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Badge } from '@/components/ui/badge'
 import { RevisionList } from './critical/RevisionList'
 import { TaskLink } from './TaskLink'
+
+// the plan's focus tags are plain English strings in the course data
+const TAG_VI: Record<string, string> = {
+  'Diagnostic': 'Chẩn đoán',
+  'Vocab': 'Từ vựng',
+  'Grammar': 'Ngữ pháp',
+  'Reading': 'Đọc hiểu',
+  'Listening': 'Nghe hiểu',
+  'Day+1': 'Sau 1 ngày',
+  'Day+3': 'Sau 3 ngày',
+  'Day+7': 'Sau 7 ngày',
+  '07/2026 Audit': 'Soát đề 07/2026',
+  'Transitivity': 'Tự/tha động từ',
+  'Verb Forms': 'Thể động từ',
+  'Simulation': 'Thi thử',
+  'Written': 'Phần viết',
+  'Usage': 'Cách dùng',
+  'Star Order': 'Xếp câu ★',
+  'Interleaved': 'Trộn dạng',
+  'Homophones': 'Từ đồng âm',
+  'Listening M3/M4': 'Nghe M3/M4',
+  'Stamina 55m': 'Sức bền 55 phút',
+  'Passive': 'Bị động',
+  'Zero Mistakes': 'Không lỗi',
+  '25 Patterns': '25 mẫu',
+  'Counters': 'Lượng từ',
+  'Dress Rehearsal': 'Tổng duyệt',
+  'Taper': 'Giảm tải',
+  '07/2026 Traps': 'Bẫy 07/2026',
+  'Sleep Early': 'Ngủ sớm',
+  'Exam Day': 'Ngày thi',
+  'Warm-up': 'Khởi động',
+}
 
 export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
   const t = useT(),
@@ -35,7 +69,8 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
         </h2>
         <p className="text-sm text-muted-foreground">
           {tasks.filter((x) => completedTasks[x.id]).length}/{tasks.length}{' '}
-          Tasks · {Object.keys(mistakes).length} Active Mistakes
+          {L('Tasks', 'nhiệm vụ')} · {Object.keys(mistakes).length}{' '}
+          {L('Active Mistakes', 'lỗi đang ôn')}
         </p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -47,24 +82,31 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
         ))}
       </div>
       <section className="space-y-3 rounded-lg border p-4">
-        <h3 className="font-semibold">N4 Pass Criteria & Pacing</h3>
+        <h3 className="font-semibold">
+          {L('N4 Pass Criteria & Pacing', 'Điểm đỗ N4 & phân bổ thời gian')}
+        </h3>
         <p className="text-sm">
-          Total ≥ {guide.passTotal}/{guide.totalMax} · Language + Reading ≥{' '}
-          {guide.passKnowledgeReading}/{guide.knowledgeReadingMax} · Listening ≥{' '}
-          {guide.passListening}/{guide.listeningMax}
+          {L('Total', 'Tổng')} ≥ {guide.passTotal}/{guide.totalMax} ·{' '}
+          {L('Language + Reading', 'Kiến thức ngôn ngữ + Đọc hiểu')} ≥{' '}
+          {guide.passKnowledgeReading}/{guide.knowledgeReadingMax} ·{' '}
+          {L('Listening', 'Nghe hiểu')} ≥ {guide.passListening}/
+          {guide.listeningMax}
         </p>
         {guide.sections.map((sec) => (
           <div key={sec.code} className="border-t pt-2 text-sm">
             <p className="font-medium">
-              {t(sec.title)} · {sec.officialMinutes}m · {sec.questionCount}{' '}
-              Questions
+              {t(sec.title)} ·{' '}
+              {L(`${sec.officialMinutes}m`, `${sec.officialMinutes} phút`)} ·{' '}
+              {L(`${sec.questionCount} Questions`, `${sec.questionCount} câu`)}
             </p>
             <p className="mt-1 text-muted-foreground">{t(sec.pacingAdvice)}</p>
           </div>
         ))}
       </section>
       <section className="space-y-3">
-        <h3 className="font-semibold">Weakness Radar</h3>
+        <h3 className="font-semibold">
+          {L('Weakness Radar', 'Điểm yếu theo dạng bài')}
+        </h3>
         {stats.length ? (
           stats.map((stat) => (
             <div
@@ -79,13 +121,18 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
           ))
         ) : (
           <p className="text-sm text-muted-foreground">
-            Complete A Section To Build Your Radar.
+            {L(
+              'Complete A Section To Build Your Radar.',
+              'Hoàn thành một phần thi để xem thống kê điểm yếu.',
+            )}
           </p>
         )}
       </section>
       {paperIds.length > 0 && (
         <section className="space-y-2">
-          <h3 className="font-semibold">Latest Paper Estimates</h3>
+          <h3 className="font-semibold">
+            {L('Latest Paper Estimates', 'Ước tính điểm các đề gần đây')}
+          </h3>
           {paperIds.map((id) => {
             const scores = Object.fromEntries(
               (['vocab', 'grammar', 'reading', 'listening'] as const).flatMap(
@@ -102,20 +149,23 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
               <p key={id} className="text-sm">
                 {id} · {estimate.totalScore ?? '—'}/180 ·{' '}
                 {estimate.passed === null
-                  ? 'Incomplete'
+                  ? L('Incomplete', 'Chưa đủ phần')
                   : estimate.passed
-                    ? 'Estimated Pass'
-                    : 'Below Pass Marks'}
+                    ? L('Estimated Pass', 'Ước tính đạt')
+                    : L('Below Pass Marks', 'Chưa đạt mức đỗ')}
               </p>
             )
           })}
           <p className="text-xs text-muted-foreground">
-            Proportional study estimates; official JLPT uses IRT scaling.
+            {L(
+              'Proportional study estimates; official JLPT uses IRT scaling.',
+              'Ước lượng theo tỷ lệ để ôn tập; JLPT chính thức chấm theo thang IRT.',
+            )}
           </p>
         </section>
       )}
       <section className="space-y-3">
-        <h3 className="font-semibold">Daily Roadmap</h3>
+        <h3 className="font-semibold">{L('Daily Roadmap', 'Lộ trình hằng ngày')}</h3>
         {plan.days.map((day) => (
           <details
             key={day.day}
@@ -128,7 +178,7 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
             }
           >
             <summary className="cursor-pointer font-medium">
-              Day {day.day} · {day.date} · {t(day.title)} ·{' '}
+              {L(`Day ${day.day}`, `Ngày ${day.day}`)} · {day.date} · {t(day.title)} ·{' '}
               {day.tasks.filter((task) => completedTasks[task.id]).length}/
               {day.tasks.length}
             </summary>
@@ -136,7 +186,7 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
             <div className="mb-3 flex flex-wrap gap-1">
               {day.focusTags.map((tag) => (
                 <Badge key={tag} variant="outline">
-                  {tag}
+                  {L(tag, TAG_VI[tag] ?? tag)}
                 </Badge>
               ))}
             </div>
@@ -149,7 +199,7 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
                       onCheckedChange={() => toggleTask(task.id)}
                     />
                     <span className="text-sm font-medium">
-                      {t(task.title)} · {task.minutes}m
+                      {t(task.title)} · {L(`${task.minutes}m`, `${task.minutes} phút`)}
                     </span>
                   </label>
                   <p className="text-sm text-muted-foreground">
@@ -157,7 +207,7 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
                   </p>
                   {task.href && (
                     <TaskLink href={task.href}>
-                      {t(task.hrefLabel) || 'Open Task'}
+                      {t(task.hrefLabel) || L('Open Task', 'Mở bài tập')}
                     </TaskLink>
                   )}
                 </article>
@@ -167,7 +217,9 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
         ))}
       </section>
       <section className="space-y-3">
-        <h3 className="font-semibold">High-Frequency Patterns</h3>
+        <h3 className="font-semibold">
+          {L('High-Frequency Patterns', 'Mẫu ngữ pháp hay gặp')}
+        </h3>
         <RevisionList
           items={plan.highFrequencyPatterns.map((x) => ({
             ...x,
@@ -194,7 +246,7 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
       {history.length > 0 && (
         <details className="rounded-lg border p-3">
           <summary className="cursor-pointer">
-            Attempt History · {history.length}/50
+            {L('Attempt History', 'Lịch sử làm bài')} · {history.length}/50
           </summary>
           <div className="mt-3 space-y-2">
             {[...history].reverse().map((h, i) => (

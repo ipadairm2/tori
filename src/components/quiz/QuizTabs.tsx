@@ -1,9 +1,10 @@
 import { Link } from '@tanstack/react-router'
+import { L } from '@/lib/lang'
 import { cn } from '@/lib/utils'
 
 const TABS = [
-  { to: '/quiz', label: 'Conjugation' },
-  { to: '/quiz/vocab', label: 'Vocabulary' },
+  { to: '/quiz', label: L('Conjugation', 'Chia động từ') },
+  { to: '/quiz/vocab', label: L('Vocabulary', 'Từ vựng') },
 ] as const
 
 export function QuizTabs({ active }: { active: (typeof TABS)[number]['to'] }) {

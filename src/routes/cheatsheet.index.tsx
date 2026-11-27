@@ -1,5 +1,6 @@
 import { createFileRoute, Link, type LinkProps } from '@tanstack/react-router'
 import { ChevronRight, NotebookText } from 'lucide-react'
+import { L } from '@/lib/lang'
 
 export const Route = createFileRoute('/cheatsheet/')({
   component: CheatsheetIndexPage,
@@ -8,19 +9,28 @@ export const Route = createFileRoute('/cheatsheet/')({
 /** In-app cheatsheets — skimmable summaries for recall, one page each. */
 const CHEATSHEETS: { name: string; to: LinkProps['to']; what: string }[] = [
   {
-    name: 'Japanese Verb Summary',
+    name: L('Japanese Verb Summary', 'Tóm tắt động từ tiếng Nhật'),
     to: '/cheatsheet/verbs',
-    what: 'The three verb types (godan / ichidan / irregular): what they are, how to spot them — including the る-trap lookalikes — and how each conjugates, with a side-by-side form table.',
+    what: L(
+      'The three verb types (godan / ichidan / irregular): what they are, how to spot them — including the る-trap lookalikes — and how each conjugates, with a side-by-side form table.',
+      'Ba nhóm động từ (godan, ichidan, bất quy tắc): bản chất, cách nhận biết (gồm cả bẫy đuôi る), cách chia và bảng đối chiếu các thể.',
+    ),
   },
   {
-    name: 'Japanese Counters',
+    name: L('Japanese Counters', 'Lượng từ tiếng Nhật'),
     to: '/cheatsheet/counters',
-    what: 'How counting words work — the grammar, the two number systems, asking how many — plus tables of the universal つ series, the must-know counters, and the common tier, with the sound changes to expect.',
+    what: L(
+      'How counting words work — the grammar, the two number systems, asking how many — plus tables of the universal つ series, the must-know counters, and the common tier, with the sound changes to expect.',
+      'Cách dùng lượng từ, ngữ pháp, hai hệ số đếm và cách hỏi số lượng, kèm bảng bộ đếm つ, các lượng từ thiết yếu, nhóm thông dụng và quy tắc biến âm.',
+    ),
   },
   {
-    name: 'Ways to Say "Wear"',
+    name: L('Ways to Say "Wear"', 'Các động từ mang nghĩa “mặc, đeo, đội”'),
     to: '/cheatsheet/wearing',
-    what: 'Japanese picks the wearing verb by body part: 着る for the torso, 履く from the waist down, かぶる on the head, かける for glasses — a table of all ten with an example each, plus the ている state, the する catch-all, and how to take things off.',
+    what: L(
+      'Japanese picks the wearing verb by body part: 着る for the torso, 履く from the waist down, かぶる on the head, かける for glasses — a table of all ten with an example each, plus the ている state, the する catch-all, and how to take things off.',
+      'Tiếng Nhật chọn động từ theo vị trí trên cơ thể: 着る cho thân trên, 履く từ thắt lưng xuống, かぶる cho đầu, かける cho kính. Bảng 10 động từ kèm ví dụ, trạng thái ている, cách dùng chung する và động từ cởi, tháo.',
+    ),
   },
 ]
 
@@ -28,10 +38,12 @@ function CheatsheetIndexPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Cheatsheet</h1>
+        <h1 className="text-2xl font-semibold">{L('Cheatsheet', 'Tóm tắt')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Compact summaries to learn the key ideas once and refresh them at a
-          glance later.
+          {L(
+            'Compact summaries to learn the key ideas once and refresh them at a glance later.',
+            'Các bản tóm tắt gọn để nắm ý chính một lần và xem lại nhanh khi cần.',
+          )}
         </p>
       </div>
 

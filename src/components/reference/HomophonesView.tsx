@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SearchBox } from '@/components/verbs/SearchBox'
 import { foldVi, normalizeQuery } from '@/lib/data/search'
+import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
 import type { HomophoneGroup } from '@/lib/tori/types'
 
@@ -42,17 +43,20 @@ export function HomophonesView({ groups }: { groups: HomophoneGroup[] }) {
   return (
     <div className="space-y-5">
       <header className="space-y-2">
-        <BackButton fallback="/reference" label="Reference" />
+        <BackButton fallback="/reference" label={L('Reference', 'Tra cứu')} />
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h1 className="text-2xl font-semibold">
-              Homophones{' '}
+              {L('Homophones', 'Từ đồng âm')}{' '}
               <span lang="ja" className="text-base font-normal text-muted-foreground">
                 同音異義語
               </span>
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Words that share the same reading but differ in kanji or meaning.
+              {L(
+                'Words that share the same reading but differ in kanji or meaning.',
+                'Các từ đọc giống nhau nhưng khác kanji hoặc nghĩa.',
+              )}
             </p>
           </div>
           <GlossToggle />
@@ -63,19 +67,22 @@ export function HomophonesView({ groups }: { groups: HomophoneGroup[] }) {
         <div className="space-y-4">
           <Button variant="ghost" size="sm" onClick={() => setSelectedId(null)}>
             <ArrowLeft className="size-3.5" />
-            Back to List
+            {L('Back to List', 'Về danh sách')}
           </Button>
 
           <section className="space-y-4 rounded-lg border bg-card p-5">
             <div className="space-y-1 text-center">
               <div className="text-xs font-medium text-muted-foreground uppercase">
-                Shared Reading
+                {L('Shared Reading', 'Cách đọc chung')}
               </div>
               <div lang="ja" className="text-3xl font-semibold">
                 {selected.reading}
               </div>
               <div className="text-xs text-muted-foreground">
-                {selected.words.length} words share this reading
+                {L(
+                  `${selected.words.length} words share this reading`,
+                  `${selected.words.length} từ có cùng cách đọc này`,
+                )}
               </div>
             </div>
 
@@ -104,19 +111,19 @@ export function HomophonesView({ groups }: { groups: HomophoneGroup[] }) {
               <SearchBox
                 value={search}
                 onChange={setSearch}
-                placeholder="Search reading, kanji, or meaning…"
+                placeholder={L('Search reading, kanji, or meaning…', 'Tìm cách đọc, kanji hoặc nghĩa…')}
               />
             </div>
             <p className="text-xs text-muted-foreground">
               {filtered.length === groups.length
-                ? `${groups.length} groups · ${totalWords} words`
-                : `${filtered.length} of ${groups.length} groups`}
+                ? L(`${groups.length} groups · ${totalWords} words`, `${groups.length} nhóm · ${totalWords} từ`)
+                : L(`${filtered.length} of ${groups.length} groups`, `${filtered.length}/${groups.length} nhóm`)}
             </p>
           </div>
 
           {filtered.length === 0 ? (
             <div className="rounded-lg border py-10 text-center text-sm text-muted-foreground">
-              No matching homophone groups.
+              {L('No matching homophone groups.', 'Không có nhóm từ đồng âm phù hợp.')}
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -150,7 +157,7 @@ const GroupCard = memo(function GroupCard({
           {group.reading}
         </span>
         <Badge variant="secondary" className="rounded-md font-normal">
-          {group.words.length} words
+          {L(`${group.words.length} words`, `${group.words.length} từ`)}
         </Badge>
       </div>
 

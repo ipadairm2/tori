@@ -2,6 +2,7 @@ import { useGloss } from '@/lib/tori/gloss'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import type { WordSense } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { cn } from '@/lib/utils'
 import { ExampleJa, ParseSentenceLink } from './ExampleSentences'
 import { useExampleGloss } from './word-gloss'
@@ -19,7 +20,7 @@ export function MeaningsAccordion({ senses, vi }: { senses: WordSense[]; vi?: st
 
   return (
     <section>
-      <h2 className="mb-2 text-lg font-semibold">Meanings</h2>
+      <h2 className="mb-2 text-lg font-semibold">{L('Meanings', 'Nghĩa')}</h2>
       {viMeaning && (
         <p lang="vi" className="text-lg font-medium">
           {viMeaning}
@@ -49,7 +50,7 @@ export function MeaningsAccordion({ senses, vi }: { senses: WordSense[]; vi?: st
                   {!isOpen && sense.gloss.length > 1 && (
                     <span className="font-normal text-muted-foreground">
                       {' '}
-                      +{sense.gloss.length - 1} more
+                      {L(`+${sense.gloss.length - 1} more`, `+${sense.gloss.length - 1} nữa`)}
                     </span>
                   )}
                 </span>

@@ -9,6 +9,7 @@ import {
   type VerbClass,
 } from '@/lib/conjugation'
 import type { VerbEntry } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { cn } from '@/lib/utils'
 
 /**
@@ -101,11 +102,22 @@ function FormRow({ form }: { form: ConjugationForm }) {
 export function ConjugationGuide() {
   return (
     <div>
-      <h2 className="text-lg font-semibold">How to Build Each Conjugation</h2>
+      <h2 className="text-lg font-semibold">
+        {L('How to Build Each Conjugation', 'Cách chia từng thể')}
+      </h2>
       <p className="mt-1 mb-3 text-sm text-muted-foreground">
-        Every form, one rule per verb type, with an example — expand the ones
-        you need. The same rule cards appear in quiz feedback and on every
-        verb&apos;s detail page.
+        {L(
+          <>
+            Every form, one rule per verb type, with an example — expand the ones
+            you need. The same rule cards appear in quiz feedback and on every
+            verb&apos;s detail page.
+          </>,
+          <>
+            Mỗi thể gồm một quy tắc cho từng nhóm động từ kèm ví dụ, mở rộng
+            mục bạn cần xem. Các thẻ quy tắc này cũng hiện trong phần luyện tập
+            và trang chi tiết động từ.
+          </>,
+        )}
       </p>
       <div className="divide-y divide-border/60 rounded-lg border">
         {CONJUGATION_FORMS.map((form) => (

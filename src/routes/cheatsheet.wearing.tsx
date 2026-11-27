@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import { FeedbackAccordion } from '@/components/quiz/FeedbackAccordion'
 import { Furigana } from '@/components/verbs/Furigana'
 import { parseFurigana } from '@/lib/data/furigana'
+import { L } from '@/lib/lang'
 
 export const Route = createFileRoute('/cheatsheet/wearing')({
   component: WearingCheatsheetPage,
@@ -29,92 +30,92 @@ const WEAR_VERBS: WearRow[] = [
   {
     verb: '着る',
     reading: 'きる',
-    usedFor: 'Torso & full body',
-    items: 'shirts, jackets, dresses, kimono',
+    usedFor: L('Torso & full body', 'Thân trên & cả người'),
+    items: L('shirts, jackets, dresses, kimono', 'áo sơ mi, áo khoác, váy liền, kimono'),
     exampleJa: '寒いのでコートを着た。',
     exampleF: '｜寒[さむ]いのでコートを｜着[き]た。',
-    exampleEn: 'It was cold, so I put on a coat.',
+    exampleEn: L('It was cold, so I put on a coat.', 'Trời lạnh nên tôi mặc áo khoác.'),
   },
   {
     verb: '履く',
     reading: 'はく',
-    usedFor: 'Waist down & feet',
-    items: 'pants, skirts, shoes, socks',
+    usedFor: L('Waist down & feet', 'Từ thắt lưng xuống & chân'),
+    items: L('pants, skirts, shoes, socks', 'quần, chân váy, giày, tất'),
     exampleJa: '新しい靴を履いて出かけた。',
     exampleF: '｜新[あたら]しい｜靴[くつ]を｜履[は]いて｜出[で]かけた。',
-    exampleEn: 'I went out wearing my new shoes.',
+    exampleEn: L('I went out wearing my new shoes.', 'Tôi đi đôi giày mới ra ngoài.'),
   },
   {
     verb: '被る',
     reading: 'かぶる',
-    usedFor: 'On the head',
-    items: 'hats, caps, helmets, hoods',
+    usedFor: L('On the head', 'Đội lên đầu'),
+    items: L('hats, caps, helmets, hoods', 'mũ, nón, mũ bảo hiểm, mũ trùm'),
     exampleJa: '自転車ではヘルメットを被ってください。',
     exampleF: '｜自転車[じてんしゃ]ではヘルメットを｜被[かぶ]ってください。',
-    exampleEn: 'Please wear a helmet on a bicycle.',
+    exampleEn: L('Please wear a helmet on a bicycle.', 'Khi đi xe đạp hãy đội mũ bảo hiểm.'),
   },
   {
     verb: 'かける',
     reading: 'かける',
-    usedFor: 'Hooked over the ears',
-    items: 'glasses, sunglasses',
+    usedFor: L('Hooked over the ears', 'Đeo, móc qua tai'),
+    items: L('glasses, sunglasses', 'kính mắt, kính râm'),
     exampleJa: '父はいつも眼鏡をかけている。',
     exampleF: '｜父[ちち]はいつも｜眼鏡[めがね]をかけている。',
-    exampleEn: 'My father always wears glasses.',
+    exampleEn: L('My father always wears glasses.', 'Bố tôi lúc nào cũng đeo kính.'),
   },
   {
     verb: '羽織る',
     reading: 'はおる',
-    usedFor: 'Draped over the shoulders',
-    items: 'cardigans, coats, shawls',
+    usedFor: L('Draped over the shoulders', 'Khoác hờ lên vai'),
+    items: L('cardigans, coats, shawls', 'áo cardigan, áo khoác, khăn choàng'),
     exampleJa: '肩にカーディガンを羽織った。',
     exampleF: '｜肩[かた]にカーディガンを｜羽織[はお]った。',
-    exampleEn: 'I draped a cardigan over my shoulders.',
+    exampleEn: L('I draped a cardigan over my shoulders.', 'Tôi khoác áo cardigan lên vai.'),
   },
   {
     verb: 'つける',
     reading: 'つける',
-    usedFor: 'Attached to the body',
-    items: 'earrings, necklaces, badges, watches, perfume',
+    usedFor: L('Attached to the body', 'Đeo, gắn, xịt lên người'),
+    items: L('earrings, necklaces, badges, watches, perfume', 'khuyên tai, vòng cổ, huy hiệu, đồng hồ, nước hoa'),
     exampleJa: '今日は新しい香水をつけている。',
     exampleF: '｜今日[きょう]は｜新[あたら]しい｜香水[こうすい]をつけている。',
-    exampleEn: "I'm wearing a new perfume today.",
+    exampleEn: L("I'm wearing a new perfume today.", 'Hôm nay tôi dùng nước hoa mới.'),
   },
   {
     verb: 'はめる',
     reading: 'はめる',
-    usedFor: 'Slipped snugly on',
-    items: 'rings, gloves',
+    usedFor: L('Slipped snugly on', 'Xỏ, lồng vừa vào tay'),
+    items: L('rings, gloves', 'nhẫn, găng tay'),
     exampleJa: '彼は結婚指輪をはめている。',
     exampleF: '｜彼[かれ]は｜結婚[けっこん]｜指輪[ゆびわ]をはめている。',
-    exampleEn: 'He wears a wedding ring.',
+    exampleEn: L('He wears a wedding ring.', 'Anh ấy đeo nhẫn cưới.'),
   },
   {
     verb: '締める',
     reading: 'しめる',
-    usedFor: 'Fastened around',
-    items: 'neckties, belts, kimono obi',
+    usedFor: L('Fastened around', 'Thắt, buộc quanh người'),
+    items: L('neckties, belts, kimono obi', 'cà vạt, thắt lưng, đai obi kimono'),
     exampleJa: '面接のためにネクタイを締めた。',
     exampleF: '｜面接[めんせつ]のためにネクタイを｜締[し]めた。',
-    exampleEn: 'I put on a tie for the interview.',
+    exampleEn: L('I put on a tie for the interview.', 'Tôi thắt cà vạt để đi phỏng vấn.'),
   },
   {
     verb: '巻く',
     reading: 'まく',
-    usedFor: 'Wrapped around',
-    items: 'scarves, mufflers',
+    usedFor: L('Wrapped around', 'Quấn quanh'),
+    items: L('scarves, mufflers', 'khăn quàng cổ'),
     exampleJa: '寒い日はマフラーを巻く。',
     exampleF: '｜寒[さむ]い｜日[ひ]はマフラーを｜巻[ま]く。',
-    exampleEn: 'I wrap a scarf around my neck on cold days.',
+    exampleEn: L('I wrap a scarf around my neck on cold days.', 'Những ngày lạnh tôi quàng khăn.'),
   },
   {
     verb: 'する',
     reading: 'する',
-    usedFor: 'Everyday catch-all for accessories',
-    items: 'masks, ties, rings, gloves, scarves',
+    usedFor: L('Everyday catch-all for accessories', 'Từ dùng chung cho phụ kiện hằng ngày'),
+    items: L('masks, ties, rings, gloves, scarves', 'khẩu trang, cà vạt, nhẫn, găng tay, khăn quàng'),
     exampleJa: '電車ではマスクをしている人が多い。',
     exampleF: '｜電車[でんしゃ]ではマスクをしている｜人[ひと]が｜多[おお]い。',
-    exampleEn: 'Many people wear masks on the train.',
+    exampleEn: L('Many people wear masks on the train.', 'Trên tàu có nhiều người đeo khẩu trang.'),
   },
 ]
 
@@ -149,24 +150,39 @@ function WearingCheatsheetPage() {
           to="/cheatsheet"
           className="mb-2 inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors duration-100 hover:text-foreground"
         >
-          <ArrowLeft className="size-3.5" /> Cheatsheet
+          <ArrowLeft className="size-3.5" /> {L('Cheatsheet', 'Tóm tắt')}
         </Link>
-        <h1 className="text-2xl font-semibold">Ways to Say &ldquo;Wear&rdquo;</h1>
+        <h1 className="text-2xl font-semibold">
+          {L(<>Ways to Say &ldquo;Wear&rdquo;</>, <>Các động từ mang nghĩa &ldquo;mặc, đeo, đội&rdquo;</>)}
+        </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          English wears everything; Japanese picks the verb by <em>where on
-          the body</em> the item goes and <em>how it attaches</em> — clothes
-          are <span lang="ja">着る</span> on the torso but{' '}
-          <span lang="ja">履く</span> from the waist down, glasses hook on
-          (<span lang="ja">かける</span>), hats go on top
-          (<span lang="ja">かぶる</span>). The table below covers the verbs
-          daily life needs.
+          {L(
+            <>
+              English wears everything; Japanese picks the verb by <em>where on
+              the body</em> the item goes and <em>how it attaches</em> — clothes
+              are <span lang="ja">着る</span> on the torso but{' '}
+              <span lang="ja">履く</span> from the waist down, glasses hook on
+              (<span lang="ja">かける</span>), hats go on top
+              (<span lang="ja">かぶる</span>). The table below covers the verbs
+              daily life needs.
+            </>,
+            <>
+              Tiếng Việt dùng ít từ chung cho việc mang mặc; tiếng Nhật chọn động
+              từ theo <em>vị trí trên cơ thể</em> và <em>cách gắn món đồ</em>:
+              quần áo thân trên dùng <span lang="ja">着る</span> nhưng từ thắt lưng
+              xuống dùng <span lang="ja">履く</span>, kính móc qua tai (
+              <span lang="ja">かける</span>), mũ đội lên đầu (
+              <span lang="ja">かぶる</span>). Bảng dưới đây tổng hợp các động từ
+              cần dùng hằng ngày.
+            </>,
+          )}
         </p>
       </div>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold">How Wearing Works</h2>
+        <h2 className="mb-3 text-lg font-semibold">{L('How Wearing Works', 'Cách dùng cơ bản')}</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <HowCard title="The pattern">
+          <HowCard title={L('The pattern', 'Cấu trúc')}>
             <ExampleLine
               ja={
                 <>
@@ -174,7 +190,7 @@ function WearingCheatsheetPage() {
                   <ruby>着<rt>き</rt></ruby>る
                 </>
               }
-              en="item + を + the verb matched to the item"
+              en={L('item + を + the verb matched to the item', 'món đồ + を + động từ tương ứng')}
             />
             <ExampleLine
               ja={
@@ -183,10 +199,10 @@ function WearingCheatsheetPage() {
                   <span className="font-semibold">を</span>かぶる
                 </>
               }
-              en="put on a hat"
+              en={L('put on a hat', 'đội mũ')}
             />
           </HowCard>
-          <HowCard title="Putting on vs wearing">
+          <HowCard title={L('Putting on vs wearing', 'Hành động vs trạng thái')}>
             <ExampleLine
               ja={
                 <>
@@ -196,7 +212,7 @@ function WearingCheatsheetPage() {
                   </span>
                 </>
               }
-              en="the plain verb is the ACTION of putting it on"
+              en={L('the plain verb is the ACTION of putting it on', 'dạng thường chỉ HÀNH ĐỘNG mặc/đeo vào')}
             />
             <ExampleLine
               ja={
@@ -207,10 +223,10 @@ function WearingCheatsheetPage() {
                   </span>
                 </>
               }
-              en="〜ている is the STATE of having it on — “is wearing”"
+              en={L('〜ている is the STATE of having it on — “is wearing”', '〜ている chỉ TRẠNG THÁI đang mặc/đeo trên người')}
             />
           </HowCard>
-          <HowCard title="Not sure which verb?">
+          <HowCard title={L('Not sure which verb?', 'Chưa chắc chọn từ nào?')}>
             <ExampleLine
               ja={
                 <>
@@ -218,7 +234,7 @@ function WearingCheatsheetPage() {
                   <span className="font-semibold">を</span>する
                 </>
               }
-              en="する covers most accessories in everyday speech"
+              en={L('する covers most accessories in everyday speech', 'する dùng được cho hầu hết phụ kiện trong giao tiếp')}
             />
             <ExampleLine
               ja={
@@ -226,23 +242,28 @@ function WearingCheatsheetPage() {
                   <ruby>身<rt>み</rt></ruby>につける
                 </>
               }
-              en="a formal catch-all for anything worn or carried on the body"
+              en={L(
+                'a formal catch-all for anything worn or carried on the body',
+                'cách nói trang trọng cho mọi thứ mang, mặc trên người',
+              )}
             />
           </HowCard>
         </div>
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold">The Verbs, by Body Part</h2>
+        <h2 className="mb-3 text-lg font-semibold">
+          {L('The Verbs, by Body Part', 'Động từ theo vị trí trên cơ thể')}
+        </h2>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[46rem] border-collapse text-sm">
             <thead>
               <tr className="border-b text-left text-xs text-muted-foreground">
-                <th className="py-1.5 pr-3 font-medium">Verb</th>
-                <th className="py-1.5 pr-3 font-medium">Reading</th>
-                <th className="py-1.5 pr-3 font-medium">Where / how</th>
-                <th className="py-1.5 pr-3 font-medium">Typical items</th>
-                <th className="py-1.5 font-medium">Example</th>
+                <th className="py-1.5 pr-3 font-medium">{L('Verb', 'Động từ')}</th>
+                <th className="py-1.5 pr-3 font-medium">{L('Reading', 'Cách đọc')}</th>
+                <th className="py-1.5 pr-3 font-medium">{L('Where / how', 'Vị trí / cách dùng')}</th>
+                <th className="py-1.5 pr-3 font-medium">{L('Typical items', 'Món đồ thường gặp')}</th>
+                <th className="py-1.5 font-medium">{L('Example', 'Ví dụ')}</th>
               </tr>
             </thead>
             <tbody>
@@ -273,72 +294,144 @@ function WearingCheatsheetPage() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold">Watch Out</h2>
+        <h2 className="mb-3 text-lg font-semibold">{L('Watch Out', 'Lưu ý')}</h2>
         <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
-          <li>
-            <span lang="ja">履く</span> for pants and skirts is often written{' '}
-            <span lang="ja">穿く</span> in careful writing (feet get{' '}
-            <span lang="ja">履く</span>, waist-down cloth gets{' '}
-            <span lang="ja">穿く</span>) — but in practice it&apos;s usually
-            just kana: <span lang="ja">ズボンをはく</span>.
-          </li>
-          <li>
-            Describing what someone <em>has on</em> almost always takes{' '}
-            <span lang="ja">〜ている</span>:{' '}
-            <span lang="ja">眼鏡をかけている人</span> &ldquo;the person
-            wearing glasses&rdquo;, <span lang="ja">スーツを着ている</span>{' '}
-            &ldquo;is wearing a suit&rdquo;. The plain form usually reads as
-            the act of putting on (or a habit).
-          </li>
-          <li>
-            Taking things off splits the same way:{' '}
-            <span lang="ja"><ruby>脱<rt>ぬ</rt></ruby>ぐ</span> undoes
-            clothing — <span lang="ja">着る・履く</span> items and, together
-            with <span lang="ja"><ruby>取<rt>と</rt></ruby>る</span>, hats —
-            while <span lang="ja"><ruby>外<rt>はず</rt></ruby>す</span>{' '}
-            removes accessories: glasses, rings, ties, watches.
-          </li>
-          <li>
-            <span lang="ja">かける</span> is for things that hook or hang —
-            in everyday speech that means glasses. Necklaces are usually{' '}
-            <span lang="ja">つける</span> or <span lang="ja">する</span>.
-          </li>
+          {L(
+            <>
+              <li>
+                <span lang="ja">履く</span> for pants and skirts is often written{' '}
+                <span lang="ja">穿く</span> in careful writing (feet get{' '}
+                <span lang="ja">履く</span>, waist-down cloth gets{' '}
+                <span lang="ja">穿く</span>) — but in practice it&apos;s usually
+                just kana: <span lang="ja">ズボンをはく</span>.
+              </li>
+              <li>
+                Describing what someone <em>has on</em> almost always takes{' '}
+                <span lang="ja">〜ている</span>:{' '}
+                <span lang="ja">眼鏡をかけている人</span> &ldquo;the person
+                wearing glasses&rdquo;, <span lang="ja">スーツを着ている</span>{' '}
+                &ldquo;is wearing a suit&rdquo;. The plain form usually reads as
+                the act of putting on (or a habit).
+              </li>
+              <li>
+                Taking things off splits the same way:{' '}
+                <span lang="ja"><ruby>脱<rt>ぬ</rt></ruby>ぐ</span> undoes
+                clothing — <span lang="ja">着る・履く</span> items and, together
+                with <span lang="ja"><ruby>取<rt>と</rt></ruby>る</span>, hats —
+                while <span lang="ja"><ruby>外<rt>はず</rt></ruby>す</span>{' '}
+                removes accessories: glasses, rings, ties, watches.
+              </li>
+              <li>
+                <span lang="ja">かける</span> is for things that hook or hang —
+                in everyday speech that means glasses. Necklaces are usually{' '}
+                <span lang="ja">つける</span> or <span lang="ja">する</span>.
+              </li>
+            </>,
+            <>
+              <li>
+                <span lang="ja">履く</span> cho quần và váy trong văn viết chỉn chu
+                hay viết là <span lang="ja">穿く</span> (giày tất dùng{' '}
+                <span lang="ja">履く</span>, đồ mặc phần dưới dùng{' '}
+                <span lang="ja">穿く</span>), nhưng thực tế thường viết bằng kana:{' '}
+                <span lang="ja">ズボンをはく</span>.
+              </li>
+              <li>
+                Tả trạng thái ai đó <em>đang mặc/đeo</em> hầu như luôn dùng{' '}
+                <span lang="ja">〜ている</span>:{' '}
+                <span lang="ja">眼鏡をかけている人</span> &ldquo;người đang đeo
+                kính&rdquo;, <span lang="ja">スーツを着ている</span> &ldquo;đang mặc
+                vest&rdquo;. Dạng nguyên thể thường mang nghĩa hành động mặc vào
+                hoặc thói quen.
+              </li>
+              <li>
+                Động từ cởi, tháo cũng chia tương tự:{' '}
+                <span lang="ja"><ruby>脱<rt>ぬ</rt></ruby>ぐ</span> dùng cho quần
+                áo, giày dép (nhóm <span lang="ja">着る・履く</span>) và cả mũ (cùng
+                với <span lang="ja"><ruby>取<rt>と</rt></ruby>る</span>), còn{' '}
+                <span lang="ja"><ruby>外<rt>はず</rt></ruby>す</span> dùng để tháo
+                phụ kiện như kính, nhẫn, cà vạt, đồng hồ.
+              </li>
+              <li>
+                <span lang="ja">かける</span> dành cho vật móc hoặc gác lên, trong
+                đời sống hằng ngày chủ yếu là kính. Dây chuyền thường dùng{' '}
+                <span lang="ja">つける</span> hoặc <span lang="ja">する</span>.
+              </li>
+            </>,
+          )}
         </ul>
         <div className="mt-3">
-          <FeedbackAccordion title="Trivia: wearing a cat">
+          <FeedbackAccordion title={L('Trivia: wearing a cat', 'Bên lề: đội một con mèo')}>
             <p className="text-sm leading-relaxed">
-              <span lang="ja">
-                <ruby>猫<rt>ねこ</rt></ruby>を<ruby>被<rt>かぶ</rt></ruby>る
-              </span>{' '}
-              (&ldquo;to wear a cat&rdquo;) means putting on an innocent,
-              well-behaved front — the metaphor is covering your real self
-              with something soft and harmless, the same{' '}
-              <span lang="ja">被る</span> you use for hats.
+              {L(
+                <>
+                  <span lang="ja">
+                    <ruby>猫<rt>ねこ</rt></ruby>を<ruby>被<rt>かぶ</rt></ruby>る
+                  </span>{' '}
+                  (&ldquo;to wear a cat&rdquo;) means putting on an innocent,
+                  well-behaved front — the metaphor is covering your real self
+                  with something soft and harmless, the same{' '}
+                  <span lang="ja">被る</span> you use for hats.
+                </>,
+                <>
+                  <span lang="ja">
+                    <ruby>猫<rt>ねこ</rt></ruby>を<ruby>被<rt>かぶ</rt></ruby>る
+                  </span>{' '}
+                  (nghĩa đen: &ldquo;đội mèo lên đầu&rdquo;) chỉ việc giả vờ ngoan
+                  hiền, ngây thơ; hình ảnh ẩn dụ là che giấu con người thật bằng thứ
+                  gì đó mềm mại, vô hại, dùng chính chữ <span lang="ja">被る</span>{' '}
+                  của việc đội mũ.
+                </>,
+              )}
             </p>
           </FeedbackAccordion>
         </div>
       </section>
 
       <p className="text-xs text-muted-foreground">
-        Cross-checked against{' '}
-        <a
-          className="text-primary underline-offset-2 hover:underline"
-          href="https://maggiesensei.com/2010/09/15/%E7%9D%80%E3%82%8Bkiru-how-to-say-wear-or-put-on-in-japanese/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Maggie Sensei
-        </a>{' '}
-        and{' '}
-        <a
-          className="text-primary underline-offset-2 hover:underline"
-          href="https://kuwashiijapanese.com/2020/07/08/the-many-ways-to-wear-and-take-off-something-in-japanese/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Kuwashii Japanese
-        </a>
-        &apos;s guides to wearing verbs.
+        {L(
+          <>
+            Cross-checked against{' '}
+            <a
+              className="text-primary underline-offset-2 hover:underline"
+              href="https://maggiesensei.com/2010/09/15/%E7%9D%80%E3%82%8Bkiru-how-to-say-wear-or-put-on-in-japanese/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Maggie Sensei
+            </a>{' '}
+            and{' '}
+            <a
+              className="text-primary underline-offset-2 hover:underline"
+              href="https://kuwashiijapanese.com/2020/07/08/the-many-ways-to-wear-and-take-off-something-in-japanese/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Kuwashii Japanese
+            </a>
+            &apos;s guides to wearing verbs.
+          </>,
+          <>
+            Đã đối chiếu với hướng dẫn về các động từ mặc, đeo của{' '}
+            <a
+              className="text-primary underline-offset-2 hover:underline"
+              href="https://maggiesensei.com/2010/09/15/%E7%9D%80%E3%82%8Bkiru-how-to-say-wear-or-put-on-in-japanese/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Maggie Sensei
+            </a>{' '}
+            và{' '}
+            <a
+              className="text-primary underline-offset-2 hover:underline"
+              href="https://kuwashiijapanese.com/2020/07/08/the-many-ways-to-wear-and-take-off-something-in-japanese/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Kuwashii Japanese
+            </a>
+            .
+          </>,
+        )}
       </p>
     </div>
   )

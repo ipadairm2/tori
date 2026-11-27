@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { translateSentence, type Translation } from '@/lib/data/translate'
+import { L } from '@/lib/lang'
 import { getGloss } from '@/lib/tori/gloss'
 
 export type TranslationState =
@@ -58,7 +59,7 @@ export function TranslationSection({
   if (!state) return null
   return (
     <section>
-      <h2 className="mb-2 text-lg font-semibold">Translation</h2>
+      <h2 className="mb-2 text-lg font-semibold">{L('Translation', 'Bản dịch')}</h2>
       {state.status === 'loading' && (
         <div className="space-y-2.5 rounded-lg border p-4">
           <div className="h-4 animate-pulse rounded bg-muted" />
@@ -69,19 +70,25 @@ export function TranslationSection({
         <>
           <p className="rounded-lg border p-4 text-base/relaxed">{state.text}</p>
           <p className="mt-2 text-xs text-muted-foreground">
-            Translated using {PROVIDER_LABELS[state.provider]}. Result may be inaccurate.
+            {L(
+              `Translated using ${PROVIDER_LABELS[state.provider]}. Result may be inaccurate.`,
+              `Dịch bằng ${PROVIDER_LABELS[state.provider]}. Kết quả có thể chưa chính xác.`,
+            )}
           </p>
         </>
       )}
       {state.status === 'error' && (
         <div className="rounded-lg border p-4">
           <p className="text-sm text-muted-foreground">
-            Translation unavailable — the translation services couldn&apos;t be reached.
+            {L(
+              <>Translation unavailable — the translation services couldn&apos;t be reached.</>,
+              <>Không thể dịch, không kết nối được với dịch vụ dịch.</>,
+            )}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {onRetry && (
               <Button variant="outline" size="sm" onClick={onRetry}>
-                Try Again
+                {L('Try Again', 'Thử lại')}
               </Button>
             )}
             <Button asChild variant="outline" size="sm">
@@ -90,7 +97,8 @@ export function TranslationSection({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open in Google Translate <ExternalLink className="size-3.5" />
+                {L('Open in Google Translate', 'Mở trong Google Translate')}{' '}
+                <ExternalLink className="size-3.5" />
               </a>
             </Button>
           </div>

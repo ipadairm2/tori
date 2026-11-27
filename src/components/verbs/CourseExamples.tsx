@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ExampleSentence, WordBase } from '@/lib/data/types'
+import { L } from '@/lib/lang'
 import { loadCourseExamples } from '@/lib/tori/loader'
 import { ExampleSentences } from './ExampleSentences'
 
@@ -21,7 +22,7 @@ export function CourseExamples({ word }: { word: Pick<WordBase, 'id' | 'vi' | 'c
   if (loaded?.id !== word.id || loaded.examples.length === 0) return null
   return (
     <section>
-      <h2 className="mb-2 text-lg font-semibold">Course Examples</h2>
+      <h2 className="mb-2 text-lg font-semibold">{L('Course Examples', 'Ví dụ trong giáo trình')}</h2>
       <ExampleSentences examples={loaded.examples} />
     </section>
   )

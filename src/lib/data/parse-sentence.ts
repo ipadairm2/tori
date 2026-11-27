@@ -100,7 +100,7 @@ export const MAX_EN_SENTENCE_LEN = 200
 const EN_ALLOWED = L(
   /[ -~’‘“”–—…\n]/u,
   // Vietnamese letters, precomposed or typed as combining marks
-  /[ -~’‘“”–—…\nÀ-ɏḀ-ỿ̀-ͯ]/u,
+  /[ -~’‘“”–—…\nÀ-ɏḀ-ỿ]|\p{Script=Inherited}/u,
 )
 
 /** Keeps only English-typable characters (the EN→JP mode's input filter). */
@@ -626,17 +626,17 @@ const POS_KEYS: Record<string, PosKey> = {
 }
 
 const POS_LABELS_EN: Record<string, string> = {
-  動詞: 'Verb',
-  名詞: 'Noun',
-  形容詞: 'Adjective',
-  副詞: 'Adverb',
-  助詞: 'Particle',
-  助動詞: 'Auxiliary',
-  接続詞: 'Conjunction',
-  連体詞: 'Adnominal',
-  感動詞: 'Interjection',
-  接頭詞: 'Prefix',
-  フィラー: 'Filler',
+  動詞: L('Verb', 'Động từ'),
+  名詞: L('Noun', 'Danh từ'),
+  形容詞: L('Adjective', 'Tính từ'),
+  副詞: L('Adverb', 'Trạng từ'),
+  助詞: L('Particle', 'Trợ từ'),
+  助動詞: L('Auxiliary', 'Trợ động từ'),
+  接続詞: L('Conjunction', 'Liên từ'),
+  連体詞: L('Adnominal', 'Liên thể từ'),
+  感動詞: L('Interjection', 'Thán từ'),
+  接頭詞: L('Prefix', 'Tiền tố'),
+  フィラー: L('Filler', 'Từ đệm'),
 }
 
 function baseOf(t: JaToken): string {
@@ -662,14 +662,14 @@ function isExplanatoryNo(t: JaToken): boolean {
 
 function tokenInfo(t: JaToken): TokenInfo {
   if (isExplanatoryNo(t)) {
-    const info: TokenInfo = { pos: 'particle', posLabel: 'Particle' }
+    const info: TokenInfo = { pos: 'particle', posLabel: L('Particle', 'Trợ từ') }
     if (t.reading) info.reading = toHiragana(t.reading)
     return info
   }
   const naAdj = t.pos === '名詞' && t.pos_detail_1 === '形容動詞語幹'
   const info: TokenInfo = {
     pos: naAdj ? 'adjective' : (POS_KEYS[t.pos] ?? 'other'),
-    posLabel: naAdj ? 'な-adjective' : (POS_LABELS_EN[t.pos] ?? 'Other'),
+    posLabel: naAdj ? L('な-adjective', 'Tính từ な') : (POS_LABELS_EN[t.pos] ?? L('Other', 'Khác')),
   }
   if (t.reading) info.reading = toHiragana(t.reading)
   if (baseOf(t) !== t.surface_form) info.baseForm = baseOf(t)
@@ -863,7 +863,7 @@ function verbSegment(
   dicts: ParserDicts,
 ): ParsedSegment {
   const surface = joinSurface(tokens, i, j)
-  const info: TokenInfo = { pos: 'verb', posLabel: 'Verb' }
+  const info: TokenInfo = { pos: 'verb', posLabel: L('Verb', 'Động từ') }
   const reading = joinReading(tokens, i, j)
   if (reading) info.reading = reading
   if (base !== surface) info.baseForm = base
@@ -977,12 +977,12 @@ const VOCAB_POS_KEY: Partial<Record<VocabEntry['pos'], PosKey>> = {
   particle: 'particle',
 }
 const POS_KEY_LABELS: Record<PosKey, string> = {
-  verb: 'Verb',
-  noun: 'Noun',
-  adjective: 'Adjective',
-  adverb: 'Adverb',
-  particle: 'Particle',
-  other: 'Other',
+  verb: L('Verb', 'Động từ'),
+  noun: L('Noun', 'Danh từ'),
+  adjective: L('Adjective', 'Tính từ'),
+  adverb: L('Adverb', 'Trạng từ'),
+  particle: L('Particle', 'Trợ từ'),
+  other: L('Other', 'Khác'),
 }
 
 function compoundToken(entry: VocabEntry, reading: string | undefined): TokenInfo {
@@ -1179,7 +1179,7 @@ export function tokensToSegments(rawTokens: JaToken[], dicts: ParserDicts): Pars
       let j = i + 1
       while (j < tokens.length && tokens[j].pos === '助動詞') j += 1
       const surface = joinSurface(tokens, i, j)
-      const info: TokenInfo = { pos: 'adjective', posLabel: 'Adjective' }
+      const info: TokenInfo = { pos: 'adjective', posLabel: L('Adjective', 'Tính từ') }
       const reading = joinReading(tokens, i, j)
       if (reading) info.reading = reading
       const base = baseOf(t)
@@ -1193,7 +1193,7 @@ export function tokensToSegments(rawTokens: JaToken[], dicts: ParserDicts): Pars
         const isDictForm = surface === base || surface === adj.kanji || surface === adj.kana
         const formLabel = isDictForm
           ? null
-          : (identifyAdjForm(adj, surface) ?? identifyAdjFormAs(base, surface) ?? 'Inflected')
+          : (identifyAdjForm(adj, surface) ?? identifyAdjFormAs(base, surface) ?? L('Inflected', 'Đã biến đổi'))
         const word: ParsedWord = { entry: adj, isVerb: false, surface, formLabel }
         const chosen = { entry: adj, isVerb: false }
         const alts = isDictForm
@@ -1531,7 +1531,7 @@ export function linkBeyondWords(
       seg.text !== entry.kanji &&
       seg.text !== entry.kana
     const formLabel = inflected
-      ? (identifyAdjForm(entry, seg.text) ?? identifyAdjFormAs(base, seg.text) ?? 'Inflected')
+      ? (identifyAdjForm(entry, seg.text) ?? identifyAdjFormAs(base, seg.text) ?? L('Inflected', 'Đã biến đổi'))
       : null
     // the other ext entries sharing the matched surface (胃腸/医長 next to
     // the ginkgo いちょう) — the reading can't tell them apart, the reader can

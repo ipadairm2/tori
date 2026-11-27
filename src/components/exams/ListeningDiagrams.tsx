@@ -1,4 +1,5 @@
 import type { ListeningDiagramId } from '@/lib/tori/exam-types'
+import { L } from '@/lib/lang'
 
 interface ListeningDiagramProps {
   diagramId: ListeningDiagramId
@@ -63,7 +64,7 @@ function QuadCellOverlay({
     <g
       role={onSelectIndex ? 'button' : undefined}
       tabIndex={onSelectIndex ? 0 : undefined}
-      aria-label={`Choice ${idx + 1}`}
+      aria-label={L(`Choice ${idx + 1}`, `Lựa chọn ${idx + 1}`)}
       aria-pressed={isSelected}
       onKeyDown={(event) => {
         if (onSelectIndex && (event.key === 'Enter' || event.key === ' ')) {
@@ -395,7 +396,10 @@ export function ListeningDiagram({
         viewBox="0 0 600 440"
         className="w-full h-auto block select-none"
         role="img"
-        aria-label="Four coats differing in grey/white fabric and black/white buttons"
+        aria-label={L(
+          'Four coats differing in grey/white fabric and black/white buttons',
+          'Bốn chiếc áo khoác khác nhau về vải xám/trắng và cúc đen/trắng',
+        )}
       >
         <rect width="600" height="440" fill="#ffffff" />
         <line
@@ -456,7 +460,10 @@ export function ListeningDiagram({
         viewBox="0 0 600 440"
         className="w-full h-auto block select-none"
         role="img"
-        aria-label="Four pill combinations of larger tablets and smaller round pills"
+        aria-label={L(
+          'Four pill combinations of larger tablets and smaller round pills',
+          'Bốn tổ hợp thuốc gồm viên lớn và viên tròn nhỏ',
+        )}
       >
         <rect width="600" height="440" fill="#ffffff" />
         <line
@@ -505,7 +512,10 @@ export function ListeningDiagram({
         viewBox="0 0 600 320"
         className="w-full h-auto block select-none"
         role="img"
-        aria-label="Classroom desk with three card stacks labeled A (hiragana), I (kanji), and U (pictures), plus a storage box"
+        aria-label={L(
+          'Classroom desk with three card stacks labeled A (hiragana), I (kanji), and U (pictures), plus a storage box',
+          'Bàn học với ba chồng thẻ ghi ア (hiragana), イ (kanji), ウ (tranh) và một hộp đựng',
+        )}
       >
         <rect width="600" height="320" fill="#ffffff" />
         {/* Desk surface */}
@@ -729,7 +739,10 @@ export function ListeningDiagram({
         viewBox="0 0 600 440"
         className="w-full h-auto block select-none"
         role="img"
-        aria-label="Four jackets differing in white or black fabric and collar size tags 0 or 1"
+        aria-label={L(
+          'Four jackets differing in white or black fabric and collar size tags 0 or 1',
+          'Bốn chiếc áo khoác khác nhau về vải trắng/đen và nhãn cỡ cổ áo số 0 hoặc 1',
+        )}
       >
         <rect width="600" height="440" fill="#ffffff" />
         <line
@@ -784,7 +797,10 @@ export function ListeningDiagram({
         viewBox="0 0 600 370"
         className="w-full h-auto block select-none"
         role="img"
-        aria-label="Parking lot diagram next to the apartment building showing spots 1 to 4"
+        aria-label={L(
+          'Parking lot diagram next to the apartment building showing spots 1 to 4',
+          'Sơ đồ bãi đỗ xe cạnh khu căn hộ với các vị trí từ 1 đến 4',
+        )}
       >
         <rect width="600" height="370" fill="#ffffff" />
         {/* Apartment Building on the left */}
@@ -961,7 +977,10 @@ export function ListeningDiagram({
       viewBox="0 0 600 350"
       className="w-full h-auto block select-none"
       role="img"
-      aria-label="Inside a refrigerator showing ham (A), lettuce (I), eggs (U), and butter (E)"
+      aria-label={L(
+        'Inside a refrigerator showing ham (A), lettuce (I), eggs (U), and butter (E)',
+        'Bên trong tủ lạnh gồm thịt nguội (ア), rau xà lách (イ), trứng (ウ) và bơ (エ)',
+      )}
     >
       <rect width="600" height="350" fill="#ffffff" />
       {/* Fridge frame */}

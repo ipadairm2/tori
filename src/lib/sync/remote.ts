@@ -1,3 +1,4 @@
+import { L } from '@/lib/lang'
 import { parseImported, type ProgressData } from '@/lib/progress/store'
 
 /**
@@ -15,11 +16,20 @@ export class RemoteInvalidError extends Error {}
  */
 export function validateRemote(text: string): ProgressData {
   if (text.length > MAX_REMOTE_BYTES) {
-    throw new RemoteInvalidError('Drive copy is too large to be a progress file.')
+    throw new RemoteInvalidError(
+      L(
+        'Drive copy is too large to be a progress file.',
+        'Bản sao trên Drive quá lớn, không phải tệp tiến độ.',
+      ),
+    )
   }
   try {
     return parseImported(text)
   } catch (e) {
-    throw new RemoteInvalidError(e instanceof Error ? e.message : 'Drive copy is unreadable.')
+    throw new RemoteInvalidError(
+      e instanceof Error
+        ? e.message
+        : L('Drive copy is unreadable.', 'Không đọc được bản sao trên Drive.'),
+    )
   }
 }
