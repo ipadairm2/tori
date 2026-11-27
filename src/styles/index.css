@@ -230,6 +230,17 @@
    vanished at non-default furigana sizes — redraw it as a border,
    colored by the same --pos-line the decoration utilities use. Unlayered
    on purpose: it must override the `underline` utility (layered). */
+/* shadow player toggles: attributes on the container, so no ruby re-render */
+[data-hide-ruby] rt {
+  visibility: hidden;
+}
+[data-blur-vi] [data-vi]:not(:hover) {
+  filter: blur(6px);
+}
+[data-hide-underline] .parser-underline {
+  text-decoration: none;
+  border-bottom: 0;
+}
 :root[data-font-furigana-size] .parser-underline {
   text-decoration: none;
   border-bottom: var(--pos-width, 2px) var(--pos-style, dotted) var(--pos-line, currentColor);

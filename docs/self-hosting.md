@@ -26,7 +26,7 @@ flowchart LR
 
 | Concern | Choice | Why, and what it costs |
 |---|---|---|
-| Runtime | Static files, no backend, no database | Nothing to patch or back up on the server. Cost: no sync between devices (below). |
+| Runtime | Static files; one optional caption container (below) | The site itself needs nothing to patch or back up. Cost: no sync between devices (below). |
 | Host | VM, 2 vCPU, 2 GB (balloon 1 GB), 16 GB disk, DHCP | Serving needs very little; the host was already near its RAM limit. |
 | Build | On GitHub's runners, never on the VM | Building needs far more memory than serving. Uses free private-repo minutes. |
 | Delivery | Self-hosted runner pulls the artifact (outbound only) | No inbound port, no stored access token. Cost: a runner process on the VM that runs what the repo's workflows say. |
@@ -56,8 +56,31 @@ Do not add a "cache everything" rule.
   labels), so mono's `deploy.yml` (`runs-on: self-hosted`, for the upstream
   author's server) can never run on it. That workflow is also disabled in the
   repo settings; the file stays.
-- The runner runs as `deploy`, whose only privilege is
-  `systemctl reload caddy`.
+- The runner runs as `deploy`, whose only privileges are
+  `systemctl reload caddy` and `tori-shadow-up` (no arguments).
+
+## Caption server (`/shadow-api`, decision 88)
+
+One Docker container (`deploy/shadow`) on 127.0.0.1:8080, proxied by Caddy.
+It only fetches YouTube captions for the shadow player; the rest of the app
+works without it.
+
+- **Token.** Every fetch needs `Authorization: Bearer <token>`; with no
+  token configured it refuses everything. `setup-vm.sh` generates one in
+  `/etc/tori-shadow/env`. Read it with `sudo cat /etc/tori-shadow/env` and type
+  it once on the Shadowing page. To change it, edit the file, then
+  `sudo docker compose -f /etc/tori-shadow/compose.yml up -d --force-recreate`.
+- **Deploy.** `.github/workflows/shadow.yml` builds and tests the image on
+  GitHub when `deploy/shadow/**` changes. The runner pipes it to
+  `sudo tori-shadow-up`, which checks the tag, starts it, and restores the
+  previous image if the health check fails. A change to `compose.yml` itself
+  needs `setup-vm.sh` again (the VM's copy is root-owned).
+- **Trust.** Whoever can push to master decides what runs in that container.
+  It runs unprivileged, read-only, with no host mounts.
+- **YouTube** blocks automated requests at times. Auto-translated Vietnamese
+  was refused (`IpBlocked`) from this connection on 2026-11-27 while Japanese
+  captions still worked; the player then offers per-line translation, or
+  upload a Vietnamese subtitle file.
 
 ## State and backup
 
@@ -79,6 +102,8 @@ SSH: `ssh tori@192.168.10.176` (key login only).
 | Which release is live | `curl http://192.168.10.176/version.txt` |
 | Roll back | `sudo -u deploy tori-rollback` (or `… tori-rollback <id>`) |
 | Web server logs | `journalctl -u caddy -n 100` |
+| Caption server logs | `sudo docker compose -f /etc/tori-shadow/compose.yml logs --tail 100` |
+| Update the caption fetchers | bump the pins in `deploy/shadow/requirements.txt`, push |
 | Runner status | `sudo systemctl status 'actions.runner.*'` |
 | Reapply server config / after an IP change | copy `deploy/` to the VM, `sudo sh deploy/setup-vm.sh` |
 | Rebuild from nothing | new Debian 13 VM → `setup-vm.sh` → register a runner → push |
@@ -97,8 +122,9 @@ Then use `https://192.168.10.176/` or `https://tori.local/`.
 
 ## To do on your side
 
-1. **Reserve the address** in the router: MAC `BC:24:11:0C:A1:F5` → `192.168.10.176`. DHCP may move it otherwise (then re-run `setup-vm.sh`).
-2. Decide on Cloudflare Access (above).
+1. **Enable the caption server** (once): copy `deploy/` to the VM, run `sudo sh deploy/setup-vm.sh`, then run the *Shadow API* workflow again.
+2. **Reserve the address** in the router: MAC `BC:24:11:0C:A1:F5` → `192.168.10.176`. DHCP may move it otherwise (then re-run `setup-vm.sh`).
+3. Decide on Cloudflare Access (above).
 
 ## Later
 

@@ -22,6 +22,7 @@ const ITEMS: { to: LinkProps['to']; label: string; exact?: boolean; section?: st
   { to: '/cheatsheet', label: L('Cheatsheet', 'Tóm tắt') },
   { to: '/resources', label: L('Resources', 'Tài liệu') },
   { to: '/parser', label: L('Sentence Parser', 'Phân tích câu'), section: L('Tools', 'Công cụ') },
+  { to: '/shadow', label: L('Shadowing', 'Luyện nói đuổi') },
   { to: '/quiz', label: L('Quiz', 'Luyện tập') },
   { to: '/progress', label: L('Progress', 'Tiến độ') },
   { to: '/settings', label: L('Settings', 'Cài đặt') },

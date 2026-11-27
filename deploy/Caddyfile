@@ -1,5 +1,5 @@
 # Tori on a home LAN. deploy/setup-vm.sh installs this as /etc/caddy/Caddyfile,
-# replacing __IP__ with the VM's address. Static files only: no backend.
+# replacing __IP__ with the VM's address.
 {
 	# serve plain HTTP too, so the app works before a device trusts the local CA
 	auto_https disable_redirects
@@ -9,7 +9,8 @@
 
 (tori) {
 	root * /srv/tori/current
-	encode zstd gzip
+	@site not path /shadow-api/*
+	encode @site zstd gzip
 	# the Content-Security-Policy of the release being served (build output)
 	import /srv/tori/current.caddy
 	header {
@@ -31,6 +32,12 @@
 	# a CDN in front (Cloudflare) must not keep these either: it replaced no-cache
 	# with a 4 h cache on .gz data, i.e. last release's data under this release's code
 	header @rest CDN-Cache-Control "no-store"
+
+	handle /shadow-api/* {
+		reverse_proxy 127.0.0.1:8080 {
+			flush_interval -1
+		}
+	}
 
 	# a missing data or script file must be a 404, not index.html with a 200
 	@files path /assets/* /data/* /kuromoji/* /ocr/* /fonts/*

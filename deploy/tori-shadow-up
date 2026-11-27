@@ -1,0 +1,77 @@
+#!/bin/sh
+set -eu
+[ "$#" -eq 0 ] && [ "$(id -u)" -eq 0 ] || exit 2
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+umask 077
+cd /etc/tori-shadow
+exec 9>deploy.lock
+flock -x 9
+
+image=tori-shadow-api:latest
+rollback=tori-shadow-api:previous
+archive=$(mktemp)
+trap 'rm -f -- "$archive"' EXIT
+trap 'exit 1' HUP INT TERM
+
+# Validate the save archive's tag before Docker can change any host image tags.
+head -c 536870913 > "$archive"
+[ "$(stat -c %s "$archive")" -le 536870912 ] || { echo 'Image archive too large' >&2; exit 1; }
+python3 - "$archive" "$image" <<'PY'
+import json, sys, tarfile
+from pathlib import PurePosixPath
+
+def unique_keys(pairs):
+    if len({key.lower() for key, _ in pairs}) != len(pairs):
+        sys.exit("Conflicting keys in image metadata")
+    return dict(pairs)
+
+name, image = sys.argv[1:]
+allowed = {image, "docker.io/library/" + image}
+with tarfile.open(name, "r:*") as archive:
+    metadata = {}
+    total = 0
+    for member in archive:
+        path = PurePosixPath(member.name)
+        total += member.size
+        if total > 1024**3 or path.is_absolute() or ".." in path.parts or not (member.isfile() or member.isdir()):
+            sys.exit("Invalid image archive member")
+        name = str(path)
+        if name in {"manifest.json", "repositories", "index.json"}:
+            if name in metadata or not member.isfile() or member.size > 1024 * 1024:
+                sys.exit("Invalid image metadata")
+            metadata[name] = json.load(archive.extractfile(member), object_pairs_hook=unique_keys)
+    manifest = metadata.get("manifest.json", [])
+    tags = manifest[0].get("RepoTags", []) if len(manifest) == 1 else []
+    if len(tags) != 1 or tags[0] not in allowed:
+        sys.exit("Unexpected image tag in Docker archive")
+    if "repositories" in metadata:
+        if {repo + ":" + tag for repo, tags in metadata["repositories"].items() for tag in tags} != {image}:
+            sys.exit("Unexpected legacy image tag in Docker archive")
+    for descriptor in metadata.get("index.json", {}).get("manifests", []):
+        annotations = descriptor.get("annotations", {})
+        ref = annotations.get("io.containerd.image.name")
+        if ref is not None and ref not in allowed:
+            sys.exit("Unexpected OCI image name in Docker archive")
+        tag = annotations.get("org.opencontainers.image.ref.name")
+        if tag is not None and tag not in allowed | {"latest"}:
+            sys.exit("Unexpected OCI image tag in Docker archive")
+PY
+
+compose() { docker compose -f /etc/tori-shadow/compose.yml "$@"; }
+previous=$(docker image inspect --format '{{.Id}}' "$image" 2>/dev/null || true)
+if [ -n "$previous" ]; then
+	docker image tag "$previous" "$rollback"
+fi
+if docker image load -i "$archive" && compose up -d --pull never --wait --wait-timeout 60; then
+	exit 0
+fi
+echo 'Shadow deployment failed' >&2
+if [ -n "$previous" ]; then
+	docker image tag "$previous" "$image"
+	compose up -d --pull never --wait --wait-timeout 60
+	echo 'Restored previous Shadow image' >&2
+else
+	compose down
+	docker image rm "$image" >/dev/null 2>&1 || true
+fi
+exit 1

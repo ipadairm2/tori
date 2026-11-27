@@ -1,0 +1,23 @@
+services:
+  shadow-api:
+    image: tori-shadow-api:latest
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file: /etc/tori-shadow/env
+    user: "10001:10001"
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    volumes:
+      - shadow-cache:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json, urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8080/shadow-api/v1/health', timeout=3)) == {'ok': True}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  shadow-cache:

@@ -986,6 +986,23 @@ regardless of host compression config.
   root-relative; swap to an absolute URL if a scraper demands it once the
   site has a domain.
 
+## Shadow player (`/shadow`, decision 88)
+
+`/shadow` is the library and import form; `/shadow/$sessionId` the player.
+Media is a YouTube embed or a local video/audio file; subtitles are uploaded
+`.srt`/`.vtt` files, or come from the optional caption server
+(`deploy/shadow/app.py`, enabled at build time by `VITE_SHADOW_API`).
+
+- `src/lib/shadow/analyze.ts` runs the sentence parser's kuromoji pipeline
+  over every cue once; the result is stored with the session in IndexedDB
+  (`nihongo-mono:shadow`), so word lookups then need no network. A session
+  parsed in the other app language is parsed again on open.
+- `cue-index.ts` (which line is current), `loop-machine.ts` (A-B loop and
+  shadow pause) and `media.ts` (one interface over `<video>` and the YouTube
+  iframe) drive playback. React re-renders only when the line changes.
+- Furigana, underline and translation-blur toggles are attributes on the
+  player container (CSS only).
+
 ## JLPT Exams
 
 The six `src/routes/exams*.tsx` file routes are independent siblings. The index
@@ -1042,6 +1059,7 @@ announced once) · `parser-ocr-crop` (Scan Image "crop before scanning"
 preference; `'0'` skips the crop dialog) · `parser-ocr-direction`
 (last Japanese Horizontal/Vertical choice) · `parser-ocr-vertical`
 (non-null means the separate vertical-model download was announced) ·
+`shadow-token` (caption server token, decision 88) ·
 `palette-ext` (sticky
 "Include Full Dictionary" palette opt-in) · `drive-sync:v1` (Google Drive
 link state: folder/file ids, lastSyncedAt, decisionPending — NEVER a

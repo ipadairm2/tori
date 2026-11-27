@@ -29,6 +29,8 @@ jobs:
       - run: bun run build
         env:
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+          # same-origin: Caddy proxies it to the caption container (deploy/shadow)
+          VITE_SHADOW_API: /shadow-api
       - uses: actions/upload-artifact@v7
         with:
           name: site

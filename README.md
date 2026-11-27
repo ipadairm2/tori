@@ -79,6 +79,11 @@ Drive (browser ↔ Google directly; see `docs/google-drive-setup.md`).
   queries match kanji, kana, romaji, English, and **conjugated forms**
   ("tabeta" finds 食べる). The palette covers words and all 1,031 grammar
   points, each hit tagged with its type and JLPT level.
+- **Shadowing** — play a YouTube video or your own video/audio with Japanese
+  subtitles line by line: loop a line, pause after each line to repeat it,
+  blur the Vietnamese, and tap any word for the dictionary. Upload
+  `.srt`/`.vtt` files, or self-host the small caption server in
+  `deploy/shadow` to fetch YouTube captions.
 - **Sentence parser** — paste a Japanese sentence (kana/kanji, numbers, and
   ASCII/full-width Latin names, up to 120 characters; the input box auto-grows
   to fit) and get a clickable word-by-word breakdown. Latin is preserved for

@@ -1925,6 +1925,27 @@ feedback on many of these — treat them as requirements, not suggestions.
       on 215 KB, N4 +145 KB on 254 KB; kanji +23 KB. English mode: nothing.
     - A course meaning joins by dictionary id, which a noun shares with its する
       verb, so those verbs show the translated verb sense instead.
+88. **Shadow player with a caption side-car, 2026-11-27** (`/shadow`; plan:
+    `IMPLEMENTATION_PLAN.md`, Phase 1). The app stays static. One optional
+    container (`deploy/shadow`) fetches YouTube captions, because the browser
+    cannot (CORS, bot checks).
+    - **Auth is a typed bearer token, fail closed.** The site is public, so an
+      open endpoint would let anyone make the home connection fetch from
+      YouTube. The token is typed once in the app and kept in localStorage
+      (`shadow-token`, not part of progress export). It is never a `VITE_`
+      variable, which would publish it in the bundle.
+    - **Smaller than the plan.** One streaming POST replaces job ids, a cache
+      endpoint and Last-Event-ID. Plain IndexedDB replaces Dexie. Parsed
+      segments (which carry the dictionary entries) are stored per session,
+      so there is no separate pinned-dictionary table. Parsing runs on the
+      main thread in slices, not a Web Worker.
+    - **Not built:** UniDic WASM, deconjugation chains (the dialog shows the
+      form label), word-level timing, audio transcription, saved words,
+      subtitle re-sync, storing local media files.
+    - The page's `no-referrer` policy is overridden on the YouTube iframe
+      only: YouTube refuses to play an embed that sends no referrer.
+    - The runner gets one more root command, `tori-shadow-up` (no
+      arguments, image on stdin). `deploy` is still not in the docker group.
 
 ## Planned / discussed but not built
 

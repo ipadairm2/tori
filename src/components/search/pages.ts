@@ -5,7 +5,7 @@ export type PageHit = {
   kind: 'page'
   title: string
   chapter?: number
-  to: '/reading' | '/exams' | '/reference' | '/course/$chapter'
+  to: '/reading' | '/shadow' | '/exams' | '/reference' | '/course/$chapter'
   score: number
 }
 
@@ -15,6 +15,7 @@ export function searchPages(query: string): PageHit[] {
   const pages: PageHit[] = [
     { kind: 'page', title: L('Reading', 'Đọc hiểu'), to: '/reading', score: 0 },
     { kind: 'page', title: L('Exams', 'Đề thi'), to: '/exams', score: 0 },
+    { kind: 'page', title: L('Shadowing', 'Luyện nói đuổi'), to: '/shadow', score: 0 },
     { kind: 'page', title: L('Reference', 'Tra cứu'), to: '/reference', score: 0 },
   ]
   const chapter = /^(?:chapter\s*|bài\s*|bai\s*|第\s*)?(\d{1,2})\s*課?$/.exec(q)

@@ -25,8 +25,10 @@ bunx tsc -b             # type-check only (covers app AND scripts/ project)
   from `bunx playwright install chromium`.
 - PowerShell 5.1 mangles embedded double quotes when passing multi-line args
   to native commands — write commit messages to a file and `git commit -F`.
-- **Env vars**: the only one is `VITE_GOOGLE_CLIENT_ID` (Drive sync,
-  decision 70) — build-time, read by Vite from `.env.local` (gitignored;
+- **Env vars**, both build-time: `VITE_SHADOW_API` (caption server path,
+  decision 88; set to `/shadow-api` in `ci.yml`, unset hides caption fetching;
+  server tests: `pytest deploy/shadow`) and `VITE_GOOGLE_CLIENT_ID` (Drive
+  sync, decision 70) — read by Vite from `.env.local` (gitignored;
   template `.env.example`). Without it the Cloud sync feature hides
   itself, which is the correct state for CI and most local work. Deploys
   built by `wrangler deploy` inherit whatever the local build baked in;

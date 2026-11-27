@@ -6,10 +6,12 @@ here=$(cd "$(dirname "$0")" && pwd)
 ip=$(ip -4 -o route get 1.1.1.1 | sed -n 's/.* src \([0-9.]*\).*/\1/p')
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq caddy qemu-guest-agent avahi-daemon unattended-upgrades curl >/dev/null
+apt-get install -y -qq caddy qemu-guest-agent avahi-daemon unattended-upgrades curl \
+	docker.io docker-cli docker-compose python3 >/dev/null
 systemctl enable --now qemu-guest-agent avahi-daemon >/dev/null 2>&1 || true
+systemctl enable --now docker
 
-# the deploy user owns the releases and may do exactly one privileged thing
+# the deploy user owns the site releases
 id deploy >/dev/null 2>&1 || useradd --create-home --shell /bin/bash deploy
 install -d -o deploy -g deploy -m 755 /srv/tori /srv/tori/releases
 install -d -m 755 /srv/tori-ca
@@ -17,6 +19,21 @@ echo 'deploy ALL=(root) NOPASSWD: /usr/bin/systemctl reload caddy' > /etc/sudoer
 chmod 440 /etc/sudoers.d/tori-deploy
 visudo -cf /etc/sudoers.d/tori-deploy >/dev/null
 install -m 755 "$here/tori-release" "$here/tori-rollback" /usr/local/bin/
+
+install -d -o root -g root -m 755 /etc/tori-shadow
+install -o root -g root -m 644 "$here/shadow/compose.yml" /etc/tori-shadow/compose.yml
+if [ ! -e /etc/tori-shadow/env ]; then
+	random=$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')
+	[ "${#random}" -eq 64 ]
+	(umask 077; set -C; printf 'SHADOW_TOKEN=%s\n' "$random" > /etc/tori-shadow/env)
+fi
+chown root:root /etc/tori-shadow/env
+chmod 600 /etc/tori-shadow/env
+echo 'Read the Shadow token with: sudo cat /etc/tori-shadow/env'
+install -o root -g root -m 755 "$here/tori-shadow-up" /usr/local/bin/tori-shadow-up
+echo 'deploy ALL=(root) NOPASSWD: /usr/local/bin/tori-shadow-up ""' > /etc/sudoers.d/tori-shadow
+chmod 440 /etc/sudoers.d/tori-shadow
+visudo -cf /etc/sudoers.d/tori-shadow >/dev/null
 
 # placeholder release, so the web server has something to import before the first deploy
 if [ ! -e /srv/tori/current ]; then

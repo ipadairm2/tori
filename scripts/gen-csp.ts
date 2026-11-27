@@ -40,9 +40,10 @@ const hashes = inlineScripts.map(
 )
 
 const csp = [
-  `script-src 'self' 'wasm-unsafe-eval' ${hashes.join(' ')} https://accounts.google.com`.replace(/\s+/g, ' '),
+  `script-src 'self' 'wasm-unsafe-eval' ${hashes.join(' ')} https://accounts.google.com https://www.youtube.com`.replace(/\s+/g, ' '),
   "connect-src 'self' https://www.googleapis.com https://accounts.google.com https://translate.googleapis.com https://api.mymemory.translated.net",
-  'frame-src https://accounts.google.com',
+  // YouTube: the shadow player's embed (and the iframe API script above)
+  'frame-src https://accounts.google.com https://www.youtube.com https://www.youtube-nocookie.com',
   "object-src 'none'",
   "base-uri 'self'",
   "frame-ancestors 'self'",

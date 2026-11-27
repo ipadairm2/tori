@@ -44,6 +44,7 @@ const LANGUAGE_ITEMS: MenuEntry[] = [
 
 const TOOLS_ITEMS: MenuEntry[] = [
   { to: '/parser', label: L('Sentence Parser', 'Phân tích câu'), description: L('Break down and translate a sentence', 'Tách từ và dịch câu tiếng Nhật') },
+  { to: '/shadow', label: L('Shadowing', 'Luyện nói đuổi'), description: L('Repeat videos line by line', 'Nhắc lại video theo từng câu') },
   { to: '/quiz', label: L('Quiz', 'Luyện tập'), description: L('Practice conjugations and vocabulary', 'Luyện chia động từ và từ vựng') },
   { to: '/progress', label: L('Progress', 'Tiến độ'), description: L('Streaks, accuracy, and weak spots', 'Chuỗi ngày, độ chính xác và điểm yếu') },
 ]
@@ -164,7 +165,7 @@ export function Header() {
           <NavDropdown
             label={L('Tools', 'Công cụ')}
             items={TOOLS_ITEMS}
-            activePrefixes={['/parser', '/quiz', '/progress']}
+            activePrefixes={['/parser', '/shadow', '/quiz', '/progress']}
           />
         </nav>
         <div className="ml-auto flex items-center gap-0.5">

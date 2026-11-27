@@ -1,0 +1,5 @@
+fastapi==0.165.0
+requests==2.34.2
+uvicorn==0.54.0
+youtube-transcript-api==1.2.5
+yt-dlp==2026.11.23
