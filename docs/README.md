@@ -7,6 +7,9 @@ study tasks, the July 2026 audit, and a persistent mistake notebook. See
 [architecture.md](architecture.md#jlpt-exams) and decision 77 for the data,
 persistence, scoring, and migration boundaries.
 
+The whole app runs in English or Vietnamese (the header's EN/VI switch): see
+decision 87 and "Vietnamese content" in [data-pipeline.md](data-pipeline.md).
+
 This folder is the onboarding path for a new developer (human or AI) taking
 over the project. The condensed per-feature operating checklist (gates,
 verification, doc updates, performance rules) is [`AGENTS.md`](../AGENTS.md)

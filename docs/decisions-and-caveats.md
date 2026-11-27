@@ -1897,7 +1897,10 @@ feedback on many of these — treat them as requirements, not suggestions.
     - **Switching reloads the page.** The language is read once
       (`src/lib/lang.ts`), so `L('English', 'Tiếng Việt')` works anywhere,
       module-level constants included, and no loader cache can mix languages.
-      Exam answers are stored, quizzes keep their leave guard.
+      Exam answers and the clock are stored and quizzes keep their leave guard.
+      The exam's study/test mode is now kept per tab (`sessionStorage`): a
+      switch mid-test used to land in study mode, which shows the answers.
+      Mistake-drill answers are still in memory only and are lost on a switch.
     - **The loader swaps meanings** (`src/lib/data/vi.ts`): rows come out with
       Vietnamese in `gloss` / `meanings` / grammar prose, so tables, quizzes,
       palette and parser needed no changes. English mode downloads none of the
@@ -1905,6 +1908,9 @@ feedback on many of these — treat them as requirements, not suggestions.
     - **Search** strips tone marks only when the query has none, and matches from
       a syllable start. Never move that folding into `normalizeQuery`: it would
       also have to be proven harmless for kana everywhere.
+    - **Decision 79 still holds**: the word page keeps the English senses
+      visible under the Vietnamese and the kanji page shows both. Tables,
+      grammar articles and the rest of the app are single-language.
     - **The translations are machine output** (Antigravity / Gemini), structure-
       checked by script and spot-checked by Claude, not proofread. A
       teacher-written course meaning always outranks them.

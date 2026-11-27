@@ -56,7 +56,16 @@ export function ExamRunner({
   const attempt = attempts[attemptKey(paper.id, section)]
   const answers = attempt?.answers ?? {},
     submitted = attempt?.submitted ?? false
-  const [mode, setMode] = useState<'study' | 'test'>('study')
+  // the mode outlives a reload (the language switch reloads): falling back to study
+  // mode in the middle of a timed test would show the answers
+  const modeKey = `tori:exam-mode:${paper.id}`
+  const [mode, setModeState] = useState<'study' | 'test'>(() =>
+    sessionStorage.getItem(modeKey) === 'test' ? 'test' : 'study',
+  )
+  const setMode = (next: 'study' | 'test') => {
+    sessionStorage.setItem(modeKey, next)
+    setModeState(next)
+  }
   const [paused, setPaused] = useState(false),
     [revealAll, setRevealAll] = useState(false)
   const [revealed, setRevealed] = useState<Record<string, boolean>>({})
