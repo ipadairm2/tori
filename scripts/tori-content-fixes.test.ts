@@ -68,4 +68,14 @@ describe('content corrections', () => {
     expect(data.q.ja).toContain('<rt>あす</rt>')
     expect(() => applyContentFixes('x', { q: { answerIndex: 3, ja: '' } }, rows)).toThrow(/stale/)
   })
+
+  it('places a ruby base after a digit where ｜ says', () => {
+    const data = { ja: '30<ruby>分<rp>(</rp><rt>ふん</rt><rp>)</rp></ruby>' }
+    const row = { file: 'x', path: 'ja', from: '30分《ふん》', to: '30分《ぷん》' }
+    expect(() => applyContentFixes('x', { ...data }, [row])).toThrow(/｜/)
+    const rows = [{ ...row, to: '30｜分《ぷん》' }]
+    applyContentFixes('x', data, rows)
+    applyContentFixes('x', data, rows)
+    expect(data.ja).toBe('30<ruby>分<rp>(</rp><rt>ぷん</rt><rp>)</rp></ruby>')
+  })
 })

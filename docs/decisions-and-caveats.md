@@ -1877,7 +1877,7 @@ feedback on many of these — treat them as requirements, not suggestions.
 
 86. **Content review, second batch, 2026-11-27.** 93 of 102 review batches ran
     before both tools hit their limits; **grammar_16 to grammar_24 were never
-    reviewed**. `content-corrections.tsv` now has 838 rows. Its `source` column
+    reviewed** until decision 89. `content-corrections.tsv` then had 838 rows. Its `source` column
     says how far to trust a row: two models (`antigravity+codex`,
     `codex+antigravity`), one model checked by Claude (`antigravity+claude`,
     `codex+claude`; no second opinion), or Claude alone (`claude-checked`).
@@ -1946,6 +1946,18 @@ feedback on many of these — treat them as requirements, not suggestions.
       only: YouTube refuses to play an embed that sends no referrer.
     - The runner gets one more root command, `tori-shadow-up` (no
       arguments, image on stdin). `deploy` is still not in the docker group.
+
+89. **Grammar review finished, 2026-11-28.** Claude read grammar_16 to 19 and
+    Codex grammar_20 to 24, then each checked the other's findings: 356 fixes
+    applied, 124 rejected (`content-review-open.tsv`). Sources `codex+claude`
+    (found by Codex, checked by Claude) and `claude+codex` (the reverse).
+    All 102 batches are now reviewed.
+    - Mostly formation rules showing another verb group's example, swapped
+      negative/question examples, and rules stated too absolutely.
+    - Kept on purpose: the `Aいかった` pattern notation (Kotodori's own label for
+      an い-adjective).
+    - `｜` in a `to` value marks where a ruby base starts after a digit
+      (`30｜分《ぷん》`); without it the row cannot be applied.
 
 ## Planned / discussed but not built
 

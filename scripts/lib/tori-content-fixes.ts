@@ -16,7 +16,7 @@ export interface ContentFix {
 const RUBY = /<ruby>(.*?)<rp>\(<\/rp><rt>(.*?)<\/rt><rp>\)<\/rp><\/ruby>/g
 export const compactRuby = (s: string) => s.replace(RUBY, '$1《$2》')
 export const expandRuby = (s: string) =>
-  s.replace(/([々〆ヶ㐀-䶿一-鿿0-9０-９]+)《([^》]+)》/g, '<ruby>$1<rp>(</rp><rt>$2</rt><rp>)</rp></ruby>')
+  s.replace(/｜?([々〆ヶ㐀-䶿一-鿿0-9０-９]+)《([^》]+)》/g, '<ruby>$1<rp>(</rp><rt>$2</rt><rp>)</rp></ruby>')
 
 const unescape = (s: string) => s.replace(/\\n/g, '\n')
 
@@ -71,14 +71,17 @@ export function applyContentFixes<T>(file: string, data: T, fixes: ContentFix[])
     const fail = (why: string) => new Error(`content correction ${file} ${fix.path}: ${why}`)
     if (typeof current !== 'string' && typeof current !== 'number') throw fail('no such value')
     const plain = compactRuby(String(current))
-    if (plain === fix.to) continue
+    // ｜ in `to` marks where a ruby base starts after a digit: 30｜分《ぷん》
+    const to = fix.to.replaceAll('｜', '')
+    if (plain === to) continue
     if (plain !== fix.from) throw fail(`stale, source is “${plain}”`)
-    if (typeof current === 'number') owner[last] = Number(fix.to)
-    else if (!current.includes('<ruby>')) owner[last] = fix.to
+    if (typeof current === 'number') owner[last] = Number(to)
+    else if (!current.includes('<ruby>')) owner[last] = to
     else {
-      // refuse rather than guess when the markup would not survive the round trip
-      if (expandRuby(compactRuby(current)) !== current || compactRuby(expandRuby(fix.to)) !== fix.to)
-        throw fail('furigana markup cannot be rebuilt; edit it by hand')
+      // refuse rather than guess when the markup would not survive the round trip;
+      // a ｜ means the row's author placed the markup, so the old value need not
+      if ((to === fix.to && expandRuby(compactRuby(current)) !== current) || compactRuby(expandRuby(fix.to)) !== to)
+        throw fail('furigana markup cannot be rebuilt; mark the ruby base with ｜')
       owner[last] = expandRuby(fix.to)
     }
   }
