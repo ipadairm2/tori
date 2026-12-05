@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { ChevronRight } from 'lucide-react'
 import { L } from '@/lib/lang'
 import { daysToExam } from '@/lib/tori/exam'
 
@@ -35,25 +36,48 @@ export function ExamCountdown() {
   const days = daysToExam()
   if (days === null) return null
   return (
-    <Link
-      to="/exams/critical"
-      search={{ tab: 'overview', sub: '' }}
-      className="fx flex items-center justify-between gap-4 border p-4"
+    <section
+      aria-label={L('JLPT N4 Exam Countdown', 'Đếm ngược kỳ thi JLPT N4')}
+      className="min-w-0 border bg-card"
     >
-      <span className="min-w-0">
-        <span className="block text-xs tracking-widest text-muted-foreground uppercase">
-          {L('JLPT N4 · 6 Dec 2026', 'JLPT N4 · 06/12/2026')}
-        </span>
-        <span className="mt-1 block font-semibold">
-          {L('Critical Revision', 'Ôn tập trọng tâm')}
-        </span>
-      </span>
-      <span className="flex shrink-0 items-end gap-2">
-        <DotNumber value={days} />
-        <span className="text-xs tracking-widest text-muted-foreground uppercase">
-          {L('days left', 'ngày nữa')}
-        </span>
-      </span>
-    </Link>
+      <div className="flex flex-wrap items-center justify-between gap-4 p-4">
+        <div className="min-w-0">
+          <span className="block font-mono text-xs tracking-widest text-muted-foreground uppercase">
+            {L('JLPT N4 · 6 Dec 2026', 'JLPT N4 · 06/12/2026')}
+          </span>
+          <span className="mt-1 block font-semibold">
+            {L('Exam Countdown', 'Đếm ngược ngày thi')}
+          </span>
+        </div>
+        <div className="flex shrink-0 items-end gap-2">
+          <DotNumber value={days} />
+          <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+            {L('days left', 'ngày nữa')}
+          </span>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 divide-y border-t sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        <Link
+          to="/cheatsheet/n4-cram"
+          className="fx flex items-center justify-between gap-2 px-4 py-2.5 text-sm font-medium"
+        >
+          <span className="min-w-0 truncate">
+            {L('1-Day Cram Sheet', 'Tóm tắt cấp tốc 1 ngày')}
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+        </Link>
+        <Link
+          to="/exams/critical"
+          search={{ tab: 'overview', sub: '' }}
+          className="fx flex items-center justify-between gap-2 px-4 py-2.5 text-sm font-medium"
+        >
+          <span className="min-w-0 truncate">
+            {L('Critical Revision', 'Ôn tập trọng tâm')}
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+        </Link>
+      </div>
+    </section>
   )
 }

@@ -836,11 +836,18 @@ regardless of host compression config.
   levels select content, so list routes accept a `levels=none` URL
   sentinel for that state. Quiz Start buttons disable while any
   required group is empty.
-- **App language** (decision 87): the header's EN/VI switch. Interface strings
+- **App language** (decisions 87, 91): the header's EN/VI switch. Interface strings
   are `L('…', '…')` from `src/lib/lang.ts`; data comes through the loaders'
-  Vietnamese overlays (`src/lib/data/vi.ts`); meaning search is
-  `meaningScore` in `search.ts`. `index.html` sets `<html lang="vi">` before
-  first paint.
+  Vietnamese overlays (`src/lib/data/vi.ts`, plus on-demand
+  `tori/vi/kanji-ext.json.gz` for Beyond kanji Hán Việt + meanings); meaning
+  search is `meaningScore` in `search.ts` (kanji `hv`/`vi` search is gated on
+  VI mode). `index.html` sets `<html lang="vi">` before first paint. Language
+  separation is strict (decision 91): VI mode renders Vietnamese only (no
+  secondary English gloss lines under `MeaningsAccordion` or `KanjiMeaning`)
+  with uppercase monochrome `HanVietTag` badges on every kanji surface
+  (10,027/10,384 kanji covered: 100% N5–N2, 99.92% N1); EN mode renders English
+  only (Hán Việt hidden everywhere and Kotodori grammar patterns normalized via
+  `formatGrammarPattern`).
 - **Header** (`components/layout/Header.tsx`): Home · Dictionary · Kanji ·
   **Language** (dropdown: Verb Vocabulary / Non-Verb Vocabulary / Antonyms /
   Proper Names / Cheatsheet / Resources) · **Tools** (dropdown: Sentence Parser / Quiz /
@@ -1073,6 +1080,21 @@ immutable until Reset Section. Timers count active timed-mode wall time, can be
 paused, persist elapsed seconds, and warn at the recommended time without
 auto-submission. See decision 77 for migration limitations and measurements.
 
+## JLPT N4 One-Day Cram Sheet (`/cheatsheet/n4-cram`, decision 91)
+
+`src/routes/cheatsheet.n4-cram.tsx` + `src/components/cheatsheet/N4CramView.tsx`
+combine all N4 exam-eve material into one searchable 5-tab sheet (`Grammar` ·
+`Kanji` · `Vocab` · `Katakana` · `Survival`, URL-synced `?tab=&q=`). It loads
+`public/data/tori/n4-cram.json.gz` (~23 KB gz: 166/166 N4 kanji with Hán Việt +
+exam words + verified short furigana sentences, plus 172 N4 Katakana loanwords
+paired with English/foreign source words and origin tags) alongside the level-4
+grammar/verb/vocab loaders and `critical-2026-12.json.gz`. Pure Katakana words
+are filtered out of the `Vocab` tab and presented in `Katakana` as a
+split-column table (`Katakana | Source Word | Meaning`) with `All` /
+`Wasei & Non-English` / `English Cognates` chips. Readiness state persists under
+`nihongo-mono:n4-cram:v1` (`src/lib/tori/n4-cram-store.ts`) with a `scaleX`
+`.meter` bar, `Self-Test` tap-to-peek hiding, and `Need Review` filtering.
+
 ## localStorage keys (all `nihongo-mono:` prefixed)
 
 `progress:v1` (per-word stats incl. kind/run, per-form tallies, sessions,
@@ -1099,4 +1121,6 @@ decision 70's exposure envelope. The token must never appear in any
 OTHER key, especially the meta) · `offline:v1` (Offline access
 bookkeeping: manifest version, bytes, file count, completedAt,
 persisted — the ~68 MB of files themselves live in **Cache Storage**
-under `nihongo-mono-offline-v1`, decision 72).
+under `nihongo-mono-offline-v1`, decision 72) · `n4-cram:v1` (JLPT N4 One-Day
+Cram Sheet mastered item IDs across Grammar/Kanji/Vocab/Katakana tabs,
+decision 91).

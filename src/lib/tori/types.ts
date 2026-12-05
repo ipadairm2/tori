@@ -107,3 +107,45 @@ export type GrammarIndex = Record<string, GrammarIndexEntry>
 
 /** Reading-text furigana (ref/reading-furigana): sentence → segments; [kanji, reading] or plain text. */
 export type FuriganaSegments = (string | [string, string])[]
+
+export interface N4CramWordSample {
+  id: string
+  isVerb: boolean
+  kanji: string
+  kana: string
+  furigana: { t: string; r?: string }[]
+  en: string
+  vi?: string
+}
+
+export interface N4CramKanjiItem {
+  char: string
+  hv: string
+  en: string
+  vi: string
+  on: string[]
+  kun: string[]
+  strokes: number
+  ch?: number
+  words: N4CramWordSample[]
+  sample?: { ja: string; f?: string; en: string; vi?: string }
+}
+
+export interface N4CramKatakanaItem {
+  /** mono vocab id when the word exists in the dictionary */
+  id?: string
+  kata: string
+  /** recognizable English or foreign source word (e.g. "Arbeit", "air conditioner", "concentric plug") */
+  origin: string
+  /** origin tag for non-English or Japanese-coined words: DE | NL | PT | FR | IT | Wasei | JP */
+  lang?: string
+  en: string
+  vi: string
+  ch?: number
+}
+
+/** public/data/tori/n4-cram.json.gz — all 166 JLPT N4 kanji + N4 Katakana loanwords with source words */
+export interface N4CramData {
+  kanji: N4CramKanjiItem[]
+  katakana: N4CramKatakanaItem[]
+}

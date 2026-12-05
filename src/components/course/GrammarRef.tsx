@@ -1,8 +1,8 @@
 import { Fragment } from 'react'
 import { Link } from '@tanstack/react-router'
 import { L } from '@/lib/lang'
-import { useT } from '@/lib/tori/gloss'
-import { splitGrammarRefs } from '@/lib/tori/grammar-index'
+import { useGloss, useT } from '@/lib/tori/gloss'
+import { formatGrammarPattern, splitGrammarRefs } from '@/lib/tori/grammar-index'
 import type { GrammarIndex } from '@/lib/tori/types'
 
 export function GrammarRefChip({
@@ -15,6 +15,7 @@ export function GrammarRefChip({
   compact?: boolean
 }) {
   const t = useT()
+  const gloss = useGloss()
   if (!index) {
     return (
       <span
@@ -34,17 +35,18 @@ export function GrammarRefChip({
     )
   }
   const meaning = t(entry.meaning)
+  const pattern = formatGrammarPattern(entry.pattern, gloss)
   return (
     <Link
       to="/course/$chapter"
       params={{ chapter: String(entry.ch) }}
       search={{ tab: 'grammar', item: id }}
       preload={false}
-      title={`${entry.pattern} — ${meaning} (${L(`Chapter ${entry.ch}`, `Bài ${entry.ch}`)})`}
+      title={`${pattern} — ${meaning} (${L(`Chapter ${entry.ch}`, `Bài ${entry.ch}`)})`}
       className="fx inline-flex flex-wrap items-baseline gap-1.5 border bg-background px-2 py-1 text-xs"
     >
       <span lang="ja" className="font-medium text-foreground">
-        {entry.pattern}
+        {pattern}
       </span>
       {!compact && <span className="text-muted-foreground">{meaning}</span>}
       <span className="font-mono text-[11px] text-muted-foreground">
@@ -62,6 +64,7 @@ export function GrammarText({
   index: GrammarIndex | null
 }) {
   const t = useT()
+  const gloss = useGloss()
   const parts = splitGrammarRefs(text)
   if (parts.length === 0) return null
   if (parts.length === 1 && parts[0].kind === 'text') return <>{parts[0].value}</>
@@ -86,6 +89,7 @@ export function GrammarText({
             </span>
           )
         }
+        const pattern = formatGrammarPattern(entry.pattern, gloss)
         return (
           <Link
             key={i}
@@ -93,11 +97,11 @@ export function GrammarText({
             params={{ chapter: String(entry.ch) }}
             search={{ tab: 'grammar', item: part.id }}
             preload={false}
-            title={`${entry.pattern} — ${t(entry.meaning)} (${L(`Chapter ${entry.ch}`, `Bài ${entry.ch}`)})`}
+            title={`${pattern} — ${t(entry.meaning)} (${L(`Chapter ${entry.ch}`, `Bài ${entry.ch}`)})`}
             className="inline border-b border-foreground/40 text-foreground transition-colors duration-100 hover:border-foreground hover:bg-muted/60"
           >
             <span lang="ja" className="font-medium">
-              {entry.pattern}
+              {pattern}
             </span>
           </Link>
         )

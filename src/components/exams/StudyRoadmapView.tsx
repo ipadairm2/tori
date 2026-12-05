@@ -1,7 +1,7 @@
 import type { StudyPlanData } from '@/lib/tori/exam-types'
 import { L } from '@/lib/lang'
-import { useT } from '@/lib/tori/gloss'
-import { useGrammarIndex } from '@/lib/tori/grammar-index'
+import { useGloss, useT } from '@/lib/tori/gloss'
+import { formatGrammarPattern, useGrammarIndex } from '@/lib/tori/grammar-index'
 import { useExamStore, attemptKey } from '@/lib/exams/store'
 import { GrammarRefChip } from '@/components/course/GrammarRef'
 import {
@@ -49,6 +49,7 @@ const TAG_VI: Record<string, string> = {
 
 export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
   const t = useT(),
+    gloss = useGloss(),
     {
       completedTasks,
       toggleTask,
@@ -237,7 +238,7 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
                 {entry ? (
                   <>
                     <span lang="ja" className="font-medium text-foreground">
-                      {entry.pattern}
+                      {formatGrammarPattern(entry.pattern, gloss)}
                     </span>
                     <span className="text-sm text-muted-foreground">
                       {t(entry.meaning)}

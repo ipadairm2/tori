@@ -4,7 +4,7 @@ import type {
   ExamSectionCode,
 } from '@/lib/tori/exam-types'
 import { L } from '@/lib/lang'
-import { useT } from '@/lib/tori/gloss'
+import { useGloss, useT } from '@/lib/tori/gloss'
 import { useGrammarIndex } from '@/lib/tori/grammar-index'
 import { useExamStore } from '@/lib/exams/store'
 import { GrammarRefChip } from '@/components/course/GrammarRef'
@@ -25,6 +25,7 @@ export function Audit202607View({
   furiganaMap: ExamFuriganaMap
 }) {
   const t = useT(),
+    gloss = useGloss(),
     { auditStatus, setAuditStatus, showFurigana, setShowFurigana } =
       useExamStore((s) => s)
   const grammarIndex = useGrammarIndex()
@@ -89,7 +90,7 @@ export function Audit202607View({
         {(item) => (
           <>
             {text(item.kana)}
-            {item.hanviet && <p>{item.hanviet}</p>}
+            {gloss === 'vi' && item.hanviet && <p>{item.hanviet}</p>}
             <p>{t(item.meaning)}</p>
             {text(item.answerPattern)}
             {text(item.usageExample)}

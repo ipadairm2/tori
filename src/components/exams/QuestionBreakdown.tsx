@@ -1,6 +1,6 @@
 import type { ExamFuriganaMap, ExamQuestion } from '@/lib/tori/exam-types'
 import { L } from '@/lib/lang'
-import { useT } from '@/lib/tori/gloss'
+import { useGloss, useT } from '@/lib/tori/gloss'
 import { useGrammarIndex } from '@/lib/tori/grammar-index'
 import { GrammarRefChip } from '@/components/course/GrammarRef'
 import { Badge } from '@/components/ui/badge'
@@ -18,6 +18,7 @@ export function QuestionBreakdown({
   showFurigana: boolean
 }) {
   const t = useT(),
+    gloss = useGloss(),
     s = q.solution
   const grammarIndex = useGrammarIndex()
   const text = (value: string) => (
@@ -80,7 +81,8 @@ export function QuestionBreakdown({
               <rt>{kw.kana}</rt>
             </ruby>
           </span>{' '}
-          {kw.hanviet} · {t(kw.meaning)}
+          {gloss === 'vi' && kw.hanviet ? `${kw.hanviet} · ` : ''}
+          {t(kw.meaning)}
         </p>
       ))}
       {s.grammarIds?.length ? (

@@ -3,7 +3,7 @@ import { createFileRoute, Link, notFound, useNavigate } from '@tanstack/react-ro
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { BackButton } from '@/components/layout/BackButton'
-import { KanjiMeaning } from '@/components/kanji/KanjiMeaning'
+import { HanVietTag, KanjiMeaning } from '@/components/kanji/KanjiMeaning'
 import { StrokeOrder } from '@/components/kanji/StrokeOrder'
 import { Furigana } from '@/components/verbs/Furigana'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
@@ -17,6 +17,7 @@ import {
 import type { KanjiEntry, KanjiWordRow, WordLevel } from '@/lib/data/types'
 import { L } from '@/lib/lang'
 import { rowClickGuard } from '@/lib/row-click'
+import { useGloss } from '@/lib/tori/gloss'
 
 export const Route = createFileRoute('/kanji/$char')({
   loader: async ({ params }) => {
@@ -82,6 +83,7 @@ function LoadAllWordsButton({ loading, onClick }: { loading: boolean; onClick: (
 function KanjiDetailPage() {
   const { entry, components } = Route.useLoaderData()
   const navigate = useNavigate()
+  const gloss = useGloss()
 
   // precomputed at pack time (one small codepoint shard, pre-sorted) — the
   // page used to fetch all ten JLPT level files just to filter them here
@@ -189,6 +191,14 @@ function KanjiDetailPage() {
       <section>
         <h2 className="mb-2 text-lg font-semibold">{L('Readings', 'Cách đọc')}</h2>
         <dl className="space-y-2 text-base">
+          {gloss === 'vi' && (
+            <div className="flex flex-wrap items-baseline gap-x-3">
+              <dt className="w-24 shrink-0 text-sm text-muted-foreground">Hán Việt</dt>
+              <dd lang="vi" className="font-medium uppercase">
+                {entry.hv ?? '—'}
+              </dd>
+            </div>
+          )}
           <div className="flex flex-wrap items-baseline gap-x-3">
             <dt className="w-24 shrink-0 text-sm text-muted-foreground">
               {L("On'yomi", 'Âm On')} <span lang="ja">音</span>
@@ -235,7 +245,8 @@ function KanjiDetailPage() {
                   <span lang="ja" className="text-3xl leading-none">
                     {char}
                   </span>
-                  <span className="max-w-40 text-sm text-muted-foreground">
+                  <span className="max-w-44 text-sm text-muted-foreground">
+                    {gloss === 'vi' && comp.hv && <HanVietTag hv={comp.hv} className="mr-1.5" />}
                     {comp.meanings.slice(0, 2).join(', ')}
                   </span>
                 </Link>

@@ -9,6 +9,14 @@ export const Route = createFileRoute('/cheatsheet/')({
 /** In-app cheatsheets — skimmable summaries for recall, one page each. */
 const CHEATSHEETS: { name: string; to: LinkProps['to']; what: string }[] = [
   {
+    name: L('JLPT N4 One-Day Cram Sheet', 'Ôn tập cấp tốc JLPT N4 trong 1 ngày'),
+    to: '/cheatsheet/n4-cram',
+    what: L(
+      'End-to-end last-day N4 cram sheet: all 189 grammar patterns with pitfalls & examples, all 166 N4 kanji with exam words & furigana sentences, full N4 verbs & vocabulary with Self-Test mode, plus Keigo, transitivity pairs, and an exam-morning checklist.',
+      'Bảng ôn tổng hợp N4 trọn vẹn trong 1 ngày: 189 mẫu ngữ pháp kèm bẫy & ví dụ, 166 Kanji kèm Hán Việt, từ ghép & câu ví dụ có furigana, toàn bộ động từ & từ vựng N4 kèm chế độ Tự kiểm tra, cùng Kính ngữ, cặp tự-tha động từ và danh sách sáng ngày thi.',
+    ),
+  },
+  {
     name: L('Japanese Verb Summary', 'Tóm tắt động từ tiếng Nhật'),
     to: '/cheatsheet/verbs',
     what: L(

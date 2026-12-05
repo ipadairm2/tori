@@ -11,6 +11,7 @@ import { foldVi, meaningScore } from '@/lib/data/search'
 import type { KanjiEntry, WordLevel } from '@/lib/data/types'
 import { L } from '@/lib/lang'
 import { rowClickGuard } from '@/lib/row-click'
+import { useGloss, type Gloss } from '@/lib/tori/gloss'
 
 interface KanjiSearch {
   q?: string
@@ -48,7 +49,13 @@ function bare(reading: string): string {
  * Rank a kanji against a query; lower is better, null = no match. Queries
  * can be the character itself, a reading (kana or romaji), or English.
  */
-function scoreKanji(entry: KanjiEntry, q: string, hira: string, kata: string): number | null {
+function scoreKanji(
+  entry: KanjiEntry,
+  q: string,
+  hira: string,
+  kata: string,
+  gloss: Gloss,
+): number | null {
   if (entry.char === q) return 0
   for (const r of entry.kun) {
     const k = bare(r)
@@ -60,16 +67,18 @@ function scoreKanji(entry: KanjiEntry, q: string, hira: string, kata: string): n
     if (r.startsWith(kata)) return 2
   }
   const lower = q.toLowerCase()
-  // Hán Việt ("thuỷ", or "thuy" without tones) ranks like an exact reading
-  if (entry.hv) {
-    const hv = foldVi(entry.hv)
-    const fq = foldVi(lower)
-    if (hv === fq) return 1
-    if (hv.split(/[\s,]+/).includes(fq)) return 2
-  }
-  if (entry.vi) {
-    const score = meaningScore([entry.vi], lower, 'vi')
-    if (score > 0) return score < 3 ? 3 : 5
+  if (gloss === 'vi') {
+    // Hán Việt ("thuỷ", or "thuy" without tones) ranks like an exact reading
+    if (entry.hv) {
+      const hv = foldVi(entry.hv)
+      const fq = foldVi(lower)
+      if (hv === fq) return 1
+      if (hv.split(/[\s,]+/).includes(fq)) return 2
+    }
+    if (entry.vi) {
+      const score = meaningScore([entry.vi], lower, 'vi')
+      if (score > 0) return score < 3 ? 3 : 5
+    }
   }
   for (const m of entry.meanings) {
     const ml = m.toLowerCase()
@@ -92,6 +101,7 @@ function compareKanji(a: KanjiEntry, b: KanjiEntry): number {
 function KanjiListPage() {
   const search = Route.useSearch()
   const navigate = useNavigate()
+  const gloss = useGloss()
   const levels = useMemo(() => parseLevels(search.levels), [search.levels])
 
   // the core file (JLPT + frequency-ranked) is always enough for N5–N1;
@@ -132,11 +142,11 @@ function KanjiListPage() {
     const hira = toHiragana(q)
     const kata = toKatakana(q)
     return pool
-      .map((e) => ({ e, score: scoreKanji(e, q, hira, kata) }))
+      .map((e) => ({ e, score: scoreKanji(e, q, hira, kata, gloss) }))
       .filter((x): x is { e: KanjiEntry; score: number } => x.score !== null)
       .sort((a, b) => a.score - b.score || compareKanji(a.e, b.e))
       .map((x) => x.e)
-  }, [core, ext, beyond, levels, search.q])
+  }, [core, ext, beyond, levels, search.q, gloss])
 
   const [visible, setVisible] = useState(PAGE)
   useEffect(() => setVisible(PAGE), [results])
@@ -184,7 +194,7 @@ function KanjiListPage() {
       <SearchBox
         value={search.q ?? ''}
         onChange={(q) => setSearch({ q: q || undefined })}
-        placeholder={L('Search a kanji, reading, or meaning…', 'Tìm Kanji, cách đọc hoặc nghĩa…')}
+        placeholder={L('Search a kanji, reading, or meaning…', 'Tìm Kanji, Hán Việt, âm đọc hoặc nghĩa…')}
       />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <ChipGroup

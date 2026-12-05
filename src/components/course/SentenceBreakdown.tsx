@@ -4,8 +4,8 @@ import { GrammarRefChip, GrammarText } from '@/components/course/GrammarRef'
 import { RubyPair } from '@/components/course/ReadingFurigana'
 import { Badge } from '@/components/ui/badge'
 import { L } from '@/lib/lang'
-import { useT } from '@/lib/tori/gloss'
-import { useGrammarIndex } from '@/lib/tori/grammar-index'
+import { useGloss, useT } from '@/lib/tori/gloss'
+import { formatGrammarPattern, useGrammarIndex } from '@/lib/tori/grammar-index'
 import type { GrammarIndex, GrammarPoint, SentenceBreakdownData } from '@/lib/tori/types'
 import { cn } from '@/lib/utils'
 
@@ -21,6 +21,7 @@ export function GrammarIdChip({
   grammarIndex?: GrammarIndex | null
 }) {
   const t = useT()
+  const gloss = useGloss()
   const loadedIndex = useGrammarIndex()
   const index = grammarIndex !== undefined ? grammarIndex : loadedIndex
   const point = shardGrammar.get(id)
@@ -36,7 +37,7 @@ export function GrammarIdChip({
       className="fx inline-flex flex-wrap items-baseline gap-1.5 rounded-md border bg-background px-2 py-1 text-xs"
     >
       <span lang="ja" className="font-medium text-foreground">
-        {point.pattern}
+        {formatGrammarPattern(point.pattern, gloss)}
       </span>
       <span className="text-muted-foreground">{t(point.meaning)}</span>
     </Link>

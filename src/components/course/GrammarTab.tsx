@@ -5,7 +5,7 @@ import { RubyHtml } from '@/components/course/RubyHtml'
 import { ParseSentenceLink } from '@/components/verbs/ExampleSentences'
 import { L } from '@/lib/lang'
 import { useGloss, useT } from '@/lib/tori/gloss'
-import { useGrammarIndex } from '@/lib/tori/grammar-index'
+import { formatGrammarPattern, useGrammarIndex } from '@/lib/tori/grammar-index'
 import type { ChapterShard, GrammarIndex } from '@/lib/tori/types'
 import { cn } from '@/lib/utils'
 
@@ -146,6 +146,7 @@ export function GrammarTab({
   onItem: (item: string | undefined) => void
 }) {
   const t = useT()
+  const gloss = useGloss()
   const grammarIndex = useGrammarIndex()
   if (shard.grammar.length === 0) {
     return (
@@ -168,7 +169,11 @@ export function GrammarTab({
             >
               <span className="w-8 shrink-0 pt-1 text-xs text-muted-foreground tabular-nums">{g.num}</span>
               <span className="min-w-0 flex-1">
-                <RubyHtml html={g.patternRuby} fallback={g.pattern} className="text-lg leading-relaxed" />
+                <RubyHtml
+                  html={g.patternRuby ? formatGrammarPattern(g.patternRuby, gloss) : undefined}
+                  fallback={formatGrammarPattern(g.pattern, gloss)}
+                  className="text-lg leading-relaxed"
+                />
                 <span className="block text-sm text-muted-foreground">{t(g.meaning)}</span>
               </span>
               <ChevronDown

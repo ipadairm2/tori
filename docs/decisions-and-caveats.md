@@ -1994,6 +1994,47 @@ feedback on many of these — treat them as requirements, not suggestions.
       mobile standalone Back button in `Header`; synced Shadowing into Home's
       `QuickAccess`; added `touch-action: manipulation` and standalone
       `overscroll-behavior-y: none`.
+91. **Strict EN/VI separation, universal Kanji Hán Việt, and JLPT N4 One-Day Cram Sheet** —
+    user feedback caught mixed English/Vietnamese rendering on word and kanji
+    detail pages in Vietnamese mode, missing Hán Việt names on many kanji, and
+    requested a single end-to-end JLPT N4 emergency cram sheet with a dedicated
+    split-column Katakana loanwords table.
+    - **Strict language separation (supersedes decisions 79 and 87 on secondary
+      EN fallback display)**: Vietnamese mode (`gloss === 'vi'`) now displays
+      Vietnamese only — `MeaningsAccordion` no longer prints `sense.glossEn` or
+      "Nghĩa tiếng Anh" below Vietnamese senses, and `KanjiMeaning` no longer
+      prints `entry.meaningsEn` below Vietnamese meanings. Conversely, English
+      mode (`gloss === 'en'`) displays English only — Hán Việt badges/rows are
+      gated on `gloss === 'vi'` across `KanjiMeaning`, `KanjiBreakdown`,
+      `KanjiDetail`, `WordSummary`, `KanjiTab`, exam breakdowns/audit/critical
+      views, and kanji search scoring, and `formatGrammarPattern(pattern, gloss)`
+      normalizes Vietnamese annotations inside Kotodori grammar patterns
+      (`Thể thường`, `Tiếc nuối`, etc.) when English mode is active.
+    - **Universal Kanji Hán Việt (`content/tori/hanviet-kanjidictvn.json`)**:
+      combined Kotodori's curated Hán Việt dictionary (priority) with
+      MIT-licensed `trungnt2910/KanjiDictVN` and Unicode Unihan (`kVietnamese` +
+      `Unihan_Variants.txt`), lifting coverage to **10,027 / 10,384 (96.56%)**
+      overall — **100% across JLPT N5–N2** (79/79, 166/166, 367/367, 367/367)
+      and **99.92% on N1** (1,231/1,232, only pure kokuji `凪` omitted). Core
+      kanji `hv` ships in `public/data/tori/lexicon.json.gz` (~62 KB gz); Beyond
+      kanji `hv` + `vi` ship in `public/data/tori/vi/kanji-ext.json.gz`
+      (~118 KB gz) and are fetched on demand only in Vietnamese mode when a
+      Beyond kanji shard loads. Every kanji surface (`KanjiMeaning`,
+      `KanjiBreakdown`, `KanjiDetail` Readings + Components, `WordSummary`
+      chips) shows uppercase monochrome `HanVietTag` in VI mode.
+    - **JLPT N4 One-Day Emergency Cram Sheet (`/cheatsheet/n4-cram`)**:
+      single-route 5-tab exam-eve hub (`Grammar` · `Kanji` · `Vocab` ·
+      `Katakana` · `Survival`) backed by a pre-packed
+      `public/data/tori/n4-cram.json.gz` bundle (~23 KB gz) plus the existing
+      level-4 grammar/verb/vocab loaders and `critical-2026-12.json.gz`. Contains
+      all **166 N4 kanji** (100% Hán Việt + N4 words + short verified furigana
+      sample sentences), all **189 N4 grammar points** + Critical S/A traps, all
+      N4 non-Katakana verbs/vocab, and **172 N4 Katakana loanwords** split into
+      separate `Katakana | Source Word | Meaning` columns with language/wasei
+      origin tags (`DE`, `NL`, `PT`, `FR`, `IT`, `Wasei`, `JP`) and filter
+      chips. Readiness progress persists under `nihongo-mono:n4-cram:v1` with
+      `.meter` `scaleX` progress bar, `Self-Test` tap-to-peek hiding, and
+      `Need Review` filtering.
 
 ## Planned / discussed but not built
 

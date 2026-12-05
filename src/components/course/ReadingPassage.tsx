@@ -7,8 +7,8 @@ import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/chip'
 import { SegmentedTab, SegmentedTabs } from '@/components/ui/segmented-tabs'
 import { L } from '@/lib/lang'
-import { useT } from '@/lib/tori/gloss'
-import { useGrammarIndex } from '@/lib/tori/grammar-index'
+import { useGloss, useT } from '@/lib/tori/gloss'
+import { formatGrammarPattern, useGrammarIndex } from '@/lib/tori/grammar-index'
 import type {
   GrammarIndex,
   GrammarPoint,
@@ -39,6 +39,7 @@ export function ReadingPassage({
   showFurigana: boolean
 }) {
   const t = useT()
+  const gloss = useGloss()
   const grammarIndex = useGrammarIndex()
   const [view, setView] = useState<'sentences' | 'paragraphs'>('sentences')
   const [selected, setSelected] = useState<Selection | null>(null)
@@ -123,7 +124,7 @@ export function ReadingPassage({
                   className="h-auto py-1"
                 >
                   <span lang="ja" className="font-medium">
-                    {g.pattern}
+                    {formatGrammarPattern(g.pattern, gloss)}
                   </span>
                   <span className="ml-1.5 text-[11px] text-muted-foreground">
                     {count > 0 ? `×${count}` : L('not tagged', 'chưa gắn')}
@@ -149,7 +150,7 @@ export function ReadingPassage({
                   {entry ? (
                     <>
                       <span lang="ja" className="font-medium">
-                        {entry.pattern}
+                        {formatGrammarPattern(entry.pattern, gloss)}
                       </span>
                       <span className="ml-1 font-mono text-[10px] text-muted-foreground">
                         {L(`Ch.${entry.ch}`, `B.${entry.ch}`)}

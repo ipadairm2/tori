@@ -17,6 +17,11 @@ Kotodori study content.
   per-question breakdowns, the Dec 2026 critical-revision hub, study plan, and a
   mistake notebook.
 - **Reference** (`/reference`) — transitivity pairs, usage/synonym groups, homophones.
+- **JLPT N4 One-Day Cram Sheet** (`/cheatsheet/n4-cram`) — end-to-end exam-eve
+  hub combining all 189 N4 grammar points, all 166 N4 kanji with Hán Việt and
+  short furigana sample sentences, full N4 verbs & vocabulary, a dedicated
+  split-column Katakana loanwords table with English/foreign source words, and
+  a Keigo / transitivity / morning-checklist survival kit with Self-Test mode.
 - **Phone & iOS Home Screen ready** — monochrome Tori favicon + PNG icon set,
   standalone web manifest (`manifest.webmanifest`), iOS safe-area insets,
   bottom thumb-zone dock, and standalone back navigation, plus an interactive

@@ -17,6 +17,7 @@ import { applyContentFixes, carryFurigana, parseContentFixes } from './lib/tori-
 import { applyCorrections, parseCorrections } from './lib/tori-corrections'
 import { alignFurigana, buildIndex, matchWord, sentenceFurigana, type LexRow } from './lib/tori-match'
 import { EXAMPLE_SHARDS, exampleShard } from '../src/lib/tori/shards'
+import type { N4CramData, N4CramKanjiItem, N4CramKatakanaItem, N4CramWordSample } from '../src/lib/tori/types'
 
 const SRC = join(import.meta.dirname, '..', 'content', 'kotodori', 'data')
 const OUT = join(import.meta.dirname, '..', 'public', 'data', 'tori')
@@ -152,6 +153,38 @@ for (const lv of ['N5', 'N4'] as const)
       e.ch = Math.min(e.ch ?? 99, chObj.chapter)
     }
 
+// KanjiDictVN + Unihan Hán Việt & Beyond Vietnamese meanings:
+// - Core kanji (JLPT-listed or frequency-ranked, plus any kanji already in lexKanji from Kotodori)
+//   go into lexicon.json.gz (Kotodori always wins via ??=).
+// - Beyond kanji go into public/data/tori/vi/kanji-ext.json.gz, fetched on demand with Beyond shards.
+interface KanjiRow {
+  char: string
+  meanings: string[]
+  on: string[]
+  kun: string[]
+  strokes: number
+  jlpt: number | null
+  freq: number | null
+}
+const allKanji = JSON.parse(readFileSync(join(DATA, 'kanji', 'kanji.json'), 'utf8')) as Record<string, KanjiRow>
+const kdvnFile = join(import.meta.dirname, '..', 'content', 'tori', 'hanviet-kanjidictvn.json')
+const kdvn: Record<string, { hv?: string; vi?: string }> = existsSync(kdvnFile)
+  ? JSON.parse(readFileSync(kdvnFile, 'utf8'))
+  : {}
+const kanjiExtVi: Record<string, { hv?: string; vi?: string }> = {}
+for (const [c, entry] of Object.entries(kdvn)) {
+  const k = allKanji[c]
+  if (!k) continue
+  const isCore = k.jlpt !== null || k.freq !== null || Boolean(lexKanji[c])
+  if (isCore) {
+    const e = (lexKanji[c] ??= {})
+    if (entry.hv) e.hv ??= entry.hv
+    if (entry.vi) e.vi ??= entry.vi
+  } else {
+    kanjiExtVi[c] = entry
+  }
+}
+
 // grammar: Kotodori grammar id → mono grammar slug (content/tori/grammar-map.json, curated)
 const grammarMapFile = join(import.meta.dirname, '..', 'content', 'tori', 'grammar-map.json')
 const grammarMap: Record<string, string | null> = existsSync(grammarMapFile) ? JSON.parse(readFileSync(grammarMapFile, 'utf8')) : {}
@@ -201,9 +234,15 @@ for (const kind of ['verbs', 'vocab'] as const) {
     writeJsonGz(join(OUT, 'vi', `${kind}-n${level}.json.gz`), { words, examples: ex })
   }
 }
-writeJsonGz(join(OUT, 'vi', 'kanji.json.gz'), viContent<string>('kanji.json'))
-for (const level of [5, 4, 3, 2, 1])
-  writeJsonGz(join(OUT, 'vi', `grammar-n${level}.json.gz`), viContent(`grammar-n${level}.json`))
+const viKanji = viContent<string>('kanji.json')
+writeJsonGz(join(OUT, 'vi', 'kanji.json.gz'), viKanji)
+writeJsonGz(join(OUT, 'vi', 'kanji-ext.json.gz'), kanjiExtVi)
+const viGrammarAll: Record<string, { examples?: string[] }> = {}
+for (const level of [5, 4, 3, 2, 1]) {
+  const g = viContent<{ examples?: string[] }>(`grammar-n${level}.json`)
+  Object.assign(viGrammarAll, g)
+  writeJsonGz(join(OUT, 'vi', `grammar-n${level}.json.gz`), g)
+}
 // the kanji page's word table carries its own English gloss: one small map per shard
 for (let n = 0; ; n++) {
   const file = join(PUB, 'kanji-words', `${n}.json.gz`)
@@ -219,7 +258,386 @@ for (let n = 0; ; n++) {
   }
   writeJsonGz(join(OUT, 'vi', 'kanji-words', `${n}.json.gz`), out)
 }
-console.log(`pack-tori: Vietnamese for ${Object.keys(viWords).length} words, ${Object.keys(viExamples).length} examples`)
+console.log(`pack-tori: Vietnamese for ${Object.keys(viWords).length} words, ${Object.keys(viExamples).length} examples, ${Object.keys(kanjiExtVi).length} beyond kanji`)
+
+// ---- 1-Day JLPT N4 Cram Sheet (public/data/tori/n4-cram.json.gz) ----
+interface CramSent {
+  tier: number
+  ja: string
+  f: string
+  en: string
+  vi: string
+}
+const cramWordsByChar = new Map<
+  string,
+  { level: number; common: boolean; sample: N4CramWordSample; sents: CramSent[] }[]
+>()
+const allCramSents: CramSent[] = []
+const seenCramJa = new Set<string>()
+const pushCramSent = (tier: number, ja: string | undefined, f: string | undefined, en: string | undefined, vi: string | undefined): CramSent | null => {
+  if (!ja || !f || !en || !vi || ja.length > 36) return null
+  const s: CramSent = { tier, ja, f, en, vi }
+  if (!seenCramJa.has(ja)) {
+    seenCramJa.add(ja)
+    allCramSents.push(s)
+  }
+  return s
+}
+
+const wordSentTier: Record<number, number> = { 4: 1, 5: 3, 3: 5, 2: 7, 1: 8 }
+for (const level of [4, 5, 3, 2, 1] as const) {
+  for (const kind of ['verbs', 'vocab'] as const) {
+    const isVerb = kind === 'verbs'
+    const rows = JSON.parse(readFileSync(join(DATA, kind, `n${level}.json`), 'utf8')) as Row[]
+    for (const w of rows) {
+      const wSents: CramSent[] = []
+      const rawExamples: Row[] = [
+        ...(w.examples ?? []),
+        ...(w.senses ?? []).flatMap((s: Row) => s.examples ?? []),
+        ...(examples.get(w.id)?.values() ?? []),
+      ]
+      for (const ex of rawExamples) {
+        const s = pushCramSent(wordSentTier[level], ex.ja, ex.f, ex.en, ex.vi ?? viExamples[ex.ja])
+        if (s && (level === 4 || level === 5)) wSents.push({ ...s, tier: level === 4 ? 0 : 2 })
+      }
+      if (level !== 4 && level !== 5 && level !== 3) continue
+      const courseVi = isVerb && (w.kana as string).endsWith('する') && w.kana !== 'する' ? undefined : lexWords[w.id]?.vi
+      const wordVi = courseVi ?? viWords[`${kind}:${w.id}`]?.[0]
+      const sample: N4CramWordSample = {
+        id: w.id,
+        isVerb,
+        kanji: w.kanji,
+        kana: w.kana,
+        furigana: w.furigana,
+        en: (w.gloss as string[]).slice(0, 2).join('; '),
+        ...(wordVi ? { vi: wordVi } : {}),
+      }
+      for (const ch of (w.kanjiChars ?? []) as string[]) {
+        let list = cramWordsByChar.get(ch)
+        if (!list) cramWordsByChar.set(ch, (list = []))
+        list.push({ level, common: Boolean(w.common), sample, sents: wSents })
+      }
+    }
+  }
+}
+
+const gramSentTier: Record<number, number> = { 4: 4, 5: 4, 3: 6, 2: 7, 1: 8 }
+for (const level of [4, 5, 3, 2, 1] as const) {
+  const rows = JSON.parse(readFileSync(join(DATA, 'grammar', `n${level}.json`), 'utf8')) as Row[]
+  for (const g of rows) {
+    const gv = viGrammarAll[g.slug]
+    ;(g.examples as Row[] ?? []).forEach((ex, i) => {
+      pushCramSent(gramSentTier[level], ex.ja, ex.f, ex.en, ex.vi ?? gv?.examples?.[i])
+    })
+  }
+}
+
+const wordLevelRank = (lv: number) => (lv === 4 ? 0 : lv === 5 ? 1 : 2)
+const n4KanjiSorted = Object.values(allKanji)
+  .filter((k) => k.jlpt === 4)
+  .sort(
+    (a, b) =>
+      (lexKanji[a.char]?.ch ?? 99) - (lexKanji[b.char]?.ch ?? 99) ||
+      (a.freq ?? 9999) - (b.freq ?? 9999) ||
+      a.char.localeCompare(b.char),
+  )
+
+const usedCramJa = new Set<string>()
+const n4CramItems: N4CramKanjiItem[] = n4KanjiSorted.map((k) => {
+  const lexEntry = lexKanji[k.char]
+  const hv = lexEntry?.hv ?? ''
+  const en = k.meanings.slice(0, 4).join(', ')
+  const vi = lexEntry?.vi ?? viKanji[k.char] ?? en
+  const rawWords = [...(cramWordsByChar.get(k.char) ?? [])].sort(
+    (a, b) =>
+      wordLevelRank(a.level) - wordLevelRank(b.level) ||
+      Number(b.common) - Number(a.common) ||
+      Number(Boolean(b.sample.vi)) - Number(Boolean(a.sample.vi)) ||
+      a.sample.kanji.length - b.sample.kanji.length ||
+      a.sample.kana.localeCompare(b.sample.kana, 'ja'),
+  )
+  const words: N4CramWordSample[] = []
+  const seenWordKeys = new Set<string>()
+  const seenWordIds = new Set<string>()
+  for (const rw of rawWords) {
+    const key = `${rw.sample.kanji}|${rw.sample.kana}`
+    if (seenWordKeys.has(key) || seenWordIds.has(rw.sample.id)) continue
+    seenWordKeys.add(key)
+    seenWordIds.add(rw.sample.id)
+    words.push(rw.sample)
+    if (words.length >= 3) break
+  }
+
+  // Prefer short verified bilingual furigana sentences attached to this kanji's N4/N5 words,
+  // then N4/N5/grammar/N3/N2/N1 sentences containing the kanji; prefer unused sentences for variety.
+  const candMap = new Map<string, CramSent>()
+  for (const rw of rawWords) {
+    for (const s of rw.sents) {
+      if (!s.ja.includes(k.char)) continue
+      const prev = candMap.get(s.ja)
+      if (!prev || s.tier < prev.tier) candMap.set(s.ja, s)
+    }
+  }
+  for (const s of allCramSents) {
+    if (!s.ja.includes(k.char)) continue
+    const prev = candMap.get(s.ja)
+    if (!prev || s.tier < prev.tier) candMap.set(s.ja, s)
+  }
+  const cands = [...candMap.values()].sort(
+    (a, b) =>
+      a.tier - b.tier ||
+      Number(usedCramJa.has(a.ja)) - Number(usedCramJa.has(b.ja)) ||
+      Math.abs(a.ja.length - 16) - Math.abs(b.ja.length - 16) ||
+      a.ja.length - b.ja.length,
+  )
+  const best = cands[0]
+  if (best) usedCramJa.add(best.ja)
+  return {
+    char: k.char,
+    hv,
+    en,
+    vi,
+    on: k.on,
+    kun: k.kun,
+    strokes: k.strokes,
+    ...(lexEntry?.ch !== undefined ? { ch: lexEntry.ch } : {}),
+    words,
+    ...(best ? { sample: { ja: best.ja, f: best.f, en: best.en, vi: best.vi } } : {}),
+  }
+})
+// ---- N4 Katakana loanwords with recognizable English/foreign source words ----
+const KATA_ORIGIN: Record<string, { origin: string; lang?: string }> = {
+  'ＦＡＸ': { origin: 'fax (facsimile)' },
+  'アイデア': { origin: 'idea' },
+  'アイドル': { origin: 'idol' },
+  'アクセサリー': { origin: 'accessory' },
+  'アジア': { origin: 'Asia' },
+  'アドバイス': { origin: 'advice' },
+  'アナウンサー': { origin: 'announcer' },
+  'アフリカ': { origin: 'Africa' },
+  'アメリカ': { origin: 'America' },
+  'アラーム': { origin: 'alarm' },
+  'アルコール': { origin: 'alcohol' },
+  'アルバイト': { origin: 'Arbeit (work)', lang: 'DE' },
+  'イギリス': { origin: 'Inglês (England/UK)', lang: 'PT' },
+  'イタリア': { origin: 'Italia (Italy)', lang: 'IT' },
+  'インスタントラーメン': { origin: 'instant ramen' },
+  'インフルエンザ': { origin: 'influenza (flu)' },
+  'エアコン': { origin: 'air conditioner', lang: 'Wasei' },
+  'エスカレーター': { origin: 'escalator' },
+  'エレベーター': { origin: 'elevator' },
+  'エンジン': { origin: 'engine' },
+  'オートバイ': { origin: 'auto-bi(cycle)', lang: 'Wasei' },
+  'オーバー': { origin: 'overcoat / over', lang: 'Wasei' },
+  'オリンピック': { origin: 'Olympics' },
+  'カーテン': { origin: 'curtain' },
+  'ガイド': { origin: 'guide' },
+  'ガイドブック': { origin: 'guidebook' },
+  'ガス': { origin: 'gas' },
+  'ガスサービスセンター': { origin: 'gas service center' },
+  'ガスレンジ': { origin: 'gas range (stove)' },
+  'ガソリン': { origin: 'gasoline' },
+  'ガソリンスタンド': { origin: 'gasoline stand (gas station)', lang: 'Wasei' },
+  'カット': { origin: 'cut' },
+  'ガム': { origin: '(chewing) gum' },
+  'ガラス': { origin: 'glas (glass)', lang: 'NL' },
+  'カレンダー': { origin: 'calendar' },
+  'キー': { origin: 'key' },
+  'キャンセル': { origin: 'cancel' },
+  'キャンプ': { origin: 'camp / camping' },
+  'クリーニング': { origin: '(dry) cleaning' },
+  'ケーキ': { origin: 'cake' },
+  'コース': { origin: 'course' },
+  'コート': { origin: 'coat' },
+  'コーヒーカップ': { origin: 'coffee cup' },
+  'ゴール': { origin: 'goal' },
+  'ココナッツオイル': { origin: 'coconut oil' },
+  'ゴム': { origin: 'gom (rubber)', lang: 'NL' },
+  'コンクリート': { origin: 'concrete' },
+  'コンサート': { origin: 'concert' },
+  'コンセント': { origin: 'concentric plug (outlet)', lang: 'Wasei' },
+  'コンテスト': { origin: 'contest' },
+  'コンピュータ': { origin: 'computer' },
+  'サービス': { origin: 'service (often: freebie)' },
+  'サウジアラビア': { origin: 'Saudi Arabia' },
+  'サラダ': { origin: 'salad' },
+  'サングラス': { origin: 'sunglasses' },
+  'サンダル': { origin: 'sandal' },
+  'サンドイッチ': { origin: 'sandwich' },
+  'シャーペン': { origin: 'sharp pencil (mechanical pencil)', lang: 'Wasei' },
+  'ジャム': { origin: 'jam' },
+  'シャンプー': { origin: 'shampoo' },
+  'ショート': { origin: 'short' },
+  'ジョギング': { origin: 'jogging' },
+  'シングル': { origin: 'single (room)' },
+  'スーツ': { origin: 'suit' },
+  'スーツケース': { origin: 'suitcase' },
+  'スーパー': { origin: 'supermarket', lang: 'Wasei' },
+  'スクリーン': { origin: 'screen' },
+  'スタート': { origin: 'start' },
+  'ステーキ': { origin: 'steak' },
+  'ステレオ': { origin: 'stereo' },
+  'ストーブ': { origin: 'stove (space heater)' },
+  'ストレス': { origin: 'stress' },
+  'スパゲッティ': { origin: 'spaghetti', lang: 'IT' },
+  'スピーチ': { origin: 'speech' },
+  'スポーツクラブ': { origin: 'sports club' },
+  'セーター': { origin: 'sweater' },
+  'セール': { origin: 'sale' },
+  'セロテープ': { origin: 'Sellotape (clear tape)', lang: 'Wasei' },
+  'ソース': { origin: 'sauce' },
+  'ソフト': { origin: 'soft / software', lang: 'Wasei' },
+  'タイプ': { origin: 'type' },
+  'タイマー': { origin: 'timer' },
+  'タオル': { origin: 'towel' },
+  'チーム': { origin: 'team' },
+  'チェック': { origin: 'check' },
+  'チャット': { origin: 'chat' },
+  'チャレンジ': { origin: 'challenge' },
+  'チラシ': { origin: 'chirashi (散らし, flyer)', lang: 'JP' },
+  'ツイン': { origin: 'twin (room)' },
+  'ティッシュ': { origin: 'tissue' },
+  'データ': { origin: 'data' },
+  'デート': { origin: 'date' },
+  'テーマ': { origin: 'Thema (theme)', lang: 'DE' },
+  'テキスト': { origin: 'text / textbook' },
+  'テニス': { origin: 'tennis' },
+  'ドイツ': { origin: 'Duits (Germany)', lang: 'NL' },
+  'ドライバー': { origin: '(screw)driver', lang: 'Wasei' },
+  'トラック': { origin: 'truck' },
+  'ドラッグストア': { origin: 'drugstore' },
+  'ニックネーム': { origin: 'nickname' },
+  'ネクタイ': { origin: 'necktie' },
+  'ネックレス': { origin: 'necklace' },
+  'パーティールーム': { origin: 'party room' },
+  'パート': { origin: 'part-time (job)', lang: 'Wasei' },
+  'バイオリン': { origin: 'violin' },
+  'ハイキング': { origin: 'hiking' },
+  'パスタ': { origin: 'pasta', lang: 'IT' },
+  'パズル': { origin: 'puzzle' },
+  'パソコン': { origin: 'personal computer', lang: 'Wasei' },
+  'パトカー': { origin: 'patrol car (police car)', lang: 'Wasei' },
+  'パパ': { origin: 'papa (dad)' },
+  'バレエ': { origin: 'ballet', lang: 'FR' },
+  'バンジージャンプ': { origin: 'bungee jump' },
+  'ハンドバッグ': { origin: 'handbag' },
+  'ハンバーガー': { origin: 'hamburger' },
+  'ハンバーグ': { origin: 'Hamburg steak', lang: 'DE' },
+  'パンフレット': { origin: 'pamphlet' },
+  'ピアス': { origin: 'pierced (earrings)', lang: 'Wasei' },
+  'ピアノ': { origin: 'piano', lang: 'IT' },
+  'ヒール': { origin: '(high) heel' },
+  'ビジネス': { origin: 'business' },
+  'ヒト': { origin: 'hito (人, human)', lang: 'JP' },
+  'ビル': { origin: 'building', lang: 'Wasei' },
+  'ピンク': { origin: 'pink' },
+  'ファイル': { origin: 'file' },
+  'フォーク': { origin: 'fork' },
+  'プラスチック': { origin: 'plastic' },
+  'フリーマーケット': { origin: 'flea market' },
+  'プレゼント': { origin: 'present' },
+  'フロント': { origin: 'front (desk)', lang: 'Wasei' },
+  'ペット': { origin: 'pet' },
+  'ペットボトル': { origin: 'PET bottle (plastic bottle)', lang: 'Wasei' },
+  'ベル': { origin: 'bell' },
+  'ヘルメット': { origin: 'helmet' },
+  'ボーナス': { origin: 'bonus' },
+  'ボール': { origin: 'ball' },
+  'ポケット': { origin: 'pocket' },
+  'ポスター': { origin: 'poster' },
+  'ボタン': { origin: 'botão (button)', lang: 'PT' },
+  'ボランティア': { origin: 'volunteer' },
+  'ポルトガル': { origin: 'Portugal', lang: 'PT' },
+  'マーク': { origin: 'mark' },
+  'マウス': { origin: 'mouse' },
+  'マッサージ': { origin: 'massage' },
+  'マラソン': { origin: 'marathon' },
+  'マンション': { origin: 'mansion (apartment/condo)', lang: 'Wasei' },
+  'ミーティング': { origin: 'meeting' },
+  'ミキサー': { origin: 'mixer (blender)', lang: 'Wasei' },
+  'ミュージカル': { origin: 'musical' },
+  'メイド': { origin: 'maid' },
+  'メーカー': { origin: 'maker (manufacturer)' },
+  'メールアドレス': { origin: 'mail address (email)', lang: 'Wasei' },
+  'メニュー': { origin: 'menu', lang: 'FR' },
+  'メロン': { origin: 'melon' },
+  'ヨーロッパ': { origin: 'Europa (Europe)', lang: 'PT' },
+  'ラッキー': { origin: 'lucky' },
+  'ラッキーアイテム': { origin: 'lucky item', lang: 'Wasei' },
+  'ラッシュ': { origin: 'rush (hour)', lang: 'Wasei' },
+  'ラッピング': { origin: 'wrapping' },
+  'ラベル': { origin: 'label' },
+  'リサイクル': { origin: 'recycle' },
+  'リュック': { origin: 'Rucksack (backpack)', lang: 'DE' },
+  'リンス': { origin: 'rinse (hair conditioner)', lang: 'Wasei' },
+  'ルール': { origin: 'rule' },
+  'レジ': { origin: '(cash) register', lang: 'Wasei' },
+  'レバー': { origin: 'lever' },
+  'レポーター': { origin: 'reporter' },
+  'レポート': { origin: 'report' },
+  'ローン': { origin: 'loan' },
+  'ロシア': { origin: 'Rossiya (Russia)' },
+  'ワープロ': { origin: 'word processor', lang: 'Wasei' },
+  'ワールドカップ': { origin: 'World Cup' },
+}
+const SKIP_PROPER_KATA = new Set([
+  'JL', 'ピカソ', 'ベートーベン', 'ショパン', 'ミュンヘン', 'チェンマイ', 'バリ', 'マンガミュージアム',
+])
+const cleanKataSurface = (s: string) => s.replace(/[（(][^）)]*[）)]/g, '').trim()
+const isPureKatakana = (s: string) => {
+  const c = cleanKataSurface(s)
+  return c.length > 0 && /^[\u30A0-\u30FFー・Ａ-Ｚａ-ｚA-Za-z\s]+$/.test(c) && /[\u30A1-\u30FA]/.test(c)
+}
+
+const n4KatakanaMap = new Map<string, N4CramKatakanaItem>()
+const vocabN4Raw = JSON.parse(readFileSync(join(DATA, 'vocab', 'n4.json'), 'utf8')) as Row[]
+for (const w of [...vocabN4Raw, ...toriWords.N4]) {
+  if (!isPureKatakana(w.kanji) && !isPureKatakana(w.kana)) continue
+  const kata = cleanKataSurface(w.kanji)
+  if (SKIP_PROPER_KATA.has(kata) || n4KatakanaMap.has(kata)) continue
+  const en = (w.gloss as string[]).slice(0, 2).join('; ')
+  const vi = lexWords[w.id]?.vi ?? w.vi ?? viWords[`vocab:${w.id}`]?.[0] ?? en
+  const meta = KATA_ORIGIN[kata] ?? { origin: (w.gloss as string[])[0] ?? en }
+  const ch = lexWords[w.id]?.ch
+  n4KatakanaMap.set(kata, {
+    id: w.id,
+    kata,
+    origin: meta.origin,
+    ...(meta.lang ? { lang: meta.lang } : {}),
+    en,
+    vi,
+    ...(ch !== undefined ? { ch } : {}),
+  })
+}
+for (const v of vocab.N4) {
+  if (!isPureKatakana(v.kanji) && !isPureKatakana(v.kana)) continue
+  const kata = cleanKataSurface(v.kanji)
+  if (SKIP_PROPER_KATA.has(kata) || n4KatakanaMap.has(kata)) continue
+  const ref = refs.get(v.id)
+  const en = v.meanings.en || v.meanings.vi
+  const vi = v.meanings.vi || en
+  const meta = KATA_ORIGIN[kata] ?? { origin: en.split(/[;,]/)[0].trim() }
+  n4KatakanaMap.set(kata, {
+    ...(ref?.kind === 'vocab' ? { id: ref.id } : {}),
+    kata,
+    origin: meta.origin,
+    ...(meta.lang ? { lang: meta.lang } : {}),
+    en,
+    vi,
+    ...(v.chapter != null ? { ch: v.chapter } : {}),
+  })
+}
+const n4KatakanaItems = [...n4KatakanaMap.values()].sort(
+  (a, b) =>
+    Number(Boolean(b.lang)) - Number(Boolean(a.lang)) ||
+    a.kata.localeCompare(b.kata, 'ja'),
+)
+
+const n4Cram: N4CramData = { kanji: n4CramItems, katakana: n4KatakanaItems }
+writeJsonGz(join(OUT, 'n4-cram.json.gz'), n4Cram)
+console.log(
+  `pack-tori: n4-cram ${n4CramItems.length} kanji · ${n4CramItems.filter((k) => k.hv).length} hv · ${n4CramItems.filter((k) => k.sample).length} samples (${usedCramJa.size} unique) · ${n4KatakanaItems.length} katakana loanwords`,
+)
 
 const index: Row[] = []
 const seen ={ vocab: 0, grammar: 0, kanjiGroups: 0, guides: 0, practice: 0, passages: 0 }
@@ -325,6 +743,10 @@ assert(seen.practice === practiceReadings.length, `practice ${seen.practice}/${p
 assert(seen.passages === Object.keys(readingPassages).length, 'passages')
 const added = toriWords.N5.length + toriWords.N4.length
 assert(audit.length - 1 === extra.N5.length + extra.N4.length, 'audit covers every chapterless word')
+assert(n4CramItems.length === 166, `n4-cram kanji ${n4CramItems.length} ≠ 166`)
+assert(n4CramItems.every((k) => Boolean(k.hv)), 'n4-cram missing hv')
+assert(n4CramItems.every((k) => Boolean(k.sample)), 'n4-cram missing sample')
+assert(n4CramItems.every((k) => k.words.length > 0), 'n4-cram missing words')
 console.log(
   `pack-tori: lexicon joined ${refs.size - added}/${totalVocab} Kotodori words to mono ids · chapterless ${extra.N5.length + extra.N4.length}: ${added} added, ${extra.N5.length + extra.N4.length - added} dropped (see content/tori/extras-audit.tsv) · ${Object.keys(lexKanji).length} kanji · ${Object.keys(lexGrammar).length} grammar links`,
 )

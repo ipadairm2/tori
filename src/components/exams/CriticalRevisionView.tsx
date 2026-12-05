@@ -6,8 +6,8 @@ import type {
   BilingualText,
 } from '@/lib/tori/exam-types'
 import { L } from '@/lib/lang'
-import { useT } from '@/lib/tori/gloss'
-import { useGrammarIndex } from '@/lib/tori/grammar-index'
+import { useGloss, useT } from '@/lib/tori/gloss'
+import { formatGrammarPattern, useGrammarIndex } from '@/lib/tori/grammar-index'
 import { useExamStore } from '@/lib/exams/store'
 import { GrammarRefChip } from '@/components/course/GrammarRef'
 import { Badge } from '@/components/ui/badge'
@@ -56,6 +56,7 @@ export function CriticalRevisionView({
   onChange: (tab: CriticalPillar, sub: string) => void
 }) {
   const t = useT(),
+    gloss = useGloss(),
     { criticalStatus, setCriticalStatus } = useExamStore((s) => s)
   const grammarIndex = useGrammarIndex()
   const [tiers, setTiers] = useState<string[]>([])
@@ -217,13 +218,13 @@ export function CriticalRevisionView({
                 title={(x) => (
                   <div className="space-y-1">
                     <Badge variant="outline">{x.tier}</Badge>
-                    {jp(x.pattern)}
+                    {jp(formatGrammarPattern(x.pattern, gloss))}
                   </div>
                 )}
               >
                 {(x) => (
                   <>
-                    {jp(x.formation)}
+                    {x.formation && jp(formatGrammarPattern(x.formation, gloss))}
                     {note(x.meaning)}
                     {hits(x.examHits)}
                     {note(x.trap)}
@@ -233,20 +234,23 @@ export function CriticalRevisionView({
                         {note(x.example.meaning)}
                       </>
                     )}
-                    {x.contrasts?.map((c, i) => (
-                      <div key={i} className="border-l-2 pl-3">
-                        {jp(c.pair.ja)}
-                        {jp(c.pair.vsJa)}
-                        {note(c.diff)}
-                        <p lang="ja" className="text-xs">
-                          {
-                            data.grammar.items.find(
-                              (item) => item.id === c.withId,
-                            )?.pattern
-                          }
-                        </p>
-                      </div>
-                    ))}
+                    {x.contrasts?.map((c, i) => {
+                      const contrastPattern = data.grammar.items.find(
+                        (item) => item.id === c.withId,
+                      )?.pattern
+                      return (
+                        <div key={i} className="border-l-2 pl-3">
+                          {jp(c.pair.ja)}
+                          {jp(c.pair.vsJa)}
+                          {note(c.diff)}
+                          {contrastPattern && (
+                            <p lang="ja" className="text-xs">
+                              {formatGrammarPattern(contrastPattern, gloss)}
+                            </p>
+                          )}
+                        </div>
+                      )
+                    })}
                     {x.grammarId ? (
                       <div className="flex flex-wrap items-center gap-2 pt-1">
                         <GrammarRefChip id={x.grammarId} index={grammarIndex} />
@@ -272,7 +276,9 @@ export function CriticalRevisionView({
               >
                 {(x) => (
                   <>
-                    <p>{x.hanviet.join(' / ')}</p>
+                    {gloss === 'vi' && x.hanviet.length > 0 && (
+                      <p>{x.hanviet.join(' / ')}</p>
+                    )}
                     {note(x.cue)}
                     {x.compounds.map((c, i) => (
                       <div key={i}>
@@ -342,7 +348,7 @@ export function CriticalRevisionView({
                 >
                   {(x) => (
                     <>
-                      <p>{x.hanviet}</p>
+                      {gloss === 'vi' && x.hanviet && <p>{x.hanviet}</p>}
                       {note(x.meaning)}
                       {jp(
                         `音: ${x.onyomi.join('、')} · 訓: ${x.kunyomi.join('、')}`,
@@ -374,22 +380,25 @@ export function CriticalRevisionView({
               {...props}
               title={(x) => jp(x.word)}
             >
-              {(x) => (
-                <>
-                  {jp(x.kana)}
-                  <p className="text-xs text-muted-foreground">
-                    {[x.hanviet, x.pos, x.tag].filter(Boolean).join(' · ')}
-                  </p>
-                  {note(x.meaning)}
-                  {jp(x.pairJa)}
-                  {jp(x.pairKana)}
-                  {hits(x.examHits)}
-                  {note(x.correctUsage)}
-                  {note(x.trap)}
-                  {jp(x.exampleJa)}
-                  {note(x.exampleMeaning)}
-                </>
-              )}
+              {(x) => {
+                const meta = [gloss === 'vi' ? x.hanviet : undefined, x.pos, x.tag]
+                  .filter(Boolean)
+                  .join(' · ')
+                return (
+                  <>
+                    {jp(x.kana)}
+                    {meta && <p className="text-xs text-muted-foreground">{meta}</p>}
+                    {note(x.meaning)}
+                    {jp(x.pairJa)}
+                    {jp(x.pairKana)}
+                    {hits(x.examHits)}
+                    {note(x.correctUsage)}
+                    {note(x.trap)}
+                    {jp(x.exampleJa)}
+                    {note(x.exampleMeaning)}
+                  </>
+                )
+              }}
             </RevisionList>
           )}
         </>

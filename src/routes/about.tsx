@@ -95,6 +95,26 @@ const SOURCES = [
     ),
   },
   {
+    name: 'KanjiDictVN (trungnt2910)',
+    href: 'https://github.com/trungnt2910/KanjiDictVN',
+    license: 'MIT',
+    licenseHref: 'https://github.com/trungnt2910/KanjiDictVN/blob/master/LICENSE',
+    what: L(
+      'Sino-Vietnamese (Hán Việt) readings across all JLPT and Beyond-tier kanji, plus Vietnamese glosses for Beyond-tier kanji.',
+      'Âm Hán Việt cho toàn bộ Kanji các cấp JLPT và mở rộng, cùng giải nghĩa tiếng Việt cho nhóm Kanji mở rộng.',
+    ),
+  },
+  {
+    name: L('Unicode Unihan Database', 'Cơ sở dữ liệu Unicode Unihan'),
+    href: 'https://www.unicode.org/reports/tr38/',
+    license: L('Unicode License v3', 'Giấy phép Unicode v3'),
+    licenseHref: 'https://www.unicode.org/license.txt',
+    what: L(
+      'Supplementary Sino-Vietnamese readings (kVietnamese) and traditional/shinjitai variant mappings (Unihan_Variants).',
+      'Bổ sung âm Hán Việt (kVietnamese) và ánh xạ chữ dị thể/tân tự thể (Unihan_Variants).',
+    ),
+  },
+  {
     name: 'kuromoji.js + IPADIC',
     href: 'https://github.com/takuyaa/kuromoji.js',
     license: L('Apache-2.0 + IPADIC licence', 'Apache-2.0 + giấy phép IPADIC'),

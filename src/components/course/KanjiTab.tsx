@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { SearchBox } from '@/components/verbs/SearchBox'
 import { foldVi, normalizeQuery } from '@/lib/data/search'
 import { L } from '@/lib/lang'
-import { useT } from '@/lib/tori/gloss'
+import { useGloss, useT } from '@/lib/tori/gloss'
 import type { ChapterShard, KanjiGroup } from '@/lib/tori/types'
 
 const MAX_READINGS_SHOWN = 4
@@ -26,6 +26,7 @@ export function KanjiTab({
   item?: string
   onItem?: (item: string | undefined) => void
 }) {
+  const gloss = useGloss()
   const [search, setSearch] = useState('')
   const query = foldVi(normalizeQuery(search))
 
@@ -38,21 +39,21 @@ export function KanjiTab({
     if (!query) return shard.kanji
     return shard.kanji.filter((g) => {
       if (foldVi(g.anchor).includes(query)) return true
-      if (foldVi(g.hanviet ?? '').includes(query)) return true
-      if (foldVi(g.meaning?.en ?? '').includes(query)) return true
-      if (foldVi(g.meaning?.vi ?? '').includes(query)) return true
+      if (gloss === 'vi' && foldVi(g.hanviet ?? '').includes(query)) return true
+      if (gloss === 'en' && foldVi(g.meaning?.en ?? '').includes(query)) return true
+      if (gloss === 'vi' && foldVi(g.meaning?.vi ?? '').includes(query)) return true
       if (g.onyomi?.some((r) => foldVi(r).includes(query))) return true
       if (g.kunyomi?.some((r) => foldVi(r).includes(query))) return true
       return g.words.some(
         (w) =>
           foldVi(w.kanji).includes(query) ||
           foldVi(w.kana).includes(query) ||
-          foldVi(w.hanviet).includes(query) ||
-          foldVi(w.meaning.en).includes(query) ||
-          foldVi(w.meaning.vi).includes(query),
+          (gloss === 'vi' && foldVi(w.hanviet).includes(query)) ||
+          (gloss === 'en' && foldVi(w.meaning.en).includes(query)) ||
+          (gloss === 'vi' && foldVi(w.meaning.vi).includes(query)),
       )
     })
-  }, [shard.kanji, query])
+  }, [shard.kanji, query, gloss])
 
   if (shard.kanji.length === 0) {
     return (
@@ -70,7 +71,7 @@ export function KanjiTab({
             value={search}
             onChange={setSearch}
             placeholder={L(
-              'Filter kanji, readings, Han Viet, or meaning…',
+              'Filter kanji, readings, or meaning…',
               'Lọc Kanji, âm đọc, Hán Việt hoặc nghĩa…',
             )}
           />
@@ -108,6 +109,7 @@ export function KanjiTab({
 
 const KanjiGroupCard = memo(function KanjiGroupCard({ group }: { group: KanjiGroup }) {
   const t = useT()
+  const gloss = useGloss()
   const on = useMemo(() => cleanReadings(group.onyomi), [group.onyomi])
   const kun = useMemo(() => cleanReadings(group.kunyomi), [group.kunyomi])
 
@@ -128,7 +130,7 @@ const KanjiGroupCard = memo(function KanjiGroupCard({ group }: { group: KanjiGro
 
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-1.5">
-            {group.hanviet && (
+            {gloss === 'vi' && group.hanviet && (
               <Badge variant="secondary" className="rounded-md font-medium">
                 {group.hanviet}
               </Badge>
@@ -201,7 +203,7 @@ const KanjiGroupCard = memo(function KanjiGroupCard({ group }: { group: KanjiGro
                   </td>
                   <td className="py-2 pr-2 align-baseline">
                     <span className="break-words">{t(w.meaning)}</span>
-                    {w.hanviet && (
+                    {gloss === 'vi' && w.hanviet && (
                       <span className="ml-1.5 text-xs text-muted-foreground">({w.hanviet})</span>
                     )}
                   </td>

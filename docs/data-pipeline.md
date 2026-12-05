@@ -36,6 +36,7 @@ date, source versions, counts — surfaced on the About page).
 | `scripts/antonym-overrides.json` | (committed, hand-curated) | Antonym pairs JMdict lacks (~55 pairs: 広い↔狭い…). Format: pairs of `["kanji","kana"]` |
 | kuromoji (npm dependency, IPADIC) | — | Two uses: example-sentence furigana at build time (`scripts/lib/reading.ts` → `ExampleSentence.f` as a compact `｜base[reading]` bracket string; build scripts must `await initReading()` first), and the parser's opt-in Smart Parsing mode in the browser (the dictionary is copied to `public/kuromoji/` by `scripts/copy-kuromoji.ts` — see architecture.md) |
 | [KanjiVG](https://kanjivg.tagaini.net/) single-XML release | `kanjivg.xml.gz` (~3.5 MB) | Stroke-order diagrams. Only the SVG path `d` strings are kept (stroke order = document order); the client renders the frames itself. **CC BY-SA 3.0** — credited in the About sources list |
+| [KanjiDictVN](https://github.com/trungnt2910/KanjiDictVN) (MIT) & [Unicode Unihan Database](https://www.unicode.org/reports/tr38/) (Unicode License v3) | `KANJIDIC_vietnamese.zip`, `Unihan_Readings.txt`, `Unihan_Variants.txt` | Authoritative Hán Việt readings and Vietnamese meanings across all 10,384 kanji (folded into `content/tori/hanviet-kanjidictvn.json`, filling every kanji not already covered by Kotodori's curated list; `Unihan_Variants.txt` resolves Japanese shinjitai to traditional variants for primary reading selection) |
 
 **Not available (yet):** Jreibun example sentences — the project's data
 download is officially "in preparation" (its sentences on Jisho.org come
@@ -139,6 +140,9 @@ Review logs land in `scripts/.cache/`: `furigana-misses*.txt`,
 (minus `kanjivg.json`; stroke order comes from mono's own strokes shards).
 `bun run data:tori` (`scripts/pack-tori.ts`) packs it into:
 
+- `tori/lexicon.json.gz` — unified Kotodori + KanjiDictVN/Unihan lexicon overlay (word Vietnamese/chapters, Core kanji Hán Việt/Vietnamese/chapters — Kotodori always wins when present — and grammar cross-links; ~62 KB gz)
+- `tori/n4-cram.json.gz` — pre-packed 1-Day JLPT N4 Cram Sheet dataset (~45 KB gz): all 166 JLPT N4 kanji sorted by chapter then frequency, with Hán Việt, EN/VI meanings, on/kun readings, stroke count, up to 3 N4/N5/N3 exam words, and a short verified bilingual furigana sample sentence (`ja.length <= 36`)
+- `tori/vi/kanji-ext.json.gz` — Beyond-tier kanji Hán Việt + Vietnamese meanings from `content/tori/hanviet-kanjidictvn.json` (~118 KB gz), loaded on demand only in Vietnamese mode when `loadKanjiShard` loads a Beyond kanji shard (EN mode fetches zero bytes)
 - `tori/ch-01…ch-33.json.gz` — one shard per textbook chapter (vocab, grammar,
   kanji groups, reading passages/contexts/guides/practice/breakdowns), 17–42 KB each
 - `tori/index.json.gz` — chapter list + counts, grammar categories
@@ -201,8 +205,13 @@ that were not applied. Decision 86 explains the `source` values.
 `words-n{level}.json` (`verbs:<id>` / `vocab:<id>` → one string per sense),
 `examples-n{level}.json` (Japanese sentence → Vietnamese),
 `grammar-n{level}.json` (slug → meaning, summary, structure, pitfalls,
-example translations, relation notes) and `kanji.json`. Edit them by hand to
+example translations, relation notes) and `kanji.json`.
+`content/tori/hanviet-kanjidictvn.json` (committed, deterministic, generated from
+KanjiDictVN + Unicode Unihan) supplies Hán Việt readings (`hv`) for every kanji
+not covered by Kotodori's curated list plus Vietnamese meanings (`vi`) for
+Beyond-tier kanji not covered by `kanji.json` or Kotodori. Edit them by hand to
 fix a translation, then run `bun run data:tori`, which writes
-`public/data/tori/vi/`. `scripts/tori-vi.test.ts` checks them against
+`public/data/tori/vi/` (including `vi/kanji-ext.json.gz`), `lexicon.json.gz`,
+and `n4-cram.json.gz`. `scripts/tori-vi.test.ts` checks them against
 `src/data`: a stale sense or line count fails. The batch kit that produced them
 lives outside the repo (`Nihongo/tori-vi-kit`).

@@ -18,6 +18,7 @@ import { findKanjiChars } from '@/lib/data/loader'
 import type { ParsedWord } from '@/lib/data/parse-sentence'
 import type { KanjiEntry, VocabEntry } from '@/lib/data/types'
 import { L } from '@/lib/lang'
+import { useGloss } from '@/lib/tori/gloss'
 
 /**
  * Clicking a parsed word opens this summary instead of navigating away —
@@ -31,6 +32,7 @@ export function WordSummaryDialog({
   onClose: () => void
 }) {
   const meaning = useWordGloss()
+  const gloss = useGloss()
   // a merged compound's Parts swap the dialog to a component word; internal
   // state (not a callback) so the three parents (parser + both quiz
   // feedbacks) stay untouched — reset whenever a new word opens
@@ -303,8 +305,18 @@ export function WordSummaryDialog({
                         <span lang="ja" className="text-xl leading-none">
                           {k.char}
                         </span>
-                        <span className="max-w-36 truncate text-xs text-muted-foreground">
-                          {k.meanings.slice(0, 2).join(', ')}
+                        <span className="flex min-w-0 max-w-40 flex-col leading-tight">
+                          {gloss === 'vi' && k.hv && (
+                            <span
+                              lang="vi"
+                              className="truncate font-mono text-[11px] font-semibold tracking-wide text-foreground uppercase"
+                            >
+                              {k.hv}
+                            </span>
+                          )}
+                          <span className="truncate text-xs text-muted-foreground">
+                            {k.meanings.slice(0, 2).join(', ')}
+                          </span>
                         </span>
                       </Link>
                     ))}

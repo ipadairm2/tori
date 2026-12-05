@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
+import { HanVietTag } from '@/components/kanji/KanjiMeaning'
 import { StrokeOrder } from '@/components/kanji/StrokeOrder'
 import { findKanjiChars } from '@/lib/data/loader'
 import type { KanjiEntry } from '@/lib/data/types'
 import { L } from '@/lib/lang'
+import { useGloss } from '@/lib/tori/gloss'
 import { LevelBadge } from './VerbBadges'
 
 export function KanjiBreakdown({ chars }: { chars: string[] }) {
+  const gloss = useGloss()
   const [kanji, setKanji] = useState<Record<string, KanjiEntry> | null>(null)
   useEffect(() => {
     let alive = true
@@ -41,6 +44,7 @@ export function KanjiBreakdown({ chars }: { chars: string[] }) {
             </span>
             <div className="min-w-0 text-base">
               <div className="flex flex-wrap items-center gap-1.5">
+                {gloss === 'vi' && entry.hv && <HanVietTag hv={entry.hv} />}
                 <span className="font-medium">{entry.meanings.slice(0, 3).join(', ')}</span>
                 {entry.jlpt && <LevelBadge level={entry.jlpt} />}
               </div>

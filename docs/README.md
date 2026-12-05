@@ -74,7 +74,7 @@ the decision log. Core ideas:
 | Route | Purpose |
 | --- | --- |
 | `/` | Dashboard: streak, accuracy, recent sessions (the stat cards deep-link into `/progress` sections), a Drive sync status + Sync Now row under the stats (only when linked), plus quick-access shortcut cards — Essentials (Dictionary, Kanji) first, then the navbar's Tools and Language menus |
-| `/cheatsheet` | In-app cheatsheet list (Resources-style cards) — Japanese Verb Summary, Japanese Counters, Ways to Say "Wear" |
+| `/cheatsheet` | In-app cheatsheet list (Resources-style cards) — JLPT N4 One-Day Cram Sheet (`/cheatsheet/n4-cram`), Japanese Verb Summary, Japanese Counters, Ways to Say "Wear" |
 | `/cheatsheet/verbs` | The verb-type cheatsheet (godan/ichidan/irregular: what they are, how to spot them incl. the る-trap list, key conjugations) plus a per-form "How to Build Each Conjugation" accordion guide (all 23 forms × 4 verb types, rule + example each, from the shared `getRule()` cards) — used to live on the homepage |
 | `/cheatsheet/wearing` | Ways to Say "Wear": the body-part verb system — a ten-row table (着る/履く/被る/かける/羽織る/つける/はめる/締める/巻く/する) with items, kana readings, and one example sentence each, plus "How Wearing Works" cards (を pattern, action vs ている state, する catch-all), take-off verbs (脱ぐ/取る vs 外す), and a 猫を被る trivia box — japanese-expert reviewed; sources credited on the page |
 | `/cheatsheet/counters` | Counters cheatsheet: "How Counters Work" cards + number-systems trivia accordion, the universal つ series, must-know and common counter tables whose rows expand into generated counting sequences (1–100, from `src/lib/counters.ts` sound-change rules), sound-change box, irregular dates — content based on Tofugu's counters guide + list (credited on the page) |
