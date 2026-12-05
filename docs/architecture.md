@@ -899,6 +899,17 @@ regardless of host compression config.
   link, ended a text selection (`getSelection().type === 'Range'`), or held
   a modifier key — so copying row text never accidentally navigates and
   middle/ctrl-click on the word link still opens new tabs.
+- **Hover previews ("Quick Peek")** (decision 92):
+  `src/components/preview/EntityPreview.tsx` + `src/components/ui/hover-card.tsx`
+  + `src/lib/preview/resolve.ts` attach concise monochrome hover cards
+  (240 ms open delay, 120 ms close delay, CSS-only 150 ms / 100 ms `ease-snap`)
+  to clickable revision links and cards across kanji, verb/vocab tables,
+  related words/grammar, course tabs, `GrammarRef`, parser, quiz summaries,
+  `/cheatsheet/n4-cram` (disabled while `Self-Test` is active), cheatsheet
+  cards, and exam cards. Fine-pointer only (`(hover: hover) and (pointer: fine)`);
+  touch devices render children directly with zero wrapper DOM. Prefilled
+  entries render immediately with 0 KB network; unprefilled links lazily reuse
+  cached loaders and cache per gloss.
 
 ## Typography & theming
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { toHiragana, toKatakana } from 'wanakana'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Button } from '@/components/ui/button'
 import { KanjiMeaning } from '@/components/kanji/KanjiMeaning'
 import { Chip, ChipGroup } from '@/components/ui/chip'
@@ -276,14 +277,16 @@ function KanjiListPage() {
                   }}
                 >
                   <td className="py-0 pr-2">
-                    <Link
-                      to="/kanji/$char"
-                      params={{ char: entry.char }}
-                      lang="ja"
-                      className="flex items-center py-1 text-2xl leading-snug"
-                    >
-                      {entry.char}
-                    </Link>
+                    <EntityPreview target={{ kind: 'kanji', char: entry.char, prefill: entry }}>
+                      <Link
+                        to="/kanji/$char"
+                        params={{ char: entry.char }}
+                        lang="ja"
+                        className="flex items-center py-1 text-2xl leading-snug"
+                      >
+                        {entry.char}
+                      </Link>
+                    </EntityPreview>
                   </td>
                   <td className="max-w-0 truncate py-1.5 pr-2 text-muted-foreground" style={{ width: '30%' }}>
                     <KanjiMeaning entry={entry} />

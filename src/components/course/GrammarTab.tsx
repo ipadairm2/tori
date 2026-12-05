@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { BookOpen, ChevronDown, TriangleAlert } from 'lucide-react'
 import { GrammarText } from '@/components/course/GrammarRef'
 import { RubyHtml } from '@/components/course/RubyHtml'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { ParseSentenceLink } from '@/components/verbs/ExampleSentences'
 import { L } from '@/lib/lang'
 import { useGloss, useT } from '@/lib/tori/gloss'
@@ -27,14 +28,16 @@ function GrammarDetail({
 
       {g.slug && (
         <div>
-          <Link
-            to="/grammar/$slug"
-            params={{ slug: g.slug }}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline"
-          >
-            <BookOpen className="size-3.5" />
-            {L('Full Reference', 'Tra cứu đầy đủ')}
-          </Link>
+          <EntityPreview target={{ kind: 'grammar', slug: g.slug }}>
+            <Link
+              to="/grammar/$slug"
+              params={{ slug: g.slug }}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline"
+            >
+              <BookOpen className="size-3.5" />
+              {L('Full Reference', 'Tra cứu đầy đủ')}
+            </Link>
+          </EntityPreview>
         </div>
       )}
 

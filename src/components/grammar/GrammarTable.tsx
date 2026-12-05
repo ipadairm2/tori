@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Button } from '@/components/ui/button'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
 import { L } from '@/lib/lang'
@@ -49,14 +50,16 @@ export function GrammarTable({ entries }: { entries: GrammarEntry[] }) {
               }}
             >
               <td className="py-0 pr-2">
-                <Link
-                  to="/grammar/$slug"
-                  params={{ slug: entry.slug }}
-                  lang="ja"
-                  className="flex items-center py-1.5 text-base leading-snug"
-                >
-                  {entry.title}
-                </Link>
+                <EntityPreview target={{ kind: 'grammar', slug: entry.slug, prefill: entry }}>
+                  <Link
+                    to="/grammar/$slug"
+                    params={{ slug: entry.slug }}
+                    lang="ja"
+                    className="flex items-center py-1.5 text-base leading-snug"
+                  >
+                    {entry.title}
+                  </Link>
+                </EntityPreview>
               </td>
               <td className="hidden py-1.5 pr-2 text-muted-foreground sm:table-cell">
                 {entry.romaji}

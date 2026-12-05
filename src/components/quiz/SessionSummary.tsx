@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { SyncStatusInline } from '@/components/sync/SyncStatusInline'
 import { Button } from '@/components/ui/button'
 import { FORM_LABELS, type ConjugationForm } from '@/lib/conjugation'
@@ -63,14 +64,16 @@ export function SessionSummary({
           <ul className="space-y-1 text-sm">
             {missed.map((r, i) => (
               <li key={i} className="flex flex-wrap items-baseline gap-x-3 border-b border-border/60 py-1">
-                <Link
-                  to="/verbs/$verbId"
-                  params={{ verbId: r.question.verb.id }}
-                  lang="ja"
-                  className="text-base text-primary underline-offset-2 hover:underline"
-                >
-                  {r.question.verb.kanji}
-                </Link>
+                <EntityPreview target={{ kind: 'verb', id: r.question.verb.id, prefill: r.question.verb }}>
+                  <Link
+                    to="/verbs/$verbId"
+                    params={{ verbId: r.question.verb.id }}
+                    lang="ja"
+                    className="text-base text-primary underline-offset-2 hover:underline"
+                  >
+                    {r.question.verb.kanji}
+                  </Link>
+                </EntityPreview>
                 <span className="text-muted-foreground">
                   {FORM_LABELS[r.question.form].label} →{' '}
                   <span lang="ja">{r.question.answer.kanji}</span>

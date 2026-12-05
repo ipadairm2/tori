@@ -1,5 +1,6 @@
 import { useWordGloss } from '@/components/verbs/word-gloss'
 import { Link } from '@tanstack/react-router'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Furigana } from '@/components/verbs/Furigana'
 import type { VocabEntry } from '@/lib/data/types'
 
@@ -12,17 +13,21 @@ export function RelatedWords({ title, words }: { title: string; words: VocabEntr
       {/* explicit cols: an implicit auto column would grow past the viewport on long glosses */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {words.map((word) => (
-          <Link
+          <EntityPreview
             key={word.id}
-            to="/vocab/$wordId"
-            params={{ wordId: word.id }}
-            className="fx flex items-baseline gap-3 rounded-md border p-3"
+            target={{ kind: 'vocab', id: word.id, prefill: word }}
           >
-            <Furigana segments={word.furigana} className="text-xl" />
-            <span className="truncate text-sm text-muted-foreground">
-              {meaning(word)}
-            </span>
-          </Link>
+            <Link
+              to="/vocab/$wordId"
+              params={{ wordId: word.id }}
+              className="fx flex items-baseline gap-3 rounded-md border p-3"
+            >
+              <Furigana segments={word.furigana} className="text-xl" />
+              <span className="truncate text-sm text-muted-foreground">
+                {meaning(word)}
+              </span>
+            </Link>
+          </EntityPreview>
         ))}
       </div>
     </section>

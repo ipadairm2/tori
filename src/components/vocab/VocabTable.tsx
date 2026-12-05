@@ -1,6 +1,7 @@
 import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Button } from '@/components/ui/button'
 import { Furigana } from '@/components/verbs/Furigana'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
@@ -57,13 +58,21 @@ export function VocabTable({ words }: { words: VocabEntry[] }) {
               }}
             >
               <td className="py-0 pr-2">
-                <Link
-                  to="/vocab/$wordId"
-                  params={{ wordId: word.id }}
-                  className="flex items-center py-1.5 text-base leading-snug"
+                <EntityPreview
+                  target={{
+                    kind: 'vocab',
+                    id: word.id,
+                    prefill: word.jlpt !== 0 || word.senses.length > 0 ? word : undefined,
+                  }}
                 >
-                  <Furigana segments={word.furigana} />
-                </Link>
+                  <Link
+                    to="/vocab/$wordId"
+                    params={{ wordId: word.id }}
+                    className="flex items-center py-1.5 text-base leading-snug"
+                  >
+                    <Furigana segments={word.furigana} />
+                  </Link>
+                </EntityPreview>
               </td>
               <td lang="ja" className="hidden py-1.5 pr-2 text-muted-foreground sm:table-cell">
                 {word.kana}

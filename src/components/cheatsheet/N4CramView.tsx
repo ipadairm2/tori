@@ -4,9 +4,10 @@ import { Check, Eye, EyeOff, RotateCcw } from 'lucide-react'
 import { toHiragana } from 'wanakana'
 import { RubyPair } from '@/components/course/ReadingFurigana'
 import { GrammarStructure } from '@/components/grammar/GrammarStructure'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import type { TransitivityData } from '@/components/reference/TransitivityView'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Chip } from '@/components/ui/chip'
 import {
@@ -1258,14 +1259,19 @@ export function N4CramView({
                           </td>
                           <td className="px-2.5 py-2 align-middle font-medium whitespace-nowrap">
                             {item.id ? (
-                              <Link
-                                to="/vocab/$wordId"
-                                params={{ wordId: item.id }}
-                                lang="ja"
-                                className="text-base hover:underline"
+                              <EntityPreview
+                                target={{ kind: 'vocab', id: item.id }}
+                                disabled={selfTest}
                               >
-                                {item.kata}
-                              </Link>
+                                <Link
+                                  to="/vocab/$wordId"
+                                  params={{ wordId: item.id }}
+                                  lang="ja"
+                                  className="text-base hover:underline"
+                                >
+                                  {item.kata}
+                                </Link>
+                              </EntityPreview>
                             ) : (
                               <span lang="ja" className="text-base">
                                 {item.kata}
@@ -1376,14 +1382,19 @@ const GrammarCramCard = memo(function GrammarCramCard({
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <Link
-              to="/grammar/$slug"
-              params={{ slug: entry.slug }}
-              lang="ja"
-              className="text-lg font-semibold break-words hover:underline"
+            <EntityPreview
+              target={{ kind: 'grammar', slug: entry.slug, prefill: entry }}
+              disabled={selfTest}
             >
-              {entry.title}
-            </Link>
+              <Link
+                to="/grammar/$slug"
+                params={{ slug: entry.slug }}
+                lang="ja"
+                className="text-lg font-semibold break-words hover:underline"
+              >
+                {entry.title}
+              </Link>
+            </EntityPreview>
             {isCriticalSA && (
               <Badge variant="secondary" className="font-mono text-[11px]">
                 {L('Exam S/A', 'Trọng tâm')}
@@ -1471,15 +1482,16 @@ const KanjiCramCard = memo(function KanjiCramCard({
     >
       <div className="space-y-3">
         <div className="flex items-start gap-3">
-          <Link
-            to="/kanji/$char"
-            params={{ char: item.char }}
-            lang="ja"
-            className="flex size-14 shrink-0 items-center justify-center border bg-muted/30 text-4xl font-semibold transition-colors duration-100 hover:bg-muted"
-            title={L('Open kanji detail', 'Mở chi tiết Kanji')}
-          >
-            {item.char}
-          </Link>
+          <EntityPreview target={{ kind: 'kanji', char: item.char }} disabled={selfTest}>
+            <Link
+              to="/kanji/$char"
+              params={{ char: item.char }}
+              lang="ja"
+              className="flex size-14 shrink-0 items-center justify-center border bg-muted/30 text-4xl font-semibold transition-colors duration-100 hover:bg-muted"
+            >
+              {item.char}
+            </Link>
+          </EntityPreview>
 
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -1548,23 +1560,33 @@ const KanjiCramCard = memo(function KanjiCramCard({
               const cls =
                 'inline-flex max-w-full flex-wrap items-baseline gap-x-1 border bg-muted/20 px-2 py-1 text-xs leading-relaxed transition-colors duration-100 hover:border-foreground'
               return w.isVerb ? (
-                <Link
+                <EntityPreview
                   key={`v-${w.id}`}
-                  to="/verbs/$verbId"
-                  params={{ verbId: w.id }}
-                  className={cls}
+                  target={{ kind: 'verb', id: w.id }}
+                  disabled={selfTest}
                 >
-                  {inner}
-                </Link>
+                  <Link
+                    to="/verbs/$verbId"
+                    params={{ verbId: w.id }}
+                    className={cls}
+                  >
+                    {inner}
+                  </Link>
+                </EntityPreview>
               ) : (
-                <Link
+                <EntityPreview
                   key={`w-${w.id}`}
-                  to="/vocab/$wordId"
-                  params={{ wordId: w.id }}
-                  className={cls}
+                  target={{ kind: 'vocab', id: w.id }}
+                  disabled={selfTest}
                 >
-                  {inner}
-                </Link>
+                  <Link
+                    to="/vocab/$wordId"
+                    params={{ wordId: w.id }}
+                    className={cls}
+                  >
+                    {inner}
+                  </Link>
+                </EntityPreview>
               )
             })}
           </div>
@@ -1617,21 +1639,31 @@ const VocabCramRow = memo(function VocabCramRow({
 
       <div className="flex min-w-0 items-baseline gap-2 sm:w-52 sm:shrink-0">
         {row.kind === 'verb' ? (
-          <Link
-            to="/verbs/$verbId"
-            params={{ verbId: row.word.id }}
-            className="text-base font-medium leading-loose hover:underline"
+          <EntityPreview
+            target={{ kind: 'verb', id: row.word.id, prefill: row.word }}
+            disabled={selfTest}
           >
-            <Furigana segments={row.word.furigana} />
-          </Link>
+            <Link
+              to="/verbs/$verbId"
+              params={{ verbId: row.word.id }}
+              className="text-base font-medium leading-loose hover:underline"
+            >
+              <Furigana segments={row.word.furigana} />
+            </Link>
+          </EntityPreview>
         ) : (
-          <Link
-            to="/vocab/$wordId"
-            params={{ wordId: row.word.id }}
-            className="text-base font-medium leading-loose hover:underline"
+          <EntityPreview
+            target={{ kind: 'vocab', id: row.word.id, prefill: row.word }}
+            disabled={selfTest}
           >
-            <Furigana segments={row.word.furigana} />
-          </Link>
+            <Link
+              to="/vocab/$wordId"
+              params={{ wordId: row.word.id }}
+              className="text-base font-medium leading-loose hover:underline"
+            >
+              <Furigana segments={row.word.furigana} />
+            </Link>
+          </EntityPreview>
         )}
       </div>
 
@@ -1752,9 +1784,42 @@ function SurvivalKitTab({
               )}
               {block.href && block.actionLabel && (
                 <div>
-                  <Button asChild size="sm" variant="outline" className="h-7 text-xs">
-                    <Link to={block.href}>{block.actionLabel} →</Link>
-                  </Button>
+                  <EntityPreview
+                    target={{
+                      kind: 'section',
+                      title: L('JLPT Exams', 'Đề thi JLPT'),
+                      badge: L('Practice', 'Luyện đề'),
+                      summary: L(
+                        'Official past papers, VDJ mocks, Study Plan, Audit, and Mistake Notebook.',
+                        'Đề thi thật các năm, đề thử VDJ, Lộ trình học, Rà soát và Sổ lỗi sai.',
+                      ),
+                      highlights: [
+                        L(
+                          'Timed Vocabulary, Grammar, Reading & Listening sections',
+                          'Luyện bấm giờ Từ vựng, Ngữ pháp, Đọc hiểu & Nghe hiểu',
+                        ),
+                        L(
+                          'Spaced retries for missed items in the Mistake Notebook',
+                          'Ôn lại câu sai cách quãng trong Sổ lỗi sai',
+                        ),
+                        L(
+                          '07/2026 Audit & Critical Revision shortcuts',
+                          'Lối tắt Rà soát 07/2026 & Ôn tập trọng tâm',
+                        ),
+                      ],
+                    }}
+                  >
+                    <Link
+                      to={block.href}
+                      className={buttonVariants({
+                        variant: 'outline',
+                        size: 'sm',
+                        className: 'h-7 text-xs',
+                      })}
+                    >
+                      {block.actionLabel} →
+                    </Link>
+                  </EntityPreview>
                 </div>
               )}
             </article>
@@ -1897,13 +1962,43 @@ function SurvivalKitTab({
             <h2 className="text-lg font-semibold">
               {L('Top N4 Grammar Showdowns', 'Cặp ngữ pháp N4 cực dễ nhầm')}
             </h2>
-            <Link
-              to="/exams/critical"
-              search={{ tab: 'grammar', sub: 'showdowns' }}
-              className="text-xs text-primary hover:underline"
+            <EntityPreview
+              target={{
+                kind: 'section',
+                title: L('Critical Revision', 'Ôn tập trọng tâm'),
+                badge: L('JLPT N4', 'JLPT N4'),
+                summary: L(
+                  'High-frequency exam targets distilled from past JLPT N4 papers and sprint priorities.',
+                  'Các mục tiêu ra thi tần suất cao đúc kết từ đề JLPT N4 các năm và ưu tiên nước rút.',
+                ),
+                highlights: [
+                  L(
+                    'Tier S/A grammar traps, showdowns, ★ order & cloze',
+                    'Ngữ pháp bẫy hạng S/A, cặp dễ nhầm, ★ & điền đoạn',
+                  ),
+                  L(
+                    'Tested M1/M2 kanji, N4 anchors & look-alikes',
+                    'Kanji đã ra M1/M2, chữ trụ cột N4 & chữ gần giống',
+                  ),
+                  L(
+                    'Tricky vocab pairs, M4 paraphrases & M5 usage traps',
+                    'Cặp từ dễ nhầm, đồng nghĩa M4 & bẫy cách dùng M5',
+                  ),
+                  L(
+                    'Sprint drills & listening pitfalls checklist',
+                    'Luyện nước rút & danh sách lưu ý bẫy nghe hiểu',
+                  ),
+                ],
+              }}
             >
-              {L('Open Critical Revision →', 'Mở Ôn trọng tâm →')}
-            </Link>
+              <Link
+                to="/exams/critical"
+                search={{ tab: 'grammar', sub: 'showdowns' }}
+                className="text-xs text-primary hover:underline"
+              >
+                {L('Open Critical Revision →', 'Mở Ôn trọng tâm →')}
+              </Link>
+            </EntityPreview>
           </div>
           <div className="space-y-3">
             {showdowns.map((s) => (
@@ -1950,9 +2045,35 @@ function SurvivalKitTab({
           <h2 className="text-lg font-semibold">
             {L('20 Must-Know N4 Transitivity Pairs', '20 cặp Tự – Tha động từ N4 bắt buộc nhớ')}
           </h2>
-          <Link to="/reference/transitivity" className="text-xs text-primary hover:underline">
-            {L('Full Transitivity Reference →', 'Xem toàn bộ Tự – Tha động từ →')}
-          </Link>
+          <EntityPreview
+            target={{
+              kind: 'section',
+              title: L('Transitivity Pairs', 'Cặp Tự – Tha động từ'),
+              badge: L('Reference', 'Tra cứu'),
+              summary: L(
+                'Complete N5–N4 intransitive (が) vs. transitive (を) verb pairs with pattern rules and notes.',
+                'Toàn bộ cặp tự động từ (が) – tha động từ (を) N5–N4 kèm quy tắc nhận diện và ghi chú.',
+              ),
+              highlights: [
+                L(
+                  'Intransitive (〜ある / 〜える) vs. transitive (〜える / 〜す) patterns',
+                  'Quy luật tự động từ (〜ある / 〜える) và tha động từ (〜える / 〜す)',
+                ),
+                L(
+                  'Side-by-side が / を particle contrasts',
+                  'Đối chiếu trực tiếp cách dùng trợ từ が và を',
+                ),
+                L(
+                  'Searchable full pair table with furigana',
+                  'Bảng đầy đủ có furigana, hỗ trợ tìm kiếm nhanh',
+                ),
+              ],
+            }}
+          >
+            <Link to="/reference/transitivity" className="text-xs text-primary hover:underline">
+              {L('Full Transitivity Reference →', 'Xem toàn bộ Tự – Tha động từ →')}
+            </Link>
+          </EntityPreview>
         </div>
 
         <div className="overflow-x-auto border bg-card">

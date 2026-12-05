@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createFileRoute, Link, notFound, useNavigate } from '@tanstack/react-router'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { BackButton } from '@/components/layout/BackButton'
@@ -154,14 +155,16 @@ function KanjiDetailPage() {
               <KanjiMeaning entry={entry} detail />
             </p>
             {entry.ch && (
-              <Link
-                to="/course/$chapter"
-                params={{ chapter: String(entry.ch) }}
-                search={{ tab: 'kanji' }}
-                className="mt-1 inline-block text-sm text-muted-foreground underline-offset-2 hover:underline"
-              >
-                {L(`Course · Chapter ${entry.ch}`, `Giáo trình · Bài ${entry.ch}`)}
-              </Link>
+              <EntityPreview target={{ kind: 'chapter', chapter: entry.ch }}>
+                <Link
+                  to="/course/$chapter"
+                  params={{ chapter: String(entry.ch) }}
+                  search={{ tab: 'kanji' }}
+                  className="mt-1 inline-block text-sm text-muted-foreground underline-offset-2 hover:underline"
+                >
+                  {L(`Course · Chapter ${entry.ch}`, `Giáo trình · Bài ${entry.ch}`)}
+                </Link>
+              </EntityPreview>
             )}
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
               <LevelBadge level={(entry.jlpt ?? 0) as WordLevel} />
@@ -236,20 +239,21 @@ function KanjiDetailPage() {
           <div className="flex flex-wrap gap-2">
             {components.map(({ char, entry: comp }) =>
               comp ? (
-                <Link
-                  key={char}
-                  to="/kanji/$char"
-                  params={{ char }}
-                  className="fx flex items-center gap-2.5 rounded-md border p-2.5"
-                >
-                  <span lang="ja" className="text-3xl leading-none">
-                    {char}
-                  </span>
-                  <span className="max-w-44 text-sm text-muted-foreground">
-                    {gloss === 'vi' && comp.hv && <HanVietTag hv={comp.hv} className="mr-1.5" />}
-                    {comp.meanings.slice(0, 2).join(', ')}
-                  </span>
-                </Link>
+                <EntityPreview key={char} target={{ kind: 'kanji', char, prefill: comp }}>
+                  <Link
+                    to="/kanji/$char"
+                    params={{ char }}
+                    className="fx flex items-center gap-2.5 rounded-md border p-2.5"
+                  >
+                    <span lang="ja" className="text-3xl leading-none">
+                      {char}
+                    </span>
+                    <span className="max-w-44 text-sm text-muted-foreground">
+                      {gloss === 'vi' && comp.hv && <HanVietTag hv={comp.hv} className="mr-1.5" />}
+                      {comp.meanings.slice(0, 2).join(', ')}
+                    </span>
+                  </Link>
+                </EntityPreview>
               ) : (
                 <span
                   key={char}
@@ -312,21 +316,25 @@ function KanjiDetailPage() {
                   >
                     <td className="py-0 pr-2">
                       {isVerb ? (
-                        <Link
-                          to="/verbs/$verbId"
-                          params={{ verbId: id }}
-                          className="flex items-center py-1.5 text-base leading-snug"
-                        >
-                          <Furigana segments={furigana} />
-                        </Link>
+                        <EntityPreview target={{ kind: 'verb', id }}>
+                          <Link
+                            to="/verbs/$verbId"
+                            params={{ verbId: id }}
+                            className="flex items-center py-1.5 text-base leading-snug"
+                          >
+                            <Furigana segments={furigana} />
+                          </Link>
+                        </EntityPreview>
                       ) : (
-                        <Link
-                          to="/vocab/$wordId"
-                          params={{ wordId: id }}
-                          className="flex items-center py-1.5 text-base leading-snug"
-                        >
-                          <Furigana segments={furigana} />
-                        </Link>
+                        <EntityPreview target={{ kind: 'vocab', id }}>
+                          <Link
+                            to="/vocab/$wordId"
+                            params={{ wordId: id }}
+                            className="flex items-center py-1.5 text-base leading-snug"
+                          >
+                            <Furigana segments={furigana} />
+                          </Link>
+                        </EntityPreview>
                       )}
                     </td>
                     <td lang="ja" className="hidden py-1.5 pr-2 text-muted-foreground sm:table-cell">

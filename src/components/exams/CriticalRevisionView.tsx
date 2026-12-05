@@ -10,6 +10,7 @@ import { useGloss, useT } from '@/lib/tori/gloss'
 import { formatGrammarPattern, useGrammarIndex } from '@/lib/tori/grammar-index'
 import { useExamStore } from '@/lib/exams/store'
 import { GrammarRefChip } from '@/components/course/GrammarRef'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Badge } from '@/components/ui/badge'
 import { Chip, ChipGroup } from '@/components/ui/chip'
 import { SegmentedTabs, SegmentedTab } from '@/components/ui/segmented-tabs'
@@ -89,14 +90,16 @@ export function CriticalRevisionView({
     ) : null
   const chapter = (n?: number) =>
     n ? (
-      <Link
-        preload={false}
-        to="/course/$chapter"
-        params={{ chapter: String(n) }}
-        className="text-xs underline"
-      >
-        {L(`Chapter ${n}`, `Bài ${n}`)}
-      </Link>
+      <EntityPreview target={{ kind: 'chapter', chapter: n }}>
+        <Link
+          preload={false}
+          to="/course/$chapter"
+          params={{ chapter: String(n) }}
+          className="text-xs underline"
+        >
+          {L(`Chapter ${n}`, `Bài ${n}`)}
+        </Link>
+      </EntityPreview>
     ) : null
   return (
     <div className="min-w-0 space-y-4">
@@ -331,15 +334,17 @@ export function CriticalRevisionView({
                   {...props}
                   title={(x) => (
                     <div className="flex flex-wrap items-center gap-2">
-                      <Link
-                        preload={false}
-                        to="/kanji/$char"
-                        params={{ char: x.char }}
-                        lang="ja"
-                        className="text-2xl underline-offset-4 hover:underline"
-                      >
-                        {x.char}
-                      </Link>
+                      <EntityPreview target={{ kind: 'kanji', char: x.char }}>
+                        <Link
+                          preload={false}
+                          to="/kanji/$char"
+                          params={{ char: x.char }}
+                          lang="ja"
+                          className="text-2xl underline-offset-4 hover:underline"
+                        >
+                          {x.char}
+                        </Link>
+                      </EntityPreview>
                       <Badge variant="outline">
                         {x.tier} · {x.bucket}
                       </Badge>

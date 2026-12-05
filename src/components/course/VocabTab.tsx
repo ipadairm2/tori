@@ -1,6 +1,7 @@
 import { Fragment, useMemo, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ChevronDown } from 'lucide-react'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Chip, ChipGroup } from '@/components/ui/chip'
 import { ParseSentenceLink } from '@/components/verbs/ExampleSentences'
 import { SearchBox } from '@/components/verbs/SearchBox'
@@ -104,13 +105,17 @@ export function VocabTab({ shard }: { shard: ChapterShard }) {
                     >
                       <td lang="ja" className="py-1.5 pr-2 text-base whitespace-nowrap">
                         {v.ref?.kind === 'verbs' ? (
-                          <Link to="/verbs/$verbId" params={{ verbId: v.ref.id }} onClick={(e) => e.stopPropagation()} className="underline-offset-2 hover:underline">
-                            {v.kanji}
-                          </Link>
+                          <EntityPreview target={{ kind: 'verb', id: v.ref.id }}>
+                            <Link to="/verbs/$verbId" params={{ verbId: v.ref.id }} onClick={(e) => e.stopPropagation()} className="underline-offset-2 hover:underline">
+                              {v.kanji}
+                            </Link>
+                          </EntityPreview>
                         ) : v.ref ? (
-                          <Link to="/vocab/$wordId" params={{ wordId: v.ref.id }} onClick={(e) => e.stopPropagation()} className="underline-offset-2 hover:underline">
-                            {v.kanji}
-                          </Link>
+                          <EntityPreview target={{ kind: 'vocab', id: v.ref.id }}>
+                            <Link to="/vocab/$wordId" params={{ wordId: v.ref.id }} onClick={(e) => e.stopPropagation()} className="underline-offset-2 hover:underline">
+                              {v.kanji}
+                            </Link>
+                          </EntityPreview>
                         ) : (
                           v.kanji
                         )}

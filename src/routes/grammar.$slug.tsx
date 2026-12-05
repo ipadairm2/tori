@@ -3,6 +3,7 @@ import { BookOpen, TriangleAlert } from 'lucide-react'
 import { GrammarStructure } from '@/components/grammar/GrammarStructure'
 import { RelatedGrammar, type ResolvedRelation } from '@/components/grammar/RelatedGrammar'
 import { BackButton } from '@/components/layout/BackButton'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
 import { ExampleSentences } from '@/components/verbs/ExampleSentences'
 import { loadLexicon } from '@/lib/data/lexicon'
@@ -116,16 +117,17 @@ function GrammarDetailPage() {
           <h2 className="mb-2 text-lg font-semibold">{L('Taught in the Course', 'Có trong giáo trình')}</h2>
           <div className="flex flex-wrap gap-2">
             {courseRefs.map((ref) => (
-              <Link
-                key={ref.id}
-                to="/course/$chapter"
-                params={{ chapter: String(ref.ch) }}
-                search={{ tab: 'grammar', item: ref.id }}
-                className="fx inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium"
-              >
-                <BookOpen className="size-3.5 text-muted-foreground" />
-                {L(`Chapter ${ref.ch}`, `Bài ${ref.ch}`)}
-              </Link>
+              <EntityPreview key={ref.id} target={{ kind: 'course-grammar', id: ref.id }}>
+                <Link
+                  to="/course/$chapter"
+                  params={{ chapter: String(ref.ch) }}
+                  search={{ tab: 'grammar', item: ref.id }}
+                  className="fx inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium"
+                >
+                  <BookOpen className="size-3.5 text-muted-foreground" />
+                  {L(`Chapter ${ref.ch}`, `Bài ${ref.ch}`)}
+                </Link>
+              </EntityPreview>
             ))}
           </div>
         </section>

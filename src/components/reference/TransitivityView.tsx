@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { GlossToggle } from '@/components/course/GlossToggle'
 import { RubyPair } from '@/components/course/ReadingFurigana'
 import { BackButton } from '@/components/layout/BackButton'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SearchBox } from '@/components/verbs/SearchBox'
@@ -159,14 +160,16 @@ export function TransitivityView({ data }: { data: TransitivityData }) {
               </>,
             )}
           </h2>
-          <Link
-            to="/course/$chapter"
-            params={{ chapter: '19' }}
-            search={{ tab: 'grammar' }}
-            className="text-xs text-primary underline-offset-2 hover:underline"
-          >
-            {L('Open Chapter 19 Grammar →', 'Mở ngữ pháp Bài 19 →')}
-          </Link>
+          <EntityPreview target={{ kind: 'chapter', chapter: 19 }}>
+            <Link
+              to="/course/$chapter"
+              params={{ chapter: '19' }}
+              search={{ tab: 'grammar' }}
+              className="text-xs text-primary underline-offset-2 hover:underline"
+            >
+              {L('Open Chapter 19 Grammar →', 'Mở ngữ pháp Bài 19 →')}
+            </Link>
+          </EntityPreview>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="space-y-1 rounded-md border bg-card p-3 text-sm">

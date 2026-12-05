@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { L } from '@/lib/lang'
 import { loadCourseIndex } from '@/lib/tori/loader'
 import type { ChapterMeta } from '@/lib/tori/types'
@@ -11,31 +12,33 @@ export const Route = createFileRoute('/course/')({
 function ChapterCard({ ch }: { ch: ChapterMeta }) {
   const { vocab, grammar, kanji, reading } = ch.counts
   return (
-    <Link
-      to="/course/$chapter"
-      params={{ chapter: String(ch.chapter) }}
-      className="fx group flex min-w-0 flex-col gap-1.5 rounded-lg border p-3"
-    >
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="font-semibold">
-          <span lang="ja">第{ch.chapter}課</span>
-          <span className="ml-2 text-sm font-normal text-muted-foreground">
-            {L(`Chapter ${ch.chapter}`, `Bài ${ch.chapter}`)}
+    <EntityPreview target={{ kind: 'chapter', chapter: ch.chapter, prefill: ch }}>
+      <Link
+        to="/course/$chapter"
+        params={{ chapter: String(ch.chapter) }}
+        className="fx group flex min-w-0 flex-col gap-1.5 rounded-lg border p-3"
+      >
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="font-semibold">
+            <span lang="ja">第{ch.chapter}課</span>
+            <span className="ml-2 text-sm font-normal text-muted-foreground">
+              {L(`Chapter ${ch.chapter}`, `Bài ${ch.chapter}`)}
+            </span>
           </span>
-        </span>
-      </div>
-      {ch.preview.length > 0 && (
-        <span lang="ja" className="truncate text-sm text-muted-foreground">
-          {ch.preview.join('・')}
-        </span>
-      )}
-      <span className="text-xs text-muted-foreground">
-        {L(
-          `${vocab} words · ${grammar} grammar · ${kanji} kanji${reading > 0 ? ` · ${reading} readings` : ''}`,
-          `${vocab} từ · ${grammar} ngữ pháp · ${kanji} Kanji${reading > 0 ? ` · ${reading} bài đọc` : ''}`,
+        </div>
+        {ch.preview.length > 0 && (
+          <span lang="ja" className="truncate text-sm text-muted-foreground">
+            {ch.preview.join('・')}
+          </span>
         )}
-      </span>
-    </Link>
+        <span className="text-xs text-muted-foreground">
+          {L(
+            `${vocab} words · ${grammar} grammar · ${kanji} kanji${reading > 0 ? ` · ${reading} readings` : ''}`,
+            `${vocab} từ · ${grammar} ngữ pháp · ${kanji} Kanji${reading > 0 ? ` · ${reading} bài đọc` : ''}`,
+          )}
+        </span>
+      </Link>
+    </EntityPreview>
   )
 }
 

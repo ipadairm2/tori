@@ -1,6 +1,7 @@
 import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Furigana } from '@/components/verbs/Furigana'
@@ -67,21 +68,39 @@ export function DictionaryTable({ rows }: { rows: DictRow[] }) {
             >
               <td className="py-0 pr-2">
                 {isVerb ? (
-                  <Link
-                    to="/verbs/$verbId"
-                    params={{ verbId: word.id }}
-                    className="flex items-center py-1.5 text-base leading-snug"
+                  <EntityPreview
+                    target={{
+                      kind: 'verb',
+                      id: word.id,
+                      prefill:
+                        word.jlpt !== 0 || word.senses.length > 0 ? (word as VerbEntry) : undefined,
+                    }}
                   >
-                    <Furigana segments={word.furigana} />
-                  </Link>
+                    <Link
+                      to="/verbs/$verbId"
+                      params={{ verbId: word.id }}
+                      className="flex items-center py-1.5 text-base leading-snug"
+                    >
+                      <Furigana segments={word.furigana} />
+                    </Link>
+                  </EntityPreview>
                 ) : (
-                  <Link
-                    to="/vocab/$wordId"
-                    params={{ wordId: word.id }}
-                    className="flex items-center py-1.5 text-base leading-snug"
+                  <EntityPreview
+                    target={{
+                      kind: 'vocab',
+                      id: word.id,
+                      prefill:
+                        word.jlpt !== 0 || word.senses.length > 0 ? (word as VocabEntry) : undefined,
+                    }}
                   >
-                    <Furigana segments={word.furigana} />
-                  </Link>
+                    <Link
+                      to="/vocab/$wordId"
+                      params={{ wordId: word.id }}
+                      className="flex items-center py-1.5 text-base leading-snug"
+                    >
+                      <Furigana segments={word.furigana} />
+                    </Link>
+                  </EntityPreview>
                 )}
               </td>
               <td lang="ja" className="hidden py-1.5 pr-2 text-muted-foreground sm:table-cell">

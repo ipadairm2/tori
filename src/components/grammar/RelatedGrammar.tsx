@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
 import type { GrammarEntry } from '@/lib/data/types'
 
@@ -22,21 +23,25 @@ export function RelatedGrammar({
       {/* explicit cols: an implicit auto column would grow past the viewport on long notes */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {relations.map(({ entry, note }) => (
-          <Link
+          <EntityPreview
             key={entry.slug}
-            to="/grammar/$slug"
-            params={{ slug: entry.slug }}
-            className="fx rounded-md border p-3"
+            target={{ kind: 'grammar', slug: entry.slug, prefill: entry }}
           >
-            <span className="flex items-baseline gap-2">
-              <span lang="ja" className="text-lg leading-snug">
-                {entry.title}
+            <Link
+              to="/grammar/$slug"
+              params={{ slug: entry.slug }}
+              className="fx rounded-md border p-3"
+            >
+              <span className="flex items-baseline gap-2">
+                <span lang="ja" className="text-lg leading-snug">
+                  {entry.title}
+                </span>
+                <span className="truncate text-sm text-muted-foreground">{entry.meaning}</span>
+                <LevelBadge level={entry.jlpt} className="ml-auto shrink-0" />
               </span>
-              <span className="truncate text-sm text-muted-foreground">{entry.meaning}</span>
-              <LevelBadge level={entry.jlpt} className="ml-auto shrink-0" />
-            </span>
-            {note && <span className="mt-1 block text-xs text-muted-foreground">{note}</span>}
-          </Link>
+              {note && <span className="mt-1 block text-xs text-muted-foreground">{note}</span>}
+            </Link>
+          </EntityPreview>
         ))}
       </div>
     </section>

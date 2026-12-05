@@ -1,6 +1,7 @@
 import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Button } from '@/components/ui/button'
 import { L } from '@/lib/lang'
 import { rowClickGuard } from '@/lib/row-click'
@@ -56,13 +57,21 @@ export function VerbTable({ verbs }: { verbs: VerbEntry[] }) {
               }}
             >
               <td className="py-0 pr-2">
-                <Link
-                  to="/verbs/$verbId"
-                  params={{ verbId: verb.id }}
-                  className="flex items-center py-1.5 text-base leading-snug"
+                <EntityPreview
+                  target={{
+                    kind: 'verb',
+                    id: verb.id,
+                    prefill: verb.jlpt !== 0 || verb.senses.length > 0 ? verb : undefined,
+                  }}
                 >
-                  <Furigana segments={verb.furigana} />
-                </Link>
+                  <Link
+                    to="/verbs/$verbId"
+                    params={{ verbId: verb.id }}
+                    className="flex items-center py-1.5 text-base leading-snug"
+                  >
+                    <Furigana segments={verb.furigana} />
+                  </Link>
+                </EntityPreview>
               </td>
               <td lang="ja" className="hidden py-1.5 pr-2 text-muted-foreground sm:table-cell">
                 {verb.kana}

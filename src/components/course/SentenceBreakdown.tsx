@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { GrammarRefChip, GrammarText } from '@/components/course/GrammarRef'
 import { RubyPair } from '@/components/course/ReadingFurigana'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Badge } from '@/components/ui/badge'
 import { L } from '@/lib/lang'
 import { useGloss, useT } from '@/lib/tori/gloss'
@@ -29,18 +30,20 @@ export function GrammarIdChip({
     return <GrammarRefChip id={id} index={index} />
   }
   return (
-    <Link
-      to="/course/$chapter"
-      params={{ chapter: String(chapter) }}
-      search={{ tab: 'grammar', item: id }}
-      preload={false}
-      className="fx inline-flex flex-wrap items-baseline gap-1.5 rounded-md border bg-background px-2 py-1 text-xs"
-    >
-      <span lang="ja" className="font-medium text-foreground">
-        {formatGrammarPattern(point.pattern, gloss)}
-      </span>
-      <span className="text-muted-foreground">{t(point.meaning)}</span>
-    </Link>
+    <EntityPreview target={{ kind: 'course-grammar', id }}>
+      <Link
+        to="/course/$chapter"
+        params={{ chapter: String(chapter) }}
+        search={{ tab: 'grammar', item: id }}
+        preload={false}
+        className="fx inline-flex flex-wrap items-baseline gap-1.5 rounded-md border bg-background px-2 py-1 text-xs"
+      >
+        <span lang="ja" className="font-medium text-foreground">
+          {formatGrammarPattern(point.pattern, gloss)}
+        </span>
+        <span className="text-muted-foreground">{t(point.meaning)}</span>
+      </Link>
+    </EntityPreview>
   )
 }
 

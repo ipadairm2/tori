@@ -1,6 +1,7 @@
 import { memo, useMemo, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { RubyPair } from '@/components/course/ReadingFurigana'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Badge } from '@/components/ui/badge'
 import { SearchBox } from '@/components/verbs/SearchBox'
 import { foldVi, normalizeQuery } from '@/lib/data/search'
@@ -116,17 +117,15 @@ const KanjiGroupCard = memo(function KanjiGroupCard({ group }: { group: KanjiGro
   return (
     <section className="flex min-w-0 flex-col rounded-lg border bg-card">
       <div className="flex items-start gap-3 border-b p-3">
-        <Link
-          to="/kanji/$char"
-          params={{ char: group.anchor }}
-          title={L(
-            `View details and stroke order for ${group.anchor}`,
-            `Xem chi tiết và thứ tự nét của ${group.anchor}`,
-          )}
-          className="fx flex size-12 shrink-0 items-center justify-center rounded-md border bg-muted text-3xl font-medium"
-        >
-          <span lang="ja">{group.anchor}</span>
-        </Link>
+        <EntityPreview target={{ kind: 'kanji', char: group.anchor }}>
+          <Link
+            to="/kanji/$char"
+            params={{ char: group.anchor }}
+            className="fx flex size-12 shrink-0 items-center justify-center rounded-md border bg-muted text-3xl font-medium"
+          >
+            <span lang="ja">{group.anchor}</span>
+          </Link>
+        </EntityPreview>
 
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-1.5">

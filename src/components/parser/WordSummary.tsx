@@ -2,6 +2,7 @@ import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ExternalLink } from 'lucide-react'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -294,31 +295,32 @@ export function WordSummaryDialog({
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {kanji.map((k) => (
-                      <Link
-                        key={k.char}
-                        to="/kanji/$char"
-                        params={{ char: k.char }}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="fx flex items-center gap-2 rounded-md border px-2 py-1.5"
-                      >
-                        <span lang="ja" className="text-xl leading-none">
-                          {k.char}
-                        </span>
-                        <span className="flex min-w-0 max-w-40 flex-col leading-tight">
-                          {gloss === 'vi' && k.hv && (
-                            <span
-                              lang="vi"
-                              className="truncate font-mono text-[11px] font-semibold tracking-wide text-foreground uppercase"
-                            >
-                              {k.hv}
-                            </span>
-                          )}
-                          <span className="truncate text-xs text-muted-foreground">
-                            {k.meanings.slice(0, 2).join(', ')}
+                      <EntityPreview key={k.char} target={{ kind: 'kanji', char: k.char, prefill: k }}>
+                        <Link
+                          to="/kanji/$char"
+                          params={{ char: k.char }}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="fx flex items-center gap-2 rounded-md border px-2 py-1.5"
+                        >
+                          <span lang="ja" className="text-xl leading-none">
+                            {k.char}
                           </span>
-                        </span>
-                      </Link>
+                          <span className="flex min-w-0 max-w-40 flex-col leading-tight">
+                            {gloss === 'vi' && k.hv && (
+                              <span
+                                lang="vi"
+                                className="truncate font-mono text-[11px] font-semibold tracking-wide text-foreground uppercase"
+                              >
+                                {k.hv}
+                              </span>
+                            )}
+                            <span className="truncate text-xs text-muted-foreground">
+                              {k.meanings.slice(0, 2).join(', ')}
+                            </span>
+                          </span>
+                        </Link>
+                      </EntityPreview>
                     ))}
                   </div>
                 </div>
@@ -329,27 +331,29 @@ export function WordSummaryDialog({
               <Button variant="outline" onClick={onClose}>
                 {L('Close', 'Đóng')}
               </Button>
-              <Button asChild>
-                {active.isVerb ? (
-                  <Link
-                    to="/verbs/$verbId"
-                    params={{ verbId: entry.id }}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {L('Open Detail Page', 'Mở trang chi tiết')} <ExternalLink className="size-3.5" />
-                  </Link>
-                ) : (
-                  <Link
-                    to="/vocab/$wordId"
-                    params={{ wordId: entry.id }}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {L('Open Detail Page', 'Mở trang chi tiết')} <ExternalLink className="size-3.5" />
-                  </Link>
-                )}
-              </Button>
+              <EntityPreview target={{ kind: active.isVerb ? 'verb' : 'vocab', id: entry.id }}>
+                <Button asChild>
+                  {active.isVerb ? (
+                    <Link
+                      to="/verbs/$verbId"
+                      params={{ verbId: entry.id }}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {L('Open Detail Page', 'Mở trang chi tiết')} <ExternalLink className="size-3.5" />
+                    </Link>
+                  ) : (
+                    <Link
+                      to="/vocab/$wordId"
+                      params={{ wordId: entry.id }}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {L('Open Detail Page', 'Mở trang chi tiết')} <ExternalLink className="size-3.5" />
+                    </Link>
+                  )}
+                </Button>
+              </EntityPreview>
             </DialogFooter>
           </>
         )}

@@ -2035,6 +2035,31 @@ feedback on many of these — treat them as requirements, not suggestions.
       chips. Readiness progress persists under `nihongo-mono:n4-cram:v1` with
       `.meter` `scaleX` progress bar, `Self-Test` tap-to-peek hiding, and
       `Need Review` filtering.
+92. **Universal hover previews ("Quick Peek") on clickable revision links** —
+    hovering any clickable study card, chip, or link across kanji, dictionary,
+    grammar, course, parser, quiz summaries, cram sheet, cheatsheets, and exams
+    opens a concise monochrome preview popover (`src/components/preview/EntityPreview.tsx`,
+    backed by Radix `HoverCard` in `src/components/ui/hover-card.tsx` and lazy
+    resolver `src/lib/preview/resolve.ts`) summarizing the destination without
+    leaving the current revision flow.
+    - **7 preview types**: `kanji` (glyph + Hán Việt in VI mode + meaning +
+      on/kun readings + top 3 JLPT words from the ~6 KB `kanji-words` shard),
+      `verb` (furigana + strict VI/EN senses + synchronous 3-form `ます`/`て`/`ない`
+      conjugation strip + 1 example), `vocab` (furigana + senses + 1 example),
+      `grammar` (pattern + meaning + structures + 1 example + pitfall),
+      `course-grammar` (`g_xxx` pattern normalized via `formatGrammarPattern` +
+      meaning + chapter formation & example), `chapter` (title + vocab/grammar/
+      kanji/reading counts), and `section` (main-idea highlights for cheatsheet
+      and exam hub cards).
+    - **Network & UX guardrails**: fetches strictly on hover-open after a
+      240 ms intent delay (120 ms close delay), uses `prefill` for instant 0 KB
+      opens whenever full entries are already in memory (guarding Beyond stubs
+      where `jlpt === 0 && senses.length === 0` so hover resolves the full
+      shard), caches results per gloss (`${gloss}:${kind}:${id}`), suppresses
+      itself on coarse/touch pointers (`(hover: hover) and (pointer: fine)` ->
+      pass-through with zero wrapper DOM), disables automatically when
+      `N4CramView` `Self-Test` mode is active so answers are never spoiled, and
+      enforces strict EN/VI separation (decision 91).
 
 ## Planned / discussed but not built
 

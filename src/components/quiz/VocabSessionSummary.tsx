@@ -1,5 +1,6 @@
 import { useWordGloss } from '@/components/verbs/word-gloss'
 import { Link } from '@tanstack/react-router'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { SyncStatusInline } from '@/components/sync/SyncStatusInline'
 import { Button } from '@/components/ui/button'
 import { L } from '@/lib/lang'
@@ -53,23 +54,29 @@ export function VocabSessionSummary({
                 className="flex flex-wrap items-baseline gap-x-3 border-b border-border/60 py-1"
               >
                 {r.question.verb ? (
-                  <Link
-                    to="/verbs/$verbId"
-                    params={{ verbId: r.question.word.id }}
-                    lang="ja"
-                    className="text-base text-primary underline-offset-2 hover:underline"
-                  >
-                    {r.question.word.kanji}
-                  </Link>
+                  <EntityPreview target={{ kind: 'verb', id: r.question.word.id }}>
+                    <Link
+                      to="/verbs/$verbId"
+                      params={{ verbId: r.question.word.id }}
+                      lang="ja"
+                      className="text-base text-primary underline-offset-2 hover:underline"
+                    >
+                      {r.question.word.kanji}
+                    </Link>
+                  </EntityPreview>
                 ) : (
-                  <Link
-                    to="/vocab/$wordId"
-                    params={{ wordId: r.question.word.id }}
-                    lang="ja"
-                    className="text-base text-primary underline-offset-2 hover:underline"
+                  <EntityPreview
+                    target={{ kind: 'vocab', id: r.question.word.id, prefill: r.question.word }}
                   >
-                    {r.question.word.kanji}
-                  </Link>
+                    <Link
+                      to="/vocab/$wordId"
+                      params={{ wordId: r.question.word.id }}
+                      lang="ja"
+                      className="text-base text-primary underline-offset-2 hover:underline"
+                    >
+                      {r.question.word.kanji}
+                    </Link>
+                  </EntityPreview>
                 )}
                 <span lang="ja" className="text-muted-foreground">
                   {r.question.word.kana}

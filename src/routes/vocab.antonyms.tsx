@@ -1,6 +1,7 @@
 import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { Button } from '@/components/ui/button'
 import { Chip, ChipGroup } from '@/components/ui/chip'
 import { Furigana } from '@/components/verbs/Furigana'
@@ -42,17 +43,19 @@ function AntonymCell({ word }: { word: VocabEntry | null }) {
     return <div className="p-3 text-center text-muted-foreground/50">—</div>
   }
   return (
-    <Link
-      to="/vocab/$wordId"
-      params={{ wordId: word.id }}
-      className="fx flex items-baseline gap-2.5 p-3"
-    >
-      <Furigana segments={word.furigana} className="text-lg" />
-      <span className="min-w-0 truncate text-xs text-muted-foreground">
-        {meaning(word, true)}
-      </span>
-      <LevelBadge level={word.jlpt} className="ml-auto shrink-0" />
-    </Link>
+    <EntityPreview target={{ kind: 'vocab', id: word.id, prefill: word }}>
+      <Link
+        to="/vocab/$wordId"
+        params={{ wordId: word.id }}
+        className="fx flex items-baseline gap-2.5 p-3"
+      >
+        <Furigana segments={word.furigana} className="text-lg" />
+        <span className="min-w-0 truncate text-xs text-muted-foreground">
+          {meaning(word, true)}
+        </span>
+        <LevelBadge level={word.jlpt} className="ml-auto shrink-0" />
+      </Link>
+    </EntityPreview>
   )
 }
 

@@ -3,6 +3,7 @@ import { useWordGloss } from '@/components/verbs/word-gloss'
 import { useEffect, useMemo, useState } from 'react'
 import { createFileRoute, Link, useLocation, useNavigate } from '@tanstack/react-router'
 import { toHiragana } from 'wanakana'
+import { EntityPreview } from '@/components/preview/EntityPreview'
 import { STATUS_LABELS, StatusBadge } from '@/components/progress/StatusBadge'
 import { SyncNowButton } from '@/components/sync/SyncNowButton'
 import { SyncStatusInline } from '@/components/sync/SyncStatusInline'
@@ -418,21 +419,37 @@ function ProgressPage() {
                   >
                     <td className="py-0 pr-2">
                       {row.isVerb ? (
-                        <Link
-                          to="/verbs/$verbId"
-                          params={{ verbId: row.id }}
-                          className="flex items-center py-1.5 text-base leading-snug"
+                        <EntityPreview
+                          target={{
+                            kind: 'verb',
+                            id: row.id,
+                            prefill: row.word as VerbEntry,
+                          }}
                         >
-                          <Furigana segments={row.word.furigana} />
-                        </Link>
+                          <Link
+                            to="/verbs/$verbId"
+                            params={{ verbId: row.id }}
+                            className="flex items-center py-1.5 text-base leading-snug"
+                          >
+                            <Furigana segments={row.word.furigana} />
+                          </Link>
+                        </EntityPreview>
                       ) : (
-                        <Link
-                          to="/vocab/$wordId"
-                          params={{ wordId: row.id }}
-                          className="flex items-center py-1.5 text-base leading-snug"
+                        <EntityPreview
+                          target={{
+                            kind: 'vocab',
+                            id: row.id,
+                            prefill: row.word as VocabEntry,
+                          }}
                         >
-                          <Furigana segments={row.word.furigana} />
-                        </Link>
+                          <Link
+                            to="/vocab/$wordId"
+                            params={{ wordId: row.id }}
+                            className="flex items-center py-1.5 text-base leading-snug"
+                          >
+                            <Furigana segments={row.word.furigana} />
+                          </Link>
+                        </EntityPreview>
                       )}
                     </td>
                     <td className="hidden max-w-0 truncate py-1.5 pr-2 text-muted-foreground sm:table-cell" style={{ width: '35%' }}>
