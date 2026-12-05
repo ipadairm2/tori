@@ -156,11 +156,26 @@ for (const lv of ['N5', 'N4'] as const)
 const grammarMapFile = join(import.meta.dirname, '..', 'content', 'tori', 'grammar-map.json')
 const grammarMap: Record<string, string | null> = existsSync(grammarMapFile) ? JSON.parse(readFileSync(grammarMapFile, 'utf8')) : {}
 const lexGrammar: Record<string, { id: string; ch: number }[]> = {}
-for (const g of [...grammar.N5, ...grammar.N4]) {
-  const slug = grammarMap[g.id]
-  if (slug) (lexGrammar[slug] ??= []).push({ id: g.id, ch: g.chapter })
+const grammarIndex: Record<
+  string,
+  { ch: number; level: 'N5' | 'N4'; num: string; pattern: string; meaning: { en: string; vi: string }; slug?: string }
+> = {}
+for (const lv of ['N5', 'N4'] as const) {
+  for (const g of grammar[lv]) {
+    const slug = grammarMap[g.id] ?? undefined
+    if (slug) (lexGrammar[slug] ??= []).push({ id: g.id, ch: g.chapter })
+    grammarIndex[g.id] = {
+      ch: g.chapter,
+      level: lv,
+      num: String(g.num),
+      pattern: g.pattern,
+      meaning: g.meaning,
+      ...(slug ? { slug } : {}),
+    }
+  }
 }
 writeJsonGz(join(OUT, 'lexicon.json.gz'), { words: lexWords, kanji: lexKanji, grammar: lexGrammar })
+writeJsonGz(join(OUT, 'grammar-index.json.gz'), grammarIndex)
 
 // ---- Vietnamese mode (content/tori/vi, machine translated): per-level overlays the loader
 // applies only when the app language is Vietnamese (src/lib/data/vi.ts) ----
@@ -303,6 +318,7 @@ const assert = (cond: boolean, msg: string) => {
 const totalVocab = vocab.N5.length + vocab.N4.length
 assert(seen.vocab + extra.N5.length + extra.N4.length === totalVocab, `vocab ${seen.vocab}+extra ≠ ${totalVocab}`)
 assert(seen.grammar === grammar.N5.length + grammar.N4.length, `grammar ${seen.grammar}`)
+assert(Object.keys(grammarIndex).length === grammar.N5.length + grammar.N4.length, `grammarIndex ${Object.keys(grammarIndex).length}`)
 assert(seen.kanjiGroups === [...kanji.N5, ...kanji.N4].reduce((n, c) => n + c.groups.length, 0), 'kanji groups')
 assert(seen.guides === readingGuides.length, `guides ${seen.guides}/${readingGuides.length}`)
 assert(seen.practice === practiceReadings.length, `practice ${seen.practice}/${practiceReadings.length}`)

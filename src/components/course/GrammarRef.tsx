@@ -1,0 +1,107 @@
+import { Fragment } from 'react'
+import { Link } from '@tanstack/react-router'
+import { L } from '@/lib/lang'
+import { useT } from '@/lib/tori/gloss'
+import { splitGrammarRefs } from '@/lib/tori/grammar-index'
+import type { GrammarIndex } from '@/lib/tori/types'
+
+export function GrammarRefChip({
+  id,
+  index,
+  compact = false,
+}: {
+  id: string
+  index: GrammarIndex | null
+  compact?: boolean
+}) {
+  const t = useT()
+  if (!index) {
+    return (
+      <span
+        aria-hidden="true"
+        className="inline-flex items-center border bg-muted/40 px-2 py-0.5 text-xs text-muted-foreground"
+      >
+        …
+      </span>
+    )
+  }
+  const entry = index[id]
+  if (!entry) {
+    return (
+      <span className="inline-flex items-center border bg-muted/40 px-2 py-0.5 text-xs text-muted-foreground">
+        {L('Grammar Point', 'Ngữ pháp')}
+      </span>
+    )
+  }
+  const meaning = t(entry.meaning)
+  return (
+    <Link
+      to="/course/$chapter"
+      params={{ chapter: String(entry.ch) }}
+      search={{ tab: 'grammar', item: id }}
+      preload={false}
+      title={`${entry.pattern} — ${meaning} (${L(`Chapter ${entry.ch}`, `Bài ${entry.ch}`)})`}
+      className="fx inline-flex flex-wrap items-baseline gap-1.5 border bg-background px-2 py-1 text-xs"
+    >
+      <span lang="ja" className="font-medium text-foreground">
+        {entry.pattern}
+      </span>
+      {!compact && <span className="text-muted-foreground">{meaning}</span>}
+      <span className="font-mono text-[11px] text-muted-foreground">
+        {L(`Ch.${entry.ch}`, `B.${entry.ch}`)}
+      </span>
+    </Link>
+  )
+}
+
+export function GrammarText({
+  text,
+  index,
+}: {
+  text: string
+  index: GrammarIndex | null
+}) {
+  const t = useT()
+  const parts = splitGrammarRefs(text)
+  if (parts.length === 0) return null
+  if (parts.length === 1 && parts[0].kind === 'text') return <>{parts[0].value}</>
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (part.kind === 'text') {
+          return <Fragment key={i}>{part.value}</Fragment>
+        }
+        if (!index) {
+          return (
+            <span key={i} aria-hidden="true" className="text-muted-foreground">
+              …
+            </span>
+          )
+        }
+        const entry = index[part.id]
+        if (!entry) {
+          return (
+            <span key={i} className="text-muted-foreground">
+              {L('Grammar Point', 'Ngữ pháp')}
+            </span>
+          )
+        }
+        return (
+          <Link
+            key={i}
+            to="/course/$chapter"
+            params={{ chapter: String(entry.ch) }}
+            search={{ tab: 'grammar', item: part.id }}
+            preload={false}
+            title={`${entry.pattern} — ${t(entry.meaning)} (${L(`Chapter ${entry.ch}`, `Bài ${entry.ch}`)})`}
+            className="inline border-b border-foreground/40 text-foreground transition-colors duration-100 hover:border-foreground hover:bg-muted/60"
+          >
+            <span lang="ja" className="font-medium">
+              {entry.pattern}
+            </span>
+          </Link>
+        )
+      })}
+    </>
+  )
+}

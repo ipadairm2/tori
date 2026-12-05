@@ -5,7 +5,9 @@ import type {
 } from '@/lib/tori/exam-types'
 import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
+import { useGrammarIndex } from '@/lib/tori/grammar-index'
 import { useExamStore } from '@/lib/exams/store'
+import { GrammarRefChip } from '@/components/course/GrammarRef'
 import { SegmentedTabs, SegmentedTab } from '@/components/ui/segmented-tabs'
 import { Chip } from '@/components/ui/chip'
 import { RevisionList } from './critical/RevisionList'
@@ -25,6 +27,7 @@ export function Audit202607View({
   const t = useT(),
     { auditStatus, setAuditStatus, showFurigana, setShowFurigana } =
       useExamStore((s) => s)
+  const grammarIndex = useGrammarIndex()
   const active =
     audit.sections.find((s) => s.code === section) ?? audit.sections[0]
   const text = (s?: string) =>
@@ -93,9 +96,16 @@ export function Audit202607View({
             <p>{t(item.takeaway)}</p>
             {item.trap && <p className="border-l-2 pl-3">{t(item.trap)}</p>}
             {item.grammarIds?.length ? (
-              <p className="text-xs text-muted-foreground">
-                {L('Grammar:', 'Ngữ pháp:')} {item.grammarIds.join(' · ')}
-              </p>
+              <div className="space-y-1.5 pt-1">
+                <div className="text-xs font-medium text-muted-foreground">
+                  {L('Grammar', 'Ngữ pháp')}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {item.grammarIds.map((id) => (
+                    <GrammarRefChip key={id} id={id} index={grammarIndex} />
+                  ))}
+                </div>
+              </div>
             ) : null}
           </>
         )}

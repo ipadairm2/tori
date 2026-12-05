@@ -1,35 +1,38 @@
 import { useId, useState } from 'react'
 import { Link } from '@tanstack/react-router'
+import { GrammarRefChip, GrammarText } from '@/components/course/GrammarRef'
 import { RubyPair } from '@/components/course/ReadingFurigana'
 import { Badge } from '@/components/ui/badge'
 import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
-import type { GrammarPoint, SentenceBreakdownData } from '@/lib/tori/types'
+import { useGrammarIndex } from '@/lib/tori/grammar-index'
+import type { GrammarIndex, GrammarPoint, SentenceBreakdownData } from '@/lib/tori/types'
 import { cn } from '@/lib/utils'
 
 export function GrammarIdChip({
   id,
   chapter,
   shardGrammar,
+  grammarIndex,
 }: {
   id: string
   chapter: number
   shardGrammar: ReadonlyMap<string, GrammarPoint>
+  grammarIndex?: GrammarIndex | null
 }) {
   const t = useT()
+  const loadedIndex = useGrammarIndex()
+  const index = grammarIndex !== undefined ? grammarIndex : loadedIndex
   const point = shardGrammar.get(id)
   if (!point) {
-    return (
-      <span className="inline-flex items-center rounded-md border bg-muted/40 px-2 py-0.5 font-mono text-xs text-muted-foreground">
-        {id}
-      </span>
-    )
+    return <GrammarRefChip id={id} index={index} />
   }
   return (
     <Link
       to="/course/$chapter"
       params={{ chapter: String(chapter) }}
       search={{ tab: 'grammar', item: id }}
+      preload={false}
       className="fx inline-flex flex-wrap items-baseline gap-1.5 rounded-md border bg-background px-2 py-1 text-xs"
     >
       <span lang="ja" className="font-medium text-foreground">
@@ -44,14 +47,18 @@ export function SentenceBreakdown({
   data,
   chapter,
   shardGrammar,
+  grammarIndex,
   showSentence = false,
 }: {
   data: SentenceBreakdownData
   chapter: number
   shardGrammar: ReadonlyMap<string, GrammarPoint>
+  grammarIndex?: GrammarIndex | null
   showSentence?: boolean
 }) {
   const t = useT()
+  const loadedIndex = useGrammarIndex()
+  const index = grammarIndex !== undefined ? grammarIndex : loadedIndex
   const [selected, setSelected] = useState<number | null>(null)
   const detailId = useId()
   const activeChunk = selected !== null ? data.chunks[selected] : undefined
@@ -126,7 +133,9 @@ export function SentenceBreakdown({
               <div lang="ja" className="font-medium">
                 {activeChunk.text}
               </div>
-              <p className="mt-1 text-muted-foreground">{t(activeChunk.detail)}</p>
+              <p className="mt-1 text-muted-foreground">
+                <GrammarText text={t(activeChunk.detail)} index={index} />
+              </p>
             </div>
 
             {activeChunk.grammarIds && activeChunk.grammarIds.length > 0 && (
@@ -141,6 +150,7 @@ export function SentenceBreakdown({
                       id={id}
                       chapter={chapter}
                       shardGrammar={shardGrammar}
+                      grammarIndex={index}
                     />
                   ))}
                 </div>
@@ -171,7 +181,9 @@ export function SentenceBreakdown({
           <summary className="py-1 font-medium text-muted-foreground hover:text-foreground">
             {L('How It Fits Together', 'Cách ghép câu')}
           </summary>
-          <p className="mt-1 leading-relaxed text-muted-foreground">{t(data.together)}</p>
+          <p className="mt-1 leading-relaxed text-muted-foreground">
+            <GrammarText text={t(data.together)} index={index} />
+          </p>
         </details>
       )}
     </div>

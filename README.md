@@ -17,6 +17,10 @@ Kotodori study content.
   per-question breakdowns, the Dec 2026 critical-revision hub, study plan, and a
   mistake notebook.
 - **Reference** (`/reference`) — transitivity pairs, usage/synonym groups, homophones.
+- **Phone & iOS Home Screen ready** — monochrome Tori favicon + PNG icon set,
+  standalone web manifest (`manifest.webmanifest`), iOS safe-area insets,
+  bottom thumb-zone dock, and standalone back navigation, plus an interactive
+  monochrome dot-grid canvas on fine-pointer desktops.
 
 Kotodori content lives verbatim in `content/kotodori/data` and is packed by
 `bun run data:tori` (see docs/data-pipeline.md). Licences of the original

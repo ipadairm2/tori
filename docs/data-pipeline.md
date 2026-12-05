@@ -142,6 +142,7 @@ Review logs land in `scripts/.cache/`: `furigana-misses*.txt`,
 - `tori/ch-01…ch-33.json.gz` — one shard per textbook chapter (vocab, grammar,
   kanji groups, reading passages/contexts/guides/practice/breakdowns), 17–42 KB each
 - `tori/index.json.gz` — chapter list + counts, grammar categories
+- `tori/grammar-index.json.gz` — global 270-entry course grammar directory (`g_xxx` → chapter, level, number, pattern, bilingual meaning, optional mono slug; ~14 KB gz) used to resolve cross-chapter/exam grammar references and inline `g_xxx` prose citations without mutating `content/kotodori/data`
 - `tori/vocab-extra-n5|n4.json.gz` — words with no textbook chapter (Minna-only)
 - `tori/ref/*.json.gz` — non-chapter reference data (transitivity, usage, homophones, furigana maps, …)
 - `tori/exams/*.json.gz` — one file per exam paper / revision dataset

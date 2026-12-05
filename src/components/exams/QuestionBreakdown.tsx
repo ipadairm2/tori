@@ -1,6 +1,8 @@
 import type { ExamFuriganaMap, ExamQuestion } from '@/lib/tori/exam-types'
 import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
+import { useGrammarIndex } from '@/lib/tori/grammar-index'
+import { GrammarRefChip } from '@/components/course/GrammarRef'
 import { Badge } from '@/components/ui/badge'
 import { ExamText } from './ExamText'
 
@@ -17,6 +19,7 @@ export function QuestionBreakdown({
 }) {
   const t = useT(),
     s = q.solution
+  const grammarIndex = useGrammarIndex()
   const text = (value: string) => (
     <ExamText
       text={value}
@@ -81,9 +84,16 @@ export function QuestionBreakdown({
         </p>
       ))}
       {s.grammarIds?.length ? (
-        <p className="text-xs text-muted-foreground">
-          {L('Grammar:', 'Ngữ pháp:')} {s.grammarIds.join(' · ')}
-        </p>
+        <div className="space-y-1.5 border-t pt-2">
+          <div className="text-xs font-medium text-muted-foreground">
+            {L('Grammar', 'Ngữ pháp')}
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {s.grammarIds.map((id) => (
+              <GrammarRefChip key={id} id={id} index={grammarIndex} />
+            ))}
+          </div>
+        </div>
       ) : null}
     </div>
   )

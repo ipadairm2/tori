@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
-import { Link, useRouterState, type LinkProps } from '@tanstack/react-router'
-import { ChevronDown, Settings } from 'lucide-react'
+import { Link, useCanGoBack, useRouter, useRouterState, type LinkProps } from '@tanstack/react-router'
+import { ChevronDown, ChevronLeft, Settings } from 'lucide-react'
 import { GlossToggle } from '@/components/course/GlossToggle'
 import { Button } from '@/components/ui/button'
 import {
@@ -102,16 +102,16 @@ function NavDropdown({
   return (
     <DropdownMenu open={open} onOpenChange={setOpen} modal={false}>
       <DropdownMenuTrigger
-        className={cn(linkClass, 'flex items-center gap-0.5', active && activeClass)}
+        className={cn(linkClass, 'group flex items-center gap-0.5', active && activeClass)}
         onMouseEnter={openNow}
         onMouseLeave={scheduleClose}
       >
         {label}
-        <ChevronDown className="size-3" />
+        <ChevronDown className="size-3 transition-transform duration-100 ease-snap group-data-[state=open]:rotate-180" />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"
-        className="grid w-[26rem] grid-cols-2 gap-1 bg-popover p-2"
+        className="grid w-[27rem] grid-cols-2 gap-1 bg-popover p-1.5 duration-140 data-[state=closed]:duration-100"
         onMouseEnter={openNow}
         onMouseLeave={scheduleClose}
       >
@@ -119,9 +119,12 @@ function NavDropdown({
           <DropdownMenuItem
             key={item.to}
             asChild
-            className="cursor-pointer items-start focus:bg-accent"
+            className="cursor-pointer items-start p-0 focus:bg-transparent"
           >
-            <Link to={item.to} className="flex h-full flex-col gap-0.5 rounded-md p-2.5">
+            <Link
+              to={item.to}
+              className="fx flex h-full w-full flex-col gap-0.5 border border-border/60 bg-popover p-2.5 transition-[border-color,color] duration-100 focus:border-foreground focus:bg-popover"
+            >
               <span className="text-sm font-medium">{item.label}</span>
               <span className="text-xs leading-snug text-balance text-muted-foreground">
                 {item.description}
@@ -135,13 +138,30 @@ function NavDropdown({
 }
 
 export function Header() {
+  const router = useRouter()
+  const canGoBack = useCanGoBack()
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const showMobileBack = canGoBack && pathname !== '/'
+
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
-      <div className="mx-auto flex h-12 max-w-5xl items-center gap-1 px-4">
+    <header className="sticky top-0 z-40 border-b bg-background pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto flex h-12 max-w-5xl items-center gap-1 pr-[max(0.75rem,env(safe-area-inset-right))] pl-[max(0.75rem,env(safe-area-inset-left))] sm:px-4">
         <MobileNav />
+        {showMobileBack && (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-9 shrink-0 sm:hidden"
+            onClick={() => router.history.back()}
+            aria-label={L('Go Back', 'Quay lại')}
+            title={L('Go Back', 'Quay lại')}
+          >
+            <ChevronLeft className="size-4" />
+          </Button>
+        )}
         <Link
           to="/"
-          className="mr-2 flex items-baseline gap-1.5 font-semibold whitespace-nowrap"
+          className="mr-1 flex items-baseline gap-1.5 font-semibold whitespace-nowrap sm:mr-2"
         >
           <span lang="ja" className="text-primary">
             鳥

@@ -6,7 +6,7 @@
 import { fetchJsonGz } from '@/lib/data/fetch-gz'
 import type { ExampleSentence } from '@/lib/data/types'
 import { exampleShard } from './shards'
-import type { ChapterShard, CourseIndex, CourseLevel, ExamManifestItem, ExamPaper } from './types'
+import type { ChapterShard, CourseIndex, CourseLevel, ExamManifestItem, ExamPaper, GrammarIndex } from './types'
 
 const cache = new Map<string, Promise<unknown>>()
 
@@ -26,6 +26,7 @@ export const chapterLevel = (ch: number): CourseLevel => (ch <= 14 ? 'N5' : 'N4'
 export const isChapter = (ch: number) => Number.isInteger(ch) && ch >= 1 && ch <= CHAPTER_COUNT
 
 export const loadCourseIndex = () => toriJson<CourseIndex>('index.json.gz')
+export const loadGrammarIndex = () => toriJson<GrammarIndex>('grammar-index.json.gz')
 export const loadChapter = (ch: number) => toriJson<ChapterShard>(`ch-${String(ch).padStart(2, '0')}.json.gz`)
 
 export const loadCourseExamples = async (wordId: string): Promise<ExampleSentence[]> =>

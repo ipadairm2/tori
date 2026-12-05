@@ -31,25 +31,29 @@ function StatCard({
 }) {
   const inner = (
     <>
-      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Icon className="size-3.5" />
-        {label}
+      <div className="flex items-center gap-1.5 pr-6 text-xs text-muted-foreground">
+        <Icon className="size-3.5 shrink-0" aria-hidden />
+        <span className="truncate">{label}</span>
       </div>
-      <div className={cn('mt-1.5 text-2xl font-semibold', highlight && 'text-primary')}>
+      <div className={cn('mt-1.5 text-2xl font-semibold tabular-nums', highlight && 'text-primary')}>
         {value}
       </div>
       {sub && <div className="mt-0.5 text-xs text-muted-foreground">{sub}</div>}
     </>
   )
   if (hash === undefined) {
-    return <div className="rounded-lg border p-4">{inner}</div>
+    return (
+      <div data-indexed-tile className="relative border bg-card p-4">
+        {inner}
+      </div>
+    )
   }
   return (
     <Link
       to="/progress"
       hash={hash || undefined}
       title={L('open the progress page', 'mở trang tiến độ')}
-      className="fx block rounded-lg border p-4"
+      className="fx block border bg-card p-4"
     >
       {inner}
     </Link>
@@ -89,7 +93,7 @@ function Dashboard() {
       <ExamCountdown />
 
       <div className="space-y-3">
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+        <div className="indexed grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
           <StatCard
             icon={Flame}
             label={L('Day streak', 'Chuỗi ngày')}
@@ -133,13 +137,13 @@ function Dashboard() {
 
       {/* phones: full-width stacked; sm+: inline row */}
       <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-        <Button size="lg" asChild className="w-full sm:w-auto">
+        <Button size="lg" asChild className="min-h-11 w-full sm:w-auto">
           <Link to="/quiz">{L('Start a Quiz', 'Bắt đầu luyện tập')}</Link>
         </Button>
-        <Button size="lg" variant="outline" asChild className="w-full sm:w-auto">
+        <Button size="lg" variant="outline" asChild className="min-h-11 w-full sm:w-auto">
           <Link to="/dictionary">{L('Browse Dictionary', 'Mở từ điển')}</Link>
         </Button>
-        <Button size="lg" variant="outline" asChild className="w-full sm:w-auto">
+        <Button size="lg" variant="outline" asChild className="min-h-11 w-full sm:w-auto">
           <Link to="/progress">{L('View Progress', 'Xem tiến độ')}</Link>
         </Button>
       </div>

@@ -870,16 +870,20 @@ regardless of host compression config.
   uses so a running session is never navigated away — it renders a
   "Back to Verb Vocabulary / Non-Verb Vocabulary / Kanji" fallback link
   to the section's list.
-- **Phones (< sm)**: the inline nav hides; a burger opens a left slide-in
-  drawer (`MobileNav.tsx`, Radix Dialog, 150 ms) with tiny faint section
-  captions (Essentials / Language / Tools — the drawer groups Dictionary
-  and Kanji under Essentials while the desktop header keeps them as
-  top-level links, an owner request) that must stay visually distinct
-  from the links. A floating search button (bottom-right, 24px
-  insets) opens the palette via `OPEN_PALETTE_EVENT`.
-- **Footer** (`StatusBar.tsx`): name, current path, exam countdown, clock,
-  meaning language and the About & Licences link (keep it: the data
-  licences require reachable attribution).
+- **Phones (< sm)** (decision 90): the inline nav hides; a burger opens a
+  scrollable left slide-in drawer (`MobileNav.tsx`, Radix Dialog, 150 ms,
+  safe-area insets, `[01]`–`[03]` section captions). When in-app history exists
+  on a non-home route, a compact Back button appears beside the burger so
+  iPhone Safari standalone ("Add to Home Screen") users are never trapped
+  without a browser bar. A fixed 5-column monochrome bottom dock
+  (`MobileBottomBar.tsx`: Home / Course / Search / Dictionary / Exams,
+  safe-area-padded, fixed 10px labels immune to `xxlarge` scaling) replaces
+  the old floating circle search FAB and triggers `OPEN_PALETTE_EVENT` from
+  its center Search slot.
+- **Footer** (`StatusBar.tsx`): opaque `bg-background` instrument status line
+  with name, current path, exam countdown, clock, meaning language and the
+  About & Licences link (keep it: the data licences require reachable
+  attribution), plus bottom clearance on `< sm` for `MobileBottomBar`.
 - **Mobile screen margins are 24px** (`px-6` on header/main/footer below
   `sm`; drawer text also lands at 24px) — a direct owner requirement after
   12px felt cramped.
@@ -891,11 +895,17 @@ regardless of host compression config.
 
 ## Typography & theming
 
-- **Visual system** (decision 80): headings use Inter Tight
+- **Visual system** (decisions 80, 90): headings use Inter Tight
   (`@fontsource-variable/inter-tight`), UI labels JetBrains Mono. Give a new
   tile or action container the `fx` class for the hover fill, and wrap a tile
   list in `indexed` for `[01]` marks. Radius is always 0; there are no
-  shadow utilities.
+  shadow utilities. On fine-pointer desktop devices with motion enabled,
+  `InteractiveDotGrid.tsx` (`src/lib/dot-grid.ts`) replaces `body`'s static
+  CSS radial-gradient dot grid (via `html[data-dot-grid="active"]`) with a
+  scroll-locked `20px` canvas that parts, swells, and brightens dots near the
+  cursor, snaps a 5px `+` reticle to the nearest grid point, and emits click
+  ripples while running zero rAF frames at rest; touch and reduced-motion
+  devices fall back cleanly to the static CSS dot grid.
 
 - Everything defaults to **sans-serif** (was serif for a while; the owner
   flipped the default back — stored `'serif'` picks keep working), with
@@ -976,10 +986,27 @@ regardless of host compression config.
   guard — Chromium ignores the webkit pseudos entirely once
   `scrollbar-color` is set, so the two must not both apply.
 
-## Branding & meta
+## Branding, PWA & meta
 
-- Tab title: **"NihongoMono - Companion"**; favicon: an open dictionary
-  book, stroke SVG in #D97757 (`public/favicon.svg`).
+- Tab title: **"Tori"**; favicon: a geometric monochrome Tori (`鳥`) emblem
+  with corner registration ticks (`public/favicon.svg`, dark-mode adaptive via
+  `prefers-color-scheme`) plus PNG icons (`favicon-32x32.png`,
+  `apple-touch-icon.png` 180×180, `icon-192.png`, `icon-512.png`) and
+  `public/manifest.webmanifest` (`display: "standalone"`).
+- **iPhone Safari "Add to Home Screen" & mobile ergonomics** (decision 90):
+  `viewport-fit=cover`, `apple-mobile-web-app-capable`,
+  `apple-mobile-web-app-status-bar-style="default"`, and `#theme-color-meta`
+  synced pre-paint in `index.html` and on every toggle in `src/lib/theme.ts`
+  (`#f7f7f7` light / `#0f0f0f` dark) so the iOS status bar always matches the
+  header. Interactive elements use `touch-action: manipulation`, and
+  standalone mode sets `overscroll-behavior-y: none`.
+- **Course & exam grammar cross-references** (decision 90):
+  `public/data/tori/grammar-index.json.gz` (~14 KB, all 270 Kotodori N5/N4
+  grammar points) powers `useGrammarIndex()` (`src/lib/tori/grammar-index.ts`)
+  and `GrammarRefChip` / `GrammarText` (`src/components/course/GrammarRef.tsx`)
+  so raw `g_xxx` IDs in course prose, cross-chapter reading tags, and exam
+  breakdowns/roadmap/critical/audit views always render as readable Japanese
+  patterns linking to `/course/$chapter?tab=grammar&item=$id` (`preload={false}`).
 - Open Graph / Twitter-card meta live in `index.html` with a generated
   1200×630 `public/og.png` (rendered from a Playwright-screenshotted HTML
   card — rebuild by hand if the branding changes). `og:image` is

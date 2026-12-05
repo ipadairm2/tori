@@ -7,7 +7,9 @@ import type {
 } from '@/lib/tori/exam-types'
 import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
+import { useGrammarIndex } from '@/lib/tori/grammar-index'
 import { useExamStore } from '@/lib/exams/store'
+import { GrammarRefChip } from '@/components/course/GrammarRef'
 import { Badge } from '@/components/ui/badge'
 import { Chip, ChipGroup } from '@/components/ui/chip'
 import { SegmentedTabs, SegmentedTab } from '@/components/ui/segmented-tabs'
@@ -55,6 +57,7 @@ export function CriticalRevisionView({
 }) {
   const t = useT(),
     { criticalStatus, setCriticalStatus } = useExamStore((s) => s)
+  const grammarIndex = useGrammarIndex()
   const [tiers, setTiers] = useState<string[]>([])
   const ids = [
     ...data.grammar.items,
@@ -244,11 +247,12 @@ export function CriticalRevisionView({
                         </p>
                       </div>
                     ))}
-                    {chapter(x.chapter)}
-                    {x.grammarId && (
-                      <p className="text-xs text-muted-foreground">
-                        {x.grammarId}
-                      </p>
+                    {x.grammarId ? (
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        <GrammarRefChip id={x.grammarId} index={grammarIndex} />
+                      </div>
+                    ) : (
+                      chapter(x.chapter)
                     )}
                   </>
                 )}

@@ -270,12 +270,35 @@
     text-rendering: optimizeLegibility;
   }
   body {
+    position: relative;
     background-color: var(--color-background);
     background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
     background-size: 20px 20px;
     color: var(--color-foreground);
     /* Latin choice first; Japanese glyphs fall through to the JA choice */
     font-family: var(--font-latin), var(--font-ja);
+  }
+  #root {
+    position: relative;
+  }
+  /* Mobile & iOS PWA ergonomics: eliminate double-tap delay & gray tap flash */
+  a,
+  button,
+  summary,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Native-app scroll feel when launched from iOS/Android Home Screen
+     without interfering with normal browser pull-to-refresh. */
+  @media (display-mode: standalone) {
+    html,
+    body {
+      overscroll-behavior-y: none;
+    }
   }
   [lang="ja"] {
     font-family: var(--font-ja);
@@ -416,6 +439,12 @@
   }
 }
 
+/* When the desktop interactive dot-grid canvas is active, hide the static
+   CSS fallback so displaced dots never leave ghost copies behind. */
+html[data-dot-grid="active"] body {
+  background-image: none;
+}
+
 /*
  * Subtle monochrome surface & interaction polish (CSS-only; motion strictly
  * transform/opacity, ≤150 ms enter / 100 ms exit; never touches the
@@ -537,6 +566,7 @@ button,
 summary,
 footer,
 header nav > *,
+nav[data-mobile-dock],
 [data-slot="button"],
 [data-slot="badge"] {
   font-family: var(--font-ui), var(--font-ja);
@@ -680,12 +710,21 @@ main h2::before {
 a.fx:active {
   scale: 0.99;
 }
+/* Touch devices have no hover fill; give crisp tactile feedback on press */
+@media (hover: none) {
+  .fx:not([data-variant="default"]):active {
+    background-color: var(--color-secondary);
+  }
+  .fx[data-variant="default"]:active {
+    opacity: 0.85;
+  }
+}
 
 /* ---- telemetry: tile indices, entry coordinates on hover ---- */
 .indexed {
   counter-reset: tile;
 }
-.indexed .fx::before {
+.indexed :is(.fx, [data-indexed-tile])::before {
   counter-increment: tile;
   content: "[" counter(tile, decimal-leading-zero) "]";
   position: absolute;

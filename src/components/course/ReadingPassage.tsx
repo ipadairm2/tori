@@ -8,7 +8,9 @@ import { Chip } from '@/components/ui/chip'
 import { SegmentedTab, SegmentedTabs } from '@/components/ui/segmented-tabs'
 import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
+import { useGrammarIndex } from '@/lib/tori/grammar-index'
 import type {
+  GrammarIndex,
   GrammarPoint,
   ReadingParagraph,
   ReadingSentence,
@@ -37,6 +39,7 @@ export function ReadingPassage({
   showFurigana: boolean
 }) {
   const t = useT()
+  const grammarIndex = useGrammarIndex()
   const [view, setView] = useState<'sentences' | 'paragraphs'>('sentences')
   const [selected, setSelected] = useState<Selection | null>(null)
   const [focusGrammar, setFocusGrammar] = useState<string | null>(null)
@@ -94,8 +97,6 @@ export function ReadingPassage({
     setView('sentences')
   }
 
-  const activeFocusGrammar = focusGrammar ? shardGrammar.get(focusGrammar) : undefined
-
   return (
     <div className="space-y-4">
       {(chapterGrammar.length > 0 || otherGrammarIds.length > 0) && (
@@ -132,35 +133,44 @@ export function ReadingPassage({
             })}
             {otherGrammarIds.map((id) => {
               const count = usedCounts.get(id) ?? 0
+              const entry = grammarIndex?.[id]
               return (
                 <Chip
                   key={id}
                   active={focusGrammar === id}
                   onClick={() => toggleFocus(id)}
-                  className="h-auto py-1 font-mono"
+                  title={
+                    entry
+                      ? `${t(entry.meaning)} (${L(`Chapter ${entry.ch}`, `Bài ${entry.ch}`)})`
+                      : undefined
+                  }
+                  className="h-auto py-1"
                 >
-                  {id}
-                  <span className="ml-1 text-[11px] text-muted-foreground">×{count}</span>
+                  {entry ? (
+                    <>
+                      <span lang="ja" className="font-medium">
+                        {entry.pattern}
+                      </span>
+                      <span className="ml-1 font-mono text-[10px] text-muted-foreground">
+                        {L(`Ch.${entry.ch}`, `B.${entry.ch}`)}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-muted-foreground">…</span>
+                  )}
+                  <span className="ml-1.5 text-[11px] text-muted-foreground">×{count}</span>
                 </Chip>
               )
             })}
           </div>
           {focusGrammar && (
             <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t pt-2 text-xs">
-              {activeFocusGrammar ? (
-                <GrammarIdChip
-                  id={focusGrammar}
-                  chapter={chapter}
-                  shardGrammar={shardGrammar}
-                />
-              ) : (
-                <span className="font-mono text-muted-foreground">
-                  {L(
-                    `Highlighting sentences tagged with ${focusGrammar}`,
-                    `Đang tô sáng các câu gắn ${focusGrammar}`,
-                  )}
-                </span>
-              )}
+              <GrammarIdChip
+                id={focusGrammar}
+                chapter={chapter}
+                shardGrammar={shardGrammar}
+                grammarIndex={grammarIndex}
+              />
               <Button
                 variant="ghost"
                 size="xs"
@@ -324,6 +334,7 @@ export function ReadingPassage({
                               breakdown={breakdown}
                               chapter={chapter}
                               shardGrammar={shardGrammar}
+                              grammarIndex={grammarIndex}
                               furiganaMap={furiganaMap}
                               showFurigana={showFurigana}
                             />
@@ -342,6 +353,7 @@ export function ReadingPassage({
                     whole={true}
                     chapter={chapter}
                     shardGrammar={shardGrammar}
+                    grammarIndex={grammarIndex}
                     furiganaMap={furiganaMap}
                     showFurigana={showFurigana}
                   />
@@ -361,6 +373,7 @@ function AnalysisPanel({
   breakdown,
   chapter,
   shardGrammar,
+  grammarIndex,
   furiganaMap,
   showFurigana,
 }: {
@@ -369,6 +382,7 @@ function AnalysisPanel({
   breakdown?: SentenceBreakdownData
   chapter: number
   shardGrammar: ReadonlyMap<string, GrammarPoint>
+  grammarIndex: GrammarIndex | null
   furiganaMap: ReadingFuriganaMap | null
   showFurigana: boolean
 }) {
@@ -402,6 +416,7 @@ function AnalysisPanel({
           data={breakdown}
           chapter={chapter}
           shardGrammar={shardGrammar}
+          grammarIndex={grammarIndex}
         />
       )}
 
@@ -417,6 +432,7 @@ function AnalysisPanel({
                 id={id}
                 chapter={chapter}
                 shardGrammar={shardGrammar}
+                grammarIndex={grammarIndex}
               />
             ))}
           </div>

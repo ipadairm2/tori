@@ -102,10 +102,9 @@ Navigation: desktop header is Home · Dictionary · Kanji · **Language**
 (Linear-style dropdown: Verb Vocabulary / Non-Verb Vocabulary / Antonyms /
 Grammar Points / Proper Names / Cheatsheet / Resources, each with a
 one-line description) ·
-**Tools** (Sentence Parser / Quiz / Progress); Settings is the gear icon
-at far right. The homepage repeats both menus as quick-access shortcut cards. Phones get a burger
-side-drawer (Essentials — Dictionary + Kanji, grouped only on mobile —
-plus the same Language/Tools sections) and a floating search button.
+**Tools** (Sentence Parser / Shadowing / Quiz / Progress); Settings is the gear icon
+at far right. The homepage repeats both menus as quick-access shortcut cards. Phones get a scrollable burger
+side-drawer (Essentials / Language / Tools), a compact standalone Back button when history exists, and a fixed 5-column bottom dock (Home / Course / Search / Dictionary / Exams) with iOS safe-area insets.
 Detail pages have a back control that returns to the exact previous page
 (or the section's table when opened directly / in a new tab).
 

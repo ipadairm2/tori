@@ -40,3 +40,7 @@ scripts/.cache
 # wrangler (Cloudflare deploys)
 .wrangler/
 dist-server/
+
+
+# graphify knowledge graph
+graphify-out/

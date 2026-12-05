@@ -1959,6 +1959,42 @@ feedback on many of these — treat them as requirements, not suggestions.
     - `｜` in a `to` value marks where a ruby base starts after a digit
       (`30｜分《ぷん》`); without it the row cannot be applied.
 
+90. **Interactive dot-grid background, `g_xxx` grammar-ID resolution, and
+    iPhone Safari standalone PWA + favicon polish, 2026-12-05** (owner request).
+    - **Interactive dot grid** (`src/lib/dot-grid.ts`, `InteractiveDotGrid.tsx`):
+      on fine-pointer desktops with motion enabled (`(hover: hover) and
+      (pointer: fine)` and `prefers-reduced-motion: no-preference`), a fixed
+      `z-0` canvas replaces `body`'s static CSS radial-gradient dot grid via
+      `html[data-dot-grid="active"]`. Uses a cached `20×20` `CanvasPattern`
+      translated by `scrollY % 20` plus grid-aligned dirty-box redraws around
+      the cursor and click ripples, stopping `requestAnimationFrame` completely
+      once settled (zero idle CPU). Touch and reduced-motion devices keep the
+      zero-JS CSS dot grid.
+    - **Zero raw `g_xxx` IDs in UI**: `scripts/pack-tori.ts` now emits a
+      global `public/data/tori/grammar-index.json.gz` (14.0 KB gz, all 270
+      Kotodori N5/N4 grammar points). `splitGrammarRefs()` handles single IDs,
+      sub-indexed IDs (`g_011_1`, `g_043_1_2`), shorthand slash lists
+      (`g_151/152/153`), and ranges (`g_165-167`) while ignoring prefixed
+      keys (`cg-g_136`, `g_136_ex1`). `GrammarText` and `GrammarRefChip`
+      resolve all 599 prose refs plus cross-chapter reading tags and exam
+      breakdowns/audit/critical/roadmap references into clickable Japanese
+      pattern links (`preload={false}` preserved; store keys like
+      `plan:g_xxx` unchanged so saved exam progress never breaks).
+    - **iPhone Safari standalone PWA & monochrome Tori favicon**: replaced the
+      legacy open-book icon with a geometric monochrome Tori (`鳥`) SVG
+      (`public/favicon.svg`, dark-mode adaptive) plus `favicon-32x32.png`,
+      `apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png`, and
+      `public/manifest.webmanifest`. `index.html` adds `viewport-fit=cover`
+      and iOS standalone meta tags, and `#theme-color-meta` syncs pre-paint
+      and in `applyTheme()` (`#f7f7f7` / `#0f0f0f`).
+    - **Mobile & desktop UX polish**: fixed `MobileNav` missing vertical scroll
+      clipping on long menus; added `MobileBottomBar` (5-column monochrome
+      thumb dock with safe-area insets and fixed 10px labels immune to
+      `xxlarge` scaling, replacing the old rounded floating search FAB) and a
+      mobile standalone Back button in `Header`; synced Shadowing into Home's
+      `QuickAccess`; added `touch-action: manipulation` and standalone
+      `overscroll-behavior-y: none`.
+
 ## Planned / discussed but not built
 
 - **Jreibun example sentences** once their dataset is published.

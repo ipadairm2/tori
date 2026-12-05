@@ -1,12 +1,14 @@
 import { Link, type LinkProps } from '@tanstack/react-router'
 import {
   ArrowLeftRight,
+  ArrowUpRight,
   Blocks,
   BookA,
   BookOpenText,
   ChartNoAxesColumn,
   Globe,
   GraduationCap,
+  Headphones,
   Library,
   NotebookText,
   ScanText,
@@ -68,6 +70,12 @@ const TOOLS: Entry[] = [
     label: L('Sentence Parser', 'Phân tích câu'),
     description: L('Break down and translate a sentence', 'Tách từ và dịch câu tiếng Nhật'),
     icon: ScanText,
+  },
+  {
+    to: '/shadow',
+    label: L('Shadowing', 'Luyện nói đuổi'),
+    description: L('Repeat videos line by line', 'Nhắc lại video theo từng câu'),
+    icon: Headphones,
   },
   {
     to: '/quiz',
@@ -143,21 +151,25 @@ function CardGrid({ title, entries }: { title: string; entries: Entry[] }) {
           <Link
             key={to}
             to={to}
-            className="fx flex items-center gap-3 rounded-lg border p-3.5"
+            className="fx group flex min-h-[4.25rem] items-center gap-3 border bg-card p-3.5"
           >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+            <span className="flex size-9 shrink-0 items-center justify-center border border-border/60 bg-background text-foreground">
               {Icon ? (
-                <Icon className="size-4.5" />
+                <Icon className="size-4.5" aria-hidden />
               ) : (
                 <span lang="ja" className="text-lg leading-none font-medium">
                   {glyph}
                 </span>
               )}
             </span>
-            <span className="min-w-0">
-              <span className="block text-sm font-medium">{label}</span>
-              <span className="block truncate text-xs text-muted-foreground">{description}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate pr-6 text-sm font-medium">{label}</span>
+              <span className="line-clamp-1 text-xs text-muted-foreground">{description}</span>
             </span>
+            <ArrowUpRight
+              className="hidden size-3.5 shrink-0 self-end text-muted-foreground opacity-0 transition-[transform,opacity] duration-100 ease-snap group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-75 [@media(hover:hover)]:sm:block"
+              aria-hidden
+            />
           </Link>
         ))}
       </div>

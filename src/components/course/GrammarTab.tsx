@@ -1,19 +1,29 @@
 import { Link } from '@tanstack/react-router'
 import { BookOpen, ChevronDown, TriangleAlert } from 'lucide-react'
+import { GrammarText } from '@/components/course/GrammarRef'
 import { RubyHtml } from '@/components/course/RubyHtml'
 import { ParseSentenceLink } from '@/components/verbs/ExampleSentences'
 import { L } from '@/lib/lang'
 import { useGloss, useT } from '@/lib/tori/gloss'
-import type { ChapterShard } from '@/lib/tori/types'
+import { useGrammarIndex } from '@/lib/tori/grammar-index'
+import type { ChapterShard, GrammarIndex } from '@/lib/tori/types'
 import { cn } from '@/lib/utils'
 
-function GrammarDetail({ g }: { g: ChapterShard['grammar'][number] }) {
+function GrammarDetail({
+  g,
+  grammarIndex,
+}: {
+  g: ChapterShard['grammar'][number]
+  grammarIndex: GrammarIndex | null
+}) {
   const t = useT()
   const gloss = useGloss()
   const rich = g.richExamples ?? []
   return (
     <div className="space-y-4 border-t px-3 pt-3 pb-4">
-      <p className="text-[0.95rem] leading-relaxed">{t(g.explanation)}</p>
+      <p className="text-[0.95rem] leading-relaxed">
+        <GrammarText text={t(g.explanation)} index={grammarIndex} />
+      </p>
 
       {g.slug && (
         <div>
@@ -57,7 +67,9 @@ function GrammarDetail({ g }: { g: ChapterShard['grammar'][number] }) {
           {[g.pragmatics.intent, g.pragmatics.emotionalNuance, g.pragmatics.speakerStance]
             .filter(Boolean)
             .map((x, i) => (
-              <p key={i} className="text-muted-foreground">{t(x)}</p>
+              <p key={i} className="text-muted-foreground">
+                <GrammarText text={t(x)} index={grammarIndex} />
+              </p>
             ))}
         </section>
       )}
@@ -70,14 +82,22 @@ function GrammarDetail({ g }: { g: ChapterShard['grammar'][number] }) {
               <li key={i} className="flex gap-2.5 rounded-md border p-3 text-sm leading-relaxed">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" />
                 <div className="space-y-1">
-                  <div className="font-medium">{t(p.title)}</div>
-                  <div>{t(p.description)}</div>
+                  <div className="font-medium">
+                    <GrammarText text={t(p.title)} index={grammarIndex} />
+                  </div>
+                  <div>
+                    <GrammarText text={t(p.description)} index={grammarIndex} />
+                  </div>
                   {p.examples?.map((ex, j) => (
                     <div key={j} className="text-xs">
                       <span lang="ja" className="text-muted-foreground line-through">{ex.incorrect}</span>
                       <span className="mx-1.5">→</span>
                       <span lang="ja">{ex.correct}</span>
-                      {ex.explanation && <div className="text-muted-foreground">{t(ex.explanation)}</div>}
+                      {ex.explanation && (
+                        <div className="text-muted-foreground">
+                          <GrammarText text={t(ex.explanation)} index={grammarIndex} />
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -97,7 +117,9 @@ function GrammarDetail({ g }: { g: ChapterShard['grammar'][number] }) {
                   <ParseSentenceLink ja={ex.ja} />
                   <div className="text-sm text-muted-foreground">{t(ex)}</div>
                   {ex.contextualExplanation && (
-                    <div className="text-xs text-muted-foreground/80">{t(ex.contextualExplanation)}</div>
+                    <div className="text-xs text-muted-foreground/80">
+                      <GrammarText text={t(ex.contextualExplanation)} index={grammarIndex} />
+                    </div>
                   )}
                 </li>
               ))
@@ -124,6 +146,7 @@ export function GrammarTab({
   onItem: (item: string | undefined) => void
 }) {
   const t = useT()
+  const grammarIndex = useGrammarIndex()
   if (shard.grammar.length === 0) {
     return (
       <div className="rounded-lg border border-dashed py-12 text-center text-sm text-muted-foreground">
@@ -152,7 +175,7 @@ export function GrammarTab({
                 className={cn('mt-1.5 size-4 shrink-0 text-muted-foreground transition-transform duration-100', open && 'rotate-180')}
               />
             </button>
-            {open && <GrammarDetail g={g} />}
+            {open && <GrammarDetail g={g} grammarIndex={grammarIndex} />}
           </li>
         )
       })}

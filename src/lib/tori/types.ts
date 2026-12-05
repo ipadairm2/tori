@@ -93,5 +93,17 @@ export interface ToriLexicon {
   grammar: Record<string, { id: string; ch: number }[]>
 }
 
+/** public/data/tori/grammar-index.json.gz — compact lookup for resolving Kotodori g_xxx refs */
+export interface GrammarIndexEntry {
+  ch: number
+  level: CourseLevel
+  num: string
+  pattern: string
+  meaning: Bilingual
+  slug?: string
+}
+
+export type GrammarIndex = Record<string, GrammarIndexEntry>
+
 /** Reading-text furigana (ref/reading-furigana): sentence → segments; [kanji, reading] or plain text. */
 export type FuriganaSegments = (string | [string, string])[]

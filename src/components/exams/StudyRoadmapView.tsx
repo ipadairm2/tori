@@ -1,7 +1,9 @@
 import type { StudyPlanData } from '@/lib/tori/exam-types'
 import { L } from '@/lib/lang'
 import { useT } from '@/lib/tori/gloss'
+import { useGrammarIndex } from '@/lib/tori/grammar-index'
 import { useExamStore, attemptKey } from '@/lib/exams/store'
+import { GrammarRefChip } from '@/components/course/GrammarRef'
 import {
   aggregateFormatStats,
   estimateJlptN4Result,
@@ -56,6 +58,7 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
       criticalStatus,
       setCriticalStatus,
     } = useExamStore((s) => s)
+  const grammarIndex = useGrammarIndex()
   const tasks = plan.days.flatMap((d) => d.tasks)
   const stats = aggregateFormatStats(history)
   const paperIds = [...new Set(history.map((h) => h.examId))]
@@ -227,18 +230,38 @@ export function StudyRoadmapView({ plan }: { plan: StudyPlanData }) {
           }))}
           statuses={criticalStatus}
           onStatus={setCriticalStatus}
-          title={(x) => (
-            <span>
-              {x.grammarId} <Badge variant="outline">{x.priority}</Badge>
-            </span>
-          )}
+          title={(x) => {
+            const entry = grammarIndex?.[x.grammarId]
+            return (
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                {entry ? (
+                  <>
+                    <span lang="ja" className="font-medium text-foreground">
+                      {entry.pattern}
+                    </span>
+                    <span className="text-sm text-muted-foreground">
+                      {t(entry.meaning)}
+                    </span>
+                  </>
+                ) : (
+                  <span aria-hidden="true" className="text-sm text-muted-foreground">
+                    …
+                  </span>
+                )}
+                <Badge variant="outline">{x.priority}</Badge>
+              </div>
+            )
+          }}
         >
           {(x) => (
             <>
               <p>{t(x.examTip)}</p>
-              <p className="text-xs text-muted-foreground">
-                {x.appearedIn.join(' · ')}
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <p className="text-xs text-muted-foreground">
+                  {x.appearedIn.join(' · ')}
+                </p>
+                <GrammarRefChip id={x.grammarId} index={grammarIndex} compact />
+              </div>
             </>
           )}
         </RevisionList>

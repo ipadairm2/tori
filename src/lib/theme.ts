@@ -2,6 +2,10 @@ import { L } from '@/lib/lang'
 
 export type Theme = 'light' | 'dark' | 'system'
 
+/** Exact sRGB hex equivalents of `--background` (`oklch(0.975 0 0)` / `oklch(0.17 0 0)`). */
+export const THEME_COLOR_LIGHT = '#f7f7f7'
+export const THEME_COLOR_DARK = '#0f0f0f'
+
 const STORAGE_KEY = 'nihongo-mono:theme'
 
 export function getTheme(): Theme {
@@ -16,6 +20,9 @@ export function applyTheme(theme: Theme): void {
     (theme === 'system' &&
       window.matchMedia('(prefers-color-scheme: dark)').matches)
   document.documentElement.classList.toggle('dark', dark)
+  document
+    .getElementById('theme-color-meta')
+    ?.setAttribute('content', dark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT)
 }
 
 export function setTheme(theme: Theme): void {

@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <!-- open dictionary book; inverts with the system theme -->
-  <style>@media (prefers-color-scheme: dark) { svg { stroke: #e1e1e1 } }</style>
-  <path d="M12 7v14" />
-  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
-  <path d="M6 8h2" />
-  <path d="M6 12h2" />
-  <path d="M16 8h2" />
-  <path d="M16 12h2" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" color="#141414">
+  <!-- Tori (鳥) geometric origami bird inside architectural corner ticks; inverts with system theme -->
+  <style>
+    svg { color: #141414 }
+    @media (prefers-color-scheme: dark) { svg { color: #e8e8e8 } }
+  </style>
+  <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+    <path d="M1.5 5.5V1.5H5.5" />
+    <path d="M26.5 1.5H30.5V5.5" />
+    <path d="M30.5 26.5V30.5H26.5" />
+    <path d="M5.5 30.5H1.5V26.5" />
+  </g>
+  <g fill="currentColor">
+    <path d="M7.5 6.5L15.4 12.2L13.5 16.5L11.2 15.5Z" />
+    <path d="M18 9.5H26.5L22.5 13.5L19.5 20.5H10.5L15.5 15.5Z" />
+    <path d="M9.5 22H17.5L6 26.5Z" />
+  </g>
 </svg>
