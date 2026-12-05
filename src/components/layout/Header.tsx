@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useCanGoBack, useRouter, useRouterState, type LinkProps } from '@tanstack/react-router'
 import { ChevronDown, ChevronLeft, Settings } from 'lucide-react'
 import { GlossToggle } from '@/components/course/GlossToggle'
@@ -137,6 +137,27 @@ function NavDropdown({
   )
 }
 
+function DesktopHudClock() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 1000)
+    return () => window.clearInterval(id)
+  }, [])
+  return (
+    <time
+      dateTime={now.toISOString()}
+      className="ml-1 hidden items-center border-l border-border/60 pl-2.5 font-mono text-xs tabular-nums text-muted-foreground xl:inline-flex"
+    >
+      {now.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      })}
+    </time>
+  )
+}
+
 export function Header() {
   const router = useRouter()
   const canGoBack = useCanGoBack()
@@ -144,8 +165,8 @@ export function Header() {
   const showMobileBack = canGoBack && pathname !== '/'
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background pt-[env(safe-area-inset-top)]">
-      <div className="mx-auto flex h-12 max-w-5xl items-center gap-1 pr-[max(0.75rem,env(safe-area-inset-right))] pl-[max(0.75rem,env(safe-area-inset-left))] sm:px-4">
+    <header className="sticky top-0 z-40 border-b bg-background/88 pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto flex h-12 max-w-[1360px] items-center gap-1 pr-[max(0.75rem,env(safe-area-inset-right))] pl-[max(0.75rem,env(safe-area-inset-left))] sm:px-4 lg:px-8">
         <MobileNav />
         {showMobileBack && (
           <Button
@@ -200,6 +221,7 @@ export function Header() {
               <Settings className="size-4" />
             </Link>
           </Button>
+          <DesktopHudClock />
         </div>
       </div>
     </header>

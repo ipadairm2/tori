@@ -606,13 +606,6 @@ header nav > *::before {
   opacity: 0.55;
 }
 
-/* page frame on wide screens */
-@media (min-width: 1056px) {
-  main {
-    border-inline: 1px solid var(--color-border);
-  }
-}
-
 /* ---- axis-locked reveals ---- */
 @keyframes rise-y {
   from {
@@ -720,7 +713,7 @@ a.fx:active {
   }
 }
 
-/* ---- telemetry: tile indices, entry coordinates on hover ---- */
+/* ---- telemetry: tile indices ---- */
 .indexed {
   counter-reset: tile;
 }
@@ -734,33 +727,52 @@ a.fx:active {
   opacity: 0.6;
   pointer-events: none;
 }
-.indexed .fx[data-fx-in]::before {
-  counter-reset: fxx var(--fx-ix, 0) fxy var(--fx-iy, 0);
-  content: "X" counter(fxx) " Y" counter(fxy) " [" counter(tile, decimal-leading-zero) "]";
-}
 
 /* ---- instrument details ---- */
-/* registration marks on the page frame */
-@media (min-width: 1056px) {
-  main {
-    position: relative;
-  }
-  main::before,
-  main::after {
-    content: "+";
-    position: absolute;
+/* viewport corner registration marks on desktop (>=1024px) */
+.corner-mark {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .corner-mark {
+    display: block;
+    position: fixed;
+    z-index: 20;
     font: 13px/1 var(--font-ui);
     color: var(--color-muted-foreground);
+    opacity: 0.55;
     pointer-events: none;
+    user-select: none;
   }
-  main::before {
-    top: 4px;
-    left: 4px;
+  .corner-mark--tl {
+    top: 58px;
+    left: 14px;
   }
-  main::after {
-    right: 4px;
-    bottom: 4px;
+  .corner-mark--tr {
+    top: 58px;
+    right: 14px;
   }
+  .corner-mark--bl {
+    bottom: 14px;
+    left: 14px;
+  }
+  .corner-mark--br {
+    bottom: 14px;
+    right: 14px;
+  }
+}
+/* crisp keyboard cap utility */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  padding: 1px 6px;
+  font: 600 0.68rem var(--font-ui);
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
 }
 /* blinking block cursor after the home title (still under reduced motion) */
 @keyframes blink {

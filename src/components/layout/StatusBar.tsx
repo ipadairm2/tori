@@ -16,7 +16,7 @@ export function StatusBar() {
   const days = daysToExam(now)
   return (
     <footer className="border-t bg-background pt-2.5 pb-[calc(4rem+env(safe-area-inset-bottom))] sm:py-2.5">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 pr-[max(1.5rem,env(safe-area-inset-right))] pl-[max(1.5rem,env(safe-area-inset-left))] text-xs text-muted-foreground sm:px-4">
+      <div className="mx-auto flex max-w-[1360px] flex-wrap items-center gap-x-4 gap-y-1 pr-[max(1.5rem,env(safe-area-inset-right))] pl-[max(1.5rem,env(safe-area-inset-left))] text-xs text-muted-foreground sm:px-4 lg:px-8">
         <span className="font-semibold text-foreground">
           <span lang="ja">鳥</span> Tori
         </span>
