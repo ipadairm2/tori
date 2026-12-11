@@ -116,6 +116,12 @@ export interface WordPart {
   /** the entry this component links to on its own, when any — a part's
    *  word never carries parts of its own (no recursion) */
   word?: ParsedWord
+  /** verb chains: the piece's dictionary form, when it differs (まし → ます) */
+  base?: string
+  /** verb chains: what the ending does ("Polite", "～てくる") */
+  label?: string
+  /** verb chains: grammar-index ids (g_xxx) explaining the ending */
+  grammar?: string[]
 }
 
 export interface ParsedWord {
@@ -125,7 +131,8 @@ export interface ParsedWord {
   surface: string
   /** e.g. "Te form" when the surface is conjugated; null for dictionary form */
   formLabel: string | null
-  /** components of a pattern-merged compound (参加+者) — absent otherwise */
+  /** components of a pattern-merged compound (参加+者) or the pieces of a
+   *  merged verb chain (走っ+て+き+まし+た) — absent otherwise */
   parts?: WordPart[]
   /**
    * Other entries that could equally claim this exact surface (うち links to
@@ -744,6 +751,71 @@ function chainEnd(tokens: JaToken[], start: number): number {
   return j
 }
 
+/**
+ * What each ending of a merged verb chain does, keyed by the token's
+ * dictionary form, with the grammar points that teach it. Helper-verb rows
+ * (いる, くる…) only ever match after the head, i.e. after て.
+ */
+export const VERB_ENDINGS: Record<string, { label: string; grammar?: string[] }> = (() => {
+  const polite = { label: L('Polite', 'Lịch sự') }
+  const past = { label: L('Past', 'Quá khứ') }
+  const negative = { label: L('Negative', 'Phủ định') }
+  const volitional = { label: L('Volitional', 'Ý chí'), grammar: ['g_079'] }
+  const passive = { label: L('Passive or potential', 'Bị động hoặc khả năng'), grammar: ['g_193', 'g_061_1'] }
+  const causative = { label: L('Causative', 'Sai khiến'), grammar: ['g_228'] }
+  const te = { label: L('て-form', 'Thể て'), grammar: ['g_091'] }
+  const teWa = { label: L('ては (spoken)', 'ては (văn nói)'), grammar: ['g_220'] }
+  const shimau = { label: '～てしまう', grammar: ['g_222'] }
+  const iku = { label: '～ていく', grammar: ['g_226'] }
+  const kuru = { label: '～てくる', grammar: ['g_225'] }
+  return {
+    ます: { ...polite, grammar: ['g_044'] }, です: polite,
+    た: past, だ: past,
+    ない: negative, ぬ: negative, ん: negative,
+    たい: { label: L('Want to', 'Muốn'), grammar: ['g_059'] },
+    う: volitional, よう: volitional,
+    れる: passive, られる: passive,
+    せる: causative, させる: causative,
+    て: te, で: te,
+    ちゃ: teWa, じゃ: teWa,
+    いる: { label: '～ている', grammar: ['g_094_1'] },
+    ある: { label: '～てある', grammar: ['g_163'] },
+    おく: { label: '～ておく', grammar: ['g_224'] },
+    しまう: shimau, ちゃう: shimau, じゃう: shimau,
+    みる: { label: '～てみる', grammar: ['g_252'] },
+    いく: iku, 行く: iku,
+    くる: kuru, 来る: kuru,
+  }
+})()
+
+const CONJECTURE: Record<string, { label: string; grammar: string[] }> = {
+  だろ: { label: '～だろう', grammar: ['g_136'] },
+  でしょ: { label: '～でしょう', grammar: ['g_136'] },
+}
+
+/** The tokens of a merged verb chain as labelled parts; none for a lone token. */
+function chainParts(tokens: JaToken[], from: number, to: number): WordPart[] | undefined {
+  if (to - from < 2) return undefined
+  const parts: WordPart[] = []
+  for (let k = from; k < to; k += 1) {
+    const t = tokens[k]
+    const part: WordPart = { surface: t.surface_form }
+    if (t.reading) part.reading = toHiragana(t.reading)
+    const base = baseOf(t)
+    if (base !== t.surface_form) part.base = base
+    // だろ/でしょ + う is conjecture, not past/polite + volitional
+    const conjecture = CONJECTURE[t.surface_form]
+    const afterConjecture = base === 'う' && k > from && tokens[k - 1].surface_form in CONJECTURE
+    const ending = k === from || afterConjecture ? undefined : (conjecture ?? VERB_ENDINGS[base])
+    if (ending) {
+      part.label = ending.label
+      if (ending.grammar) part.grammar = ending.grammar
+    }
+    parts.push(part)
+  }
+  return parts
+}
+
 function joinSurface(tokens: JaToken[], from: number, to: number): string {
   let s = ''
   for (let k = from; k < to; k += 1) s += tokens[k].surface_form
@@ -881,6 +953,8 @@ function verbSegment(
     }
     const alts = conjugatedAlternatives(surface, native, dicts, base)
     if (alts) word.alternatives = alts
+    const parts = chainParts(tokens, i, j)
+    if (parts) word.parts = parts
     return { text: surface, token: info, word }
   }
   let verb = dicts.verbs.get(base)
@@ -937,6 +1011,8 @@ function verbSegment(
         )
       : conjugatedAlternatives(surface, chosen, dicts, base)
   if (alts) word.alternatives = alts
+  const parts = chainParts(tokens, i, j)
+  if (parts) word.parts = parts
   return { text: surface, token: info, word }
 }
 

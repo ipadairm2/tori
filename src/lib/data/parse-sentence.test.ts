@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
 import type { VerbEntry, VocabEntry } from './types'
 import {
@@ -13,6 +15,7 @@ import {
   stripJapaneseInput,
   tokensToSegments,
   uniqueWords,
+  VERB_ENDINGS,
   type JaToken,
 } from './parse-sentence'
 
@@ -1371,5 +1374,82 @@ describe('stripNonEnglish (EN→JP input filter)', () => {
   it('removes Japanese and other non-English characters', () => {
     expect(stripNonEnglish('I ate 寿司 sushi')).toBe('I ate  sushi')
     expect(stripNonEnglish('café')).toBe('caf') // non-ASCII letters are out
+  })
+})
+
+describe('verb chain parts', () => {
+  const dicts = buildParserDicts(
+    [verb('taberu', '食べる', 'たべる', 'v1'), verb('hashiru', '走る', 'はしる', 'v5r')],
+    [],
+  )
+
+  it('keeps each ending of a merged verb with its dictionary form, label and grammar', () => {
+    const [seg] = tokensToSegments(
+      [
+        tok('食べ', '動詞', '自立', '食べる', 'タベ'),
+        tok('ませ', '助動詞', '*', 'ます', 'マセ'),
+        tok('ん', '助動詞', '*', 'ん', 'ン'),
+        tok('でし', '助動詞', '*', 'です', 'デシ'),
+        tok('た', '助動詞', '*', 'た', 'タ'),
+      ],
+      dicts,
+    )
+    const parts = seg.word?.parts
+    expect(parts?.map((p) => p.surface)).toEqual(['食べ', 'ませ', 'ん', 'でし', 'た'])
+    expect(parts?.[0]).toMatchObject({ surface: '食べ', base: '食べる', reading: 'たべ' })
+    expect(parts?.[0].word).toBeUndefined()
+    expect(parts?.[1]).toMatchObject({ base: 'ます', label: 'Polite', grammar: ['g_044'] })
+    expect(parts?.[2]).toMatchObject({ label: 'Negative' })
+    expect(parts?.[4]).toMatchObject({ label: 'Past' })
+  })
+
+  it('links a helper verb after て to its grammar point (～てくる)', () => {
+    const [seg] = tokensToSegments(
+      [
+        tok('走っ', '動詞', '自立', '走る', 'ハシッ'),
+        tok('て', '助詞', '接続助詞', 'て', 'テ'),
+        tok('き', '動詞', '非自立', 'くる', 'キ'),
+        tok('まし', '助動詞', '*', 'ます', 'マシ'),
+        tok('た', '助動詞', '*', 'た', 'タ'),
+      ],
+      dicts,
+    )
+    const parts = seg.word?.parts
+    expect(seg.word?.entry.id).toBe('hashiru')
+    expect(parts?.[1]).toMatchObject({ surface: 'て', grammar: ['g_091'] })
+    expect(parts?.[2]).toMatchObject({ surface: 'き', base: 'くる', label: '～てくる', grammar: ['g_225'] })
+  })
+
+  it('leaves a one-token verb without parts', () => {
+    const [seg] = tokensToSegments([tok('食べる', '動詞', '自立', '食べる', 'タベル')], dicts)
+    expect(seg.word?.entry.id).toBe('taberu')
+    expect(seg.word?.parts).toBeUndefined()
+  })
+
+  it('only links grammar ids that exist in the grammar index', () => {
+    const index = JSON.parse(
+      gunzipSync(readFileSync('public/data/tori/grammar-index.json.gz')).toString(),
+    ) as Record<string, unknown>
+    const ids = Object.values(VERB_ENDINGS).flatMap((e) => e.grammar ?? [])
+    expect(ids.length).toBeGreaterThan(10)
+    expect(ids.filter((id) => !(id in index))).toEqual([])
+  })
+})
+
+describe('verb chain parts: conjecture', () => {
+  it('reads だろう after a verb as conjecture, not past + volitional', () => {
+    const dicts = buildParserDicts([verb('iku', '行く', 'いく', 'v5k-s')], [])
+    const [seg] = tokensToSegments(
+      [
+        tok('行く', '動詞', '自立', '行く', 'イク'),
+        tok('だろ', '助動詞', '*', 'だ', 'ダロ'),
+        tok('う', '助動詞', '*', 'う', 'ウ'),
+      ],
+      dicts,
+    )
+    const parts = seg.word?.parts
+    expect(parts?.[1]).toMatchObject({ surface: 'だろ', label: '～だろう' })
+    expect(parts?.[1].grammar?.length).toBe(1)
+    expect(parts?.[2].label).toBeUndefined()
   })
 })
