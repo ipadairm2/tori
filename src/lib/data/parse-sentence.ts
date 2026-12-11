@@ -761,7 +761,9 @@ const VERB_ENDINGS: Record<string, { label: string; grammar?: string[] }> = (() 
   const past = { label: L('Past', 'Quá khứ') }
   const negative = { label: L('Negative', 'Phủ định') }
   const volitional = { label: L('Volitional', 'Ý chí'), grammar: ['g_079'] }
-  const passive = { label: L('Passive or potential', 'Bị động hoặc khả năng'), grammar: ['g_193', 'g_061_1'] }
+  // れる only ever follows a godan/する stem, where it is passive (potential is 読める)
+  const passive = { label: L('Passive', 'Bị động'), grammar: ['g_193'] }
+  const passiveOrPotential = { label: L('Passive or potential', 'Bị động hoặc khả năng'), grammar: ['g_193', 'g_061_1'] }
   const causative = { label: L('Causative', 'Sai khiến'), grammar: ['g_228'] }
   const te = { label: L('て-form', 'Thể て'), grammar: ['g_091'] }
   const teWa = { label: L('ては (spoken)', 'ては (văn nói)'), grammar: ['g_220'] }
@@ -774,7 +776,7 @@ const VERB_ENDINGS: Record<string, { label: string; grammar?: string[] }> = (() 
     ない: negative, ぬ: negative, ん: negative,
     たい: { label: L('Want to', 'Muốn'), grammar: ['g_059'] },
     う: volitional, よう: volitional,
-    れる: passive, られる: passive,
+    れる: passive, られる: passiveOrPotential,
     せる: causative, させる: causative,
     て: te, で: te,
     ちゃ: teWa, じゃ: teWa,
@@ -793,6 +795,24 @@ const CONJECTURE: Record<string, { label: string; grammar: string[] }> = {
   でしょ: { label: '～でしょう', grammar: ['g_136'] },
 }
 
+/** The name of the ending at tokens[k] (never the chain's head), when it has one. */
+function endingOf(tokens: JaToken[], k: number) {
+  const t = tokens[k]
+  const prev = tokens[k - 1].surface_form
+  const base = baseOf(t)
+  // だろ/でしょ + う is conjecture, not past/polite + volitional
+  if (base === 'う' && prev in CONJECTURE) return undefined
+  if (t.surface_form in CONJECTURE) return CONJECTURE[t.surface_form]
+  if (t.surface_form === 'たら' || t.surface_form === 'だら') return { label: L('Conditional', 'Điều kiện'), grammar: ['g_081'] }
+  // past だ follows a sound-changed stem (読ん, 泳い); after a plain verb it is the copula
+  if (t.surface_form === 'だ' && !/[んい]$/.test(prev)) return undefined
+  // 死んじゃう: IPADIC reads the う after じゃ/ちゃ as an interjection
+  if ((t.surface_form === 'じゃ' || t.surface_form === 'ちゃ') && tokens[k + 1]?.surface_form === 'う') {
+    return { label: '～てしまう', grammar: ['g_222'] }
+  }
+  return VERB_ENDINGS[base]
+}
+
 /** The tokens of a merged verb chain as labelled parts; none for a lone token. */
 function chainParts(tokens: JaToken[], from: number, to: number): WordPart[] | undefined {
   if (to - from < 2) return undefined
@@ -803,17 +823,15 @@ function chainParts(tokens: JaToken[], from: number, to: number): WordPart[] | u
     if (t.reading) part.reading = toHiragana(t.reading)
     const base = baseOf(t)
     if (base !== t.surface_form) part.base = base
-    // だろ/でしょ + う is conjecture, not past/polite + volitional
-    const conjecture = CONJECTURE[t.surface_form]
-    const afterConjecture = base === 'う' && k > from && tokens[k - 1].surface_form in CONJECTURE
-    const ending = k === from || afterConjecture ? undefined : (conjecture ?? VERB_ENDINGS[base])
+    const ending = k === from ? undefined : endingOf(tokens, k)
     if (ending) {
       part.label = ending.label
       if (ending.grammar) part.grammar = ending.grammar
     }
     parts.push(part)
   }
-  return parts
+  // a dictionary-form compound (勉強+する) has nothing to explain
+  return parts.some((p) => p.base || p.label) ? parts : undefined
 }
 
 function joinSurface(tokens: JaToken[], from: number, to: number): string {

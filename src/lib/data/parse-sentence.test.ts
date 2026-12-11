@@ -1442,3 +1442,52 @@ describe('verb chain parts: conjecture', () => {
     expect(parts?.[2].label).toBeUndefined()
   })
 })
+
+describe('verb chain parts: review fixes', () => {
+  const dicts = buildParserDicts(
+    [
+      verb('taberu', '食べる', 'たべる', 'v1'),
+      verb('yomu', '読む', 'よむ', 'v5m'),
+      verb('shinu', '死ぬ', 'しぬ', 'v5n'),
+      verb('yameru', 'やめる', 'やめる', 'v1'),
+      verb('benkyou', '勉強する', 'べんきょうする', 'vs'),
+    ],
+    [],
+  )
+  const partsOf = (tokens: JaToken[]) => tokensToSegments(tokens, dicts)[0].word?.parts
+
+  it('labels たら as conditional, not past', () => {
+    const parts = partsOf([tok('食べ', '動詞', '自立', '食べる', 'タベ'), tok('たら', '助動詞', '*', 'た', 'タラ')])
+    expect(parts?.[1]).toMatchObject({ label: 'Conditional', grammar: ['g_081'] })
+  })
+
+  it('labels the past だ after a sound-changed stem but not a copula だ', () => {
+    const past = partsOf([tok('読ん', '動詞', '自立', '読む', 'ヨン'), tok('だ', '助動詞', '*', 'だ', 'ダ')])
+    expect(past?.[1].label).toBe('Past')
+    const copula = partsOf([tok('やめる', '動詞', '自立', 'やめる', 'ヤメル'), tok('だ', '助動詞', '*', 'だ', 'ダ')])
+    expect(copula?.[1].label).toBeUndefined()
+  })
+
+  it('links れる to the passive only; られる stays passive or potential', () => {
+    const passive = partsOf([tok('読ま', '動詞', '自立', '読む', 'ヨマ'), tok('れ', '動詞', '接尾', 'れる', 'レ'), tok('た', '助動詞', '*', 'た', 'タ')])
+    expect(passive?.[1]).toMatchObject({ label: 'Passive', grammar: ['g_193'] })
+    const either = partsOf([tok('食べ', '動詞', '自立', '食べる', 'タベ'), tok('られ', '動詞', '接尾', 'られる', 'ラレ')])
+    expect(either?.[1].grammar).toEqual(['g_193', 'g_061_1'])
+  })
+
+  it('reads じゃ before a stray う as the spoken ～てしまう (死んじゃう)', () => {
+    const parts = partsOf([tok('死ん', '動詞', '自立', '死ぬ', 'シン'), tok('じゃ', '助詞', '接続助詞', 'じゃ', 'ジャ'), tok('う', '感動詞', '*', 'う', 'ウ')])
+    expect(parts?.[1]).toMatchObject({ label: '～てしまう', grammar: ['g_222'] })
+  })
+
+  it('keeps ちゃ before something else as ては (食べちゃだめ)', () => {
+    const parts = partsOf([tok('食べ', '動詞', '自立', '食べる', 'タベ'), tok('ちゃ', '助詞', '接続助詞', 'ちゃ', 'チャ'), tok('だめ', '名詞', '形容動詞語幹', 'だめ', 'ダメ')])
+    expect(parts?.[1].grammar).toEqual(['g_220'])
+  })
+
+  it('gives a plain dictionary-form する verb no parts (勉強する)', () => {
+    const [seg] = tokensToSegments([tok('勉強', '名詞', 'サ変接続', '勉強', 'ベンキョウ'), tok('する', '動詞', '自立', 'する', 'スル')], dicts)
+    expect(seg.word?.entry.id).toBe('benkyou')
+    expect(seg.word?.parts).toBeUndefined()
+  })
+})
