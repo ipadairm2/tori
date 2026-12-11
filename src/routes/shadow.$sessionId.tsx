@@ -7,13 +7,14 @@ import { timestamp, TranscriptRail } from '@/components/shadow/TranscriptRail'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import type { ParsedWord } from '@/lib/data/parse-sentence'
-import { translateSentence } from '@/lib/data/translate'
+import { translateLines, translateSentence } from '@/lib/data/translate'
 import { L, LANG } from '@/lib/lang'
 import { analyzeCues } from '@/lib/shadow/analyze'
 import { activeIndex } from '@/lib/shadow/cue-index'
 import { getSession, pickedFiles, putSession } from '@/lib/shadow/db'
 import { step, type LoopResult, type LoopState } from '@/lib/shadow/loop-machine'
 import { html5Media, youtubeMedia, type Media } from '@/lib/shadow/media'
+import { missingTranslations, withTranslations } from '@/lib/shadow/sub-parser'
 import type { ShadowSession } from '@/lib/shadow/types'
 
 export const Route = createFileRoute('/shadow/$sessionId')({ component: ShadowPage })
@@ -59,6 +60,9 @@ function Player({ id }: { id: string }) {
   const [help, setHelp] = useState(false)
   const [word, setWord] = useState<ParsedWord | null>(null)
   const [translation, setTranslation] = useState<{ index: number; text: string } | null>(null)
+  const [bulk, setBulk] = useState('')
+  const [translatingAll, setTranslatingAll] = useState(false)
+  const alive = useRef(true)
 
   const media = useRef<Media | null>(null)
   const latest = useRef(session)
@@ -82,13 +86,23 @@ function Player({ id }: { id: string }) {
     if (session) void putSession(session).catch(() => {})
   }, [session])
 
+  useEffect(
+    () => () => {
+      alive.current = false
+    },
+    [],
+  )
+
   const cues = session?.cues
   const stale = !!session && session.analysis?.lang !== LANG
+  // keyed on staleness, not on the cues array: saving a translation makes a new
+  // array, and that must not restart a parse of unchanged text
   useEffect(() => {
-    if (!cues || !stale) return
+    const all = latest.current?.cues
+    if (!all || !stale) return
     let alive = true
     setAnalyzed(L('Analyzing…', 'Đang phân tích…'))
-    analyzeCues(cues, (done, total) => {
+    analyzeCues(all, (done, total) => {
       if (alive) setAnalyzed(L(`Analyzing ${done}/${total}`, `Đang phân tích ${done}/${total}`))
     }).then(
       (segments) => {
@@ -103,7 +117,7 @@ function Player({ id }: { id: string }) {
     return () => {
       alive = false
     }
-  }, [cues, stale])
+  }, [stale])
 
   useEffect(() => {
     if (!file) return
@@ -299,6 +313,31 @@ function Player({ id }: { id: string }) {
 
   const segments = session.analysis?.segments
   const cue = session.cues[active]
+  const missing = missingTranslations(session.cues, LANG)
+
+  const saveTranslations = (indices: number[], texts: string[]) => {
+    if (alive.current) setSession((s) => s && { ...s, cues: withTranslations(s.cues, LANG, indices, texts) })
+  }
+
+  const translateAll = () => {
+    const total = missing.length
+    let done = 0
+    setTranslatingAll(true)
+    setBulk(L(`Translating 0/${total}`, `Đang dịch 0/${total}`))
+    translateLines(
+      missing.map((i) => session.cues[i].text),
+      (batch, texts) => {
+        saveTranslations(batch.map((k) => missing[k]), texts)
+        done += batch.length
+        if (alive.current) setBulk(L(`Translating ${done}/${total}`, `Đang dịch ${done}/${total}`))
+      },
+    )
+      .then(
+        () => alive.current && setBulk(''),
+        () => alive.current && setBulk(L('Translation stopped. Try again later.', 'Đã dừng dịch. Thử lại sau.')),
+      )
+      .finally(() => alive.current && setTranslatingAll(false))
+  }
   const toggle = (on: boolean, onClick: () => void, label: string) => (
     <Button size="sm" variant={on ? 'default' : 'outline'} aria-pressed={on} onClick={onClick}>
       {label}
@@ -315,7 +354,7 @@ function Player({ id }: { id: string }) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="min-w-0 text-lg font-semibold break-words">{session.title}</h1>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span role="status">{analyzed}</span>
+          <span role="status">{analyzed || bulk}</span>
           <Link to="/shadow" className="underline">{L('Library', 'Thư viện')}</Link>
           <Button size="xs" variant="ghost" onClick={() => setHelp(true)}>
             {L('Shortcuts', 'Phím tắt')} (?)
@@ -366,6 +405,11 @@ function Player({ id }: { id: string }) {
             </Button>
             {toggle(looping, toggleLoop, L('Loop Line', 'Lặp câu'))}
             {toggle(shadowPause, toggleShadow, L('Shadow Pause', 'Dừng nhắc lại'))}
+            {missing.length > 0 && (
+              <Button size="sm" variant="outline" disabled={translatingAll} onClick={translateAll}>
+                {L('Translate All', 'Dịch tất cả')}
+              </Button>
+            )}
             {toggle(blur, () => setBlur((x) => !x), L('Blur Translation', 'Mờ bản dịch'))}
             {toggle(ruby, () => setRuby((x) => !x), 'Furigana')}
             {toggle(underline, () => setUnderline((x) => !x), L('Underlines', 'Gạch chân'))}
@@ -392,8 +436,8 @@ function Player({ id }: { id: string }) {
                 <p lang="ja" className="text-2xl leading-loose break-words">
                   <Sentence text={cue.text} segments={segments?.[active]} onSelect={openWord} />
                 </p>
-                {cue.vi ? (
-                  <p lang="vi" data-vi className="break-words text-muted-foreground">{cue.vi}</p>
+                {cue[LANG] ? (
+                  <p lang={LANG} data-vi className="break-words text-muted-foreground">{cue[LANG]}</p>
                 ) : translation?.index === active ? (
                   <p data-vi className="break-words text-muted-foreground">{translation.text}</p>
                 ) : (
@@ -404,7 +448,10 @@ function Player({ id }: { id: string }) {
                       const index = active
                       setTranslation({ index, text: L('Translating…', 'Đang dịch…') })
                       translateSentence(cue.text).then(
-                        (r) => setTranslation({ index, text: r.text }),
+                        (r) => {
+                          setTranslation(null)
+                          saveTranslations([index], [r.text])
+                        },
                         () => setTranslation({ index, text: L('Translation unavailable.', 'Không dịch được.') }),
                       )
                     }}

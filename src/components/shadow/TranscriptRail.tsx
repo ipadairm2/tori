@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Sentence } from '@/components/shadow/Sentence'
 import type { ParsedSegment, ParsedWord } from '@/lib/data/parse-sentence'
 import type { Cue } from '@/lib/shadow/types'
-import { L } from '@/lib/lang'
+import { L, LANG } from '@/lib/lang'
 import { cn } from '@/lib/utils'
 
 export function timestamp(seconds: number): string {
@@ -49,9 +49,9 @@ const Row = memo(function Row({
         <p lang="ja" className="leading-loose">
           <Sentence text={cue.text} segments={segments} onSelect={onSelect} />
         </p>
-        {cue.vi && (
-          <p lang="vi" data-vi className="text-sm text-muted-foreground">
-            {cue.vi}
+        {cue[LANG] && (
+          <p lang={LANG} data-vi className="text-sm text-muted-foreground">
+            {cue[LANG]}
           </p>
         )}
       </div>
@@ -111,7 +111,7 @@ export function TranscriptRail({
         className="relative h-[55vh] overflow-y-auto border lg:h-[75vh]"
       >
         {cues.map((cue, i) =>
-          q && !`${cue.text} ${cue.vi ?? ''}`.normalize('NFKC').toLowerCase().includes(q) ? null : (
+          q && !`${cue.text} ${cue[LANG] ?? ''}`.normalize('NFKC').toLowerCase().includes(q) ? null : (
             <Row
               key={i}
               index={i}

@@ -8,6 +8,7 @@ export interface Cue {
   end: number
   text: string
   vi?: string
+  en?: string
 }
 
 /** The `ready` event of POST /shadow-api/v1/ingest. */

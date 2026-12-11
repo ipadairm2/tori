@@ -1,3 +1,4 @@
+import type { Lang } from '@/lib/lang'
 import type { Cue } from './types'
 
 const timestamp = '(?:(\\d+):)?([0-5]?\\d):([0-5]\\d)[.,](\\d{3})'
@@ -40,4 +41,18 @@ export function mergeVi(ja: Cue[], vi: Cue[]): Cue[] {
     }
     return translation === undefined ? cue : { ...cue, vi: translation }
   })
+}
+
+/** Indices of cues without a translation in `lang`. */
+export function missingTranslations(cues: Cue[], lang: Lang): number[] {
+  return cues.flatMap((cue, i) => (cue[lang] ? [] : [i]))
+}
+
+/** A copy of `cues` with `texts[k]` stored as the `lang` translation of cue `indices[k]`. */
+export function withTranslations(cues: Cue[], lang: Lang, indices: number[], texts: string[]): Cue[] {
+  const next = cues.slice()
+  indices.forEach((i, k) => {
+    next[i] = { ...next[i], [lang]: texts[k] }
+  })
+  return next
 }

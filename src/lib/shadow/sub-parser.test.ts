@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { mergeVi, parseSubtitles } from './sub-parser'
+import { mergeVi, missingTranslations, parseSubtitles, withTranslations } from './sub-parser'
 
 describe('parseSubtitles', () => {
   it('sorts SRT, drops empty captions and clamps overlaps', () => {
@@ -28,4 +28,22 @@ it('attaches the Vietnamese caption with the greatest positive overlap', () => {
   const vi = [{ start: 0, end: 2, text: 'a' }, { start: 2, end: 5, text: 'b' }]
   expect(mergeVi(ja, vi)).toEqual([{ ...ja[0], vi: 'b' }, ja[1]])
   expect(ja[0]).not.toHaveProperty('vi')
+})
+
+describe('translations per language', () => {
+  const cues = [
+    { start: 0, end: 1, text: '一', vi: 'Một' },
+    { start: 1, end: 2, text: '二' },
+  ]
+  it('lists the lines still missing a translation in that language', () => {
+    expect(missingTranslations(cues, 'vi')).toEqual([1])
+    expect(missingTranslations(cues, 'en')).toEqual([0, 1])
+  })
+  it('writes translations without touching other lines or the other language', () => {
+    const next = withTranslations(cues, 'en', [1], ['Two'])
+    expect(next[1].en).toBe('Two')
+    expect(next[0]).toBe(cues[0])
+    expect(next[0].vi).toBe('Một')
+    expect(cues[1]).not.toHaveProperty('en')
+  })
 })
