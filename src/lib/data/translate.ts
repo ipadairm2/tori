@@ -78,3 +78,52 @@ export function translateSentence(sentence: string): Promise<Translation> {
 export function translateToJapanese(sentence: string): Promise<Translation> {
   return translate(sentence, getGloss(), 'ja')
 }
+
+/** a batch stays well under gtx's GET URL limit and its rate limit */
+const BATCH_CHARS = 1500
+const BATCH_LINES = 20
+
+/** Groups line indices into batches whose `\n`-joined text fits the limits. */
+export function batchLines(lines: string[], maxChars = BATCH_CHARS, maxLines = BATCH_LINES): number[][] {
+  const batches: number[][] = []
+  let batch: number[] = []
+  let size = 0
+  lines.forEach((line, i) => {
+    const added = batch.length === 0 ? line.length : size + 1 + line.length
+    if (batch.length > 0 && (added > maxChars || batch.length === maxLines)) {
+      batches.push(batch)
+      batch = []
+    }
+    size = batch.length === 0 ? line.length : size + 1 + line.length
+    batch.push(i)
+  })
+  if (batch.length > 0) batches.push(batch)
+  return batches
+}
+
+/**
+ * ja → app language for many lines (a shadow transcript): one gtx request per
+ * batch, split back by line. A batch whose answer has a different line count
+ * is retranslated one line at a time, so lines never shift. Rejects on the
+ * first batch that fails both providers; earlier batches were delivered.
+ */
+export async function translateLines(
+  lines: string[],
+  onBatch: (indices: number[], texts: string[]) => void,
+): Promise<void> {
+  const flat = lines.map((line) => line.replace(/\s*\n\s*/g, ' '))
+  for (const indices of batchLines(flat)) {
+    let texts: string[] = []
+    try {
+      const { text } = await fromGoogle(indices.map((i) => flat[i]).join('\n'), 'ja', getGloss())
+      texts = text.split('\n').map((t) => t.trim())
+    } catch {
+      // fall through to the per-line path
+    }
+    if (texts.length !== indices.length) {
+      texts = []
+      for (const i of indices) texts.push((await translateSentence(flat[i])).text)
+    }
+    onBatch(indices, texts)
+  }
+}

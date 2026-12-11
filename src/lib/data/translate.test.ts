@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { parseGtxResponse, parseMyMemoryResponse, translateSentence } from './translate'
+import { batchLines, parseGtxResponse, parseMyMemoryResponse, translateLines, translateSentence } from './translate'
 
 const jsonResponse = (body: unknown, ok = true, status = 200) => ({
   ok,
@@ -155,5 +155,54 @@ describe('translateToJapanese', () => {
     const { translateSentence: ts } = await import('./translate')
     await ts('I ate sushi unique.')
     expect(fetchMock2).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('batchLines', () => {
+  it('packs lines up to the character limit, counting the joining newline', () => {
+    expect(batchLines(['aa', 'bb', 'cc'], 5, 20)).toEqual([[0, 1], [2]])
+  })
+  it('gives a line longer than the limit its own batch', () => {
+    expect(batchLines(['x'.repeat(10), 'y'], 5, 20)).toEqual([[0], [1]])
+  })
+  it('caps a batch by line count too', () => {
+    expect(batchLines(['a', 'b', 'c'], 100, 2)).toEqual([[0, 1], [2]])
+  })
+})
+
+// unique sentences: the per-line fallback goes through translateSentence's cache
+describe('translateLines', () => {
+  it('translates a batch in one request and splits the answer by line', async () => {
+    const fetchMock = vi.fn(async () => jsonResponse(gtxBody('A\n', 'B')))
+    vi.stubGlobal('fetch', fetchMock)
+    const got: [number[], string[]][] = []
+    await translateLines(['一行目', '二行目'], (i, t) => got.push([i, t]))
+    expect(got).toEqual([[[0, 1], ['A', 'B']]])
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('turns newlines inside a line into spaces so the split stays aligned', async () => {
+    const urls: string[] = []
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (...args: unknown[]) => {
+        urls.push(String(args[0]))
+        return jsonResponse(gtxBody('A\n', 'B'))
+      }),
+    )
+    await translateLines(['改行\n続き', '別の行'], () => {})
+    expect(decodeURIComponent(new URL(urls[0]).searchParams.get('q')!)).toBe('改行 続き\n別の行')
+  })
+
+  it('falls back to one request per line when the line count does not match', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(jsonResponse(gtxBody('AB')))
+      .mockResolvedValueOnce(jsonResponse(gtxBody('A1')))
+      .mockResolvedValueOnce(jsonResponse(gtxBody('B1')))
+    vi.stubGlobal('fetch', fetchMock)
+    const got: string[][] = []
+    await translateLines(['落ちる一', '落ちる二'], (_, t) => got.push(t))
+    expect(got).toEqual([['A1', 'B1']])
+    expect(fetchMock).toHaveBeenCalledTimes(3)
   })
 })
