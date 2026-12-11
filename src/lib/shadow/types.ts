@@ -29,7 +29,7 @@ export interface ShadowSession {
   origin: ShadowPayload['origin'] | 'upload'
   cues: Cue[]
   /** parsed cues, one entry per cue; carries the dictionary entries, so word lookups work offline */
-  analysis?: { lang: Lang; segments: ParsedSegment[][] }
+  analysis?: { lang: Lang; v?: number; segments: ParsedSegment[][] }
   offsetMs: number
   updatedAt: number
 }

@@ -12,6 +12,9 @@ import {
 } from '@/lib/data/parse-sentence'
 import type { Cue } from './types'
 
+/** bump when the parse output changes, so saved sessions re-analyze once (2: verb chain parts) */
+export const ANALYSIS_VERSION = 2
+
 export async function analyzeCues(
   cues: Cue[],
   onProgress: (done: number, total: number) => void,

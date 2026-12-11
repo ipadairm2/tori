@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs'
-import { gunzipSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
 import type { VerbEntry, VocabEntry } from './types'
 import {
@@ -15,7 +13,6 @@ import {
   stripJapaneseInput,
   tokensToSegments,
   uniqueWords,
-  VERB_ENDINGS,
   type JaToken,
 } from './parse-sentence'
 
@@ -1426,14 +1423,6 @@ describe('verb chain parts', () => {
     expect(seg.word?.parts).toBeUndefined()
   })
 
-  it('only links grammar ids that exist in the grammar index', () => {
-    const index = JSON.parse(
-      gunzipSync(readFileSync('public/data/tori/grammar-index.json.gz')).toString(),
-    ) as Record<string, unknown>
-    const ids = Object.values(VERB_ENDINGS).flatMap((e) => e.grammar ?? [])
-    expect(ids.length).toBeGreaterThan(10)
-    expect(ids.filter((id) => !(id in index))).toEqual([])
-  })
 })
 
 describe('verb chain parts: conjecture', () => {

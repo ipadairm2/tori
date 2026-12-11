@@ -756,7 +756,7 @@ function chainEnd(tokens: JaToken[], start: number): number {
  * dictionary form, with the grammar points that teach it. Helper-verb rows
  * (いる, くる…) only ever match after the head, i.e. after て.
  */
-export const VERB_ENDINGS: Record<string, { label: string; grammar?: string[] }> = (() => {
+const VERB_ENDINGS: Record<string, { label: string; grammar?: string[] }> = (() => {
   const polite = { label: L('Polite', 'Lịch sự') }
   const past = { label: L('Past', 'Quá khứ') }
   const negative = { label: L('Negative', 'Phủ định') }

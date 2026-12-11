@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import type { ParsedWord } from '@/lib/data/parse-sentence'
 import { translateLines, translateSentence } from '@/lib/data/translate'
 import { L, LANG } from '@/lib/lang'
-import { analyzeCues } from '@/lib/shadow/analyze'
+import { ANALYSIS_VERSION, analyzeCues } from '@/lib/shadow/analyze'
 import { activeIndex } from '@/lib/shadow/cue-index'
 import { getSession, pickedFiles, putSession } from '@/lib/shadow/db'
 import { step, type LoopResult, type LoopState } from '@/lib/shadow/loop-machine'
@@ -94,7 +94,7 @@ function Player({ id }: { id: string }) {
   )
 
   const cues = session?.cues
-  const stale = !!session && session.analysis?.lang !== LANG
+  const stale = !!session && (session.analysis?.lang !== LANG || session.analysis.v !== ANALYSIS_VERSION)
   // keyed on staleness, not on the cues array: saving a translation makes a new
   // array, and that must not restart a parse of unchanged text
   useEffect(() => {
@@ -108,7 +108,7 @@ function Player({ id }: { id: string }) {
       (segments) => {
         if (!alive) return
         setAnalyzed('')
-        setSession((s) => s && { ...s, analysis: { lang: LANG, segments } })
+        setSession((s) => s && { ...s, analysis: { lang: LANG, v: ANALYSIS_VERSION, segments } })
       },
       () => {
         if (alive) setAnalyzed(L('Word lookup unavailable offline.', 'Không tra được từ khi ngoại tuyến.'))

@@ -15,6 +15,7 @@ import {
 import { Furigana } from '@/components/verbs/Furigana'
 import { LevelBadge } from '@/components/verbs/VerbBadges'
 import { PosBadge } from '@/components/vocab/PosBadge'
+import { VerbChainParts } from '@/components/parser/VerbChainParts'
 import { findKanjiChars } from '@/lib/data/loader'
 import type { ParsedWord } from '@/lib/data/parse-sentence'
 import type { KanjiEntry, VocabEntry } from '@/lib/data/types'
@@ -239,7 +240,9 @@ export function WordSummaryDialog({
 
               {/* components of a pattern-merged compound (参加 + 者) — each
                   linked part swaps this dialog to its own entry */}
-              {active.parts && active.parts.length > 0 && (
+              {active.parts && active.parts.some((p) => p.base || p.label) ? (
+                <VerbChainParts parts={active.parts} />
+              ) : active.parts && active.parts.length > 0 && (
                 <div>
                   <h3 className="mb-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
                     {L('Parts', 'Thành phần')}

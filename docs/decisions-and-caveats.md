@@ -2061,6 +2061,27 @@ feedback on many of these — treat them as requirements, not suggestions.
       `N4CramView` `Self-Test` mode is active so answers are never spoiled, and
       enforces strict EN/VI separation (decision 91).
 
+93. **Shadow player: a saved translation line, and verb breakdowns,
+    2026-12-11** (owner request; design
+    `docs/superpowers/specs/2026-12-11-shadow-subs-breakdown-design.md`).
+    - **Translation line.** Each cue stores `en` and `vi`; the line shown
+      follows the app language. Translate Line saves its result in the
+      session (it used to vanish at the next line), and Translate All fills
+      every missing line through `translateLines`: batches of at most 20
+      lines / 1500 characters, one gtx request each (a 20-line batch made a
+      ~12.7 KB URL and kept its line breaks in a live probe). A batch that
+      comes back with the wrong number of lines is retranslated one line at a
+      time, so lines never shift.
+    - **Verb breakdown.** `verbSegment` keeps the kuromoji tokens of a merged
+      verb chain as `parts` (走っ + て + き + まし + た), each ending labelled
+      from a small table and linked to its grammar point by `g_xxx` id
+      (～てくる, ～たい, passive or potential…). The word dialog shows them on
+      the parser page and in the player. Adjective chains are not broken down.
+    - Saved sessions re-analyze once (`analysis.v`). The analysis no longer
+      restarts when only translations change.
+    - **Not built (owner's call):** UniDic WASM, GPU transcription, word
+      saving, Anki export.
+
 ## Planned / discussed but not built
 
 - **Jreibun example sentences** once their dataset is published.
